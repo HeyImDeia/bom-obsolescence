@@ -1,0 +1,83 @@
+# Shared data reference
+
+A contract is a dictionary shape teammates agree to exchange. [contracts.py](../bom_scaffold/contracts.py) is the field/type reference (v1, Python 3.11+); it implements no validation. Student numbers follow the [README](../README.md).
+
+**Every field listed below is required unless labeled optional.** None means unknown. Empty lists do not prove absence; explain gaps through Issue/Outcome. Producers validate their output; consumers validate before use.
+
+## Rules to preserve
+
+- Keep raw BOM cells/locations separate from resolved identities. An MPN belongs to a manufacturer; a distributor identifier belongs to its distributor. Do not silently change suffixes or identities.
+- Source publication/effective dates differ from retrieval time. Unknown source dates remain None; retrieved_at uses ISO 8601 with timezone.
+- Preserve conflicting claims, limitations and unresolved questions. Network/tool/AI failures are operational issues, not lifecycle evidence.
+- Missing specifications mean unknown checks, not confirmed mismatches. Technical suitability, availability and lifecycle stay separate. AI cannot override a failed required Python check. Assessments are never engineering approval.
+- IDs link records within a run. Every evidence reference must resolve in carried evidence or PartResult.evidence; matching IDs must match content. Keep one part result per accepted line and one assessment outcome per candidate.
+
+## Input and identity
+
+### BomLine
+Original line. Fields: line_id, source_file, source_location, raw_cells; **optional:** headers. **2 → 1/2/5.** Headers align with cells. Locate rejected input in issues; disclose when only a corpus row is known. Open: formats/location notation.
+
+### PartIdentity
+One identifier, not a resolution verdict. Fields: kind (mpn/distributor/other), value, namespace (nullable issuer). **2 originals / 4 candidates → all.** Competing identities stay separate; no invented identifier for a blank input. Open: naming conventions.
+
+### IdentityResult
+Resolution of an original line. Fields: line_id, observed, candidates, selected (nullable), state, explanation, evidence_ids. **2 → 1/3/4/5.** State: resolved/ambiguous/unresolved/unsupported. Only resolved selects a justified candidate. Agents report mismatches to 2 for originals or 4 for candidates. Open: resolution evidence/method.
+
+## Evidence and conclusions
+
+### Evidence
+One source-backed claim. Fields: evidence_id, subject, claim, source_locator, publisher (nullable), retrieved_at, published_on (nullable), effective_on (nullable), limitations. **2/3/4 → all.** Locator identifies a URL/document/page. Explain uncertain subject matches and missing dates; keep conflicts as separate claims. Open: sources/freshness/structured specifications.
+
+### LifecycleResult
+Python's lifecycle interpretation. Fields: subject, state, lifecycle_label (nullable), risk_summary, explanation, evidence_ids. **3 → 1/4/5.** State: known/unknown/conflicting/unsupported. Known labels need evidence; risk can remain unassessed. Preserve lookup/research problems in enclosing issues. Open: labels/risk rules.
+
+### AssessmentContext
+Application requirements and scope. Fields: scope, requirements, source_notes. **5 defines; 1 collects from user → 4/5/1.** Identify supplied requirements and assumptions. Missing/conflicting requirements limit conclusions. Open: category-specific requirements.
+
+### ReplacementCandidate
+A possible replacement. Fields: candidate_id, original, proposed, reason, specifications, evidence_ids. **4 → 1/3/5.** Specifications are Evidence records with correct subjects; missing ones stay absent. This is not approval. Open: sources/categories/discovery.
+
+### CandidateAssessment
+Python checks plus supported explanation. Fields: candidate_id, technical_status, availability_status, checks_passed, checks_failed, checks_unknown, explanation, missing_information, limitations, evidence_ids, lifecycle. **5 → 1/4/5.** Technical: compatible/incompatible/undetermined/unsupported. Availability: available/unavailable/unknown/not_checked. Check notes identify comparison/result. Lifecycle carries 3's outcome, including not_attempted if appropriate. Availability needs dated evidence. Alternative Finder may explain but cannot reverse checks. Open: exact rules/units/conditions; compatibility applies only within declared scope.
+
+## Problems and completion
+
+### Issue
+A visible problem. Fields: kind, code, message, scope; **optional:** source_location, evidence_ids. **All → all.** Kind: input/uncertainty/unsupported/operational. Scope identifies step and line/candidate/run. Explain impact; several issues can coexist. Open: codes/location syntax.
+
+### Outcome
+A step's answer and problems. Fields: status, value (nullable), issues, evidence. **All → all.** New evidence belongs here, including evidence from agents; repeated records must agree.
+
+| Status | Value and meaning |
+|---|---|
+| complete | Non-null; work finished, but conclusion can still be unknown. |
+| partial | Non-null; useful but incomplete, explained in issues. |
+| failed | None; no usable answer, with issues. |
+| unsupported | None; outside coverage, with an issue. |
+| not_attempted | None; did not run, with a reason. |
+
+Open: wrapper detail. These names do not prescribe retries or scheduling.
+
+## Two runtime agent exchanges
+
+### EvidenceResearchRequest
+Python's lifecycle research question. Fields: subject, lookup, known_evidence, questions. **1/3 → Evidence Researcher (3).** Subject is resolved; lookup is Outcome[list[Evidence]], including failures. Missing/conflicting information becomes explicit questions. Open: prompts/tools/research limits.
+
+### EvidenceResearchResult
+Researcher's structured reply. Fields: findings, conflicts, missing_information, limitations, unresolved_questions, identity_mismatches. **Evidence Researcher (3) → Python 3/1 → reporting 5.** Findings are Evidence records. Python validates and carries every meaningful gap/conflict/mismatch/question into final issues/explanations. No silent identity edits. Open: detail of questions/conflicts.
+
+### AlternativeSearchRequest
+Python's candidate research request. Fields: original, lifecycle, context, known_specifications, questions; **optional:** candidates, checks. **1 from 3/4/5 data → Alternative Finder (4).** Missing requirements/specs remain questions. Existing candidates/checks allow the same role to explain Student 5's results afterward. Open: tools/prompts/search limits.
+
+### AlternativeSearchResult
+Candidate research and explanations. Fields: candidates, explanations, missing_information, unresolved_questions. **Alternative Finder (4) → Python 1/5.** Explanation/gap maps use candidate IDs, with entries for all returned candidates. Search-wide gaps remain visible even with no candidates. Preserve check failures; newly suggested candidates need checks. Open: explanation/specification detail.
+
+## Collected results
+
+### PartResult
+One line's collected findings. Fields: line, identity, lifecycle, context, candidates, assessments, evidence. **1 assembles all contributions → 5 reports.** Candidates is an Outcome; assessments maps each candidate ID to an Outcome, even failed/not_attempted. Preserve agent explanations/questions and lookup failures. Unresolved identity blocks dependent conclusions with a reason. Open: packaging.
+
+### RunResult
+Whole submitted BOM. Fields: run_id, input_source, ingestion, parts, status, issues. **1 → 5.** Status: complete/partial/failed/unsupported; complete does not mean every part is safe. Rejected positions stay in ingestion issues; nested failures stay visible. Open: aggregation/multiple-file support.
+
+**Illustrative only:** {"kind":"distributor","value":"EXAMPLE-SKU","namespace":"Example distributor"} is a PartIdentity shape, not a real result or demo. Revise contracts through the [shared process](coordination.md); no old-name aliases or implementations are supplied.
