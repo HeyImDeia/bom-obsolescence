@@ -17,16 +17,16 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Purpose:** read a supported BOM.
 - **Receives:** file reference.
 - **Returns:** Outcome[list[BomLine]].
-- **Must preserve:** raw cells, headers and locations; locate rejected input.
+- **Must preserve:** raw cells, headers, column roles with confidence and locations; locate rejected input.
 - **Can fail when:** input is unreadable, malformed or unsupported.
 - **Owner:** 2.
 - **Next component:** identity preparation; Student 1 displays input issues.
 
 ## prepare_identity — [ingestion.py](../bom_scaffold/ingestion.py)
 - **Purpose:** identify an original line's part.
-- **Receives:** BomLine and known evidence.
+- **Receives:** BomLine (with column_roles when available) and known evidence.
 - **Returns:** Outcome[IdentityResult].
-- **Must preserve:** observed values, alternatives and reasons; select only justified identities.
+- **Must preserve:** observed values, alternatives and reasons; select only justified identities; use only accepted column roles and explain maybe roles.
 - **Can fail when:** identifiers are ambiguous, missing or unsupported.
 - **Owner:** 2; candidate identities belong to 4.
 - **Next component:** lifecycle lookup for resolved parts; explain blocked work otherwise.

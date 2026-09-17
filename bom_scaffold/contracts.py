@@ -1,7 +1,16 @@
-"""Student-friendly shared data shapes, revision v1. No validation code.
+"""Student-friendly shared data shapes, revision v1 plus the proposed
+BomLine.column_roles (W2, pending team agreement). No validation code.
 Python 3.11+ standard library only. See docs/contracts.md.
 """
 from typing import Generic, Literal, NotRequired, TypeVar, TypedDict
+
+
+class ColumnRole(TypedDict):
+    field: str
+    confidence: float
+    status: Literal["accepted", "maybe"]
+    method: str
+    reason: str
 
 
 class BomLine(TypedDict):
@@ -10,6 +19,7 @@ class BomLine(TypedDict):
     source_location: str
     raw_cells: list[str | None]
     headers: NotRequired[list[str | None]]
+    column_roles: NotRequired[list[ColumnRole | None]]
 
 
 class PartIdentity(TypedDict):
