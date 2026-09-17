@@ -430,3 +430,23 @@ def read_bom_file(source_locator: str) -> Outcome[list[BomLine]]:
 
     status = "partial" if any(sheet.missing_part_identifier for sheet in sheets) else "complete"
     return {"status": status, "value": lines, "issues": issues, "evidence": []}
+
+
+def declared_fields(line: BomLine) -> dict[str, str | None]:
+    """Raw cell text for each field with an accepted column role.
+
+    A field is absent when no column is accepted for it, and None when its
+    column exists but the cell is empty. Nothing is parsed or normalised, and
+    maybe roles are left out. Lines without column_roles give {}.
+    """
+    roles = line.get("column_roles") if isinstance(line, dict) else None
+    cells = line.get("raw_cells") if isinstance(line, dict) else None
+    if not isinstance(roles, list) or not isinstance(cells, list):
+        return {}
+    fields: dict[str, str | None] = {}
+    for index, role in enumerate(roles):
+        if (isinstance(role, dict) and role.get("status") == "accepted" and isinstance(role.get("field"), str)
+                and role["field"] not in fields and index < len(cells)):
+            cell = cells[index]
+            fields[role["field"]] = cell if isinstance(cell, str) and cell.strip() else None
+    return fields

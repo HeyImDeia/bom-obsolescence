@@ -8,6 +8,7 @@ section 5. Only accepted column roles are used; maybe roles are only explained.
 """
 from __future__ import annotations
 
+import copy
 import json
 import re
 from dataclasses import dataclass
@@ -802,3 +803,62 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
         "evidence_ids": evidence_ids,
     }
     return {"status": status, "value": result, "issues": issues, "evidence": new_evidence}
+
+
+# -- identity mismatches reported back by W3 / W4 ------------------------------------
+
+def apply_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
+                     reported_by: str) -> Outcome[IdentityResult]:
+    """Return a new identity outcome that records mismatches; the input is never modified.
+
+    A resolved identity loses its selection (state ambiguous, candidate kept),
+    because evidence may concern a different part. Other states keep their state.
+    Each mismatch becomes one uncertainty issue; repeating a mismatch adds nothing.
+    """
+    label = norm_text(reported_by) or "another component"
+    required = ("status", "value", "issues", "evidence")
+    if not isinstance(identity, dict) or any(key not in identity for key in required) \
+            or not isinstance(identity["issues"], list) or not isinstance(identity["evidence"], list):
+        return {"status": "failed", "value": None, "evidence": [], "issues": [make_issue(
+            "input", "malformed_identity_outcome",
+            f"The identity outcome given with mismatches from {label} is not an Outcome, so they could not be recorded.",
+            "apply_identity_mismatches:line (unknown)")]}
+
+    result = copy.deepcopy(identity)
+    value = result["value"] if isinstance(result["value"], dict) else None
+    line_id = value.get("line_id") if value else None
+    scope = f"apply_identity_mismatches:line {line_id if isinstance(line_id, str) and line_id else '(unknown)'}"
+    location = next((i["source_location"] for i in result["issues"]
+                     if isinstance(i, dict) and isinstance(i.get("source_location"), str)), None)
+
+    if not isinstance(mismatches, list):
+        result["issues"].append(make_issue("uncertainty", "identity_mismatch_malformed",
+                                           f"Identity mismatches from {label} were not a list and were ignored.",
+                                           scope, location))
+        return result
+
+    recorded = {i.get("message") for i in result["issues"]
+                if isinstance(i, dict) and i.get("code") == "identity_mismatch_reported"}
+    new: list[str] = []
+    for position, text in enumerate(mismatches):
+        if not isinstance(text, str) or not norm_text(text):
+            result["issues"].append(make_issue(
+                "uncertainty", "identity_mismatch_malformed",
+                f"Identity mismatch {position} from {label} is empty or not text and was ignored.", scope, location))
+            continue
+        message = f"{label} reported an identity mismatch: {norm_text(text)}"
+        if message not in recorded:
+            recorded.add(message)
+            new.append(norm_text(text))
+            result["issues"].append(make_issue("uncertainty", "identity_mismatch_reported", message, scope, location))
+
+    if new and value is not None:
+        reported = "; ".join(new)
+        if value.get("state") == "resolved":
+            value["state"] = "ambiguous"
+            value["selected"] = None
+            note = f"Selection withdrawn: {label} reported evidence that may concern a different part ({reported}). The candidate is kept for review."
+        else:
+            note = f"{label} reported an identity mismatch ({reported}); the state is unchanged."
+        value["explanation"] = f"{value.get('explanation', '')}\n{note}".lstrip("\n")
+    return result

@@ -1,8 +1,8 @@
 # BOM input and identity (W2) — notes
 
-Branch: `bom-ingestion` · Owner: W2 · Written 2026-09-16.
+Branch: `bom-ingestion` · Owner: W2 · Written 2026-09-16, updated 2026-09-17 for the W3/W5 contracts.
 
-W2 owns `ingest_bom` and `prepare_identity` in [ingestion.py](../bom_scaffold/ingestion.py). This page covers the contract change W2 proposes, how to run the code, the supported formats, every identity rule, the decisions behind them, results on the shared corpus, and known limits.
+W2 owns `ingest_bom` and `prepare_identity` in [ingestion.py](../bom_scaffold/ingestion.py), plus two hand-off helpers, `apply_identity_mismatches` and `declared_fields`. This page covers the contract change W2 proposes, how to run the code, the supported formats, every identity rule, the decisions behind them, results on the shared corpus, and known limits. **For inputs, outputs and real examples of all four functions, see [bom-ingestion-io-contract.md](bom-ingestion-io-contract.md).**
 
 ## 1. Contract change proposal
 
@@ -51,24 +51,28 @@ python -m unittest discover -s tests -t .
 ```
 
 ```python
-from bom_scaffold.ingestion import ingest_bom, prepare_identity
+from bom_scaffold.ingestion import apply_identity_mismatches, declared_fields, ingest_bom, prepare_identity
 
 lines = ingest_bom("tests/data/sami_bom.csv")          # Outcome[list[BomLine]]
-identity = prepare_identity(lines["value"][0], [])      # Outcome[IdentityResult]
+line = lines["value"][0]
+identity = prepare_identity(line, [])                   # Outcome[IdentityResult]
+fields = declared_fields(line)                          # {"package": "0402-CAP", "value": "0u1", ...}
+identity = apply_identity_mismatches(identity, ["..."], "Evidence Researcher")   # new outcome
 ```
 
-Checked on Python 3.12.10 with openpyxl 3.1.5: 74 tests pass, none skipped.
+Checked on Python 3.12.10 with openpyxl 3.1.5: 83 tests pass, none skipped.
 
 ## 3. Files
 
 | File | Purpose |
 |---|---|
-| [ingestion.py](../bom_scaffold/ingestion.py) | Public `ingest_bom` and `prepare_identity`. |
-| [bom_reading.py](../bom_scaffold/bom_reading.py) | CSV/TSV/XLSX reading, header detection, skipped rows, line IDs and locations. |
+| [ingestion.py](../bom_scaffold/ingestion.py) | Public `ingest_bom`, `prepare_identity`, `apply_identity_mismatches`, `declared_fields`. |
+| [bom_reading.py](../bom_scaffold/bom_reading.py) | CSV/TSV/XLSX reading, header detection, skipped rows, line IDs and locations, `declared_fields`. |
 | [column_mapping.py](../bom_scaffold/column_mapping.py) | Alias table, value profilers, arbitration, confidence tiers. |
-| [identity_rules.py](../bom_scaffold/identity_rules.py) | Classification rules, manufacturer and distributor handling, evidence. |
+| [identity_rules.py](../bom_scaffold/identity_rules.py) | Classification rules, manufacturer and distributor handling, evidence, mismatch recording. |
 | [data/mpn_prefix_rules.json](../bom_scaffold/data/mpn_prefix_rules.json) | Copied unchanged from `more`; used only for explanation hints. |
-| [tests/](../tests) | 74 unittest tests; data described in [tests/data/README.md](../tests/data/README.md). |
+| [bom-ingestion-io-contract.md](bom-ingestion-io-contract.md) | Inputs, outputs, real examples and teammate hand-offs. |
+| [tests/](../tests) | 83 unittest tests; data described in [tests/data/README.md](../tests/data/README.md). |
 | [requirements.txt](../requirements.txt) | `openpyxl>=3.1`. |
 
 `more/bom_pipeline.py` was **ported in parts**, not copied. Section 8 lists what changed.
@@ -212,6 +216,9 @@ Unresolved codes are issue kind `input`, unsupported codes are kind `unsupported
 | MPN value | Observed raw, candidate normalised | Owner |
 | Rules | General conventions, not corpus strings; brackets kept in candidate (option A) | Owner |
 | Refinements found on the corpus | Chip-size tokens in values; bracket notes ignored for shape/description; `n.a`; `:` in MPNs; 6+ digit dashed numbers; identifier repeating the distributor number; short numbers with an observed manufacturer | W2, tested |
+| W3 `identity_mismatches` (2026-09-17) | New helper `apply_identity_mismatches`: returns a new outcome; resolved → ambiguous, candidate kept | Owner |
+| W5 context from the line's declared package/voltage | New helper `declared_fields`: raw text by accepted role, no parsing | Owner |
+| Code/scope/namespace conventions differing between W2, W3 and W5 examples | Keep W2's; list the differences for W1 ([I/O contract](bom-ingestion-io-contract.md#conventions-still-open-for-w1-to-settle)) | Owner |
 
 ## 8. Changes from `more/bom_pipeline.py`
 
@@ -247,6 +254,7 @@ Most lines are ambiguous because only 177 corpus rows have a manufacturer that w
 | `test_ingest_bom.py` | Four synthetic layouts, failures (missing, unsupported, empty, binary, not a BOM, header only), encodings, TSV, line ID column, generated multi-sheet workbook, missing openpyxl, damaged workbook. |
 | `test_prepare_identity.py` | Every rule and ambiguity reason, provenance, PX4 evidence, known evidence, maybe roles, malformed lines, identities from all fixtures and the workbook. |
 | `test_corpus.py` | All 2,511 corpus lines: exact raw cells, locations, accepted roles, consistency of every identity, and 37 spot-checked line IDs. |
+| `test_team_handoffs.py` | Every output from the corpus, fixtures and workbook matches `contracts.py` key for key; resolved identities fit W3's `lookup_lifecycle` subject; `declared_fields`; `apply_identity_mismatches` (new outcome, input untouched, repeats, bad input). |
 
 Mutation check: undoing the Digi-Key fix fails 3 tests; letting a derived manufacturer count as observed fails 2.
 
@@ -262,11 +270,13 @@ Mutation check: undoing the Digi-Key fix fails 3 tests; letting a derived manufa
 - Description phrases like "not fitted" mark a line not populated even if that only applies to one variant.
 - Namespaces use canonical names, including acquisitions, which may not match every lookup source. The raw name stays in `observed`.
 - Corpus `part_identifier` values have no provenance tag, so they are treated as read from the source file. The 142 Mutable Instruments rows show that some were copied from distributor numbers.
-- `prepare_identity` does not act on W3/W4 `identity_mismatches`; those strings are outside its signature.
+- `apply_identity_mismatches` records mismatch text as given; it cannot tell a real mismatch from a wrong report, and it never re-resolves. Its issues have no `source_location` unless the identity outcome already carried one.
+- `declared_fields` returns raw text only; `0u1`, `0402-CAP` or `33pF\50V/5%` are not interpreted.
 - The PX4 check covered the database layout and two rows, not all 9 joined corpus rows.
 
 ## 12. Handoff
 
-- **W1:** `ingest_bom(path)` then `prepare_identity(line, [])` for each line. Show ingestion issues with `source_location`. `partial` means some identities are limited, not that the file failed. Please coordinate agreement on section 1.
-- **W3:** look up only `state == "resolved"`, using `selected` (namespace is a canonical manufacturer). Evidence from `prepare_identity` belongs in the carried evidence.
-- **W4/W5:** refer to originals by `line_id`. `observed` keeps raw text. Distributor identities have kind `distributor` and never stand in for an MPN.
+- **W1:** `ingest_bom(path)`, then `prepare_identity(line, [])` for each line. Show ingestion issues with `source_location`; `partial` means some identities are limited, not that the file failed. After W3 runs for an original part, pass its `identity_mismatches` to `apply_identity_mismatches` and keep the returned outcome. Please coordinate agreement on section 1 and on the open conventions.
+- **W3:** look up only `state == "resolved"`, using `selected` (namespace is a canonical manufacturer such as `Texas Instruments`, not `TI`). Evidence from `prepare_identity` belongs in the carried evidence.
+- **W4:** use the same `selected` identity as `AlternativeSearchRequest.original`. Candidate identity mismatches stay with W4.
+- **W5:** refer to originals by `line_id`/`source_location`. Use `declared_fields(line)` for the original's declared package, value and description. `observed` keeps raw text. Distributor identities have kind `distributor` and never stand in for an MPN.

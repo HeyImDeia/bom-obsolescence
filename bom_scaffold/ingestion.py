@@ -1,12 +1,13 @@
 """Workstream 2: original BOM lines and their identities.
 
 Reading lives in bom_reading.py, column roles in column_mapping.py and identity
-rules in identity_rules.py. Supported formats, statuses, issue codes and limits
-are documented in docs/bom-ingestion-notes.md.
+rules in identity_rules.py. Inputs, outputs and hand-offs are described in
+docs/bom-ingestion-io-contract.md; rules and limits in docs/bom-ingestion-notes.md.
 """
+from .bom_reading import declared_fields as _declared_fields
 from .bom_reading import read_bom_file
 from .contracts import BomLine, Evidence, IdentityResult, Outcome
-from .identity_rules import identify_line
+from .identity_rules import apply_mismatches, identify_line
 
 
 def ingest_bom(source_locator: str) -> Outcome[list[BomLine]]:
@@ -27,3 +28,22 @@ def prepare_identity(line: BomLine, evidence: list[Evidence]) -> Outcome[Identit
     lines, values, descriptions and non-parts stay visible with their reasons.
     """
     return identify_line(line, evidence)
+
+
+def apply_identity_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
+                              reported_by: str) -> Outcome[IdentityResult]:
+    """Record identity mismatches reported for an original part (W3's EvidenceResearchResult).
+
+    Returns a new outcome and never edits the one passed in. A resolved identity
+    becomes ambiguous with its candidate kept; every mismatch becomes an issue.
+    """
+    return apply_mismatches(identity, mismatches, reported_by)
+
+
+def declared_fields(line: BomLine) -> dict[str, str | None]:
+    """The line's own declared values by accepted column role, as raw text.
+
+    For W1/W5 building AssessmentContext from the original line (package, value,
+    description...). Absent key: no accepted column; None: empty cell.
+    """
+    return _declared_fields(line)

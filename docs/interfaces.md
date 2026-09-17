@@ -31,6 +31,23 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Owner:** 2; candidate identities belong to 4.
 - **Next component:** lifecycle lookup for resolved parts; explain blocked work otherwise.
 
+## apply_identity_mismatches — [ingestion.py](../bom_scaffold/ingestion.py)
+- **Purpose:** record identity mismatches the Evidence Researcher reports for an original part.
+- **Receives:** Outcome[IdentityResult], mismatches (list of text) and a reporter label.
+- **Returns:** a new Outcome[IdentityResult]; a resolved identity becomes ambiguous with its candidate kept.
+- **Must preserve:** the input outcome unchanged; every mismatch as an issue.
+- **Can fail when:** the identity outcome is malformed.
+- **Owner:** 2; W1 calls it after W3. Candidate mismatches go to 4.
+- **Next component:** assembly; no lifecycle lookup without a selection.
+
+## declared_fields — [ingestion.py](../bom_scaffold/ingestion.py)
+- **Purpose:** give the original line's declared values (package, value, description…) by accepted column role.
+- **Receives:** BomLine.
+- **Returns:** dict of field → raw cell text (None for an empty cell; absent when no accepted column).
+- **Must preserve:** raw text; nothing parsed or guessed.
+- **Owner:** 2; used by 1/5 for AssessmentContext.
+- **Details:** [BOM ingestion I/O contract](bom-ingestion-io-contract.md).
+
 ## lookup_lifecycle — [lifecycle.py](../bom_scaffold/lifecycle.py)
 - **Purpose:** Python performs standard provider lookup.
 - **Receives:** resolved PartIdentity.
