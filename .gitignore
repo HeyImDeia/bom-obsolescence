@@ -1,0 +1,13 @@
+# Local settings and credentials (never commit)
+.bom-obsolescence.env
+*.env
+.env.*
+
+# W4 response cache
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
