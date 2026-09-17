@@ -32,7 +32,7 @@ def prepare_identity(line: BomLine, evidence: list[Evidence]) -> Outcome[Identit
 
 def apply_identity_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
                               reported_by: str) -> Outcome[IdentityResult]:
-    """Record identity mismatches reported for an original part (W3's EvidenceResearchResult).
+    """Record identity mismatches reported for an original part (Student 3's EvidenceResearchResult).
 
     Returns a new outcome and never edits the one passed in. A resolved identity
     becomes ambiguous with its candidate kept; every mismatch becomes an issue.
@@ -43,7 +43,7 @@ def apply_identity_mismatches(identity: Outcome[IdentityResult], mismatches: lis
 def declared_fields(line: BomLine) -> dict[str, str | None]:
     """The line's own declared values by accepted column role, as raw text.
 
-    For W1/W5 building AssessmentContext from the original line (package, value,
+    For Students 1 and 5 building AssessmentContext from the original line (package, value,
     description...). Absent key: no accepted column; None: empty cell.
     """
     return _declared_fields(line)

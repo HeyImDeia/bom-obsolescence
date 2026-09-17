@@ -25,7 +25,7 @@ from .contracts import (
 PREFIX_RULES_PATH = Path(__file__).with_name("data") / "mpn_prefix_rules.json"
 
 # A manufacturer filled in by joining against another source counts as observed
-# only when W2 has checked that source. px4_master was checked on 2026-09-16:
+# only when Student 2 has checked that source. px4_master was checked on 2026-09-16:
 # the published file has "Mfg Part Num" and "Mfg Name" columns, and its rows
 # for STM32F405RGT6 (STMicroelectronics) and ERJ-2RKF1001X (Panasonic - ECG)
 # match the corpus rows joined from it.
@@ -36,7 +36,7 @@ VERIFIED_JOIN_SOURCES: dict[str, dict] = {
         "retrieved_at": "2026-09-16T19:08:07+00:00",
         "limitations": [
             "The manufacturer came from an exact part-number match against another product's parts database; the BOM row itself does not state it.",
-            "retrieved_at is when W2 checked the database layout and two sample rows (STM32F405RGT6, ERJ-2RKF1001X); when the original join ran is unknown, and this row was not re-checked.",
+            "retrieved_at is when Student 2 checked the database layout and two sample rows (STM32F405RGT6, ERJ-2RKF1001X); when the original join ran is unknown, and this row was not re-checked.",
             "The database does not date its rows.",
         ],
     },
@@ -805,7 +805,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     return {"status": status, "value": result, "issues": issues, "evidence": new_evidence}
 
 
-# -- identity mismatches reported back by W3 / W4 ------------------------------------
+# -- identity mismatches reported back by Students 3 and 4 ------------------------------------
 
 def apply_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
                      reported_by: str) -> Outcome[IdentityResult]:

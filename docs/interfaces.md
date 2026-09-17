@@ -37,7 +37,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Returns:** a new Outcome[IdentityResult]; a resolved identity becomes ambiguous with its candidate kept.
 - **Must preserve:** the input outcome unchanged; every mismatch as an issue.
 - **Can fail when:** the identity outcome is malformed.
-- **Owner:** 2; W1 calls it after W3. Candidate mismatches go to 4.
+- **Owner:** 2; Student 1 calls it after Student 3. Candidate mismatches go to 4.
 - **Next component:** assembly; no lifecycle lookup without a selection.
 
 ## declared_fields — [ingestion.py](../bom_scaffold/ingestion.py)

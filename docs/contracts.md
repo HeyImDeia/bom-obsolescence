@@ -18,7 +18,7 @@ A contract is a dictionary shape teammates agree to exchange. [contracts.py](../
 Original line. Fields: line_id, source_file, source_location, raw_cells; **optional:** headers, column_roles. **2 → 1/2/5.** Headers and column_roles align with cells. Locate rejected input in issues; disclose when only a corpus row is known. Formats and location notation: [BOM ingestion notes](bom-ingestion-notes.md).
 
 ### ColumnRole
-*Proposed by W2, pending agreement ([notes](bom-ingestion-notes.md#1-contract-change-proposal)).* What one column holds, as decided by the column mapper for the whole file. Fields: field, confidence, status, method, reason. **2 → 2 (prepare_identity), 1 (display).** Status: accepted (confidence ≥ 0.80) or maybe (0.60–0.79); below 0.60 the column_roles entry is None. Only accepted roles may support identities; maybe roles are shown in explanations only.
+*Proposed by Student 2, pending agreement ([notes](bom-ingestion-notes.md#1-contract-change-proposal)).* What one column holds, as decided by the column mapper for the whole file. Fields: field, confidence, status, method, reason. **2 → 2 (prepare_identity), 1 (display).** Status: accepted (confidence ≥ 0.80) or maybe (0.60–0.79); below 0.60 the column_roles entry is None. Only accepted roles may support identities; maybe roles are shown in explanations only.
 
 ### PartIdentity
 One identifier, not a resolution verdict. Fields: kind (mpn/distributor/other), value, namespace (nullable issuer). **2 originals / 4 candidates → all.** Competing identities stay separate; no invented identifier for a blank input. Open: naming conventions.

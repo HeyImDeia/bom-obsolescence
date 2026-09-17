@@ -1,4 +1,4 @@
-"""Shared helpers for the W2 ingestion and identity tests."""
+"""Shared helpers for the Student 2 ingestion and identity tests."""
 from pathlib import Path
 
 DATA = Path(__file__).with_name("data")

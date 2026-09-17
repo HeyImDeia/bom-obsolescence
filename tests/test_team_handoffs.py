@@ -1,4 +1,4 @@
-"""W2 outputs checked against the shared types and the W3/W5 input/output contracts."""
+"""Student 2 outputs checked against the shared types and the Students 3 and 5 input/output contracts."""
 import copy
 import tempfile
 import unittest
@@ -67,7 +67,7 @@ class ContractShapeTests(unittest.TestCase):
 
 
 class LifecycleHandoffTests(unittest.TestCase):
-    """W3: lookup_lifecycle(subject) is called for every part Student 2 has resolved."""
+    """Student 3: lookup_lifecycle(subject) is called for every part Student 2 has resolved."""
 
     def test_resolved_identities_are_lookup_subjects(self):
         lines = ingest_bom(str(CORPUS))["value"]
@@ -81,7 +81,7 @@ class LifecycleHandoffTests(unittest.TestCase):
 
 
 class DeclaredFieldsTests(unittest.TestCase):
-    """W5: AssessmentContext fields come from the original line's declared package/voltage."""
+    """Student 5: AssessmentContext fields come from the original line's declared package/voltage."""
 
     def test_corpus_line(self):
         fields = declared_fields(by_line_id(ingest_bom(str(CORPUS))["value"])["BOM00001"])
@@ -103,7 +103,7 @@ class DeclaredFieldsTests(unittest.TestCase):
 
 
 class IdentityMismatchTests(unittest.TestCase):
-    """W3: identity_mismatches route back to Student 2 for original parts, never edited in place."""
+    """Student 3: identity_mismatches route back to Student 2 for original parts, never edited in place."""
 
     def resolved(self):
         line = make_line(["Part Number", "Manufacturer"], ["LM358DR", "Texas Instruments"],
@@ -141,11 +141,11 @@ class IdentityMismatchTests(unittest.TestCase):
         malformed = apply_identity_mismatches(self.resolved(), ["ok", "", 3], "Evidence Researcher")
         self.assertEqual(issue_codes(malformed).count("identity_mismatch_malformed"), 2)
         self.assertEqual(malformed["value"]["state"], "ambiguous")
-        self.assertIn("identity_mismatch_malformed", issue_codes(apply_identity_mismatches(self.resolved(), "text", "W3")))
-        failed = apply_identity_mismatches({"status": "complete"}, ["x"], "W3")
+        self.assertIn("identity_mismatch_malformed", issue_codes(apply_identity_mismatches(self.resolved(), "text", "Student 3")))
+        failed = apply_identity_mismatches({"status": "complete"}, ["x"], "Student 3")
         self.assertEqual((failed["status"], failed["value"], issue_codes(failed)), ("failed", None, ["malformed_identity_outcome"]))
         no_value = {"status": "failed", "value": None, "issues": [], "evidence": []}
-        self.assertEqual(issue_codes(apply_identity_mismatches(no_value, ["x"], "W3")), ["identity_mismatch_reported"])
+        self.assertEqual(issue_codes(apply_identity_mismatches(no_value, ["x"], "Student 3")), ["identity_mismatch_reported"])
 
 
 if __name__ == "__main__":

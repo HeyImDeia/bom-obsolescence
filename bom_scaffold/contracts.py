@@ -1,5 +1,5 @@
 """Student-friendly shared data shapes, revision v1 plus the proposed
-BomLine.column_roles (W2, pending team agreement). No validation code.
+BomLine.column_roles (Student 2, pending team agreement). No validation code.
 Python 3.11+ standard library only. See docs/contracts.md.
 """
 from typing import Generic, Literal, NotRequired, TypeVar, TypedDict
