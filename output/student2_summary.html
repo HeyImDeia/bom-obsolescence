@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student 2 - BOM Input and Identity Contract</title>
+<style>
+@page{size:A4;margin:14mm 15mm}
+*{box-sizing:border-box}
+html,body{margin:0;color:#27343b;font-family:"Segoe UI",Arial,sans-serif;font-size:9.2pt;line-height:1.2}
+body{background:#fff}.page{min-height:269mm;page-break-after:always;position:relative}.page:last-child{page-break-after:auto}
+.eyebrow{color:#1d6376;font-size:9pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:21pt;line-height:1.08;margin:5px 0 7px;color:#27343b}h2{color:#1d6376;font-size:14pt;line-height:1.15;margin:0 0 6px;border-bottom:1px solid #d6dde0;padding-bottom:5px}h3{font-size:11pt;margin:11px 0 5px}p{margin:4px 0 6px}.intro{font-size:9.8pt}.muted{color:#5c6870}
+.contract{background:#f0f6f7;border:1px solid #d2dfe1;padding:9px 12px;margin:6px 0 9px;font-family:Consolas,"Courier New",monospace;font-size:8.1pt;line-height:1.22;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:6px 0 9px}th,td{border-bottom:1px solid #d6dde0;padding:5px 6px;text-align:left;vertical-align:top}th{font-weight:700;color:#1d6376;background:#f0f6f7}.key{font-family:Consolas,"Courier New",monospace;font-weight:700;width:27%}
+.note{border-left:4px solid #1d6376;background:#f0f6f7;padding:8px 11px;margin-top:11px;font-style:italic}.small{font-size:8.5pt}.page-number{position:absolute;bottom:0;right:0;color:#5c6870;font-size:8.5pt}code{font-family:Consolas,"Courier New",monospace;font-size:.92em}
+</style>
+</head>
+<body>
+<section class="page">
+<div class="eyebrow">BOM obsolescence · Student 2 of 5</div>
+<h1>BOM Input and Identity: Input / Output Contract</h1>
+<p class="muted"><b>Branch:</b> <code>bom-ingestion</code> · What Python hands Student 2 and what Student 2 hands back. Two linked boundaries, plus explicit teammate handoffs.</p>
+<p class="intro">Student 2 turns one BOM file into traceable lines and decides what part each line represents. The four public functions are plain, deterministic Python: no model calls and no network calls.</p>
+<h2>Workflow</h2>
+<div class="contract">file path -&gt; ingest_bom -&gt; Outcome[list[BomLine]]  (once per file)
+                         |
+                         +-- each line --&gt; prepare_identity -&gt; Outcome[IdentityResult]
+                                                   |
+                         state == "resolved" -+--&gt; Student 3: lookup_lifecycle(subject=selected)
+                         any other state ----+--&gt; kept with its reason; no lifecycle lookup
+
+Student 3 mismatches -&gt; apply_identity_mismatches -&gt; new Outcome[IdentityResult]
+BomLine -&gt; declared_fields -&gt; raw field values -&gt; Students 1 and 5</div>
+<p>Student 1's coordinator calls these functions. Student 2 decides nothing about lifecycle, replacements or compatibility.</p>
+<h2>Boundary 1 — <code>ingest_bom</code></h2>
+<p>The reader accepts a submitted file, detects its structure, preserves source provenance and returns traceable BOM rows.</p>
+<h3>Expected input</h3>
+<div class="contract">ingest_bom(source_locator="tests/data/sami_bom.csv")</div>
+<table><tr><th>Input</th><td>One file path to <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code> or <code>.xlsm</code>.</td></tr><tr><th>Reading</th><td>Delimited files support comma, semicolon, tab and pipe detection. UTF-8, UTF-16 and BOMs are handled; fallback encodings produce an explicit issue. Workbooks read every worksheet through <code>openpyxl</code>.</td></tr><tr><th>Preserved</th><td>Raw cells, original headers, stable line IDs, source locations, skipped-row issues and column roles.</td></tr></table>
+<h3>Expected output</h3>
+<div class="contract">Outcome[list[BomLine]](
+    status="complete",  # complete | partial | failed | unsupported
+    value=[BomLine(...)],
+    issues=[Issue(...)],
+    evidence=[]
+)</div>
+<p>A header is detected within the first 15 rows. Title rows, blank rows, section rows and repeated headers are skipped and reported, not mistaken for parts.</p>
+<div class="page-number">1 / 4</div>
+</section>
+<section class="page">
+<h2>Boundary 1 — status and line shape</h2>
+<table><tr><th>Status</th><th>Meaning</th></tr><tr><td><code>complete</code></td><td>Every detected table has a usable part-number column.</td></tr><tr><td><code>partial</code></td><td>Some table has no part-number column; identity results will be limited.</td></tr><tr><td><code>failed</code></td><td>File not found, unreadable, empty or contains no BOM lines.</td></tr><tr><td><code>unsupported</code></td><td>Unsupported format, missing workbook reader or no BOM table.</td></tr></table>
+<div class="contract">BomLine(
+    line_id="BOM01595",
+    source_file="sami_bom.csv",
+    source_location="row 1596",
+    raw_cells=["R1", "1", "STM32F405RGT6", "511-STM32F405RGT6"],
+    headers=["Designator", "Qty", "Manufacturer Part Number", "Ref Mouser"],
+    column_roles=[ColumnRole(...), ...]
+)</div>
+<table><tr><th class="key">line_id</th><td>File ID when unique; otherwise a stable <code>file#row</code> or <code>file#sheet!row</code>.</td></tr><tr><th class="key">source_location</th><td>One-based row and, for workbooks, worksheet name.</td></tr><tr><th class="key">raw_cells</th><td>Cells exactly as read. <code>None</code> means empty or padding.</td></tr><tr><th class="key">column_roles</th><td>One role per cell with field, confidence, accepted/maybe status, method and reason. This is an optional proposed contract field.</td></tr></table>
+<h2>Boundary 2 — <code>prepare_identity</code></h2>
+<p>For each <code>BomLine</code>, the identity step uses only accepted column roles, checks whether the manufacturer was truly observed, classifies the identifier and selects an MPN only when justified.</p>
+<h3>Expected input</h3>
+<div class="contract">prepare_identity(
+    line=BomLine(...),
+    evidence=[]  # already-known Evidence, usually empty
+)</div>
+<h3>Expected output</h3>
+<div class="contract">Outcome[IdentityResult](
+    status="complete",
+    value=IdentityResult(
+        line_id="BOM01595",
+        observed=[PartIdentity(...)], candidates=[PartIdentity(...)],
+        selected=PartIdentity(kind="mpn", value="STM32F405RGT6", namespace="STMicroelectronics"),
+        state="resolved", explanation="...", evidence_ids=[...]
+    ),
+    issues=[], evidence=[...]
+)</div>
+<div class="page-number">2 / 4</div>
+</section>
+<section class="page">
+<h2>Identity states</h2>
+<table><tr><th>State</th><th><code>selected</code></th><th>Meaning</th></tr><tr><td><code>resolved</code></td><td>the MPN</td><td>MPN with a genuinely observed or checked manufacturer. Only this goes to Student 3.</td></tr><tr><td><code>ambiguous</code></td><td><code>None</code></td><td>Looks like an MPN, but manufacturer or provenance is missing or doubtful. The candidate is retained.</td></tr><tr><td><code>unresolved</code></td><td><code>None</code></td><td>No manufacturer part number can be established: value, description or distributor number only.</td></tr><tr><td><code>unsupported</code></td><td><code>None</code></td><td>Not a purchased part: not populated, board feature, make part or document row.</td></tr></table>
+<h3>Rules that protect the handoff</h3>
+<p>MPNs are normalized to uppercase with whitespace and end punctuation removed while suffixes and bracket text are kept. Manufacturer names are canonicalized for the namespace, while raw observations remain available. Prefix rules add hints only; they are never proof of manufacturer identity.</p>
+<p>Distributor numbers are recorded separately. If a Mouser number contains a different part number, the MPN is kept and <code>distributor_pn_mismatch</code> is reported. Matching checked PX4 evidence can be linked but never silently changes the identity decision.</p>
+<div class="contract"># Ambiguous example
+{
+  "line_id": "BOM00145",
+  "state": "ambiguous",
+  "selected": None,
+  "candidates": [{"kind": "mpn", "value": "MISB-SWMM-5B-LF(USB_MICRO)", "namespace": None}],
+  "issues": [{"code": "manufacturer_not_observed", ...}]
+}</div>
+<h2>Helper handoffs</h2>
+<table><tr><th>Function</th><th>What it provides</th></tr><tr><td><code>declared_fields(line)</code></td><td>Raw package, value, description, manufacturer, quantity, distributor part number and source fields for Students 1 and 5. It does no unit or specification parsing.</td></tr><tr><td><code>apply_identity_mismatches(identity, mismatches, reported_by)</code></td><td>Returns a new outcome. A resolved identity becomes ambiguous with <code>selected=None</code>, retains its candidate and records each mismatch issue once.</td></tr></table>
+<div class="note">A failed request is an operational issue, not an identity state. Missing manufacturer evidence stays visible as ambiguity; it is never promoted to a resolved lookup subject.</div>
+<div class="page-number">3 / 4</div>
+</section>
+<section class="page">
+<h2>Corpus result: <code>sami_bom.csv</code></h2>
+<p>All 2,511 rows are read and retain their line IDs. The documented run produces these identity outcomes:</p>
+<table><tr><th>Lines</th><th>Resolved</th><th>Ambiguous</th><th>Unresolved</th><th>Unsupported</th></tr><tr><td><b>2,511</b></td><td><b>168</b></td><td><b>1,211</b></td><td><b>753</b></td><td><b>379</b></td></tr></table>
+<p>Most lines are ambiguous because their manufacturer was guessed from a prefix rather than written or independently checked in the BOM. Student 3 should expect about 168 lifecycle lookup subjects.</p>
+<h2>Files and how teammates use them</h2>
+<table><tr><th>Artifact / teammate</th><th>Handoff</th></tr><tr><td><code>ingestion.py</code></td><td>Owns the four public functions and coordinates reading, mapping and identity rules.</td></tr><tr><td><code>bom_reading.py</code>, <code>column_mapping.py</code>, <code>identity_rules.py</code></td><td>Separate reading, column-role and identity logic; prefix rules live in <code>data/mpn_prefix_rules.json</code>.</td></tr><tr><td>Student 1</td><td>Calls ingestion, runs identity per line, preserves source locations and carries outcomes into the integrated run.</td></tr><tr><td>Student 3</td><td>Receives <code>selected</code> only for resolved lines and reports identity mismatches back.</td></tr><tr><td>Students 4 and 5</td><td>Use the resolved original and <code>declared_fields(line)</code> for replacement context and checks.</td></tr><tr><td>Output artifacts</td><td><code>sami_bom_identity_summary.csv</code>, full JSON, compact JSON and <code>scripts/run_student2.py</code>.</td></tr></table>
+<h2>Known limits and pending agreement</h2>
+<p><code>.xls</code>, <code>.ods</code>, PDF and Arabic-header inputs are unsupported or untested. Workbook formulas without saved values appear empty; merged cells keep only the top-left value. Multi-level BOM structure is not interpreted, one canonical field maps to one column, and <code>declared_fields</code> returns raw text only.</p>
+<div class="note"><b>Pending with Student 1:</b> agreement on optional <code>BomLine.column_roles</code>, issue-code naming, and manufacturer naming such as <code>Texas Instruments</code> versus <code>TI</code>. The proposed field is already implemented and documented; if the team declines it, identity preparation can fall back to headers with status <code>partial</code>.</div>
+<p class="muted small" style="margin-top:22px">This is the contract boundary only. Student 2 does not decide lifecycle, replacement compatibility, availability approval or engineering acceptance.</p>
+<div class="page-number">4 / 4</div>
+</section>
+</body>
+</html>
