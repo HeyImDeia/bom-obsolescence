@@ -3,3 +3,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Personal study notes and AI handoffs (not project docs)
+HANDOFF_*.md
+REPO_WALKTHROUGH.md

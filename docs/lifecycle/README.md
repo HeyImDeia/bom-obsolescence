@@ -1,0 +1,24 @@
+# Workstream 3: lifecycle investigation
+
+Owner: W3, branch `lifecycle-evidence`. Everything W3 owns lives in a `lifecycle`
+folder, so it stays easy to find after the branches merge.
+
+| Where | What |
+|---|---|
+| `bom_scaffold/lifecycle/` | Code. Other workstreams import only from `bom_scaffold.lifecycle` (see `__init__.py`). |
+| `tests/lifecycle/` | Unit tests (offline). |
+| `tests/data/lifecycle/` | Test data: W2 identity sample, YAGEO reference records, recorded PCN notices (`pcn/`). |
+| `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint). |
+| `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md). |
+
+Public interface (unchanged, see [interfaces](../interfaces.md)):
+`lookup_lifecycle`, `invoke_evidence_researcher`, `configure_evidence_researcher`,
+`assess_lifecycle`.
+
+Run from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+python -m mypy bom_scaffold scripts
+python -m scripts.lifecycle.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --repetitions 3
+```

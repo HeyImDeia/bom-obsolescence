@@ -1,8 +1,9 @@
 import unittest
 
 from bom_scaffold.contracts import PartIdentity
-from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
-from bom_scaffold.lifecycle import _lookup_digikey, lookup_lifecycle
+from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.lifecycle.evidence_records import validate_request
+from bom_scaffold.lifecycle.service import _lookup_digikey, lookup_lifecycle
 
 
 NOW = "2026-09-17T08:00:00+00:00"
@@ -139,6 +140,53 @@ class LookupLifecycleTests(unittest.TestCase):
         self.assertEqual(len(result["value"]), 2)
         self.assertEqual(result["value"][1]["published_on"], "2025-04-10T00:00:00Z")
         self.assertEqual(result["issues"][0]["code"], "digikey_pcn_incomplete")
+
+    def pcn_lookup(self, *notifications):
+        return self.lookup(client=FakeClient(pcns={
+            "DigiKeyPartNumber": "ABC123-ND",
+            "ProductChangeNotifications": list(notifications),
+        }))
+
+    def assert_research_accepts(self, result):
+        request = {"subject": mpn(), "lookup": result, "known_evidence": [], "questions": []}
+        validate_request(request)
+
+    def test_pcn_dates_become_iso_or_explicitly_unknown(self):
+        def pcn(number, change_date):
+            return {"PcnChangeDate": change_date, "PcnType": "PCN",
+                    "PcnLink": f"https://media.digikey.com/pcn/{number}.pdf"}
+
+        result = self.pcn_lookup(
+            pcn(1, "2025-04-10"), pcn(2, "2025-04-10T00:00:00"), pcn(3, "4/10/2025")
+        )
+
+        dates = [evidence["published_on"] for evidence in result["value"][1:]]
+        self.assertEqual(dates, ["2025-04-10", "2025-04-10", None])
+        self.assertEqual(len(result["value"][1]["limitations"]), 1)
+        self.assertIn("no timezone", result["value"][2]["limitations"][1])
+        self.assertIn("'4/10/2025' is not ISO 8601", result["value"][3]["limitations"][1])
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["issues"][0]["code"], "digikey_pcn_date_unrecognized")
+        self.assert_research_accepts(result)
+
+    def test_oversized_pcn_description_is_flagged_not_cut(self):
+        result = self.pcn_lookup({
+            "PcnChangeDate": "2025-04-10T00:00:00Z", "PcnType": "PCN End of Life",
+            "PcnDescription": "Long notice text. " * 60,
+            "PcnLink": "https://media.digikey.com/pcn/long.pdf",
+        })
+
+        pcn = result["value"][1]
+        self.assertEqual(pcn["claim"], "DigiKey published a product change notification: PCN End of Life.")
+        self.assertIn("too long", pcn["limitations"][1])
+        self.assert_research_accepts(result)
+
+    def test_many_malformed_pcns_produce_one_issue(self):
+        result = self.pcn_lookup(*[{"PcnType": "Incomplete"}] * 30)
+
+        self.assertEqual([issue["code"] for issue in result["issues"]], ["digikey_pcn_incomplete"])
+        self.assertIn("and 10 more", result["issues"][0]["message"])
+        self.assert_research_accepts(result)
 
     def test_unrecognized_status_is_preserved_but_partial(self):
         result = self.lookup(

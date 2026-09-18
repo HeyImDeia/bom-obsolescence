@@ -1,16 +1,19 @@
 """Workstream 3: normal lookups, Evidence Researcher and lifecycle interpretation."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import lru_cache
+import re
 from typing import Any, Callable, Literal
 from uuid import uuid4
 
-from .contracts import (
+from ..contracts import (
     Evidence, EvidenceResearchRequest, EvidenceResearchResult,
     Issue, LifecycleResult, Outcome, PartIdentity,
 )
 from .digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from .evidence_records import validate_request
+from .evidence_researcher import EvidenceResearcher, failed
 
 
 _KNOWN_DIGIKEY_STATUSES = {
@@ -21,6 +24,18 @@ _KNOWN_DIGIKEY_STATUSES = {
     "not for new designs",
     "preliminary",
 }
+# Evidence field limits shared with the Evidence Researcher request validation.
+_MAX_CLAIM = 800
+_MAX_LOCATOR = 2048
+
+
+_evidence_researcher_runner: EvidenceResearcher | None = None
+
+
+def configure_evidence_researcher(runner: EvidenceResearcher | None) -> None:
+    """Install the Python-controlled runtime; None clears its configuration."""
+    global _evidence_researcher_runner
+    _evidence_researcher_runner = runner
 
 
 def lookup_lifecycle(subject: PartIdentity) -> Outcome[list[Evidence]]:
@@ -109,7 +124,21 @@ def _lookup_digikey(
                 "The DigiKey result has no inspectable product URL, so no status claim was emitted.",
             )
         )
-    if status_name and isinstance(source_url, str) and source_url.strip():
+    if (
+        status_name
+        and isinstance(source_url, str)
+        and source_url.strip()
+        and not _fits_evidence(_status_claim(status_name, product), source_url.strip())
+    ):
+        issues.append(
+            _issue(
+                subject,
+                "uncertainty",
+                "digikey_status_oversized",
+                "The DigiKey status or product URL exceeds evidence size limits, so no status claim was emitted.",
+            )
+        )
+    elif status_name and isinstance(source_url, str) and source_url.strip():
         limitations = [
             "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
         ]
@@ -122,7 +151,7 @@ def _lookup_digikey(
                     subject,
                     "uncertainty",
                     "digikey_status_unrecognized",
-                    f"DigiKey returned the unrecognized status {status_name!r}.",
+                    "DigiKey returned an unrecognized status; see the status evidence claim.",
                 )
             )
         evidence.append(
@@ -325,36 +354,39 @@ def _parse_pcns(
 
     evidence: list[Evidence] = []
     issues: list[Issue] = []
+    skipped: list[int] = []
+    unrecognized_dates = 0
     seen_links: set[str] = set()
     for index, notification in enumerate(notifications):
         if not isinstance(notification, dict):
-            issues.append(_malformed_pcn_issue(subject, index))
+            skipped.append(index)
             continue
         link = notification.get("PcnLink")
-        published_on = notification.get("PcnChangeDate")
+        raw_date = notification.get("PcnChangeDate")
         if (
             not isinstance(link, str)
             or not link.strip()
-            or not isinstance(published_on, str)
-            or not published_on.strip()
+            or len(link.strip()) > _MAX_LOCATOR
+            or not isinstance(raw_date, str)
+            or not raw_date.strip()
         ):
-            issues.append(_malformed_pcn_issue(subject, index))
+            skipped.append(index)
             continue
         normalized_link = link.strip().casefold()
         if normalized_link in seen_links:
             continue
         seen_links.add(normalized_link)
-        pcn_type = notification.get("PcnType")
-        description = notification.get("PcnDescription")
-        details = [
-            value.strip()
-            for value in (pcn_type, description)
-            if isinstance(value, str) and value.strip()
-        ]
-        claim = "DigiKey published a product change notification"
-        if details:
-            claim += ": " + " - ".join(details)
-        claim += "."
+        limitations = ["The PCN release date is not necessarily the change's effective date."]
+        published_on, date_limitation = _pcn_date(raw_date)
+        if date_limitation:
+            limitations.append(date_limitation)
+        if published_on is None:
+            unrecognized_dates += 1
+        claim, claim_limitation = _pcn_claim(
+            notification.get("PcnType"), notification.get("PcnDescription")
+        )
+        if claim_limitation:
+            limitations.append(claim_limitation)
         evidence.append(
             {
                 "evidence_id": make_id(),
@@ -363,23 +395,77 @@ def _parse_pcns(
                 "source_locator": link.strip(),
                 "publisher": "DigiKey",
                 "retrieved_at": retrieved_at,
-                "published_on": published_on.strip(),
+                "published_on": published_on,
                 "effective_on": None,
-                "limitations": [
-                    "The PCN release date is not necessarily the change's effective date."
-                ],
+                "limitations": limitations,
             }
+        )
+    if skipped:
+        # One issue per response keeps many bad records within the Outcome budget.
+        listed = ", ".join(str(index) for index in skipped[:20])
+        more = f" and {len(skipped) - 20} more" if len(skipped) > 20 else ""
+        issues.append(
+            _issue(
+                subject,
+                "uncertainty",
+                "digikey_pcn_incomplete",
+                f"PCN records {listed}{more} lack a usable source URL or publication date and were skipped.",
+            )
+        )
+    if unrecognized_dates:
+        issues.append(
+            _issue(
+                subject,
+                "uncertainty",
+                "digikey_pcn_date_unrecognized",
+                f"{unrecognized_dates} PCN record(s) had a non-ISO date, so no publication date was recorded.",
+            )
         )
     return evidence, issues
 
 
-def _malformed_pcn_issue(subject: PartIdentity, index: int) -> Issue:
-    return _issue(
-        subject,
-        "uncertainty",
-        "digikey_pcn_incomplete",
-        f"PCN record {index} lacks a source URL or publication date and was skipped.",
+def _pcn_date(raw: str) -> tuple[str | None, str | None]:
+    """Return an ISO 8601 date or timezone-aware timestamp, plus any limitation.
+
+    Ambiguous formats such as 4/10/2025 are never guessed into a date.
+    """
+    value = raw.strip()
+    shown = f" {value!r}" if len(value) <= 40 else ""
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return date.fromisoformat(value).isoformat(), None
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None, f"DigiKey's PCN date{shown} is not ISO 8601, so no publication date was recorded."
+    if parsed.utcoffset() is not None:
+        return (value if "T" in value else parsed.isoformat()), None
+    return (
+        parsed.date().isoformat(),
+        f"DigiKey's PCN timestamp{shown} has no timezone; only its calendar date was recorded.",
     )
+
+
+def _pcn_claim(pcn_type: Any, description: Any) -> tuple[str, str | None]:
+    """Build a bounded claim; an oversized description is flagged, never cut mid-text."""
+    def claim(*values: Any) -> str:
+        details = [v.strip() for v in values if isinstance(v, str) and v.strip()]
+        text = "DigiKey published a product change notification"
+        return text + (": " + " - ".join(details) if details else "") + "."
+
+    full = claim(pcn_type, description)
+    if len(full) <= _MAX_CLAIM:
+        return full, None
+    shorter = claim(pcn_type)
+    if len(shorter) > _MAX_CLAIM:
+        shorter = claim()
+    return shorter, (
+        "The PCN text was too long for an evidence claim and was omitted; "
+        "read the full notice at the source link."
+    )
+
+
+def _fits_evidence(claim: str, source_locator: str) -> bool:
+    return len(claim) <= _MAX_CLAIM and len(source_locator) <= _MAX_LOCATOR
 
 
 def _normalized(value: Any) -> str:
@@ -433,9 +519,17 @@ def _failed_shape_outcome(
     }
 
 
-def invoke_evidence_researcher(request: EvidenceResearchRequest) -> Outcome[EvidenceResearchResult]:
-    """Boundary for the Evidence Researcher role; no prompt, model or tool is provided."""
-    raise NotImplementedError("The team will implement the Evidence Researcher")
+def invoke_evidence_researcher(
+    request: EvidenceResearchRequest,
+) -> Outcome[EvidenceResearchResult]:
+    """Research source records without delegating evidence creation to the model."""
+    try:
+        validate_request(request)
+    except (ValueError, TypeError, RecursionError):
+        return failed("evidence_research_request_invalid")
+    if _evidence_researcher_runner is None:
+        return failed("evidence_researcher_not_configured")
+    return _evidence_researcher_runner.invoke(request)
 
 
 def assess_lifecycle(

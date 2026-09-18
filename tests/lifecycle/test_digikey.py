@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import tempfile
@@ -6,9 +7,10 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from bom_scaffold.digikey import (
+from bom_scaffold.lifecycle.digikey import (
     DigiKeyClient,
     DigiKeyError,
+    DigiKeyNoRecord,
     _load_environment_file,
 )
 
@@ -83,7 +85,7 @@ class DigiKeyClientTests(unittest.TestCase):
             return FakeResponse({"Product": {}})
 
         api = client()
-        with patch("bom_scaffold.digikey.urlopen", side_effect=fake_urlopen):
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=fake_urlopen):
             api.product_details("ABC/123")
             api.product_details("ABC/123")
 
@@ -93,6 +95,41 @@ class DigiKeyClientTests(unittest.TestCase):
         headers = {key.casefold(): value for key, value in calls[1].header_items()}
         self.assertEqual(headers["authorization"], "Bearer two-legged-token")
         self.assertEqual(headers["x-digikey-client-id"], "client-id")
+
+    def test_product_details_use_app_login_even_with_user_token(self):
+        calls = []
+
+        def fake_urlopen(request, timeout):
+            calls.append(request)
+            if request.full_url.endswith("/v1/oauth2/token"):
+                return FakeResponse(
+                    {"access_token": "two-legged-token", "expires_in": 600}
+                )
+            return FakeResponse({"Product": {}})
+
+        api = client(three_legged_access_token="expired-user-token")
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=fake_urlopen):
+            api.product_details("ABC123")
+
+        self.assertTrue(api.can_fetch_pcns)
+        headers = {key.casefold(): value for key, value in calls[-1].header_items()}
+        self.assertEqual(headers["authorization"], "Bearer two-legged-token")
+
+    def test_user_token_does_not_replace_app_credentials(self):
+        for missing in ("DIGIKEY_CLIENT_SECRET", "DIGIKEY_ACCOUNT_ID"):
+            environment = {
+                "DIGIKEY_CLIENT_ID": "client-id",
+                "DIGIKEY_CLIENT_SECRET": "client-secret",
+                "DIGIKEY_ACCOUNT_ID": "account-id",
+                "DIGIKEY_THREE_LEGGED_ACCESS_TOKEN": "user-token",
+            }
+            del environment[missing]
+            with patch.dict(os.environ, environment, clear=True), patch(
+                "bom_scaffold.lifecycle.digikey._load_environment_file"
+            ):
+                with self.assertRaises(DigiKeyError) as caught:
+                    DigiKeyClient.from_environment()
+            self.assertEqual(caught.exception.code, "digikey_configuration_missing")
 
     def test_three_legged_token_enables_pcn_endpoint(self):
         calls = []
@@ -106,7 +143,7 @@ class DigiKeyClientTests(unittest.TestCase):
             account_id=None,
             three_legged_access_token="user-token",
         )
-        with patch("bom_scaffold.digikey.urlopen", side_effect=fake_urlopen):
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=fake_urlopen):
             api.product_change_notifications("ABC123-ND")
 
         self.assertTrue(api.can_fetch_pcns)
@@ -116,13 +153,38 @@ class DigiKeyClientTests(unittest.TestCase):
             )
         )
 
+    def test_pcn_400_with_no_notices_is_no_record(self):
+        # Response body observed live from DigiKey on 2026-09-18.
+        body = io.BytesIO(json.dumps({
+            "StatusCode": 400,
+            "ErrorMessage": "There are no change notifications for this product",
+        }).encode("utf-8"))
+        error = HTTPError("https://api.digikey.com/example", 400, "bad", None, body)
+        api = client(three_legged_access_token="user-token")
+
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=error):
+            with self.assertRaises(DigiKeyNoRecord):
+                api.product_change_notifications("ABC123-ND")
+
+    def test_other_400_remains_request_failure(self):
+        body = io.BytesIO(b'{"ErrorMessage": "Invalid product number"}')
+        error = HTTPError("https://api.digikey.com/example", 400, "bad", None, body)
+        api = client(three_legged_access_token="user-token")
+
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=error):
+            with self.assertRaises(DigiKeyError) as caught:
+                api.product_change_notifications("ABC123-ND")
+
+        self.assertNotIsInstance(caught.exception, DigiKeyNoRecord)
+        self.assertEqual(caught.exception.code, "digikey_request_failed")
+
     def test_rate_limit_error_is_safe_and_stable(self):
         error = HTTPError(
             "https://api.digikey.com/example", 429, "limited", None, None
         )
         api = client(three_legged_access_token="secret-token")
 
-        with patch("bom_scaffold.digikey.urlopen", side_effect=error):
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=error):
             with self.assertRaises(DigiKeyError) as caught:
                 api.product_details("ABC123")
 

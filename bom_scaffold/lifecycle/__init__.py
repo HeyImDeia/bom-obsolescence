@@ -1,0 +1,24 @@
+"""Workstream 3: normal lookups, Evidence Researcher and lifecycle interpretation.
+
+Other workstreams import only from here. Modules in this package are W3 internals:
+
+- service.py              public functions (lookup, researcher runner, assessment)
+- digikey.py              DigiKey HTTP client (app login for lookups, user login for PCNs)
+- digikey_tokens.py       stored DigiKey user login, refreshed on demand
+- sources.py              approved source adapter for the Evidence Researcher
+- evidence_records.py     bounded source records and request/record validation
+- evidence_researcher.py  Qwen boundary: one tool call, one analysis, one repair
+"""
+from .service import (
+    assess_lifecycle,
+    configure_evidence_researcher,
+    invoke_evidence_researcher,
+    lookup_lifecycle,
+)
+
+__all__ = [
+    "assess_lifecycle",
+    "configure_evidence_researcher",
+    "invoke_evidence_researcher",
+    "lookup_lifecycle",
+]

@@ -15,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
+from .digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
+
 
 _DEFAULT_ENV_FILE = Path.home() / ".bom-obsolescence.env"
 _DIGIKEY_ENV_KEYS = {
@@ -27,6 +29,7 @@ _DIGIKEY_ENV_KEYS = {
     "DIGIKEY_SITE",
     "DIGIKEY_THREE_LEGGED_ACCESS_TOKEN",
     "DIGIKEY_TIMEOUT_SECONDS",
+    "DIGIKEY_TOKEN_FILE",
 }
 
 
@@ -57,11 +60,13 @@ class DigiKeyClient:
         language: str,
         currency: str,
         timeout_seconds: float,
+        token_store: DigiKeyTokenStore | None = None,
     ) -> None:
         self.client_id = client_id
         self.client_secret = client_secret
         self.account_id = account_id
         self._three_legged_access_token = three_legged_access_token
+        self.token_store = token_store
         self.site = site
         self.language = language
         self.currency = currency
@@ -86,12 +91,13 @@ class DigiKeyClient:
                 "digikey_configuration_missing",
                 "DIGIKEY_CLIENT_ID is not configured.",
             )
-        if not three_legged_token and not client_secret:
+        # Product lookups always use the app login; a user token only adds PCNs.
+        if not client_secret:
             raise DigiKeyError(
                 "digikey_configuration_missing",
-                "Configure DIGIKEY_CLIENT_SECRET or a three-legged access token.",
+                "DIGIKEY_CLIENT_SECRET is required for ProductDetails calls.",
             )
-        if not three_legged_token and not account_id:
+        if not account_id:
             raise DigiKeyError(
                 "digikey_configuration_missing",
                 "DIGIKEY_ACCOUNT_ID is required for two-legged ProductDetails calls.",
@@ -111,6 +117,16 @@ class DigiKeyClient:
                 "DIGIKEY_TIMEOUT_SECONDS must be greater than zero.",
             )
 
+        token_store = None
+        if not three_legged_token:
+            token_path = os.getenv("DIGIKEY_TOKEN_FILE", "").strip()
+            try:
+                token_store = DigiKeyTokenStore(
+                    Path(token_path) if token_path else DEFAULT_TOKEN_FILE
+                )
+            except TokenStoreError as exc:
+                raise DigiKeyError(exc.code, str(exc)) from exc
+
         return cls(
             client_id=client_id,
             client_secret=client_secret,
@@ -122,36 +138,87 @@ class DigiKeyClient:
             language=os.getenv("DIGIKEY_LANGUAGE", "en").strip() or "en",
             currency=os.getenv("DIGIKEY_CURRENCY", "USD").strip() or "USD",
             timeout_seconds=timeout_seconds,
+            token_store=token_store,
         )
 
     @property
     def can_fetch_pcns(self) -> bool:
-        """PCNs require a user-authorized, three-legged access token."""
-        return self._three_legged_access_token is not None
+        """PCNs require a user-authorized, three-legged login."""
+        return self._three_legged_access_token is not None or (
+            self.token_store is not None and self.token_store.exists()
+        )
 
     def product_details(self, product_number: str) -> dict[str, Any]:
         path_number = quote(product_number, safe="")
         url = f"{self.base_url}/products/v4/search/{path_number}/productdetails"
-        return self._request_json(url, token=self._product_details_token())
+        # Never the user token: an expired PCN login must not break lookups.
+        return self._request_json(url, token=self._two_legged_token())
 
     def product_change_notifications(
         self, digikey_product_number: str,
     ) -> dict[str, Any]:
-        if not self._three_legged_access_token:
-            raise DigiKeyError(
-                "digikey_pcn_not_configured",
-                "A three-legged DigiKey access token is required for PCN lookup.",
-            )
+        token = self._user_token()
         path_number = quote(digikey_product_number, safe="")
         url = (
             f"{self.base_url}/ChangeNotifications/v3/Products/{path_number}"
         )
-        return self._request_json(url, token=self._three_legged_access_token)
+        return self._request_json(url, token=token)
 
-    def _product_details_token(self) -> str:
+    def _user_token(self) -> str:
+        """Static token if configured; otherwise the stored login, refreshed if due."""
         if self._three_legged_access_token:
             return self._three_legged_access_token
-        return self._two_legged_token()
+        if self.token_store is None or not self.token_store.exists():
+            raise DigiKeyError(
+                "digikey_pcn_not_configured",
+                "A three-legged DigiKey login is required for PCN lookup.",
+            )
+        try:
+            data = self.token_store.load()
+            if self.token_store.access_token_is_current(data):
+                return str(data["access_token"])
+            if not self.token_store.refresh_token_is_current(data):
+                raise DigiKeyError(
+                    "digikey_pcn_login_expired",
+                    "The DigiKey user login has expired; run the DigiKey login again.",
+                )
+            return str(self.token_store.save(self._refresh(data["refresh_token"]))["access_token"])
+        except TokenStoreError as exc:
+            raise DigiKeyError(exc.code, str(exc)) from exc
+
+    def _refresh(self, refresh_token: str) -> dict[str, Any]:
+        if not self.client_secret:
+            raise DigiKeyError(
+                "digikey_configuration_missing",
+                "DIGIKEY_CLIENT_SECRET is not configured.",
+            )
+        body = urlencode(
+            {
+                "client_id": self.client_id,
+                "client_secret": self.client_secret,
+                "refresh_token": refresh_token,
+                "grant_type": "refresh_token",
+            }
+        ).encode("ascii")
+        try:
+            return self._request_json(
+                f"{self.base_url}/v1/oauth2/token",
+                body=body,
+                content_type="application/x-www-form-urlencoded",
+                include_api_headers=False,
+            )
+        except DigiKeyNoRecord as exc:
+            raise DigiKeyError(
+                "digikey_pcn_login_expired",
+                "DigiKey did not accept the stored login; run the DigiKey login again.",
+            ) from exc
+        except DigiKeyError as exc:
+            if exc.code in {"digikey_authentication_failed", "digikey_request_failed"}:
+                raise DigiKeyError(
+                    "digikey_pcn_login_expired",
+                    "DigiKey did not accept the stored login; run the DigiKey login again.",
+                ) from exc
+            raise
 
     def _two_legged_token(self) -> str:
         if (
@@ -235,6 +302,12 @@ class DigiKeyClient:
                     "digikey_rate_limited",
                     "DigiKey's request limit was reached.",
                 ) from exc
+            if exc.code == 400 and _reports_no_change_notifications(exc):
+                # The PCN endpoint signals "no notices for this product" with a 400.
+                raise DigiKeyNoRecord(
+                    "digikey_no_record",
+                    "DigiKey has no change notifications for this product.",
+                ) from exc
             if exc.code >= 500:
                 raise DigiKeyError(
                     "digikey_unavailable",
@@ -263,6 +336,15 @@ class DigiKeyClient:
                 "DigiKey returned an unexpected response shape.",
             )
         return payload
+
+
+def _reports_no_change_notifications(error: HTTPError) -> bool:
+    try:
+        payload = json.loads(error.read(4096).decode("utf-8"))
+    except (OSError, ValueError, AttributeError):
+        return False
+    message = payload.get("ErrorMessage") if isinstance(payload, dict) else None
+    return isinstance(message, str) and "no change notifications" in message.casefold()
 
 
 def _load_environment_file(path: Path | None = None) -> None:

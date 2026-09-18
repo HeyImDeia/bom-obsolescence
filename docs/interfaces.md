@@ -1,6 +1,6 @@
 # What each component exchanges
 
-Use these handoffs while coding. [Contracts](contracts.md) define fields; all linked functions currently raise **NotImplementedError**.
+Use these handoffs while coding. [Contracts](contracts.md) define fields; some linked functions remain **NotImplementedError** stubs.
 
 **Shared rules:** validate inputs and agent replies; preserve original locations, exact identities, evidence references and source/retrieval dates. Carry operational failures, uncertainty, gaps and unanswered questions to the report. A completed investigation may conclude unknown. Python checks remain authoritative; AI explanations cannot reverse a failed required check. No assessment is engineering approval.
 
@@ -31,7 +31,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Owner:** 2; candidate identities belong to 4.
 - **Next component:** lifecycle lookup for resolved parts; explain blocked work otherwise.
 
-## lookup_lifecycle — [lifecycle.py](../bom_scaffold/lifecycle.py)
+## lookup_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python performs standard provider lookup.
 - **Receives:** resolved PartIdentity.
 - **Returns:** Outcome[list[Evidence]].
@@ -40,7 +40,8 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Owner:** 3.
 - **Next component:** Evidence Researcher for gaps/conflicts, otherwise lifecycle assessment.
 
-## invoke_evidence_researcher — [lifecycle.py](../bom_scaffold/lifecycle.py)
+## invoke_evidence_researcher — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
+- **Runtime:** [configuration, validation, limits and live checks](lifecycle/evidence-researcher.md).
 - **Purpose:** investigate what credible sources establish about this component.
 - **Receives:** EvidenceResearchRequest: identity, lookup, evidence and questions.
 - **Returns:** Outcome[EvidenceResearchResult].
@@ -49,7 +50,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Owner:** 3; Python coordination by 1.
 - **Next component:** lifecycle assessment; mismatches return to 2 for originals or 4 for candidates.
 
-## assess_lifecycle — [lifecycle.py](../bom_scaffold/lifecycle.py)
+## assess_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python interprets and retains lifecycle findings.
 - **Receives:** subject, lookup outcome and research outcome.
 - **Returns:** Outcome[LifecycleResult].
