@@ -1,3 +1,4 @@
+from datetime import date
 import json
 import unittest
 
@@ -613,6 +614,136 @@ class StatusCopyTests(unittest.TestCase):
         result = outcome["value"]
         assert result is not None
         self.assertNotIn("Obsolete", result["explanation"])
+
+
+TODAY = date(2026, 9, 18)
+
+
+def last_time_buy(last_buy) -> Outcome[list[Evidence]]:
+    """DigiKey Last Time Buy lookup carrying DateLastBuyChance as DigiKey sends it."""
+    return lookup(details=product(
+        ProductStatus={"Id": 7, "Status": "Last Time Buy"}, DateLastBuyChance=last_buy,
+    ))
+
+
+def eol_notice(effective_on, quote: str | None = EOL_QUOTE) -> tuple[Evidence, PcnClassification]:
+    finding, classification = lm3914_discontinuance()
+    return (
+        {**finding, "effective_on": effective_on},
+        {**classification, "quote": quote},
+    )
+
+
+class DateTests(unittest.TestCase):
+    def assess(self, lookup_outcome, *notices, today=TODAY):
+        findings = [finding for finding, _ in notices]
+        classifications = [classification for _, classification in notices]
+        outcome = assess_lifecycle(
+            mpn(), lookup_outcome, research(findings, classifications), today=today
+        )
+        self.assertEqual(outcome["status"], "complete")
+        assert outcome["value"] is not None
+        return outcome["value"]
+
+    def test_past_last_buy_date_makes_eol_obsolete(self):
+        result = self.assess(last_time_buy("2026-01-31T00:00:00Z"))
+        self.assertEqual((result["state"], result["lifecycle_label"]), ("known", "OBSOLETE"))
+        self.assertEqual(
+            result["risk_summary"],
+            "High: DigiKey lists this part as Last Time Buy; last buy date passed 2026-01-31.",
+        )
+        self.assertIn("2026-01-31 has passed", result["explanation"])
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1"])
+
+    def test_future_last_buy_date_keeps_eol_and_is_shown(self):
+        result = self.assess(last_time_buy("2026-12-31T00:00:00Z"))
+        self.assertEqual(result["lifecycle_label"], "EOL")
+        self.assertEqual(
+            result["risk_summary"],
+            "High: DigiKey lists this part as Last Time Buy; last buy date 2026-12-31 (in 3 months).",
+        )
+
+    def test_past_notice_last_ship_date_makes_eol_obsolete(self):
+        result = self.assess(lookup("Active"), eol_notice("2018-06-30"))
+        self.assertEqual(result["lifecycle_label"], "OBSOLETE")
+        self.assertEqual(
+            result["risk_summary"],
+            "High: 1 end-of-life notice (2017-12-19); also DigiKey lists this part as Active; "
+            "last ship date passed 2018-06-30.",
+        )
+        self.assertIn("2018-06-30 has passed", result["explanation"])
+
+    def test_future_notice_last_ship_date_keeps_eol_and_is_shown(self):
+        result = self.assess(lookup("Active"), eol_notice("2026-12-31T00:00:00+00:00"))
+        self.assertEqual(result["lifecycle_label"], "EOL")
+        self.assertTrue(
+            result["risk_summary"].endswith("; last ship date 2026-12-31 (in 3 months)."),
+            result["risk_summary"],
+        )
+
+    def test_both_dates_shown_and_either_passed_is_enough(self):
+        result = self.assess(last_time_buy("2027-03-01T00:00:00Z"), eol_notice("2026-09-17"))
+        self.assertEqual(result["lifecycle_label"], "OBSOLETE")
+        self.assertTrue(
+            result["risk_summary"].endswith(
+                "; last buy date 2027-03-01 (in 5 months); last ship date passed 2026-09-17."
+            ),
+            result["risk_summary"],
+        )
+
+    def test_month_wording_counts_whole_calendar_months(self):
+        # Whole months from today to the date, counted on the calendar: the date
+        # reached on the same day-of-month N months later is "in N months".
+        table = [
+            ("2026-09-18", "last buy date 2026-09-18 (today)"),
+            ("2026-10-17", "last buy date 2026-10-17 (in under a month)"),
+            ("2026-10-18", "last buy date 2026-10-18 (in 1 month)"),
+            ("2026-12-31", "last buy date 2026-12-31 (in 3 months)"),
+            ("2027-09-18", "last buy date 2027-09-18 (in 12 months)"),
+            ("2026-09-17", "last buy date passed 2026-09-17"),
+        ]
+        for last_buy, text in table:
+            with self.subTest(last_buy=last_buy):
+                result = self.assess(last_time_buy(last_buy))
+                self.assertTrue(result["risk_summary"].endswith(f"; {text}."), result["risk_summary"])
+                label = "OBSOLETE" if "passed" in text else "EOL"
+                self.assertEqual(result["lifecycle_label"], label)
+
+    def test_unparseable_dates_are_ignored(self):
+        for bad in ("31/01/2026", "soon", "2026-02-30", 20260131):
+            with self.subTest(bad=bad):
+                result = self.assess(last_time_buy(bad), eol_notice("01/02/2018"))
+                self.assertEqual(result["lifecycle_label"], "EOL")
+                self.assertNotIn("date passed", result["risk_summary"])
+
+    def test_unverified_notice_date_and_non_eol_labels_are_not_used(self):
+        conflicting = self.assess(lookup("Active"), eol_notice("2018-06-30", quote=None))
+        self.assertEqual(conflicting["state"], "conflicting")
+        self.assertNotIn("2018-06-30", conflicting["risk_summary"])
+        unquoted = self.assess(last_time_buy("2026-12-31"), eol_notice("2018-06-30", quote=None))
+        self.assertEqual(unquoted["lifecycle_label"], "EOL")
+        self.assertNotIn("2018-06-30", unquoted["risk_summary"])
+        active = self.assess(lookup(details=product(
+            ProductStatus={"Id": 1, "Status": "Active"}, DateLastBuyChance="2020-01-01T00:00:00Z",
+        )))
+        self.assertEqual(active["risk_summary"], "Low: DigiKey lists this part as Active.")
+
+    def test_researched_last_buy_date_counts_when_lookup_failed(self):
+        finding = {
+            **researched_status("Last Time Buy"),
+            "claim": "DigiKey reports ProductStatus='Last Time Buy', DateLastBuyChance='2026-01-31T00:00:00Z'.",
+        }
+        outcome = assess_lifecycle(mpn(), failed_lookup(), research([finding]), today=TODAY)
+        assert outcome["value"] is not None
+        self.assertEqual(outcome["value"]["lifecycle_label"], "OBSOLETE")
+
+    def test_today_defaults_to_the_current_utc_date(self):
+        outcome = assess_lifecycle(mpn(), last_time_buy("2000-01-31T00:00:00Z"), research())
+        assert outcome["value"] is not None
+        self.assertEqual(outcome["value"]["lifecycle_label"], "OBSOLETE")
+        outcome = assess_lifecycle(mpn(), last_time_buy("9999-12-31T00:00:00Z"), research())
+        assert outcome["value"] is not None
+        self.assertEqual(outcome["value"]["lifecycle_label"], "EOL")
 
 
 if __name__ == "__main__":

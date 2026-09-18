@@ -403,6 +403,32 @@ def _status_from_claim(claim: str) -> str | None:
     return value if isinstance(value, str) else None
 
 
+_LAST_BUY_CLAIM = re.compile(
+    r", DateLastBuyChance=('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\")"
+)
+
+
+def _last_buy_from_claim(claim: str) -> date | None:
+    """Read back DateLastBuyChance written by ``_status_claim``; None if absent or unparseable."""
+    status = _STATUS_CLAIM.match(claim)
+    match = _LAST_BUY_CLAIM.search(claim, status.end()) if status else None
+    if not match:
+        return None
+    value = ast.literal_eval(match.group(1))
+    return _calendar_date(value) if isinstance(value, str) else None
+
+
+def _calendar_date(value: str | None) -> date | None:
+    """The date of an ISO 8601 date or timestamp; anything else is not guessed."""
+    match = re.match(r"(\d{4}-\d{2}-\d{2})(?:T|$)", (value or "").strip())
+    if not match:
+        return None
+    try:
+        return date.fromisoformat(match.group(1))
+    except ValueError:
+        return None
+
+
 def _variation_numbers(product: dict[str, Any]) -> list[str]:
     variations = product.get("ProductVariations")
     if not isinstance(variations, list):
@@ -641,7 +667,7 @@ def invoke_evidence_researcher(
 
 def assess_lifecycle(
     subject: PartIdentity, lookup: Outcome[list[Evidence]],
-    research: Outcome[EvidenceResearchResult],
+    research: Outcome[EvidenceResearchResult], *, today: date | None = None,
 ) -> Outcome[LifecycleResult]:
     """Python interprets evidence and preserves lookup/research problems.
 
@@ -651,6 +677,8 @@ def assess_lifecycle(
     outcome ``partial``, both failed ``failed``. Records the researcher lists
     in ``identity_mismatches`` stay in ``Outcome.evidence`` for review but are
     never used or cited, and make the outcome ``partial``.
+    ``today`` (default: the current UTC date) decides whether an EOL part's
+    last buy/ship date has passed.
     """
     issues = _input_issues(subject, lookup, research)
     evidence = _merge_evidence(
@@ -675,6 +703,7 @@ def assess_lifecycle(
             _lifecycle_result(subject, "UNKNOWN", reason, explanation, []),
             reason, _notices(research, mismatched),
         )
+        result = _with_dates(result, None, _notices(research, mismatched), today)
         return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
     status_name = _status_from_claim(status_evidence["claim"]) or ""
@@ -710,6 +739,7 @@ def assess_lifecycle(
     result = _with_notices(
         _lifecycle_result(subject, label, reason, explanation, cited), reason, _notices(research, mismatched),
     )
+    result = _with_dates(result, status_evidence, _notices(research, mismatched), today)
     return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
 
@@ -923,6 +953,61 @@ def _with_notices(
         "explanation": explanation,
         "evidence_ids": cited,
     }
+
+
+def _with_dates(
+    result: LifecycleResult, status_evidence: Evidence | None,
+    notices: list[tuple[PcnClassification, Evidence]], today: date | None,
+) -> LifecycleResult:
+    """Name an ended part's last buy/ship dates; a passed one makes EOL OBSOLETE.
+
+    The last buy date is DigiKey's DateLastBuyChance, the last ship date the
+    earliest ``effective_on`` of a verified end-of-life notice.
+    """
+    label = result["lifecycle_label"]
+    if label not in ("EOL", "OBSOLETE"):
+        return result
+    today = today or datetime.now(timezone.utc).date()
+    ship_dates = [
+        day for notice, item in notices
+        if notice["category"] == "end_of_life" and notice["quote"] is not None
+        for day in [_calendar_date(item["effective_on"])] if day is not None
+    ]
+    dates = [
+        ("last buy date", _last_buy_from_claim(status_evidence["claim"]) if status_evidence else None),
+        ("last ship date", min(ship_dates, default=None)),
+    ]
+    clauses: list[str] = []
+    explanation = result["explanation"]
+    for noun, day in dates:
+        if day is None:
+            continue
+        if day < today:
+            label = "OBSOLETE"
+            clauses.append(f"{noun} passed {day.isoformat()}")
+            explanation += f" The {noun} {day.isoformat()} has passed."
+        else:
+            clauses.append(f"{noun} {day.isoformat()} ({_time_until(day, today)})")
+    if not clauses:
+        return result
+    if label != result["lifecycle_label"]:
+        explanation += " The part is therefore treated as obsolete."
+    return {
+        **result,
+        "lifecycle_label": label,
+        "risk_summary": result["risk_summary"].rstrip(".") + "; " + "; ".join(clauses) + ".",
+        "explanation": explanation,
+    }
+
+
+def _time_until(day: date, today: date) -> str:
+    """Whole calendar months: the same day-of-month N months on is "in N months"."""
+    if day == today:
+        return "today"
+    months = (day.year - today.year) * 12 + day.month - today.month - (day.day < today.day)
+    if months == 0:
+        return "in under a month"
+    return f"in {months} month{'' if months == 1 else 's'}"
 
 
 def _by_hand(items: list[Evidence]) -> str:

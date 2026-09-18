@@ -52,8 +52,8 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; some l
 
 ## assess_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python interprets and retains lifecycle findings.
-- **Receives:** subject, lookup outcome and research outcome.
-- **Returns:** Outcome[LifecycleResult].
+- **Receives:** subject, lookup outcome and research outcome; optional keyword `today` (a `date`, default today's UTC date) against which last buy/ship dates are checked.
+- **Returns:** Outcome[LifecycleResult]; an EOL part whose last buy or last ship date has passed is OBSOLETE, and the date appears in the risk summary.
 - **Must preserve:** research questions/limitations and lookup errors in final issues/explanations.
 - **Can fail when:** evidence conflicts, is insufficient or unsupported; unknown can be a completed conclusion.
 - **Owner:** 3, for originals and candidates.
