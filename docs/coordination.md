@@ -127,7 +127,7 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   or colour parts by risk.
 - **Affected:** W3 produces `LifecycleResult`; W1 owns the contract; W5 shows it.
 - **Interim (`assess_lifecycle`):** `risk_summary` always has the fixed format
-  `"<Level>: <sentence>"`, e.g. `"High: DigiKey lists the part as obsolete."`.
+  `"<Level>: <sentence>"`, e.g. `"High: DigiKey lists this part as Obsolete."`.
   W5 can split on the first colon.
 - **Proposal:** add a typed field and keep `risk_summary` as the sentence:
 
