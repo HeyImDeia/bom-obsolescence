@@ -8,6 +8,7 @@ folder, so it stays easy to find after the branches merge.
 | `bom_scaffold/lifecycle/` | Code. Other workstreams import only from `bom_scaffold.lifecycle` (see `__init__.py`). |
 | `tests/lifecycle/` | Unit tests (offline). |
 | `tests/data/lifecycle/` | Test data: W2 identity sample, YAGEO reference records, recorded PCN notices (`pcn/`). |
+| `requirements-pcn.txt` | Pinned `pypdf`, the only non-standard-library dependency (PCN PDFs). |
 | `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint). |
 | `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md). |
 
@@ -18,7 +19,9 @@ Public interface (unchanged, see [interfaces](../interfaces.md)):
 Run from the repository root:
 
 ```bash
+pip install -r requirements-pcn.txt   # pypdf, only for reading PCN PDFs
 python -m unittest discover -s tests -v
 python -m mypy bom_scaffold scripts
 python -m scripts.lifecycle.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --repetitions 3
+python -m scripts.lifecycle.smoke_evidence_researcher --pcn-case --repetitions 3
 ```

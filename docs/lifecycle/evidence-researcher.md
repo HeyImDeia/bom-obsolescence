@@ -36,10 +36,43 @@ Product lookups always use the app login (`DIGIKEY_CLIENT_SECRET`,
 `~/.bom-obsolescence-digikey-tokens.json` (override with `DIGIKEY_TOKEN_FILE`;
 never inside the repository), refreshed automatically with the rotated refresh
 token saved atomically. `DIGIKEY_THREE_LEGGED_ACCESS_TOKEN` still works as a
-static, non-refreshing override for manual tests. It extracts status and inventory into separate records. It does not search PCNs,
-manufacturer notices, arbitrary pages, or PDFs. Those coverage limits are returned
-in the result. The manufacturer/LCSC reference records below are evaluation data,
-not additional production adapters.
+static, non-refreshing override for manual tests. It extracts status and inventory into separate records,
+then reads DigiKey's change-notice list and the notice PDFs it links (see below).
+It does not search manufacturer websites, arbitrary pages, or notice attachments.
+Those coverage limits are returned in the result. The manufacturer/LCSC reference
+records below are evaluation data, not additional production adapters.
+
+### Change-notice adapter (`sources.py`, `pcn_documents.py`)
+
+- **List:** the DigiKey part number from ProductDetails goes to the PCN endpoint
+  (user login). No login, or an expired one, adds "PCNs were not searched" and
+  nothing else changes. Other list errors make the outcome `partial`.
+- **Download (R5, R9):** only `https://mm.digikey.com`, redirects refused, 10 s,
+  5 MB, 40 pages. `PcnLink="UNKNOWN"`, another host, a timeout or an unreadable
+  PDF is named in one limitation line and makes the outcome `partial`; the other
+  notices still go through. At most 10 notices are fetched, newest DigiKey
+  description date first; the rest are named as omitted.
+- **Text (R12):** `pypdf` (pinned in `requirements-pcn.txt`) is imported lazily in
+  `pcn_documents.py` only. Without it the adapter adds a limitation and returns
+  the DigiKey records.
+- **Layouts (R8):** TI PCN, TI PDN and Microchip (including older extractions
+  and the `Description of Changes` variant). The excerpt runs from the details
+  heading to the next heading alone on its line; the Change Type grid is before
+  it, and only whole `PCN#`/`PDN#` footer lines are removed. Other layouts use
+  the first 2,000 characters, no dates, and a limitation.
+- **Dates (R2):** `published_on` from `PCN Date`/`PDN Date`/`Date:`,
+  `effective_on` from `Proposed 1st Ship Date`/`Last date to ship`/`Estimated
+  First Ship Date`. Never `PcnChangeDate`. A missing date is null plus a limitation.
+- **Coverage (R7):** the full text is searched. An exact MPN needs no note; a
+  family name the MPN starts with (letters and digits, at least 5 characters),
+  or no match, gets a limitation. Notices are never dropped for this.
+- **Budget (R3):** notices are sorted newest first by PDF date, undated last, and
+  cut to `8 - DigiKey records` (at most 6); omitted ones are named.
+- **Records (R1):** `authority="manufacturer"`, publisher = DigiKey's manufacturer
+  name, locator = the PDF link. A notice without a document is kept only when its
+  `PcnType` signals end of life, as a DigiKey distributor record.
+- **Live check (2026-09-18):** NE555P, LM3914N-1/NOPB and PIC16F84A-04/P read
+  correctly; one Microchip PDF took over 10 s once and was reported, not retried.
 
 ## Trust boundary and budgets
 
@@ -99,8 +132,8 @@ mapping to ACTIVE/NRND/EOL.
 
 A source adapter may return change notices in `SourceBatch.notices`
 (`PcnNotice`: a Python-owned `SourceRecord`, PCN number, title, details excerpt
-of at most 2,000 characters and DigiKey's `PcnType`). The adapter that fills it
-(PRD R1–R3, R7–R9, R12) is not written yet. The researcher then:
+of at most 2,000 characters and DigiKey's `PcnType`). The adapter above fills
+it. The researcher then:
 
 1. Validates the notices (at most 6, unique IDs, approved hosts) before any call.
 2. Makes one separate classification call: `end_of_life`,
@@ -150,10 +183,14 @@ python -m mypy bom_scaffold scripts
 git diff --check
 
 # Opt-in: requires live Qwen and the local DigiKey configuration.
-python -m scripts.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --repetitions 3
+python -m scripts.lifecycle.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --repetitions 3
 
 # Live Qwen with frozen YAGEO/DigiKey/LCSC records; no live source fetch.
-python -m scripts.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --reference-case --repetitions 3
+python -m scripts.lifecycle.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --reference-case --repetitions 3
+
+# Live NE555P with change notices (needs the DigiKey user login): at least 4 notices,
+# the 2026 notice a verified design_or_part_change.
+python -m scripts.lifecycle.smoke_evidence_researcher --pcn-case --repetitions 3
 ```
 
 The reference fixture's timestamp is explicitly test data. It covers an exact

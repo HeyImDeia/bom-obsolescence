@@ -1,8 +1,9 @@
 # PRD: PCN evidence for the Evidence Researcher (W3)
 
 Status: decisions agreed, 2026-09-18 (design review + live spike). Owner: W3.
-Progress: R4, R6, R10 and the classification call are in `pcn_classifier.py`;
-the PDF adapter (R1–R3, R7–R9, R12) is next.
+Progress: implemented. Adapter in `sources.py`/`pcn_documents.py`, classification
+in `pcn_classifier.py`. Live smoke 3/3 on 2026-09-18. The contract field awaits
+W1/W5 agreement ([coordination](../coordination.md)).
 
 ## Problem
 
