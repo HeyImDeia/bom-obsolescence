@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOM Obsolescence</title>
+<meta name="description" content="Check a bill of materials for lifecycle risk, find replacement candidates and read the evidence. Prototype with mock data.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="m5.3 8.2 1.9 1.9 3.6-3.9"/></symbol>
+    <symbol id="i-half" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" class="fill"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.2 14.3 13H1.7z"/><path d="M8 6.6v3M8 11.4v.01"/></symbol>
+    <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.9.7-.9 1.3M8 11.3v.01"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="m5.7 5.7 4.6 4.6M10.3 5.7l-4.6 4.6"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M5.3 8h5.4"/></symbol>
+    <symbol id="i-differ" viewBox="0 0 16 16"><path d="M8 2.2 14.3 13H1.7z"/><path d="M5.6 9.2h4.8M5.6 11.4h4.8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 4l-4 4 4 4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3.5a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V15"/></symbol>
+    <symbol id="i-file" viewBox="0 0 16 16"><path d="M4 1.75h5.2L12.25 4.8v8.7a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75V2.5a.75.75 0 0 1 .75-.75z"/><path d="M9 1.9v3h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.2 3.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+    <symbol id="i-up" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 16 16"><path d="m5 6.5 3-3 3 3M5 9.5l3 3 3-3"/></symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap site-row">
+    <a class="brand" href="#/" aria-label="BOM Obsolescence, home">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9 9.5v10"/></svg>
+      <span>BOM Obsolescence</span>
+    </a>
+    <span class="tag">Prototype · mock data</span>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#/upload" data-nav="upload">New assessment</a>
+      <a href="#/results" data-nav="results">Sample results</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- WELCOME -->
+  <section class="view" id="view-welcome" data-view="welcome" aria-labelledby="h-welcome">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <h1 id="h-welcome" tabindex="-1">Which parts in your BOM are running out, and what could replace them?</h1>
+        <p class="lede">Upload a bill of materials. Every line gets a lifecycle finding, replacement candidates and the evidence behind them. What is unknown or failed stays on the page.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#/upload" id="start">Start an assessment <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="link" type="button" id="try-sample">Try a sample BOM</button>
+        </div>
+        <p class="note">Prototype. Your file is read in this browser only, and the results shown are mock data.</p>
+      </div>
+      <figure class="hero-demo">
+        <div class="demo" id="demo" aria-hidden="true"></div>
+        <figcaption>Example output, mock data. In the results table, each row opens its evidence beside it.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="rules" aria-label="What this tool will not claim">
+        <li><strong>Missing data is not a mismatch.</strong><span>Unknown stays unknown until a source says otherwise.</span></li>
+        <li><strong>Stock is not compatibility.</strong><span>Availability and technical fit are reported separately.</span></li>
+        <li><strong>An assessment is not approval.</strong><span>Findings support an engineer's decision. They do not replace it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- UPLOAD -->
+  <section class="view" id="view-upload" data-view="upload" aria-labelledby="h-upload" hidden>
+    <div class="wrap upload">
+      <div class="upload-head">
+        <h1 id="h-upload" tabindex="-1">New assessment</h1>
+        <ol class="stepper" id="stepper" aria-label="Progress">
+          <li data-step="1"><button type="button" class="step-btn"><span class="step-dot" aria-hidden="true"></span><span class="step-name">BOM file</span></button></li>
+          <li data-step="2"><button type="button" class="step-btn"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Requirements</span></button></li>
+          <li data-step="3"><button type="button" class="step-btn"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Review and run</span></button></li>
+        </ol>
+      </div>
+
+      <div class="upload-grid">
+        <div class="steps" id="steps">
+
+          <!-- step 1 -->
+          <section class="step" data-step="1" aria-labelledby="h-step1">
+            <h2 id="h-step1" tabindex="-1">Choose your BOM file</h2>
+            <p class="help">CSV, TSV, Excel or OpenDocument spreadsheet, or JSON. The prototype reads the file in your browser and sends it nowhere.</p>
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept=".csv,.tsv,.xlsx,.xls,.ods,.json">
+              <svg class="drop-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+              <span class="drop-title">Drop a file here, or <span class="drop-browse">browse</span></span>
+              <span class="drop-sub">Up to 10 MB</span>
+            </label>
+            <p class="field-error" id="file-error" role="alert" hidden></p>
+            <div class="or" id="or-row"><span>or</span></div>
+            <button class="btn btn-secondary" type="button" id="use-sample">Use the sample BOM</button>
+
+            <div class="file-card" id="file-card" hidden>
+              <div class="file-row">
+                <svg class="i file-icon" aria-hidden="true"><use href="#i-file"/></svg>
+                <div class="file-meta"><strong id="file-name"></strong><span id="file-info"></span></div>
+                <button class="btn btn-quiet btn-sm" type="button" id="file-clear">Remove</button>
+              </div>
+              <div id="preview"></div>
+            </div>
+
+            <div class="step-actions">
+              <a class="btn btn-quiet" href="#/"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Back</a>
+              <button class="btn btn-primary" type="button" id="to-2" disabled>Continue <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </section>
+
+          <!-- step 2 -->
+          <section class="step" data-step="2" aria-labelledby="h-step2" hidden>
+            <h2 id="h-step2" tabindex="-1">What must a replacement satisfy?</h2>
+            <p class="help">The checks compare candidates against these. The final field list is set by the checks team, so treat these as placeholders.</p>
+
+            <fieldset class="field">
+              <legend>Scope</legend>
+              <div class="radios" id="scope"></div>
+            </fieldset>
+
+            <div class="field">
+              <label for="req-input" class="label">Requirements</label>
+              <div class="add-row">
+                <input id="req-input" type="text" autocomplete="off" placeholder="For example: same package">
+                <button class="btn btn-secondary" type="button" id="req-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Add</button>
+              </div>
+              <div class="chips" id="req-suggest" aria-label="Suggested requirements"></div>
+              <ul class="req-list" id="req-list" aria-live="polite"></ul>
+            </div>
+
+            <div class="field">
+              <label for="notes" class="label">Notes on the source <span class="opt">(optional)</span></label>
+              <textarea id="notes" rows="3" placeholder="Where did this BOM come from? Anything the tool should know?"></textarea>
+            </div>
+
+            <div class="step-actions">
+              <button class="btn btn-quiet" type="button" data-go="1"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Back</button>
+              <button class="btn btn-primary" type="button" data-go="3">Continue <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </section>
+
+          <!-- step 3 -->
+          <section class="step" data-step="3" aria-labelledby="h-step3" hidden>
+            <h2 id="h-step3" tabindex="-1">Review and run</h2>
+            <p class="help">Check what will be assessed. You can go back and change anything.</p>
+            <dl class="summary" id="summary"></dl>
+            <p class="sim-note">This is a simulated run. The results shown afterwards are mock data, not an analysis of your file.</p>
+            <div class="step-actions">
+              <button class="btn btn-quiet" type="button" data-go="2"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Back</button>
+              <button class="btn btn-primary btn-lg" type="button" id="run">Run assessment <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </section>
+
+          <!-- running -->
+          <section class="step" data-step="run" aria-labelledby="h-run" hidden>
+            <h2 id="h-run" tabindex="-1">Running assessment</h2>
+            <p class="help" id="run-status" role="status" aria-live="polite">Starting.</p>
+            <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
+            <ol class="stages" id="stages"></ol>
+            <div class="step-actions">
+              <button class="btn btn-quiet" type="button" id="run-cancel">Cancel</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="tips" aria-label="Guidance">
+          <div data-tip="1">
+            <h3>What is read from the file</h3>
+            <p>Every row keeps its original cells and position, so each finding can be traced back to the line it came from.</p>
+            <p>Rows that cannot be read are listed in the results, not dropped.</p>
+          </div>
+          <div data-tip="2" hidden>
+            <h3>How requirements are used</h3>
+            <p>Requirements feed exact comparisons. If a candidate's data is missing, the result says unknown. It is never reported as a mismatch.</p>
+            <p>Explanations written by the researcher cannot overturn a failed check.</p>
+          </div>
+          <div data-tip="3" hidden>
+            <h3>What you get</h3>
+            <p>A table with one row per BOM line: identity, lifecycle, replacement candidates and issues. Open a row for its sources, dates and limits.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="view" id="view-results" data-view="results" aria-labelledby="h-results" hidden>
+    <div class="wrap results">
+      <div class="results-head">
+        <div>
+          <h1 id="h-results" tabindex="-1">Assessment results</h1>
+          <p class="meta" id="results-meta"></p>
+        </div>
+        <a class="btn btn-secondary" href="#/upload"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> New assessment</a>
+      </div>
+
+      <ul class="notices" id="notices" aria-label="Run notices"></ul>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Search lines or part numbers" aria-label="Search lines or part numbers" autocomplete="off">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter lines"></div>
+        <label class="sort-select"><span>Sort</span>
+          <select id="sort-select" aria-label="Sort lines"></select>
+        </label>
+      </div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+
+      <div class="results-grid" id="grid">
+        <div class="table-wrap">
+          <table id="parts">
+            <thead><tr id="thead"></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="empty" id="empty" hidden>
+            <strong>No lines match.</strong>
+            <span>Try a different search or filter.</span>
+            <button class="btn btn-secondary btn-sm" type="button" id="clear-filters">Clear filters</button>
+          </div>
+        </div>
+        <aside class="drawer" id="drawer" aria-labelledby="drawer-title" inert>
+          <div class="drawer-inner" id="drawer-inner"></div>
+        </aside>
+      </div>
+      <div class="scrim" id="scrim" hidden></div>
+
+      <p class="foot-note">Assessment support only, not engineering approval. Missing specifications are unknown, not mismatches, and stock does not show compatibility.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="mock-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
