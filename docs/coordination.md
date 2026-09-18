@@ -90,3 +90,51 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   Routine changes are not listed; they are named in `limitations`. The category
   is a classification of one notice, not a lifecycle verdict for the part.
 - **Status:** awaiting W1/W5 agreement before merge.
+
+### Why a PCN notice is `unclear` (W3 → W1)
+
+- **Finding (W3, 2026-09-18):** `PcnClassification.category == "unclear"` has
+  two very different causes. Either the model's quote could not be checked
+  (usually harmless), or Python's end-of-life guard overruled the model because
+  the notice mentions EOL words (the part may really be ending). Python can
+  only tell them apart by reading the free-text `conflicts` list.
+- **Affected:** W3 produces `PcnClassification`; W1 owns the contract;
+  `assess_lifecycle` and W5 consume it.
+- **Interim (`assess_lifecycle`):** every `unclear` notice counts as at least
+  Medium risk, with "check this notice by hand".
+- **Proposal:** add `reason`, set only when `category` is `unclear`:
+
+  ```python
+  class PcnClassification(TypedDict):
+      evidence_id: str
+      category: Literal["end_of_life", "design_or_part_change", "unclear"]
+      quote: str | None
+      reason: NotRequired[Literal["eol_signal", "quote_unverified", "model_unclear"] | None]
+  ```
+
+  - `eol_signal`: Python found an EOL word (DigiKey PcnType or notice text).
+    Takes precedence over the other two, since it is the one that matters.
+  - `quote_unverified`: the quote failed the check after one repair.
+  - `model_unclear`: the model itself answered `unclear` with a verified quote.
+
+  With this, `assess_lifecycle` can keep Medium for `eol_signal` only.
+- **Status:** awaiting W1 agreement.
+
+### `risk_level` in `LifecycleResult` (W3 → W1, W5)
+
+- **Finding (W3, 2026-09-18):** the risk level (Low, Medium, High, Unknown) is
+  only inside the text of `risk_summary`, so W5 has to parse a string to sort
+  or colour parts by risk.
+- **Affected:** W3 produces `LifecycleResult`; W1 owns the contract; W5 shows it.
+- **Interim (`assess_lifecycle`):** `risk_summary` always has the fixed format
+  `"<Level>: <sentence>"`, e.g. `"High: DigiKey lists the part as obsolete."`.
+  W5 can split on the first colon.
+- **Proposal:** add a typed field and keep `risk_summary` as the sentence:
+
+  ```python
+  risk_level: Literal["Low", "Medium", "High", "Unknown"]
+  ```
+
+  Once added, the level prefix in `risk_summary` can stay for readability, but
+  consumers should read `risk_level`.
+- **Status:** awaiting W1/W5 agreement.
