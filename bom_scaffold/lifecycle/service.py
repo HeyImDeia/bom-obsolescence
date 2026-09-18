@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from ..contracts import (
     Evidence, EvidenceResearchRequest, EvidenceResearchResult,
-    Issue, LifecycleResult, Outcome, PartIdentity,
+    Issue, LifecycleResult, Outcome, PartIdentity, PcnClassification,
 )
 from .digikey import (
     DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord,
@@ -34,6 +34,14 @@ _KNOWN_DIGIKEY_STATUSES = frozenset(_DIGIKEY_LABELS)
 _RISK_LEVELS = {
     "ACTIVE": "Low", "NRND": "Medium", "EOL": "High", "OBSOLETE": "High",
     "UNKNOWN": "Unknown",
+}
+# Several warnings: the highest level wins. Unknown sits above Medium (nothing
+# rules out a problem) but below High (a confirmed problem is worse news).
+_RISK_RANK = {"Low": 0, "Medium": 1, "Unknown": 2, "High": 3}
+_NOTICE_WORDS = {
+    "end_of_life": "end of life",
+    "design_or_part_change": "a design or part change",
+    "unclear": "a change that could not be classified",
 }
 _STATUS_NOTES = {
     "preliminary": "The part is not yet in full production.",
@@ -665,7 +673,10 @@ def assess_lifecycle(
     )
     if status_evidence is None:
         reason, explanation = _no_status_text(lookup_ok, research_ok)
-        result = _lifecycle_result(subject, "UNKNOWN", reason, explanation, [])
+        result = _with_notices(
+            _lifecycle_result(subject, "UNKNOWN", reason, explanation, []),
+            reason, _notices(research),
+        )
         return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
     status_name = _status_from_claim(status_evidence["claim"]) or ""
@@ -697,7 +708,9 @@ def assess_lifecycle(
         reason = "DigiKey stopped selling this part; the manufacturer may still make it."
     else:
         reason = f"DigiKey lists this part as {status_name}."
-    result = _lifecycle_result(subject, label, reason, explanation, cited)
+    result = _with_notices(
+        _lifecycle_result(subject, label, reason, explanation, cited), reason, _notices(research),
+    )
     return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
 
@@ -755,6 +768,99 @@ def _input_issues(
                 }
             )
     return issues
+
+
+def _notices(
+    research: Outcome[EvidenceResearchResult],
+) -> list[tuple[PcnClassification, Evidence]]:
+    """Classified change notices with their findings; a missing field means none."""
+    value = research["value"]
+    if not value:
+        return []
+    findings = {item["evidence_id"]: item for item in value["findings"]}
+    return [
+        (notice, findings[notice["evidence_id"]])
+        for notice in value.get("pcn_classifications", [])
+        if notice["evidence_id"] in findings and notice["category"] in _NOTICE_WORDS
+    ]
+
+
+def _with_notices(
+    result: LifecycleResult, reason: str,
+    notices: list[tuple[PcnClassification, Evidence]],
+) -> LifecycleResult:
+    """Let change notices move the DigiKey answer; worse news wins."""
+    if not notices:
+        return result
+    groups: dict[str, list[Evidence]] = {
+        "end_of_life": [], "unquoted_end_of_life": [], "unclear": [], "design_or_part_change": [],
+    }
+    for notice, item in notices:
+        unquoted = notice["category"] == "end_of_life" and notice["quote"] is None
+        groups["unquoted_end_of_life" if unquoted else notice["category"]].append(item)
+    label = result["lifecycle_label"] or "UNKNOWN"
+    already_ended = label in ("EOL", "OBSOLETE")
+    conflict = bool(groups["unquoted_end_of_life"]) and not groups["end_of_life"] and not already_ended
+    if groups["end_of_life"] and not already_ended:
+        label = "EOL"
+
+    def dated(noun: str, items: list[Evidence], qualifier: str = "") -> str:
+        dates = ", ".join(item["published_on"] or "date unknown" for item in items)
+        return f"{len(items)} {noun}{'' if len(items) == 1 else 's'}{qualifier} ({dates})"
+
+    # (level, text when most serious, text when counted after it); ties keep this order.
+    digikey = reason.rstrip(".")
+    warnings = [(_RISK_LEVELS[result["lifecycle_label"] or "UNKNOWN"], digikey, digikey)]
+    if groups["end_of_life"]:
+        text = dated("end-of-life notice", groups["end_of_life"])
+        warnings.append(("High", text, text))
+    if groups["unquoted_end_of_life"]:
+        items = groups["unquoted_end_of_life"]
+        text = dated("end-of-life notice", items, " without a verified quote")
+        warnings.append(("High", text + ", " + _by_hand(items), text))
+    if groups["unclear"]:
+        items = groups["unclear"]
+        warnings.append((
+            "Medium", dated("unclear change notice", items) + ", " + _by_hand(items),
+            f"{len(items)} unclear notice{'' if len(items) == 1 else 's'} to check by hand",
+        ))
+    if groups["design_or_part_change"]:
+        text = dated("design change", groups["design_or_part_change"]) + ", check the datasheet"
+        warnings.append(("Low", text, text))
+    warnings.sort(key=lambda warning: -_RISK_RANK[warning[0]])
+    level, first, _ = warnings[0]
+    rest = [later for _, _, later in warnings[1:]]
+    risk = f"{level}: {first}" + (f"; also {', '.join(rest)}" if rest else "") + "."
+
+    explanation = result["explanation"]
+    for notice, item in notices:
+        date_text = f"dated {item['published_on']}" if item["published_on"] else "with no date"
+        explanation += (
+            f" {item['publisher'] or 'An unnamed publisher'} change notice {date_text} "
+            f"reports {_NOTICE_WORDS[notice['category']]}"
+        )
+        explanation += f": \"{notice['quote']}\"" if notice["quote"] else "; it has no verified quote."
+    if conflict:
+        explanation += (
+            " The end-of-life notice has no verified quote and DigiKey does not confirm it, "
+            "so the lifecycle is left open until the notice is checked."
+        )
+    cited = list(result["evidence_ids"])
+    for _, item in notices:
+        if item["evidence_id"] not in cited:
+            cited.append(item["evidence_id"])
+    return {
+        "subject": result["subject"],
+        "state": "conflicting" if conflict else ("unknown" if label == "UNKNOWN" else "known"),
+        "lifecycle_label": None if conflict else label,
+        "risk_summary": risk,
+        "explanation": explanation,
+        "evidence_ids": cited,
+    }
+
+
+def _by_hand(items: list[Evidence]) -> str:
+    return "check this notice by hand" if len(items) == 1 else "check these notices by hand"
 
 
 def _lifecycle_result(

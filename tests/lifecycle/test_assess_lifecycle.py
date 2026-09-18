@@ -1,7 +1,7 @@
 import unittest
 
 from bom_scaffold.contracts import (
-    Evidence, EvidenceResearchResult, Outcome, PartIdentity,
+    Evidence, EvidenceResearchResult, Outcome, PartIdentity, PcnClassification,
 )
 from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle.evidence_researcher import failed
@@ -23,7 +23,9 @@ def lookup(status="Active", **client_kwargs) -> Outcome[list[Evidence]]:
 
 
 def research(
-    findings: list[Evidence] | None = None, **gaps: list[str],
+    findings: list[Evidence] | None = None,
+    classifications: list[PcnClassification] | None = None,
+    **gaps: list[str],
 ) -> Outcome[EvidenceResearchResult]:
     findings = findings or []
     return {
@@ -35,7 +37,7 @@ def research(
             "limitations": gaps.get("limitations", []),
             "unresolved_questions": gaps.get("unresolved_questions", []),
             "identity_mismatches": [],
-            "pcn_classifications": [],
+            "pcn_classifications": classifications or [],
         },
         "issues": [],
         "evidence": findings,
@@ -262,6 +264,222 @@ class FailedAndMissingInputTests(unittest.TestCase):
         outcome = assess_lifecycle(mpn(), lookup("Active"), partial)
         self.assertEqual(outcome["status"], "complete")
         self.assertIn("evidence_researcher_tool_failed", self.codes(outcome))
+
+
+# Quotes and dates from the recorded notices in tests/data/lifecycle/pcn/.
+DESIGN_QUOTE = "Texas Instruments is pleased to announce a design change for NE555 Timer Devices."
+EOL_QUOTE = (
+    "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row "
+    "leadframe packaged devices."
+)
+
+
+def notice(evidence_id, claim, published_on, publisher="Texas Instruments", link="PCN.pdf") -> Evidence:
+    return {
+        "evidence_id": evidence_id,
+        "subject": mpn(),
+        "claim": claim,
+        "source_locator": f"https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/{link}",
+        "publisher": publisher,
+        "retrieved_at": NOW,
+        "published_on": published_on,
+        "effective_on": None,
+        "limitations": [],
+    }
+
+
+def ne555p_design_change() -> tuple[Evidence, PcnClassification]:
+    """NE555P, PCN20260326003.1: the 2026 design change."""
+    claim = (
+        "Texas Instruments PCN 20260326003.1 (PCN date 2026-03-27): design_or_part_change. "
+        f'Quote: "{DESIGN_QUOTE}"'
+    )
+    return (
+        notice("ev_ne555p_2026", claim, "2026-03-27", link="8924/PCN20260326003.1.pdf"),
+        {"evidence_id": "ev_ne555p_2026", "category": "design_or_part_change", "quote": DESIGN_QUOTE},
+    )
+
+
+def lm3914_discontinuance() -> tuple[Evidence, PcnClassification]:
+    """LM3914N-1/NOPB, PCN20171214001: TI's product discontinuance notice."""
+    claim = f'Texas Instruments PCN 20171214001 (PCN date 2017-12-19): end_of_life. Quote: "{EOL_QUOTE}"'
+    return (
+        notice("ev_lm3914_pdn", claim, "2017-12-19", link="43/PCN20171214001.pdf"),
+        {"evidence_id": "ev_lm3914_pdn", "category": "end_of_life", "quote": EOL_QUOTE},
+    )
+
+
+def lm3914_documentless() -> tuple[Evidence, PcnClassification]:
+    """LM3914N-1/NOPB: DigiKey's EOL entry with PcnLink UNKNOWN, so nothing to quote."""
+    claim = (
+        "DigiKey PCN without description (PCN date unknown): end_of_life per DigiKey PcnType "
+        "'PCN Obsolescence/EOL'; no notice document was available."
+    )
+    return (
+        notice("ev_lm3914_nodoc", claim, None, publisher="DigiKey", link="UNKNOWN"),
+        {"evidence_id": "ev_lm3914_nodoc", "category": "end_of_life", "quote": None},
+    )
+
+
+def pic16f84a_unclear() -> tuple[Evidence, PcnClassification]:
+    """PIC16F84A, DSNO-17TVWI575: the live run whose quote failed verification."""
+    claim = "Microchip Technology PCN DSNO-17TVWI575 (PCN date 2026-04-11): unclear. No verified quote."
+    return (
+        notice("ev_pic_fab", claim, "2026-04-11", publisher="Microchip Technology",
+               link="8926/DSNO-17TVWI575-Final.pdf"),
+        {"evidence_id": "ev_pic_fab", "category": "unclear", "quote": None},
+    )
+
+
+class ChangeNoticeTests(unittest.TestCase):
+    def assess(self, status, *notices, research_outcome=None, expected="complete"):
+        findings = [finding for finding, _ in notices]
+        classifications = [classification for _, classification in notices]
+        outcome = assess_lifecycle(
+            mpn(), lookup(status), research_outcome or research(findings, classifications)
+        )
+        self.assertEqual(outcome["status"], expected)
+        assert outcome["value"] is not None
+        return outcome, outcome["value"]
+
+    def test_verified_eol_notice_overrides_active(self):
+        _, result = self.assess("Active", lm3914_discontinuance())
+        self.assertEqual(result["lifecycle_label"], "EOL")
+        self.assertEqual(result["state"], "known")
+        self.assertEqual(
+            result["risk_summary"],
+            "High: 1 end-of-life notice (2017-12-19); also DigiKey lists this part as Active.",
+        )
+        self.assertIn("ev_lm3914_pdn", result["evidence_ids"])
+        self.assertIn(EOL_QUOTE, result["explanation"])
+        self.assertIn("2017-12-19", result["explanation"])
+
+    def test_verified_eol_keeps_worse_digikey_label(self):
+        _, obsolete = self.assess("Obsolete", lm3914_discontinuance())
+        self.assertEqual(obsolete["lifecycle_label"], "OBSOLETE")
+        self.assertTrue(obsolete["risk_summary"].startswith("High: DigiKey lists this part as Obsolete;"))
+        _, nrnd = self.assess("Not For New Designs", lm3914_discontinuance())
+        self.assertEqual(nrnd["lifecycle_label"], "EOL")
+        _, unknown = self.assess("Discontinued at Digi-Key", lm3914_discontinuance())
+        self.assertEqual((unknown["lifecycle_label"], unknown["state"]), ("EOL", "known"))
+        self.assertTrue(unknown["risk_summary"].startswith("High: 1 end-of-life notice"))
+
+    def test_eol_notice_without_quote_conflicts_with_active(self):
+        _, result = self.assess("Active", lm3914_documentless())
+        self.assertEqual(result["state"], "conflicting")
+        self.assertIsNone(result["lifecycle_label"])
+        self.assertEqual(
+            result["risk_summary"],
+            "High: 1 end-of-life notice without a verified quote (date unknown), "
+            "check this notice by hand; also DigiKey lists this part as Active.",
+        )
+        self.assertIn("DigiKey lists this part as Active", result["explanation"])
+        self.assertIn("no verified quote", result["explanation"])
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1", "ev_lm3914_nodoc"])
+
+    def test_unquoted_eol_agrees_with_other_eol_evidence(self):
+        _, both = self.assess("Active", lm3914_discontinuance(), lm3914_documentless())
+        self.assertEqual((both["state"], both["lifecycle_label"]), ("known", "EOL"))
+        self.assertEqual(
+            both["risk_summary"],
+            "High: 1 end-of-life notice (2017-12-19); also 1 end-of-life notice without "
+            "a verified quote (date unknown), DigiKey lists this part as Active.",
+        )
+        _, obsolete = self.assess("Obsolete", lm3914_documentless())
+        self.assertEqual((obsolete["state"], obsolete["lifecycle_label"]), ("known", "OBSOLETE"))
+
+    def test_design_change_leaves_label_and_joins_risk_sentence(self):
+        _, result = self.assess("Active", ne555p_design_change())
+        self.assertEqual((result["state"], result["lifecycle_label"]), ("known", "ACTIVE"))
+        self.assertEqual(
+            result["risk_summary"],
+            "Low: DigiKey lists this part as Active; also 1 design change (2026-03-27), check the datasheet.",
+        )
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1", "ev_ne555p_2026"])
+        self.assertEqual(
+            result["explanation"],
+            "DigiKey lists this part as Active (retrieved 2026-09-17). "
+            "Texas Instruments change notice dated 2026-03-27 reports a design or part change: "
+            f'"{DESIGN_QUOTE}"',
+        )
+
+    def test_unclear_notice_raises_low_to_medium(self):
+        _, result = self.assess("Active", pic16f84a_unclear())
+        self.assertEqual(result["lifecycle_label"], "ACTIVE")
+        self.assertEqual(
+            result["risk_summary"],
+            "Medium: 1 unclear change notice (2026-04-11), check this notice by hand; "
+            "also DigiKey lists this part as Active.",
+        )
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1", "ev_pic_fab"])
+
+    def test_unclear_notice_does_not_lower_high_or_unknown(self):
+        _, obsolete = self.assess("Obsolete", pic16f84a_unclear())
+        self.assertTrue(obsolete["risk_summary"].startswith("High: DigiKey lists this part as Obsolete;"))
+        _, unknown = self.assess("Discontinued at Digi-Key", pic16f84a_unclear())
+        self.assertTrue(unknown["risk_summary"].startswith("Unknown: DigiKey stopped selling"))
+        self.assertEqual((unknown["state"], unknown["lifecycle_label"]), ("unknown", "UNKNOWN"))
+
+    def test_several_warnings_name_the_most_serious_then_count_the_rest(self):
+        _, result = self.assess("Not For New Designs", ne555p_design_change(), pic16f84a_unclear())
+        self.assertEqual(result["lifecycle_label"], "NRND")
+        self.assertEqual(
+            result["risk_summary"],
+            "Medium: DigiKey lists this part as Not For New Designs; "
+            "also 1 unclear notice to check by hand, 1 design change (2026-03-27), check the datasheet.",
+        )
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1", "ev_ne555p_2026", "ev_pic_fab"])
+
+    def test_notices_of_one_kind_are_counted_with_dates(self):
+        second = notice("ev_ne555p_2025", "Texas Instruments PCN 20250212004.1 (PCN date 2025-02-12): "
+                        "design_or_part_change. No verified quote.", "2025-02-12")
+        _, result = self.assess("Active", ne555p_design_change(), (
+            second, {"evidence_id": "ev_ne555p_2025", "category": "design_or_part_change", "quote": None}))
+        self.assertIn("also 2 design changes (2026-03-27, 2025-02-12), check the datasheet.",
+                      result["risk_summary"])
+
+    def test_classification_without_matching_finding_is_ignored(self):
+        finding, classification = ne555p_design_change()
+        _, result = self.assess("Active", research_outcome=research([], [classification]))
+        self.assertEqual(result["risk_summary"], "Low: DigiKey lists this part as Active.")
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1"])
+
+    def test_missing_classifications_or_failed_research_mean_no_notices(self):
+        finding, _ = lm3914_discontinuance()
+        without = research([finding])
+        assert without["value"] is not None
+        del without["value"]["pcn_classifications"]
+        _, result = self.assess("Active", research_outcome=without)
+        self.assertEqual(result["risk_summary"], "Low: DigiKey lists this part as Active.")
+        failed_research: Outcome[EvidenceResearchResult] = {
+            "status": "failed", "value": None, "issues": [], "evidence": [],
+        }
+        _, result = self.assess(
+            "Active", research_outcome=failed_research, expected="partial"
+        )
+        self.assertEqual(result["risk_summary"], "Low: DigiKey lists this part as Active.")
+
+    def test_notices_still_count_when_lookup_failed(self):
+        finding, classification = lm3914_discontinuance()
+        outcome = assess_lifecycle(
+            mpn(), failed_lookup(), research([finding], [classification])
+        )
+        self.assertEqual(outcome["status"], "partial")
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "EOL")
+        self.assertTrue(result["risk_summary"].startswith("High: 1 end-of-life notice"))
+        self.assertEqual(result["evidence_ids"], ["ev_lm3914_pdn"])
+
+    def test_pic16f84a_routine_notice_is_not_a_warning(self):
+        # The recorded PIC16F84A fab move classified routine_change: the researcher
+        # names it in limitations only, so no classification reaches assessment.
+        outcome = research()
+        assert outcome["value"] is not None
+        outcome["value"]["limitations"] = ["Routine change notices: DSNO-17TVWI575."]
+        _, result = self.assess("Active", research_outcome=outcome)
+        self.assertEqual(result["risk_summary"], "Low: DigiKey lists this part as Active.")
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1"])
 
 
 if __name__ == "__main__":
