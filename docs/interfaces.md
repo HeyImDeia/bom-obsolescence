@@ -50,6 +50,11 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; some l
 - **Owner:** 3; Python coordination by 1.
 - **Next component:** lifecycle assessment; mismatches return to 2 for originals or 4 for candidates.
 
+## needs_research / research_if_needed — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
+- **Purpose:** run the model only when Python cannot already answer.
+- **needs_research(lookup):** returns the researcher's questions, or `[]` when the lookup is complete, has no issues and holds a single clean Active status (no end-of-life or discontinued flag, no last-buy date, change notices checked and none listed). Any other status, no record, a failed or partial lookup, or a listed notice returns the questions.
+- **research_if_needed(subject, lookup):** calls `invoke_evidence_researcher` when there are questions; otherwise returns `not_attempted` with the issue `research_not_needed`, which `assess_lifecycle` treats as complete when the lookup was complete.
+
 ## assess_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python interprets and retains lifecycle findings.
 - **Receives:** subject, lookup outcome and research outcome; optional keyword `today` (a `date`, default today's UTC date) against which last buy/ship dates are checked.

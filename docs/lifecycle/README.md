@@ -13,8 +13,8 @@ folder, so it stays easy to find after the branches merge.
 | `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md). |
 
 Public interface (unchanged, see [interfaces](../interfaces.md)):
-`lookup_lifecycle`, `invoke_evidence_researcher`, `configure_evidence_researcher`,
-`assess_lifecycle`.
+`lookup_lifecycle`, `needs_research`, `research_if_needed`, `invoke_evidence_researcher`,
+`configure_evidence_researcher`, `assess_lifecycle`.
 
 Run from the repository root:
 

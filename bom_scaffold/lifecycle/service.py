@@ -660,6 +660,66 @@ def _failed_shape_outcome(
     }
 
 
+# The one DigiKey status record that leaves nothing for the model to research: Active,
+# with no end-of-life or discontinued flag and no last-buy date.
+_CLEAN_ACTIVE_CLAIM = re.compile(
+    r"DigiKey reports ProductStatus='(?i:active)'(?:, (?:EndOfLife|Discontinued)=False)*\."
+)
+_RESEARCH_QUESTIONS = (
+    "What lifecycle status does DigiKey report for this exact part?",
+    "Is there an explicit manufacturer lifecycle declaration?",
+    "Has the manufacturer announced a change or discontinuance affecting this part?",
+)
+
+
+def needs_research(lookup: Outcome[list[Evidence]]) -> list[str]:
+    """Questions for the Evidence Researcher; empty when the lookup already answers.
+
+    Only a fully answered lookup is skipped: complete with no issues, so the
+    change notices were really checked, holding a single clean Active status
+    record. Anything else (another status, no record, a failed or partial
+    lookup, listed change notices, an end-of-life flag or a last-buy date)
+    goes to the researcher.
+    """
+    records = lookup["value"] or []
+    if (
+        lookup["status"] == "complete" and not lookup["issues"] and len(records) == 1
+        and _CLEAN_ACTIVE_CLAIM.fullmatch(records[0]["claim"])
+    ):
+        return []
+    return list(_RESEARCH_QUESTIONS)
+
+
+def research_if_needed(
+    subject: PartIdentity, lookup: Outcome[list[Evidence]],
+) -> Outcome[EvidenceResearchResult]:
+    """Run the Evidence Researcher only when ``needs_research`` has questions.
+
+    A skipped part gets a ``not_attempted`` outcome that says why, ready to pass
+    to ``assess_lifecycle``.
+    """
+    questions = needs_research(lookup)
+    if questions:
+        return invoke_evidence_researcher({
+            "subject": subject, "lookup": lookup,
+            "known_evidence": lookup["evidence"], "questions": questions,
+        })
+    return {
+        "status": "not_attempted",
+        "value": None,
+        "issues": [{
+            "kind": "operational",
+            "code": "research_not_needed",
+            "message": (
+                "DigiKey lists this exact part as Active, with no change notices, "
+                "end-of-life flag or last-buy date, so the Evidence Researcher was not run."
+            ),
+            "scope": f"research_if_needed:{subject['value']}",
+        }],
+        "evidence": [],
+    }
+
+
 def invoke_evidence_researcher(
     request: EvidenceResearchRequest,
 ) -> Outcome[EvidenceResearchResult]:
@@ -701,8 +761,12 @@ def assess_lifecycle(
             "status": "unsupported" if lookup["status"] == "unsupported" else "failed",
             "value": None, "issues": issues, "evidence": evidence,
         }
+    # Research left out on purpose (see ``research_if_needed``) is not a gap when
+    # the lookup answered completely.
+    skipped = research["status"] == "not_attempted" and lookup["status"] == "complete"
     status: Literal["complete", "partial"] = (
-        "complete" if lookup_ok and research_ok and not mismatch_issues else "partial"
+        "complete" if lookup_ok and (research_ok or skipped) and not mismatch_issues
+        else "partial"
     )
     status_evidence = next(iter(_status_sources(lookup, research, mismatched)), None)
     if status_evidence is None:

@@ -2,7 +2,7 @@
 
 Other workstreams import only from here. Modules in this package are W3 internals:
 
-- service.py              public functions (lookup, researcher runner, assessment)
+- service.py              public functions (lookup, research gate, researcher runner, assessment)
 - digikey.py              DigiKey HTTP client (app login for lookups, user login for PCNs)
 - digikey_tokens.py       stored DigiKey user login, refreshed on demand
 - sources.py              approved source adapter for the Evidence Researcher (DigiKey + PCNs)
@@ -16,6 +16,8 @@ from .service import (
     configure_evidence_researcher,
     invoke_evidence_researcher,
     lookup_lifecycle,
+    needs_research,
+    research_if_needed,
 )
 
 __all__ = [
@@ -23,4 +25,6 @@ __all__ = [
     "configure_evidence_researcher",
     "invoke_evidence_researcher",
     "lookup_lifecycle",
+    "needs_research",
+    "research_if_needed",
 ]
