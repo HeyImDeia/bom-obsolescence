@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -148,6 +149,115 @@ class DigiKeyClient:
         )
         return self._request_json(url, token=self._three_legged_access_token)
 
+    def substitutions(
+        self, product_number: str, *, includes: str | None = None
+    ) -> dict[str, Any]:
+        """Retrieve the substitutes DigiKey lists for a product.
+
+        Product Information V4: ``GET /products/v4/search/{productNumber}/substitutions``,
+        answering ``ProductSubstitutesResponse`` with ``ProductSubstitutesCount``
+        and ``ProductSubstitutes``. Each substitute carries ``SubstituteType``,
+        ``ManufacturerProductNumber``, ``Manufacturer``, ``DigiKeyProductNumber``,
+        ``QuantityAvailable``, ``ProductUrl`` and ``Description``.
+
+        A DigiKey product number works here; a manufacturer part number is
+        resolved through ProductDetails first.
+        """
+        path_number = quote(product_number, safe="")
+        url = f"{self.base_url}/products/v4/search/{path_number}/substitutions"
+        return self._request_json(
+            _with_query(url, {"includes": includes}),
+            token=self._product_details_token(),
+        )
+
+    def keyword_search(
+        self,
+        keywords: str,
+        *,
+        limit: int = 10,
+        offset: int = 0,
+        category_id: int | str | None = None,
+        manufacturer_ids: Sequence[int | str] = (),
+        parametric_filters: Mapping[int | str, Sequence[int | str]] | None = None,
+        search_options: Sequence[str] = (),
+        minimum_quantity_available: int | None = None,
+        includes: str | None = None,
+    ) -> dict[str, Any]:
+        """Search the catalogue by keyword, narrowed by parametric filters.
+
+        Product Information V4: ``POST /products/v4/search/keyword`` with a
+        ``KeywordRequest`` body, answering ``KeywordResponse`` with ``Products``,
+        ``ExactMatches``, ``ProductsCount`` and ``FilterOptions``.
+
+        ``parametric_filters`` maps a DigiKey ``ParameterId`` to the ``ValueId``
+        values selected for it, exactly as ``FilterOptions.ParametricFilters``
+        publishes them, so no identifier here is invented by the caller.
+        ``search_options`` takes the swagger's enum (``InStock``,
+        ``NormallyStocking``, ``HasDatasheet``, ``RohsCompliant`` and so on).
+        """
+        request: dict[str, Any] = {
+            "Keywords": keywords,
+            # The swagger allows 1 to 50 products per request.
+            "Limit": max(1, min(int(limit), 50)),
+            "Offset": max(0, int(offset)),
+        }
+
+        filters: dict[str, Any] = {}
+        if category_id is not None:
+            filters["CategoryFilter"] = [{"Id": str(category_id)}]
+        if manufacturer_ids:
+            filters["ManufacturerFilter"] = [
+                {"Id": str(identifier)} for identifier in manufacturer_ids
+            ]
+        if search_options:
+            filters["SearchOptions"] = list(search_options)
+        if minimum_quantity_available is not None:
+            filters["MinimumQuantityAvailable"] = int(minimum_quantity_available)
+
+        selected = [
+            {
+                "ParameterId": int(parameter_id),
+                "FilterValues": [{"Id": str(value)} for value in values],
+            }
+            for parameter_id, values in (parametric_filters or {}).items()
+            if values
+        ]
+        if selected:
+            parameter_request: dict[str, Any] = {"ParameterFilters": selected}
+            if category_id is not None:
+                parameter_request["CategoryFilter"] = {"Id": str(category_id)}
+            filters["ParameterFilterRequest"] = parameter_request
+
+        if filters:
+            request["FilterOptionsRequest"] = filters
+
+        url = _with_query(f"{self.base_url}/products/v4/search/keyword", {"includes": includes})
+        return self._request_json(
+            url,
+            token=self._product_details_token(),
+            body=json.dumps(request).encode("utf-8"),
+            content_type="application/json",
+        )
+
+    def category_filter_options(
+        self,
+        keywords: str,
+        *,
+        category_id: int | str | None = None,
+        limit: int = 1,
+    ) -> dict[str, Any]:
+        """Return the filter options DigiKey offers for a category.
+
+        Product Information V4 publishes no standalone filter-options endpoint:
+        the options arrive inside ``KeywordResponse.FilterOptions``, so this
+        runs the smallest keyword search that still carries them. Read
+        ``FilterOptions.ParametricFilters`` for each filter's ``ParameterId``,
+        ``ParameterName`` and ``FilterValues`` (``ValueId``, ``ValueName``,
+        ``ProductCount``, ``RangeFilterType``); those identifiers are what a
+        later ``keyword_search`` call selects from.
+        """
+        return self.keyword_search(keywords, limit=limit, category_id=category_id)
+
     def _product_details_token(self) -> str:
         if self._three_legged_access_token:
             return self._three_legged_access_token
@@ -263,6 +373,12 @@ class DigiKeyClient:
                 "DigiKey returned an unexpected response shape.",
             )
         return payload
+
+
+def _with_query(url: str, params: dict[str, Any]) -> str:
+    """Append the optional query parameters the V4 swagger documents."""
+    query = urlencode({k: v for k, v in params.items() if v is not None})
+    return f"{url}?{query}" if query else url
 
 
 def _load_environment_file(path: Path | None = None) -> None:

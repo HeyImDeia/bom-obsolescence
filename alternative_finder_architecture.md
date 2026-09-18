@@ -79,11 +79,17 @@ Near-miss pass [D8-6] ◄──────────────────�
 
 - Runs **alongside** crosses, not only as a fallback. Crosses answer "what is similar to X" and DigiKey's lists are noisy. Parametric search finds parts no cross list contains. *(Fallback-only saves calls but misses better parts when crosses are poor.)*
 - DigiKey only, to protect the Nexar part quota.
-- **Python:** fetch the original's category and the parametric filter options DigiKey offers for it.
-- **Model:** map `requirements` and the original's specs to filter selections. Schema is an enum of the filter and value IDs DigiKey returned, so the model cannot invent a filter.
-- **Python:** run the keyword search with those filters, capped (start at 10 results).
+- **Two KeywordSearch calls, not a lookup and a search.** Product Information V4 publishes no standalone filter-options endpoint: a category's parametric filters only come back inside `KeywordResponse.FilterOptions.ParametricFilters`. So the stage is:
+    1. **Python, call 1:** take the category from the original's ProductDetails and **descend `Category.ChildCategories` to the leaf**, then a minimal KeywordSearch filtered to that leaf category purely to harvest `FilterOptions.ParametricFilters`: each filter's `ParameterId`, `ParameterName`, `ParameterType`, and its `FilterValues` (`ValueId`, `ValueName`, `ProductCount`, `RangeFilterType`). Keywords may be empty; the category filter alone is enough.
+    2. **Python:** prune the options before the model sees them. The full set does not fit the 8,192-token context.
+    3. **Model:** map `requirements` and the original's specs to filter selections. Schema is an enum of the `ParameterId` and `ValueId` values DigiKey just returned, so the model cannot invent a filter.
+    4. **Python, call 2:** KeywordSearch again with those selections as `FilterOptionsRequest.ParameterFilterRequest`, capped (start at 10 results).
+- **Parametric filters exist only at leaf categories.** Verified on `CC2400-RTB1`: its ProductDetails `Category.CategoryId` is 37 (*RF and Wireless*, a top-level node) and a search filtered to 37 returns **zero** parametric filters, while its child 879 (*RF Transceiver ICs*) returns 21. Seeding from the top-level id silently disables the whole stage.
+- **The option list is large.** Category 879 answers with 21 filters whose value lists reach 250 entries, about 400 KB of JSON. Python selects which filters and values to offer, by requirement keyword and `ProductCount`, before building the model's enum.
+- **`AppliedParametricFiltersDto` comes back empty even when a filter was applied**, so it cannot be used to confirm the request landed. Confirm by the `ProductsCount` drop and the returned products' own `Parameters`.
+- **Cache:** filter options are cached per leaf `CategoryId` with a long TTL, not per part. A category's filter set barely changes, and every part in that category reuses it, so call 1 is usually free after the first part of a category.
 - **Out:** same shape as crosses, `source = "digikey_parametric"`
-- **Fails:** unusable model output means parametric is skipped with an issue. Crosses still count.
+- **Fails:** unusable model output means parametric is skipped with an issue. Crosses still count. A failed call 1 skips the stage; there is nothing for the model to choose from.
 
 ### Merge and rank (Python)
 
@@ -160,4 +166,4 @@ Near-miss pass [D8-6] ◄──────────────────�
 - **W3:** adding Substitutions and keyword search to `digikey.py` without changing existing behavior
 - **DigiKey:** the sandbox returns static sample data. Judging real candidate quality needs a production app.
 - **Nexar:** confirm how parts are counted against the limit before any batch run
-- **Cache freshness:** stock goes stale fast, specs don't. Start with 1 day for stock, 30 days for specs and crosses.
+- **Cache freshness:** stock goes stale fast, specs don't. Start with 1 day for stock, 30 days for specs and crosses, 10 minutes for failures, and 90 days for a category's filter options, keyed by `CategoryId` rather than by part.

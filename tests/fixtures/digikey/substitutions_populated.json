@@ -1,0 +1,651 @@
+{
+ "ProductSubstitutes": [
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "3906-C1608NP0330GGTSTR-ND",
+   "Manufacturer": {
+    "Id": 3906,
+    "Name": "Darfon"
+   },
+   "ManufacturerProductNumber": "C1608NP0330GGTS",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/darfon/C1608NP0330GGTS/15285596",
+   "QuantityAvailable": 900000,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.005"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330FTTR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330FT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330FT/1599793",
+   "QuantityAvailable": 96000,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.21"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330FTCT-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330FT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330FT/1599793",
+   "QuantityAvailable": 3255,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.21"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330FTDKR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330FT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330FT/1599793",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.21"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330F5GACTUTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330F5GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330F5GACTU/2200490",
+   "QuantityAvailable": 28000,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "1.33"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330F5GACTUCT-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330F5GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330F5GACTU/2200490",
+   "QuantityAvailable": 3810,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "1.33"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330F5GACTUDKR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330F5GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330F5GACTU/2200490",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "1.33"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG2A330FTTR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG2A330FT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG2A330FT/1116214",
+   "QuantityAvailable": 28000,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.51"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG2A330FTCT-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG2A330FT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG2A330FT/1116214",
+   "QuantityAvailable": 3618,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.51"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG2A330FTDKR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG2A330FT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG2A330FT/1116214",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.51"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330G5GACTUTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330G5GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330G5GACTU/2200494",
+   "QuantityAvailable": 24000,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.81"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330G5GACTUCT-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330G5GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330G5GACTU/2200494",
+   "QuantityAvailable": 1388,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.81"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330G5GACTUDKR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330G5GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330G5GACTU/2200494",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.81"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330GTTR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330GT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330GT/1599795",
+   "QuantityAvailable": 12000,
+   "SubstituteType": "Direct",
+   "UnitPrice": "0.21"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330GTCT-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330GT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330GT/1599795",
+   "QuantityAvailable": 3310,
+   "SubstituteType": "Direct",
+   "UnitPrice": "0.21"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330GTDKR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330GT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330GT/1599795",
+   "SubstituteType": "Direct",
+   "UnitPrice": "0.21"
+  },
+  {
+   "Description": "CAP0603 COG 33PF 2% 50V",
+   "DigiKeyProductNumber": "4713-GMC10CG330G50NTDTR-ND",
+   "Manufacturer": {
+    "Id": 4713,
+    "Name": "Cal-Chip Electronics, Inc."
+   },
+   "ManufacturerProductNumber": "GMC10CG330G50NTD",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC10CG330G50NTD/24709937",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.17"
+  },
+  {
+   "Description": "CAP0603 COG 33PF 2% 50V",
+   "DigiKeyProductNumber": "4713-GMC10CG330G50NTDCT-ND",
+   "Manufacturer": {
+    "Id": 4713,
+    "Name": "Cal-Chip Electronics, Inc."
+   },
+   "ManufacturerProductNumber": "GMC10CG330G50NTD",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC10CG330G50NTD/24709937",
+   "QuantityAvailable": 9990,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.17"
+  },
+  {
+   "Description": "CAP0603 COG 33PF 2% 50V",
+   "DigiKeyProductNumber": "4713-GMC10CG330G50NTDDKR-ND",
+   "Manufacturer": {
+    "Id": 4713,
+    "Name": "Cal-Chip Electronics, Inc."
+   },
+   "ManufacturerProductNumber": "GMC10CG330G50NTD",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC10CG330G50NTD/24709937",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.17"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G 0603",
+   "DigiKeyProductNumber": "445-7028-2-ND",
+   "Manufacturer": {
+    "Id": 445,
+    "Name": "TDK"
+   },
+   "ManufacturerProductNumber": "C1608C0G1H330G080AA",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/tdk/C1608C0G1H330G080AA/2674830",
+   "QuantityAvailable": 4000,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.25"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G 0603",
+   "DigiKeyProductNumber": "445-7028-1-ND",
+   "Manufacturer": {
+    "Id": 445,
+    "Name": "TDK"
+   },
+   "ManufacturerProductNumber": "C1608C0G1H330G080AA",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/tdk/C1608C0G1H330G080AA/2674830",
+   "QuantityAvailable": 2180,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.25"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G 0603",
+   "DigiKeyProductNumber": "445-7028-6-ND",
+   "Manufacturer": {
+    "Id": 445,
+    "Name": "TDK"
+   },
+   "ManufacturerProductNumber": "C1608C0G1H330G080AA",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/tdk/C1608C0G1H330G080AA/2674830",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.25"
+  },
+  {
+   "Description": "CAP0603 COG 33PF 2% 50V",
+   "DigiKeyProductNumber": "4713-GMC10CG330G50NTTR-ND",
+   "Manufacturer": {
+    "Id": 4713,
+    "Name": "Cal-Chip Electronics, Inc."
+   },
+   "ManufacturerProductNumber": "GMC10CG330G50NT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC10CG330G50NT/24709890",
+   "QuantityAvailable": 4000,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.18"
+  },
+  {
+   "Description": "CAP0603 COG 33PF 2% 50V",
+   "DigiKeyProductNumber": "4713-GMC10CG330G50NTCT-ND",
+   "Manufacturer": {
+    "Id": 4713,
+    "Name": "Cal-Chip Electronics, Inc."
+   },
+   "ManufacturerProductNumber": "GMC10CG330G50NT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC10CG330G50NT/24709890",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.18"
+  },
+  {
+   "Description": "CAP0603 COG 33PF 2% 50V",
+   "DigiKeyProductNumber": "4713-GMC10CG330G50NTDKR-ND",
+   "Manufacturer": {
+    "Id": 4713,
+    "Name": "Cal-Chip Electronics, Inc."
+   },
+   "ManufacturerProductNumber": "GMC10CG330G50NT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC10CG330G50NT/24709890",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.18"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330F1GACTUTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330F1GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330F1GACTU/2200487",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "1.47"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330F1GACTUCT-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330F1GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330F1GACTU/2200487",
+   "QuantityAvailable": 3192,
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "1.47"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330F1GACTUDKR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330F1GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330F1GACTU/2200487",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "1.47"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NPO 0603",
+   "DigiKeyProductNumber": "311-3931-2-ND",
+   "Manufacturer": {
+    "Id": 13,
+    "Name": "YAGEO"
+   },
+   "ManufacturerProductNumber": "CC0603GRNPO9BN330",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/yageo/CC0603GRNPO9BN330/5883557",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.15"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NPO 0603",
+   "DigiKeyProductNumber": "311-3931-1-ND",
+   "Manufacturer": {
+    "Id": 13,
+    "Name": "YAGEO"
+   },
+   "ManufacturerProductNumber": "CC0603GRNPO9BN330",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/yageo/CC0603GRNPO9BN330/5883557",
+   "QuantityAvailable": 144,
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.15"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NPO 0603",
+   "DigiKeyProductNumber": "311-3931-6-ND",
+   "Manufacturer": {
+    "Id": 13,
+    "Name": "YAGEO"
+   },
+   "ManufacturerProductNumber": "CC0603GRNPO9BN330",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/yageo/CC0603GRNPO9BN330/5883557",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.15"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "478-KGM15ACG1H330GMTR-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "KGM15ACG1H330GM",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/KGM15ACG1H330GM/1599796",
+   "SubstituteType": "Direct",
+   "UnitPrice": "0.02844"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "06035A330FA12A-ND",
+   "Manufacturer": {
+    "Id": 478,
+    "Name": "KYOCERA AVX"
+   },
+   "ManufacturerProductNumber": "06035A330FA12A",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kyocera-avx/06035A330FA12A/1599791",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.5544"
+  },
+  {
+   "Description": "CAP CER 33PF 100V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330G1GACTUTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330G1GACTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330G1GACTU/2200492",
+   "SubstituteType": "Upgrade",
+   "UnitPrice": "0.23908"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "1292-0603N330G500CTTR-ND",
+   "Manufacturer": {
+    "Id": 1292,
+    "Name": "Walsin Technology Corporation"
+   },
+   "ManufacturerProductNumber": "0603N330G500CT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/walsin-technology-corporation/0603N330G500CT/15981973",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.00439"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "13-AC0603GRNPO9BN330TR-ND",
+   "Manufacturer": {
+    "Id": 13,
+    "Name": "YAGEO"
+   },
+   "ManufacturerProductNumber": "AC0603GRNPO9BN330",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/yageo/AC0603GRNPO9BN330/16797477",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.0262"
+  },
+  {
+   "Description": "CAP CER 33PF 50V NP0 0603",
+   "DigiKeyProductNumber": "399-C0603C330G5GALTUTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603C330G5GALTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603C330G5GALTU/2200495",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.23339"
+  },
+  {
+   "Description": "33.0PF 50.0V",
+   "DigiKeyProductNumber": "399-C0603T330G5GCLTUTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "C0603T330G5GCLTU",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/C0603T330G5GCLTU/21814718",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.74382"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-CBR06C330G5GACTR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "CBR06C330G5GAC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/CBR06C330G5GAC/3473836",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.53"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-CBR06C330G5GACCT-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "CBR06C330G5GAC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/CBR06C330G5GAC/3473836",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.53"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "399-CBR06C330G5GACDKR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "CBR06C330G5GAC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/CBR06C330G5GAC/3473836",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.53"
+  },
+  {
+   "Description": "33.0PF 50.0V",
+   "DigiKeyProductNumber": "399-CBR06C330G5GACAUTO7411TR-ND",
+   "Manufacturer": {
+    "Id": 399,
+    "Name": "KEMET"
+   },
+   "ManufacturerProductNumber": "CBR06C330G5GACAUTO7411",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/kemet/CBR06C330G5GACAUTO7411/27636080",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.09533"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NPO 0603",
+   "DigiKeyProductNumber": "13-CC0603GPNPO9BN330TR-ND",
+   "Manufacturer": {
+    "Id": 13,
+    "Name": "YAGEO"
+   },
+   "ManufacturerProductNumber": "CC0603GPNPO9BN330",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/yageo/CC0603GPNPO9BN330/11491313",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.01928"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "490-GCM1885C1H330GA16DTR-ND",
+   "Manufacturer": {
+    "Id": 490,
+    "Name": "Murata Electronics"
+   },
+   "ManufacturerProductNumber": "GCM1885C1H330GA16D",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C1H330GA16D/17849305",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.04924"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "490-GCM1885C1H330GA16JTR-ND",
+   "Manufacturer": {
+    "Id": 490,
+    "Name": "Murata Electronics"
+   },
+   "ManufacturerProductNumber": "GCM1885C1H330GA16J",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C1H330GA16J/17849683",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.04504"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "GRM1885C1H330GA01J-ND",
+   "Manufacturer": {
+    "Id": 490,
+    "Name": "Murata Electronics"
+   },
+   "ManufacturerProductNumber": "GRM1885C1H330GA01J",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H330GA01J/2611156",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.02386"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "1292-HH18N330G500CTTR-ND",
+   "Manufacturer": {
+    "Id": 1292,
+    "Name": "Walsin Technology Corporation"
+   },
+   "ManufacturerProductNumber": "HH18N330G500CT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/walsin-technology-corporation/HH18N330G500CT/15985549",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.00725"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "1292-RF18N330G500CTTR-ND",
+   "Manufacturer": {
+    "Id": 1292,
+    "Name": "Walsin Technology Corporation"
+   },
+   "ManufacturerProductNumber": "RF18N330G500CT",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/walsin-technology-corporation/RF18N330G500CT/15983148",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.01924"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "720-VJ0603A330GXACW1BCTR-ND",
+   "Manufacturer": {
+    "Id": 720,
+    "Name": "Vishay Vitramon"
+   },
+   "ManufacturerProductNumber": "VJ0603A330GXACW1BC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-vitramon/VJ0603A330GXACW1BC/8303895",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.15"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "720-VJ0603A330GXACW1BCCT-ND",
+   "Manufacturer": {
+    "Id": 720,
+    "Name": "Vishay Vitramon"
+   },
+   "ManufacturerProductNumber": "VJ0603A330GXACW1BC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-vitramon/VJ0603A330GXACW1BC/8303895",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.15"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "720-VJ0603A330GXACW1BCDKR-ND",
+   "Manufacturer": {
+    "Id": 720,
+    "Name": "Vishay Vitramon"
+   },
+   "ManufacturerProductNumber": "VJ0603A330GXACW1BC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-vitramon/VJ0603A330GXACW1BC/8303895",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.15"
+  },
+  {
+   "Description": "CAP CER 33PF 50V C0G/NP0 0603",
+   "DigiKeyProductNumber": "VJ0603A330GXAPW1BC-ND",
+   "Manufacturer": {
+    "Id": 720,
+    "Name": "Vishay Vitramon"
+   },
+   "ManufacturerProductNumber": "VJ0603A330GXAPW1BC",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-vitramon/VJ0603A330GXAPW1BC/8303896",
+   "SubstituteType": "Parametric Equivalent",
+   "UnitPrice": "0.02177"
+  }
+ ],
+ "ProductSubstitutesCount": 52,
+ "SearchLocaleUsed": {
+  "Currency": "USD",
+  "Language": "en",
+  "Site": "US"
+ }
+}

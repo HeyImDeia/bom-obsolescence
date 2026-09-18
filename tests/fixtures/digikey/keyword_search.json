@@ -1,0 +1,1010 @@
+{
+ "AppliedParametricFiltersDto": [],
+ "ExactMatches": [
+  {
+   "BackOrderNotAllowed": false,
+   "BaseProductNumber": {
+    "Id": 18568,
+    "Name": "CC2400"
+   },
+   "Category": {
+    "CategoryId": 37,
+    "ChildCategories": [
+     {
+      "CategoryId": 879,
+      "ChildCategories": [],
+      "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/965/598/497_32-QFN%20Pkg_tmb.jpg",
+      "Name": "RF Transceiver ICs",
+      "NewProductCount": 0,
+      "ParentId": 37,
+      "ProductCount": 0,
+      "SeoDescription": "RF Transceiver ICs are semiconductor devices that consist of a transmitter and a receiver in a single package. Transceivers are designed to function proficiently within an RF family or standard such as AISG, Bluetooth, ISM, VHF, Wi-Fi, cellular, RADAR, 802.15.4 and Z-Wave. They are further classified by the type of modulation and the specific protocol versions. Some ICs include a built-in microcontroller."
+     }
+    ],
+    "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/200/442/232/MFG_XR112_Front_tmb.jpg",
+    "Name": "RF and Wireless",
+    "NewProductCount": 0,
+    "ParentId": 0,
+    "ProductCount": 0,
+    "SeoDescription": "Radio Frequency and Intermediate Frequency (RF/IF) products are used for wireless transmission of information by means of electromagnetic radiation. Radio Frequency Identification (RFID) is a specific subset of general RF applications, characterized by use of small, inexpensive devices known as \"tags\" capable of containing a limited amount of information, that can be wirelessly retrieved (and in some cases modified) through the use of a specialized device known as a \"reader\" and which are commonly used for object or material tracking, inventory, and similar purposes. Products found within this category may range from finished products for end use, to component-level products and materials from which such finished goods are assembled."
+   },
+   "Classifications": {
+    "ExportControlClassNumber": "5A002A1          TI",
+    "HtsusCode": "8542.39.0010",
+    "MoistureSensitivityLevel": "1  (Unlimited)",
+    "ReachStatus": "REACH Unaffected",
+    "RohsStatus": "ROHS3 Compliant"
+   },
+   "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fcc2400",
+   "Description": {
+    "DetailedDescription": "IC RF TxRx Only General ISM > 1GHz 2.4GHz 48-VFQFN Exposed Pad",
+    "ProductDescription": "IC RF TXRX ISM>1GHZ 48VQFN"
+   },
+   "Discontinued": false,
+   "EndOfLife": false,
+   "Manufacturer": {
+    "Id": 296,
+    "Name": "Texas Instruments"
+   },
+   "ManufacturerLeadWeeks": "26",
+   "ManufacturerProductNumber": "CC2400-RTB1",
+   "ManufacturerPublicQuantity": 0,
+   "Ncnr": false,
+   "NormallyStocking": false,
+   "OtherNames": [],
+   "Parameters": [
+    {
+     "ParameterId": 2697,
+     "ParameterText": "DigiKey Programmable",
+     "ParameterType": "String",
+     "ValueId": "750491",
+     "ValueText": "Not Verified"
+    },
+    {
+     "ParameterId": 183,
+     "ParameterText": "Type",
+     "ParameterType": "String",
+     "ValueId": "416850",
+     "ValueText": "TxRx Only"
+    },
+    {
+     "ParameterId": 1883,
+     "ParameterText": "RF Family/Standard",
+     "ParameterType": "String",
+     "ValueId": "350479",
+     "ValueText": "General ISM > 1GHz"
+    },
+    {
+     "ParameterId": 578,
+     "ParameterText": "Protocol",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1882,
+     "ParameterText": "Modulation",
+     "ParameterType": "String",
+     "ValueId": "349538",
+     "ValueText": "FSK, GFSK"
+    },
+    {
+     "ParameterId": 139,
+     "ParameterText": "Frequency",
+     "ParameterType": "String",
+     "ValueId": "129922",
+     "ValueText": "2.4GHz"
+    },
+    {
+     "ParameterId": 825,
+     "ParameterText": "Data Rate (Max)",
+     "ParameterType": "String",
+     "ValueId": "120547",
+     "ValueText": "1Mbps"
+    },
+    {
+     "ParameterId": 306,
+     "ParameterText": "Power - Output",
+     "ParameterType": "String",
+     "ValueId": "39456",
+     "ValueText": "0dBm"
+    },
+    {
+     "ParameterId": 54,
+     "ParameterText": "Sensitivity",
+     "ParameterType": "String",
+     "ValueId": "70007",
+     "ValueText": "-101dBm"
+    },
+    {
+     "ParameterId": 142,
+     "ParameterText": "Memory Size",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1884,
+     "ParameterText": "Serial Interfaces",
+     "ParameterType": "String",
+     "ValueId": "406106",
+     "ValueText": "SPI"
+    },
+    {
+     "ParameterId": 276,
+     "ParameterText": "Voltage - Supply",
+     "ParameterType": "String",
+     "ValueId": "57796",
+     "ValueText": "1.6V ~ 2V"
+    },
+    {
+     "ParameterId": 824,
+     "ParameterText": "Current - Receiving",
+     "ParameterType": "String",
+     "ValueId": "154751",
+     "ValueText": "24mA"
+    },
+    {
+     "ParameterId": 826,
+     "ParameterText": "Current - Transmitting",
+     "ParameterType": "String",
+     "ValueId": "80095",
+     "ValueText": "11mA ~ 19mA"
+    },
+    {
+     "ParameterId": 252,
+     "ParameterText": "Operating Temperature",
+     "ParameterType": "String",
+     "ValueId": "212617",
+     "ValueText": "-40\u00b0C ~ 85\u00b0C"
+    },
+    {
+     "ParameterId": 69,
+     "ParameterText": "Mounting Type",
+     "ParameterType": "String",
+     "ValueId": "409393",
+     "ValueText": "Surface Mount"
+    },
+    {
+     "ParameterId": 16,
+     "ParameterText": "Package / Case",
+     "ParameterType": "String",
+     "ValueId": "226185",
+     "ValueText": "48-VFQFN Exposed Pad"
+    },
+    {
+     "ParameterId": 1291,
+     "ParameterText": "Supplier Device Package",
+     "ParameterType": "String",
+     "ValueId": "226196",
+     "ValueText": "48-VQFN (7x7)"
+    }
+   ],
+   "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4205143%7ERTC%7E48.jpg",
+   "PrimaryVideoUrl": "",
+   "ProductStatus": {
+    "Id": 7,
+    "Status": "Not For New Designs"
+   },
+   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CC2400-RTB1/1690526",
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "CC2400-RTB1-ND",
+     "DigiReelFee": 0.0,
+     "MarketPlace": false,
+     "MaxQuantityForDistribution": 999999999,
+     "MinimumOrderQuantity": 129,
+     "MyPricing": [],
+     "PackageType": {
+      "Id": 6,
+      "Name": "Tube"
+     },
+     "QuantityAvailableforPackageType": 0,
+     "StandardPackage": 43,
+     "StandardPricing": [
+      {
+       "BreakQuantity": 129,
+       "TotalPrice": 1774.25955,
+       "UnitPrice": 13.75395
+      }
+     ],
+     "Supplier": {
+      "Id": 296,
+      "Name": "Texas Instruments"
+     },
+     "TariffActive": true
+    }
+   ],
+   "Series": {
+    "Id": 818,
+    "Name": "-"
+   },
+   "UnitPrice": 13.75395
+  }
+ ],
+ "FilterOptions": {
+  "Manufacturers": [
+   {
+    "Id": 296,
+    "ProductCount": 2,
+    "Value": "Texas Instruments"
+   }
+  ],
+  "Packaging": [
+   {
+    "Id": 17,
+    "ProductCount": 1,
+    "Value": "Tray"
+   },
+   {
+    "Id": 6,
+    "ProductCount": 1,
+    "Value": "Tube"
+   }
+  ],
+  "ParametricFilters": [
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "750491",
+      "ValueName": "Not Verified"
+     }
+    ],
+    "ParameterId": 2697,
+    "ParameterName": "DigiKey Programmable",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "416850",
+      "ValueName": "TxRx Only"
+     }
+    ],
+    "ParameterId": 183,
+    "ParameterName": "Type",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "350479",
+      "ValueName": "General ISM > 1GHz"
+     }
+    ],
+    "ParameterId": 1883,
+    "ParameterName": "RF Family/Standard",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "1",
+      "ValueName": "-"
+     }
+    ],
+    "ParameterId": 578,
+    "ParameterName": "Protocol",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "349538",
+      "ValueName": "FSK, GFSK"
+     }
+    ],
+    "ParameterId": 1882,
+    "ParameterName": "Modulation",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "129922",
+      "ValueName": "2.4GHz"
+     }
+    ],
+    "ParameterId": 139,
+    "ParameterName": "Frequency",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "120547",
+      "ValueName": "1Mbps"
+     }
+    ],
+    "ParameterId": 825,
+    "ParameterName": "Data Rate (Max)",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "39456",
+      "ValueName": "0dBm"
+     }
+    ],
+    "ParameterId": 306,
+    "ParameterName": "Power - Output",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "70007",
+      "ValueName": "-101dBm"
+     }
+    ],
+    "ParameterId": 54,
+    "ParameterName": "Sensitivity",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "1",
+      "ValueName": "-"
+     }
+    ],
+    "ParameterId": 142,
+    "ParameterName": "Memory Size",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "406106",
+      "ValueName": "SPI"
+     }
+    ],
+    "ParameterId": 1884,
+    "ParameterName": "Serial Interfaces",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "57796",
+      "ValueName": "1.6V ~ 2V"
+     }
+    ],
+    "ParameterId": 276,
+    "ParameterName": "Voltage - Supply",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "154751",
+      "ValueName": "24mA"
+     }
+    ],
+    "ParameterId": 824,
+    "ParameterName": "Current - Receiving",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "80095",
+      "ValueName": "11mA ~ 19mA"
+     }
+    ],
+    "ParameterId": 826,
+    "ParameterName": "Current - Transmitting",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "212617",
+      "ValueName": "-40\u00b0C ~ 85\u00b0C"
+     }
+    ],
+    "ParameterId": 252,
+    "ParameterName": "Operating Temperature",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "409393",
+      "ValueName": "Surface Mount"
+     }
+    ],
+    "ParameterId": 69,
+    "ParameterName": "Mounting Type",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "226185",
+      "ValueName": "48-VFQFN Exposed Pad"
+     }
+    ],
+    "ParameterId": 16,
+    "ParameterName": "Package / Case",
+    "ParameterType": "String"
+   },
+   {
+    "Category": {
+     "Id": 879,
+     "Value": "RF Transceiver ICs"
+    },
+    "FilterValues": [
+     {
+      "ProductCount": 2,
+      "ValueId": "226196",
+      "ValueName": "48-VQFN (7x7)"
+     }
+    ],
+    "ParameterId": 1291,
+    "ParameterName": "Supplier Device Package",
+    "ParameterType": "String"
+   }
+  ],
+  "Series": [
+   {
+    "Id": 818,
+    "ProductCount": 2,
+    "Value": "-"
+   }
+  ],
+  "Status": [
+   {
+    "Id": 7,
+    "ProductCount": 1,
+    "Value": "Not For New Designs"
+   },
+   {
+    "Id": 1,
+    "ProductCount": 1,
+    "Value": "Obsolete"
+   }
+  ]
+ },
+ "Products": [
+  {
+   "BackOrderNotAllowed": false,
+   "BaseProductNumber": {
+    "Id": 18568,
+    "Name": "CC2400"
+   },
+   "Category": {
+    "CategoryId": 37,
+    "ChildCategories": [
+     {
+      "CategoryId": 879,
+      "ChildCategories": [],
+      "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/965/598/497_32-QFN%20Pkg_tmb.jpg",
+      "Name": "RF Transceiver ICs",
+      "NewProductCount": 0,
+      "ParentId": 37,
+      "ProductCount": 0,
+      "SeoDescription": "RF Transceiver ICs are semiconductor devices that consist of a transmitter and a receiver in a single package. Transceivers are designed to function proficiently within an RF family or standard such as AISG, Bluetooth, ISM, VHF, Wi-Fi, cellular, RADAR, 802.15.4 and Z-Wave. They are further classified by the type of modulation and the specific protocol versions. Some ICs include a built-in microcontroller."
+     }
+    ],
+    "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/200/442/232/MFG_XR112_Front_tmb.jpg",
+    "Name": "RF and Wireless",
+    "NewProductCount": 0,
+    "ParentId": 0,
+    "ProductCount": 0,
+    "SeoDescription": "Radio Frequency and Intermediate Frequency (RF/IF) products are used for wireless transmission of information by means of electromagnetic radiation. Radio Frequency Identification (RFID) is a specific subset of general RF applications, characterized by use of small, inexpensive devices known as \"tags\" capable of containing a limited amount of information, that can be wirelessly retrieved (and in some cases modified) through the use of a specialized device known as a \"reader\" and which are commonly used for object or material tracking, inventory, and similar purposes. Products found within this category may range from finished products for end use, to component-level products and materials from which such finished goods are assembled."
+   },
+   "Classifications": {
+    "ExportControlClassNumber": "5A002A1          TI",
+    "HtsusCode": "8542.39.0010",
+    "MoistureSensitivityLevel": "1  (Unlimited)",
+    "ReachStatus": "REACH Unaffected",
+    "RohsStatus": "ROHS3 Compliant"
+   },
+   "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fcc2400",
+   "Description": {
+    "DetailedDescription": "IC RF TxRx Only General ISM > 1GHz 2.4GHz 48-VFQFN Exposed Pad",
+    "ProductDescription": "IC RF TXRX ISM>1GHZ 48VQFN"
+   },
+   "Discontinued": false,
+   "EndOfLife": false,
+   "Manufacturer": {
+    "Id": 296,
+    "Name": "Texas Instruments"
+   },
+   "ManufacturerLeadWeeks": "",
+   "ManufacturerProductNumber": "CC2400RTC",
+   "ManufacturerPublicQuantity": 0,
+   "Ncnr": false,
+   "NormallyStocking": false,
+   "OtherNames": [
+    "-CC2400-STB1-NDR",
+    "-CC2400-RTB1",
+    "-CC2400-STB1",
+    "-CC2400RTC-NDR",
+    "296-19466",
+    "296-19466-NDR"
+   ],
+   "Parameters": [
+    {
+     "ParameterId": 2697,
+     "ParameterText": "DigiKey Programmable",
+     "ParameterType": "String",
+     "ValueId": "750491",
+     "ValueText": "Not Verified"
+    },
+    {
+     "ParameterId": 183,
+     "ParameterText": "Type",
+     "ParameterType": "String",
+     "ValueId": "416850",
+     "ValueText": "TxRx Only"
+    },
+    {
+     "ParameterId": 1883,
+     "ParameterText": "RF Family/Standard",
+     "ParameterType": "String",
+     "ValueId": "350479",
+     "ValueText": "General ISM > 1GHz"
+    },
+    {
+     "ParameterId": 578,
+     "ParameterText": "Protocol",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1882,
+     "ParameterText": "Modulation",
+     "ParameterType": "String",
+     "ValueId": "349538",
+     "ValueText": "FSK, GFSK"
+    },
+    {
+     "ParameterId": 139,
+     "ParameterText": "Frequency",
+     "ParameterType": "String",
+     "ValueId": "129922",
+     "ValueText": "2.4GHz"
+    },
+    {
+     "ParameterId": 825,
+     "ParameterText": "Data Rate (Max)",
+     "ParameterType": "String",
+     "ValueId": "120547",
+     "ValueText": "1Mbps"
+    },
+    {
+     "ParameterId": 306,
+     "ParameterText": "Power - Output",
+     "ParameterType": "String",
+     "ValueId": "39456",
+     "ValueText": "0dBm"
+    },
+    {
+     "ParameterId": 54,
+     "ParameterText": "Sensitivity",
+     "ParameterType": "String",
+     "ValueId": "70007",
+     "ValueText": "-101dBm"
+    },
+    {
+     "ParameterId": 142,
+     "ParameterText": "Memory Size",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1884,
+     "ParameterText": "Serial Interfaces",
+     "ParameterType": "String",
+     "ValueId": "406106",
+     "ValueText": "SPI"
+    },
+    {
+     "ParameterId": 276,
+     "ParameterText": "Voltage - Supply",
+     "ParameterType": "String",
+     "ValueId": "57796",
+     "ValueText": "1.6V ~ 2V"
+    },
+    {
+     "ParameterId": 824,
+     "ParameterText": "Current - Receiving",
+     "ParameterType": "String",
+     "ValueId": "154751",
+     "ValueText": "24mA"
+    },
+    {
+     "ParameterId": 826,
+     "ParameterText": "Current - Transmitting",
+     "ParameterType": "String",
+     "ValueId": "80095",
+     "ValueText": "11mA ~ 19mA"
+    },
+    {
+     "ParameterId": 252,
+     "ParameterText": "Operating Temperature",
+     "ParameterType": "String",
+     "ValueId": "212617",
+     "ValueText": "-40\u00b0C ~ 85\u00b0C"
+    },
+    {
+     "ParameterId": 69,
+     "ParameterText": "Mounting Type",
+     "ParameterType": "String",
+     "ValueId": "409393",
+     "ValueText": "Surface Mount"
+    },
+    {
+     "ParameterId": 16,
+     "ParameterText": "Package / Case",
+     "ParameterType": "String",
+     "ValueId": "226185",
+     "ValueText": "48-VFQFN Exposed Pad"
+    },
+    {
+     "ParameterId": 1291,
+     "ParameterText": "Supplier Device Package",
+     "ParameterType": "String",
+     "ValueId": "226196",
+     "ValueText": "48-VQFN (7x7)"
+    }
+   ],
+   "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4205143%7ERTC%7E48.jpg",
+   "PrimaryVideoUrl": "",
+   "ProductStatus": {
+    "Id": 1,
+    "Status": "Obsolete"
+   },
+   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CC2400RTC/998339",
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "296-19466-ND",
+     "DigiReelFee": 0.0,
+     "MarketPlace": false,
+     "MaxQuantityForDistribution": 999999999,
+     "MinimumOrderQuantity": 43,
+     "MyPricing": [],
+     "PackageType": {
+      "Id": 17,
+      "Name": "Tray"
+     },
+     "QuantityAvailableforPackageType": 0,
+     "StandardPackage": 43,
+     "StandardPricing": [
+      {
+       "BreakQuantity": 43,
+       "TotalPrice": 285.79004,
+       "UnitPrice": 6.64628
+      }
+     ],
+     "Supplier": {
+      "Id": 296,
+      "Name": "Texas Instruments"
+     },
+     "TariffActive": true
+    }
+   ],
+   "Series": {
+    "Id": 818,
+    "Name": "-"
+   },
+   "UnitPrice": 6.64628
+  },
+  {
+   "BackOrderNotAllowed": false,
+   "BaseProductNumber": {
+    "Id": 18568,
+    "Name": "CC2400"
+   },
+   "Category": {
+    "CategoryId": 37,
+    "ChildCategories": [
+     {
+      "CategoryId": 879,
+      "ChildCategories": [],
+      "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/965/598/497_32-QFN%20Pkg_tmb.jpg",
+      "Name": "RF Transceiver ICs",
+      "NewProductCount": 0,
+      "ParentId": 37,
+      "ProductCount": 0,
+      "SeoDescription": "RF Transceiver ICs are semiconductor devices that consist of a transmitter and a receiver in a single package. Transceivers are designed to function proficiently within an RF family or standard such as AISG, Bluetooth, ISM, VHF, Wi-Fi, cellular, RADAR, 802.15.4 and Z-Wave. They are further classified by the type of modulation and the specific protocol versions. Some ICs include a built-in microcontroller."
+     }
+    ],
+    "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/200/442/232/MFG_XR112_Front_tmb.jpg",
+    "Name": "RF and Wireless",
+    "NewProductCount": 0,
+    "ParentId": 0,
+    "ProductCount": 0,
+    "SeoDescription": "Radio Frequency and Intermediate Frequency (RF/IF) products are used for wireless transmission of information by means of electromagnetic radiation. Radio Frequency Identification (RFID) is a specific subset of general RF applications, characterized by use of small, inexpensive devices known as \"tags\" capable of containing a limited amount of information, that can be wirelessly retrieved (and in some cases modified) through the use of a specialized device known as a \"reader\" and which are commonly used for object or material tracking, inventory, and similar purposes. Products found within this category may range from finished products for end use, to component-level products and materials from which such finished goods are assembled."
+   },
+   "Classifications": {
+    "ExportControlClassNumber": "5A002A1          TI",
+    "HtsusCode": "8542.39.0010",
+    "MoistureSensitivityLevel": "1  (Unlimited)",
+    "ReachStatus": "REACH Unaffected",
+    "RohsStatus": "ROHS3 Compliant"
+   },
+   "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fcc2400",
+   "Description": {
+    "DetailedDescription": "IC RF TxRx Only General ISM > 1GHz 2.4GHz 48-VFQFN Exposed Pad",
+    "ProductDescription": "IC RF TXRX ISM>1GHZ 48VQFN"
+   },
+   "Discontinued": false,
+   "EndOfLife": false,
+   "Manufacturer": {
+    "Id": 296,
+    "Name": "Texas Instruments"
+   },
+   "ManufacturerLeadWeeks": "26",
+   "ManufacturerProductNumber": "CC2400-RTB1",
+   "ManufacturerPublicQuantity": 0,
+   "Ncnr": false,
+   "NormallyStocking": false,
+   "OtherNames": [],
+   "Parameters": [
+    {
+     "ParameterId": 2697,
+     "ParameterText": "DigiKey Programmable",
+     "ParameterType": "String",
+     "ValueId": "750491",
+     "ValueText": "Not Verified"
+    },
+    {
+     "ParameterId": 183,
+     "ParameterText": "Type",
+     "ParameterType": "String",
+     "ValueId": "416850",
+     "ValueText": "TxRx Only"
+    },
+    {
+     "ParameterId": 1883,
+     "ParameterText": "RF Family/Standard",
+     "ParameterType": "String",
+     "ValueId": "350479",
+     "ValueText": "General ISM > 1GHz"
+    },
+    {
+     "ParameterId": 578,
+     "ParameterText": "Protocol",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1882,
+     "ParameterText": "Modulation",
+     "ParameterType": "String",
+     "ValueId": "349538",
+     "ValueText": "FSK, GFSK"
+    },
+    {
+     "ParameterId": 139,
+     "ParameterText": "Frequency",
+     "ParameterType": "String",
+     "ValueId": "129922",
+     "ValueText": "2.4GHz"
+    },
+    {
+     "ParameterId": 825,
+     "ParameterText": "Data Rate (Max)",
+     "ParameterType": "String",
+     "ValueId": "120547",
+     "ValueText": "1Mbps"
+    },
+    {
+     "ParameterId": 306,
+     "ParameterText": "Power - Output",
+     "ParameterType": "String",
+     "ValueId": "39456",
+     "ValueText": "0dBm"
+    },
+    {
+     "ParameterId": 54,
+     "ParameterText": "Sensitivity",
+     "ParameterType": "String",
+     "ValueId": "70007",
+     "ValueText": "-101dBm"
+    },
+    {
+     "ParameterId": 142,
+     "ParameterText": "Memory Size",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1884,
+     "ParameterText": "Serial Interfaces",
+     "ParameterType": "String",
+     "ValueId": "406106",
+     "ValueText": "SPI"
+    },
+    {
+     "ParameterId": 276,
+     "ParameterText": "Voltage - Supply",
+     "ParameterType": "String",
+     "ValueId": "57796",
+     "ValueText": "1.6V ~ 2V"
+    },
+    {
+     "ParameterId": 824,
+     "ParameterText": "Current - Receiving",
+     "ParameterType": "String",
+     "ValueId": "154751",
+     "ValueText": "24mA"
+    },
+    {
+     "ParameterId": 826,
+     "ParameterText": "Current - Transmitting",
+     "ParameterType": "String",
+     "ValueId": "80095",
+     "ValueText": "11mA ~ 19mA"
+    },
+    {
+     "ParameterId": 252,
+     "ParameterText": "Operating Temperature",
+     "ParameterType": "String",
+     "ValueId": "212617",
+     "ValueText": "-40\u00b0C ~ 85\u00b0C"
+    },
+    {
+     "ParameterId": 69,
+     "ParameterText": "Mounting Type",
+     "ParameterType": "String",
+     "ValueId": "409393",
+     "ValueText": "Surface Mount"
+    },
+    {
+     "ParameterId": 16,
+     "ParameterText": "Package / Case",
+     "ParameterType": "String",
+     "ValueId": "226185",
+     "ValueText": "48-VFQFN Exposed Pad"
+    },
+    {
+     "ParameterId": 1291,
+     "ParameterText": "Supplier Device Package",
+     "ParameterType": "String",
+     "ValueId": "226196",
+     "ValueText": "48-VQFN (7x7)"
+    }
+   ],
+   "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4205143%7ERTC%7E48.jpg",
+   "PrimaryVideoUrl": "",
+   "ProductStatus": {
+    "Id": 7,
+    "Status": "Not For New Designs"
+   },
+   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CC2400-RTB1/1690526",
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "CC2400-RTB1-ND",
+     "DigiReelFee": 0.0,
+     "MarketPlace": false,
+     "MaxQuantityForDistribution": 999999999,
+     "MinimumOrderQuantity": 129,
+     "MyPricing": [],
+     "PackageType": {
+      "Id": 6,
+      "Name": "Tube"
+     },
+     "QuantityAvailableforPackageType": 0,
+     "StandardPackage": 43,
+     "StandardPricing": [
+      {
+       "BreakQuantity": 129,
+       "TotalPrice": 1774.25955,
+       "UnitPrice": 13.75395
+      }
+     ],
+     "Supplier": {
+      "Id": 296,
+      "Name": "Texas Instruments"
+     },
+     "TariffActive": true
+    }
+   ],
+   "Series": {
+    "Id": 818,
+    "Name": "-"
+   },
+   "UnitPrice": 13.75395
+  }
+ ],
+ "ProductsCount": 2,
+ "SearchLocaleUsed": {
+  "Currency": "USD",
+  "Language": "en",
+  "Site": "US"
+ }
+}
