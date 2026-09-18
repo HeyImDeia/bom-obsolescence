@@ -6,8 +6,12 @@ options recorded from production, because that is the payload that does not fit.
 """
 import json
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
+from bom_scaffold import w4_model
+from bom_scaffold.w4_cache import W4Cache
 from bom_scaffold.w4_discovery import filter_options_for_model
 from bom_scaffold.w4_model import (
     FILTER_OPTIONS_BUDGET,
@@ -15,6 +19,7 @@ from bom_scaffold.w4_model import (
     approval_hits,
     choose_parametric_filters,
     explain_candidates,
+    explanation_cache_key,
     explanation_schema,
     extract_successors,
     filter_schema,
@@ -31,6 +36,21 @@ from tests.support import FakeModel
 
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+class _Clock:
+    """A clock the test moves by hand, for the failure TTL."""
+
+    def __init__(self) -> None:
+        self.now = datetime(2026, 9, 18, 12, 0, tzinfo=timezone.utc)
+
+    def __call__(self) -> datetime:
+        return self.now
+
+    def advance(self, **delta: float) -> None:
+        self.now += timedelta(**delta)
+
+
 KNOWN = ["CC2400-RTB1", "CC2500-RTB1", "CC2640F128RGZT"]
 
 
@@ -693,6 +713,182 @@ class ExplainTests(unittest.TestCase):
 
         self.assertEqual(result.value["explanations"], {})
         self.assertEqual(model.requests, [])
+
+    def explained(self, cache, model=None, answer=None):
+        model = model or FakeModel(answer or {
+            "candidates": {"cand_aaa": {"reason": "Listed by Nexar.",
+                                        "missing_information": []}},
+            "unresolved_questions": [],
+        })
+        result = explain_candidates(
+            model,
+            candidates=self.candidates,
+            evidence=self.evidence,
+            templates=self.templates,
+            requirements=["2.4 GHz"],
+            cache=cache,
+        )
+        return model, result
+
+    def test_an_explained_part_is_not_explained_twice(self) -> None:
+        # The GPU bills by the hour whether or not it is used.
+        cache = W4Cache(":memory:")
+        self.addCleanup(cache.close)
+
+        first_model, first = self.explained(cache)
+        second_model, second = self.explained(cache)
+
+        self.assertEqual(len(first_model.requests), 1)
+        self.assertEqual(second_model.requests, [], "the second run costs no GPU")
+        self.assertEqual(second.value, first.value)
+
+    def test_bumping_the_prompt_version_invalidates_the_answer(self) -> None:
+        cache = W4Cache(":memory:")
+        self.addCleanup(cache.close)
+        self.explained(cache)
+
+        with mock.patch.object(w4_model, "PROMPT_VERSION", "2026-09-19.0"):
+            model, _ = self.explained(cache)
+
+        self.assertEqual(len(model.requests), 1, "a new prompt version re-asks")
+
+    def test_changed_evidence_invalidates_the_answer(self) -> None:
+        cache = W4Cache(":memory:")
+        self.addCleanup(cache.close)
+        self.explained(cache)
+
+        # The same part, but stock moved from 1200 units to 0.
+        self.evidence = [
+            self.evidence[0],
+            evidence_record("ev_2", "DigiKey reported 0 units available"),
+        ]
+        model, _ = self.explained(cache)
+
+        self.assertEqual(len(model.requests), 1)
+
+    def test_a_different_model_invalidates_the_answer(self) -> None:
+        cache = W4Cache(":memory:")
+        self.addCleanup(cache.close)
+        self.explained(cache)
+
+        model, _ = self.explained(cache, model=FakeModel({
+            "candidates": {"cand_aaa": {"reason": "Listed by Nexar.",
+                                        "missing_information": []}},
+            "unresolved_questions": [],
+        }, model="some-other-model"))
+
+        self.assertEqual(len(model.requests), 1)
+
+    def test_retrieval_time_alone_does_not_invalidate(self) -> None:
+        # Re-fetching unchanged data must not buy a second answer.
+        first = explanation_cache_key(self.candidates, self.evidence)
+        for record in self.evidence:
+            record["retrieved_at"] = "2026-10-01T09:00:00+00:00"
+
+        self.assertEqual(explanation_cache_key(self.candidates, self.evidence), first)
+
+    def test_a_templated_answer_is_not_cached_as_good(self) -> None:
+        # Otherwise one bad answer freezes the template in place for the TTL.
+        cache = W4Cache(":memory:")
+        self.addCleanup(cache.close)
+        rejected = {
+            "candidates": {"cand_aaa": {"reason": "An approved drop-in replacement.",
+                                        "missing_information": []}},
+            "unresolved_questions": [],
+        }
+        self.explained(cache, answer=rejected)
+
+        entry = cache.get(
+            "model",
+            "explanations",
+            explanation_cache_key(
+                self.candidates, self.evidence, requirements=["2.4 GHz"]
+            ),
+        )
+        self.assertIsNotNone(entry)
+        self.assertEqual(entry.status, "failed")
+        self.assertNotIn(
+            "explanations", entry.payload, "a template is never stored as the answer"
+        )
+        # The reason, not only the code, so a cached rejection explains itself.
+        self.assertIn("approval wording", " ".join(entry.payload["rejections"]))
+
+    def test_a_cached_rejection_repeats_its_reason(self) -> None:
+        cache = W4Cache(":memory:")
+        self.addCleanup(cache.close)
+        rejected = {
+            "candidates": {"cand_aaa": {"reason": "An approved drop-in replacement.",
+                                        "missing_information": []}},
+            "unresolved_questions": [],
+        }
+        self.explained(cache, answer=rejected)
+
+        model, result = self.explained(cache, answer=rejected)
+
+        self.assertEqual(model.requests, [], "no second call for the same bad answer")
+        self.assertTrue(result.used_template)
+        self.assertIn("approval wording", result.issues[0]["message"])
+
+    def test_the_key_follows_the_evidence_that_reaches_the_prompt(self) -> None:
+        # Trimming walks evidence_ids in order, so the order decides which
+        # records survive. Digesting the claims as an unordered set would hand
+        # one key to two different prompts.
+        many = [
+            evidence_record(f"ev_{index}", f'DigiKey lists Attribute{index} = "{"v" * 80}"')
+            for index in range(20)
+        ]
+        forward = [candidate_record("cand_aaa", "CC2500-RTB1", [r["evidence_id"] for r in many])]
+        reversed_order = [
+            candidate_record(
+                "cand_aaa", "CC2500-RTB1", [r["evidence_id"] for r in reversed(many)]
+            )
+        ]
+
+        self.assertNotEqual(
+            explanation_cache_key(forward, many),
+            explanation_cache_key(reversed_order, many),
+        )
+
+    def test_the_key_also_covers_evidence_the_prompt_omits(self) -> None:
+        # The validators read every claim, so a change outside the packet can
+        # still change whether an answer is accepted.
+        many = [
+            evidence_record(f"ev_{index}", f'DigiKey lists Attribute{index} = "{"v" * 80}"')
+            for index in range(20)
+        ]
+        candidates = [
+            candidate_record("cand_aaa", "CC2500-RTB1", [r["evidence_id"] for r in many])
+        ]
+        before = explanation_cache_key(candidates, many)
+
+        many[-1]["claim"] = 'DigiKey lists Attribute19 = "changed"'
+
+        self.assertNotEqual(explanation_cache_key(candidates, many), before)
+
+    def test_the_requirements_are_part_of_the_key(self) -> None:
+        # The requirements go into the prompt, so a different brief is a
+        # different question and must not reuse the old answer.
+        self.assertNotEqual(
+            explanation_cache_key(self.candidates, self.evidence, requirements=["2.4 GHz"]),
+            explanation_cache_key(self.candidates, self.evidence, requirements=["5 GHz"]),
+        )
+
+    def test_a_recent_outage_is_remembered_briefly(self) -> None:
+        clock = _Clock()
+        cache = W4Cache(":memory:", now=clock)
+        self.addCleanup(cache.close)
+        self.explained(cache, model=FakeModel(W4ModelError("model_unavailable", "down")))
+
+        during, result = self.explained(
+            cache, model=FakeModel(W4ModelError("model_unavailable", "down"))
+        )
+        self.assertEqual(during.requests, [], "no retry while the failure is fresh")
+        self.assertTrue(result.used_template)
+        self.assertEqual(result.issues[0]["code"], "model_unavailable")
+
+        clock.advance(minutes=11)
+        after, _ = self.explained(cache)
+        self.assertEqual(len(after.requests), 1, "past the failure TTL it tries again")
 
     def test_the_prompt_stays_inside_the_context_with_a_full_candidate_set(self) -> None:
         # Eight candidates, each with the evidence a real ProductDetails yields.

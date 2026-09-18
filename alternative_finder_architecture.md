@@ -21,6 +21,8 @@ Why the model is constrained this way (eval on `Qwen3-8B-AWQ`, T4):
 ## Runtime
 
 - **Model:** `Qwen/Qwen3-8B-AWQ` on vLLM (OpenAI-compatible, Lightning T4). Thinking off, strict JSON-schema output, 8,192-token context, one request at a time (shared with W3).
+- **The model endpoint is optional.** With the Studio stopped, the base URL unset or the endpoint unreachable, the pipeline still runs: Python finds the candidates, attaches the evidence and writes every `reason` from its own template, and each affected stage records an `operational` issue naming the failure. The result is `partial` rather than `failed`, and no candidate is ever dropped for want of a model. A demo can therefore be given with the GPU switched off, which matters because the T4 bills by the hour whether or not a request is sent. The model's contribution is language, so losing it costs wording, never facts.
+- **Model answers are cached like any other response.** The key is a digest of the candidate evidence, the requirements, the model id and a prompt version string, so re-explaining an already-explained part costs no GPU time, while a changed stock figure or a bumped prompt version produces a different key rather than a stale hit. Clean answers are kept for 30 days, matching the evidence they describe; a failed or rejected answer is kept for ten minutes only, long enough to stop a run from paying twice for the same bad answer, short enough that a recovered endpoint is used again.
 - **Sources:** DigiKey Product Information V4 (W3's `digikey.py`, extended) and Nexar Supply GraphQL.
 - **Cache:** SQLite, raw responses with `retrieved_at`.
 - **Stack:** Python 3.11+, standard library first, matching the scaffold.
@@ -122,7 +124,7 @@ Near-miss pass [D8-6] ◄──────────────────�
 
 - **Model, one call:** schema keyed by exact `candidate_id` (the grammar forbids other keys). Each entry: `reason` (1 to 2 sentences), `missing_information`, plus top-level `unresolved_questions`.
 - **Python gates:** every candidate has an entry; no MPN-like token that nearly matches a known MPN; no number that isn't in the evidence; no approval wording ("approved", "suitable replacement", "drop-in", "guaranteed").
-- A failed gate replaces that text with a Python template and adds an `operational` issue. A candidate is never dropped because the model failed.
+- A failed gate replaces that text with a Python template and adds an `operational` issue. A candidate is never dropped because the model failed, and an endpoint that is absent or down is treated as one more failed gate: every candidate keeps a template reason and the run continues.
 
 ### Near-miss pass [D8-6]
 
@@ -179,4 +181,4 @@ Near-miss pass [D8-6] ◄──────────────────�
 - **W3:** adding Substitutions and keyword search to `digikey.py` without changing existing behavior
 - **DigiKey:** the sandbox returns static sample data. Judging real candidate quality needs a production app.
 - **Nexar:** confirm how parts are counted against the limit before any batch run
-- **Cache freshness:** stock goes stale fast, specs don't. Start with 1 day for stock, 30 days for specs and crosses, 10 minutes for failures, and 90 days for a category's filter options, keyed by `CategoryId` rather than by part.
+- **Cache freshness:** stock goes stale fast, specs don't. Start with 1 day for stock, 30 days for specs and crosses, 10 minutes for failures, 90 days for a category's filter options keyed by `CategoryId` rather than by part, and 30 days for model explanations keyed by an evidence digest plus the prompt version.

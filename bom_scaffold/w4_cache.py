@@ -51,6 +51,13 @@ CACHE_TTL_SECONDS: dict[str, int] = {
     "crosses": 30 * _DAY,
     "parametric": 30 * _DAY,
     "filter_options": 90 * _DAY,
+    # Model output. Its key already carries a digest of the evidence, the
+    # requirements, the model id and the prompt version, so anything W4 knows
+    # about produces a different key rather than a stale hit. The TTL only
+    # bounds drift the key cannot see, such as a different checkpoint served
+    # under the same name. 30 days matches the evidence it describes, so an
+    # explanation never outlives the freshness class of its inputs.
+    "explanations": 30 * _DAY,
 }
 
 # A failure is remembered just long enough to stop a retry storm.

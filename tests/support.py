@@ -130,8 +130,9 @@ class FakeModel:
     can drive the endpoint-down path without a socket.
     """
 
-    def __init__(self, *answers: Any) -> None:
+    def __init__(self, *answers: Any, model: str = "Qwen/Qwen3-8B-AWQ") -> None:
         self.answers = list(answers)
+        self.model = model
         self.requests: list[dict[str, Any]] = []
 
     def complete_json(

@@ -24,6 +24,7 @@ so payloads are pruned before they are sent, never after.
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -50,6 +51,13 @@ EVIDENCE_BUDGET = 6000
 MAX_COMPLETION_TOKENS = 1800
 
 SCOPE = "invoke_alternative_finder:model"
+
+# Bump this whenever a prompt, a schema or a validator changes in a way that
+# should discard answers already cached. It is part of the cache key, so a bump
+# invalidates every stored explanation without touching the database.
+PROMPT_VERSION = "2026-09-18.1"
+
+CACHE_SOURCE = "model"
 
 
 # --------------------------------------------------------------------------
@@ -798,6 +806,47 @@ def explanation_schema(
     }
 
 
+def explanation_cache_key(
+    candidates: Sequence[Mapping[str, Any]],
+    evidence: Sequence[Evidence],
+    *,
+    requirements: Sequence[str] = (),
+    model: str = DEFAULT_MODEL,
+    prompt_version: str | None = None,
+) -> dict[str, str]:
+    """The key an explanation is stored under.
+
+    The digest covers everything that shapes the answer: which candidates, the
+    claims attached to each, and the requirements they are read against.
+    ``retrieved_at`` is deliberately excluded, so re-fetching unchanged data
+    reuses the explanation, while a changed value - a stock figure moving from
+    1200 to 0 - changes a claim and therefore the key.
+    """
+    # Read at call time, not bound as a default, or bumping the constant
+    # would leave every already-stored answer valid.
+    prompt_version = prompt_version or PROMPT_VERSION
+    by_candidate = _evidence_by_candidate(candidates, evidence)
+    selected = prompt_evidence(candidates, by_candidate)
+    material = [prompt_version, model]
+    for candidate in candidates:
+        candidate_id = candidate["candidate_id"]
+        material.append(candidate_id)
+        material.append(candidate["proposed"]["value"])
+        # In prompt order, with the ids, so a reordering that changes which
+        # records survive trimming also changes the key.
+        kept, omitted = selected[candidate_id]
+        for record in kept:
+            material.append(f"{record['evidence_id']}={record['claim']}")
+        material.append(f"omitted={omitted}")
+    # The validators read every claim, not only the ones that fit the prompt,
+    # so a change outside the packet can still change whether an answer is
+    # accepted. Those are covered too, unordered.
+    material.extend(sorted(record["claim"] for record in evidence))
+    material.extend(sorted(str(item) for item in requirements))
+    digest = hashlib.sha256("\0".join(material).encode("utf-8")).hexdigest()[:16]
+    return {"prompt_version": prompt_version, "model": model, "digest": digest}
+
+
 def explain_candidates(
     client: VLLMClient,
     *,
@@ -805,6 +854,7 @@ def explain_candidates(
     evidence: Sequence[Evidence],
     templates: Mapping[str, str],
     requirements: Sequence[str] = (),
+    cache: Any | None = None,
 ) -> ModelResult:
     """Write one explanation per candidate, gated before it is accepted.
 
@@ -824,13 +874,53 @@ def explain_candidates(
     by_candidate = _evidence_by_candidate(candidates, evidence)
     allowed_values = [record["claim"] for record in evidence] + list(requirements)
 
-    def fall_back(code: str, detail: str) -> ModelResult:
+    # The GPU bills by the hour whether or not it is used, so an already
+    # explained part must not pay for a second answer.
+    key = None
+    cached = None
+    if cache is not None:
+        key = explanation_cache_key(
+            candidates,
+            evidence,
+            requirements=requirements,
+            model=getattr(client, "model", DEFAULT_MODEL),
+        )
+        cached = cache.get(CACHE_SOURCE, "explanations", key)
+    if cached is not None and cached.status == "ok" and cached.payload:
+        return ModelResult(value=cached.payload)
+    if cached is not None and cached.status == "failed":
+        # A recent failure is remembered briefly, so a run during an outage,
+        # or one repeating a rejected answer, templates immediately instead of
+        # paying for the same result again.
+        recorded = (cached.payload or {}).get("rejections") or []
+        detail = (
+            " ".join(recorded)
+            if recorded
+            else "The model did not produce a usable answer on a recent attempt."
+        )
         return ModelResult(
-            value={
-                "explanations": dict(templates),
-                "missing_information": {cid: [] for cid in candidate_ids},
-                "unresolved_questions": [],
-            },
+            value=_template_value(candidate_ids, templates),
+            issues=[_issue(
+                cached.error_code or "model_unavailable",
+                f"Repeated from a recent attempt: {detail} Python templates were "
+                "used without calling the model again.",
+                "explain",
+            )],
+            used_template=True,
+        )
+
+    def fall_back(code: str, detail: str) -> ModelResult:
+        if cache is not None and key is not None:
+            cache.put(
+                CACHE_SOURCE,
+                "explanations",
+                key,
+                status="failed",
+                error_code=code,
+                payload={"rejections": [detail]},
+            )
+        return ModelResult(
+            value=_template_value(candidate_ids, templates),
             issues=[_issue(code, detail, "explain")],
             used_template=True,
         )
@@ -925,15 +1015,59 @@ def explain_candidates(
             continue
         questions.append(question)
     questions = _unique(questions)
-    return ModelResult(
-        value={
-            "explanations": explanations,
-            "missing_information": gaps,
-            "unresolved_questions": questions,
-        },
-        issues=issues,
-        used_template=used_template,
-    )
+    value = {
+        "explanations": explanations,
+        "missing_information": gaps,
+        "unresolved_questions": questions,
+    }
+    if cache is not None:
+        if used_template:
+            # Not stored as good: that would freeze a template in place for a
+            # month. Stored as a failure, so a re-run inside the short failure
+            # window does not pay the GPU for the same rejected answer, and a
+            # later run tries again.
+            cache.put(
+                CACHE_SOURCE,
+                "explanations",
+                key,
+                status="failed",
+                error_code=issues[0]["code"] if issues else "w4_explanation_rejected",
+                # The reason, not only the code, so a cached rejection can
+                # explain itself rather than reporting a bare failure.
+                payload={"rejections": [issue["message"] for issue in issues]},
+            )
+        else:
+            cache.put(CACHE_SOURCE, "explanations", key, status="ok", payload=value)
+    return ModelResult(value=value, issues=issues, used_template=used_template)
+
+
+def prompt_evidence(
+    candidates: Sequence[Mapping[str, Any]],
+    by_candidate: Mapping[str, list[Evidence]],
+) -> dict[str, tuple[list[Evidence], int]]:
+    """Which records reach the prompt for each candidate, and how many do not.
+
+    The prompt builder and the cache key both read this, so the key describes
+    the packet that was actually sent. Trimming walks each candidate's
+    ``evidence_ids`` in order, so the order decides which records survive:
+    digesting the claims as an unordered set would give one key to two
+    different prompts.
+    """
+    per_candidate = max(400, EVIDENCE_BUDGET // max(len(candidates), 1))
+    selected = {}
+    for candidate in candidates:
+        candidate_id = candidate["candidate_id"]
+        records = by_candidate.get(candidate_id, [])
+        kept: list[Evidence] = []
+        used = 0
+        for record in records:
+            claim = record["claim"]
+            if used + len(claim) > per_candidate:
+                break
+            kept.append(record)
+            used += len(claim)
+        selected[candidate_id] = (kept, len(records) - len(kept))
+    return selected
 
 
 def _explain_prompt(
@@ -943,18 +1077,13 @@ def _explain_prompt(
 ) -> str:
     """Build the packet, trimming evidence per candidate to fit the context."""
     blocks = []
-    per_candidate = max(400, EVIDENCE_BUDGET // max(len(candidates), 1))
+    selected = prompt_evidence(candidates, by_candidate)
     for candidate in candidates:
         candidate_id = candidate["candidate_id"]
-        lines = []
-        used = 0
-        for record in by_candidate.get(candidate_id, []):
-            claim = record["claim"]
-            if used + len(claim) > per_candidate:
-                lines.append("- (further published values omitted)")
-                break
-            lines.append(f"- {claim}")
-            used += len(claim)
+        kept, omitted = selected[candidate_id]
+        lines = [f"- {record['claim']}" for record in kept]
+        if omitted:
+            lines.append("- (further published values omitted)")
         blocks.append(
             f"{candidate_id} ({candidate['proposed']['value']}, "
             f"{candidate['proposed'].get('namespace') or 'manufacturer unknown'}):\n"
@@ -984,6 +1113,19 @@ def _evidence_by_candidate(
             if evidence_id in by_id
         ]
     return grouped
+
+
+def _template_value(
+    candidate_ids: Sequence[str], templates: Mapping[str, str]
+) -> dict[str, Any]:
+    """Every candidate keeps an explanation, whatever the model did."""
+    return {
+        "explanations": {
+            candidate_id: templates.get(candidate_id, "") for candidate_id in candidate_ids
+        },
+        "missing_information": {candidate_id: [] for candidate_id in candidate_ids},
+        "unresolved_questions": [],
+    }
 
 
 def _unique(items: Iterable[str]) -> list[str]:
