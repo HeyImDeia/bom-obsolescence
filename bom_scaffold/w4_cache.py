@@ -42,6 +42,9 @@ from typing import Any
 DEFAULT_CACHE_FILENAME = "w4_cache.sqlite3"
 
 _DAY = 24 * 60 * 60
+# A payload takes the strictest TTL that applies to anything inside it: a
+# response carrying both specifications and a stock figure is cached as stock,
+# because stale specifications are harmless and a stale quantity is not.
 CACHE_TTL_SECONDS: dict[str, int] = {
     "stock": _DAY,
     "specs": 30 * _DAY,

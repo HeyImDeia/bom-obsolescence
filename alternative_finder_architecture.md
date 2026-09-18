@@ -108,6 +108,7 @@ Near-miss pass [D8-6] ◄──────────────────�
     Parametric hits rank below every substitute type: a cross list is a distributor's own equivalence claim, while a parametric hit is only "matches the filters we chose".
 - Source agreement is no longer a ranking signal. Nexar's evaluation app has a lifetime allowance of 10 parts, so it is a recorded source rather than a runtime one and `found_by` is usually a single source. Keep `found_by` in the evidence, but do not rank on it.
 - Cap at 8 candidates **after** that ordering, so the cap drops the weakest candidates rather than an arbitrary slice. Report truncation as an issue.
+- **Truncation leaves the status `complete`, not `partial`.** The decision matters because commodity parts hit it constantly: `GRM1885C1H330GA01D` returns 52 substitutes, so 44 are dropped on an ordinary successful run. `partial` is reserved for a source or the model failing, which is a fault the caller may want to retry or escalate; truncation is a designed bound applied after a defined ordering, and re-running changes nothing. Marking it `partial` would make `partial` the normal state for every passive component and drain the word of meaning exactly where it needs to carry weight. What the caller loses is visibility, and that is returned by the `uncertainty` issue `w4_candidates_truncated`, which names how many were found, how many were kept and on what rule, so a reader who wants the rest knows they exist and can re-run with a larger cap. *(The counter-argument, that dropping 44 candidates may hide the right one, is real but is an argument for the ranking being sound, not for reporting a fault that did not occur.)*
 - **Zero substitutes does not mean a healthy part.** `CC2400-RTB1` is `Not For New Designs` and DigiKey lists no substitutes for it at all, while a healthy `GRM1885C1H330GA01D` lists 52. Substitute coverage tracks how commodity a part is, not how replaceable it is, so parametric search is the only discovery path for exactly the parts that most need replacing. This is why it runs alongside crosses rather than as a fallback.
 
 ### Build evidence (Python)
@@ -136,8 +137,8 @@ Near-miss pass [D8-6] ◄──────────────────�
 
 | Status | Meaning |
 |---|---|
-| `complete` | Search ran. Candidates may be empty, with an explanation. |
-| `partial` | A source or the model failed. Remaining results are valid and issues say what failed. |
+| `complete` | Search ran. Candidates may be empty, with an explanation, or capped at 8 with a truncation issue. |
+| `partial` | A source or the model failed. Remaining results are valid and issues say what failed. Truncation is not a failure; see Merge and rank. |
 | `failed` | Every discovery source failed. |
 | `unsupported` | The identity can't be resolved to an exact MPN and manufacturer. |
 

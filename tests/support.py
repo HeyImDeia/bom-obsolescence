@@ -27,6 +27,102 @@ class FakeResponse:
         return False
 
 
+class FakeClient:
+    """Base for the source doubles: canned answers, recorded calls.
+
+    An answer may be a payload, an exception to raise, or a mapping from the
+    first argument to either, so one double can serve several parts.
+    """
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, tuple, dict]] = []
+
+    def _answer(self, name: str, key: Any, canned: Any, args: tuple, kwargs: dict) -> Any:
+        self.calls.append((name, args, kwargs))
+        if isinstance(canned, dict) and not _looks_like_payload(canned):
+            canned = canned.get(key)
+        if canned is None:
+            raise AssertionError(f"{name} double has no answer for {key!r}")
+        if isinstance(canned, Exception):
+            raise canned
+        if callable(canned):
+            return canned(*args, **kwargs)
+        return canned
+
+
+def _looks_like_payload(value: dict) -> bool:
+    """Tell a canned payload from a per-argument mapping of answers."""
+    return any(
+        key in value
+        for key in ("Product", "ProductSubstitutes", "Products", "data", "FilterOptions")
+    )
+
+
+class FakeDigiKey(FakeClient):
+    """Stands in for DigiKeyClient with the four methods W4 uses."""
+
+    def __init__(
+        self,
+        *,
+        product_details: Any = None,
+        substitutions: Any = None,
+        keyword_search: Any = None,
+        filter_options: Any = None,
+    ) -> None:
+        super().__init__()
+        self._product_details = product_details
+        self._substitutions = substitutions
+        self._keyword_search = keyword_search
+        self._filter_options = filter_options
+
+    def product_details(self, product_number: str) -> Any:
+        return self._answer(
+            "product_details", product_number, self._product_details, (product_number,), {}
+        )
+
+    def substitutions(self, product_number: str, *, includes: str | None = None) -> Any:
+        return self._answer(
+            "substitutions",
+            product_number,
+            self._substitutions,
+            (product_number,),
+            {"includes": includes},
+        )
+
+    def keyword_search(self, keywords: str, **kwargs: Any) -> Any:
+        return self._answer(
+            "keyword_search", keywords, self._keyword_search, (keywords,), kwargs
+        )
+
+    def category_filter_options(self, keywords: str, **kwargs: Any) -> Any:
+        return self._answer(
+            "category_filter_options",
+            kwargs.get("category_id"),
+            self._filter_options,
+            (keywords,),
+            kwargs,
+        )
+
+
+class FakeNexar(FakeClient):
+    """Stands in for NexarClient.similar_parts."""
+
+    def __init__(self, *, similar_parts: Any = None) -> None:
+        super().__init__()
+        self._similar_parts = similar_parts
+
+    def similar_parts(
+        self, mpn: str, manufacturer: str | None = None, limit: int = 1
+    ) -> Any:
+        return self._answer(
+            "similar_parts",
+            mpn,
+            self._similar_parts,
+            (mpn, manufacturer),
+            {"limit": limit},
+        )
+
+
 class RecordingTransport:
     """Return queued payloads or raise queued exceptions, recording requests.
 
