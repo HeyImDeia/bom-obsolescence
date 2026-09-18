@@ -35,7 +35,7 @@ def research(
         "status": "complete",
         "value": {
             "findings": findings,
-            "conflicts": [],
+            "conflicts": gaps.get("conflicts", []),
             "missing_information": gaps.get("missing_information", []),
             "limitations": gaps.get("limitations", []),
             "unresolved_questions": gaps.get("unresolved_questions", []),
@@ -258,6 +258,7 @@ class FailedAndMissingInputTests(unittest.TestCase):
             unresolved_questions=["Has the manufacturer announced a last-time buy?"],
             missing_information=["No manufacturer lifecycle declaration."],
             limitations=["Manufacturer websites were not searched."],
+            conflicts=["Source status disagreement: ev_a reports Obsolete; ev_b reports Active."],
         )
         outcome = assess_lifecycle(mpn(), lookup("Active"), gaps)
         self.assertEqual(outcome["status"], "complete")
@@ -269,6 +270,7 @@ class FailedAndMissingInputTests(unittest.TestCase):
             "Has the manufacturer announced a last-time buy?",
             "No manufacturer lifecycle declaration.",
             "Manufacturer websites were not searched.",
+            "Source status disagreement: ev_a reports Obsolete; ev_b reports Active.",
         ):
             with self.subTest(text=text):
                 matches = [issue for issue in carried if text in issue["message"]]

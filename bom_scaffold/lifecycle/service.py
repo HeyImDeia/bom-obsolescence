@@ -840,10 +840,11 @@ def _input_issues(
     subject: PartIdentity, lookup: Outcome[list[Evidence]],
     research: Outcome[EvidenceResearchResult],
 ) -> list[Issue]:
-    """Lookup and research issues, plus each research gap as an uncertainty."""
+    """Lookup and research issues, plus each research gap or conflict as an uncertainty."""
     issues = list(lookup["issues"]) + list(research["issues"])
     value = research["value"]
     gaps = [
+        ("research_conflict", "Source conflict", value["conflicts"]),
         ("research_unresolved_question", "Unresolved question", value["unresolved_questions"]),
         ("research_missing_information", "Missing information", value["missing_information"]),
         ("research_limitation", "Research limitation", value["limitations"]),
