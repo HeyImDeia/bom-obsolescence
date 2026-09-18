@@ -125,6 +125,7 @@ Near-miss pass [D8-6] ◄──────────────────�
 - **Model, one call:** schema keyed by exact `candidate_id` (the grammar forbids other keys). Each entry: `reason` (1 to 2 sentences), `missing_information`, plus top-level `unresolved_questions`.
 - **Python gates:** every candidate has an entry; no MPN-like token that nearly matches a known MPN; no number that isn't in the evidence; no approval wording ("approved", "suitable replacement", "drop-in", "guaranteed").
 - A failed gate replaces that text with a Python template and adds an `operational` issue. A candidate is never dropped because the model failed, and an endpoint that is absent or down is treated as one more failed gate: every candidate keeps a template reason and the run continues.
+- **The two passes gate comparisons differently, on purpose.** On the first pass a grounded comparison is allowed: *"DigiKey lists Frequency = '142MHz ~ 1.05GHz', which does not match the requirement of 2.4 GHz operation"* quotes the published value and is still only a reading of the evidence, which W5's checks overrule in either direction. What stays refused is unsupported endorsement: approval wording, praise, and the verdict forms `meets` / `satisfies` / `is compatible`. In the near-miss pass the checks have already run, so the bar is higher: **any agreement wording** (`matches`, `equivalent`, `identical`, `passes`, `within tolerance`, `acceptable`) **in a sentence naming a failed check is refused** and the template stands. A comparison before the verdict is description; the same sentence after a failing verdict is an argument against it.
 
 ### Near-miss pass [D8-6]
 
@@ -170,6 +171,7 @@ Near-miss pass [D8-6] ◄──────────────────�
 - **Partial matches:** confirm the returned MPN equals the queried one before trusting a record
 - **Messy MPNs:** suffixes, commas (`LPC1758FBD80,551`), distributor numbers
 - **Unit and package aliases** (`0.3A` = `300 mA`, `SOT-23-5` = `SOT-753`): W4 keeps raw values. Normalizing for comparison is W5's job.
+- **Placeholder values:** DigiKey writes `-` where a part has no published value. It is the absence of a value, never a claim, so it is dropped before it can become Evidence and never offered as a filter choice. Offering it once cost a live parametric search every one of its 5,181 candidate parts.
 - **Test conditions:** keep them in the claim text, values under different conditions aren't comparable
 - **Qualification grade:** capture as Evidence when published
 - **Quotas:** cache everything. The Nexar part limit is small.

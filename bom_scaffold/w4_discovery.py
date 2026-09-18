@@ -51,6 +51,14 @@ SUBSTITUTE_RANK = {
 UNTYPED_CROSS_RANK = 4
 PARAMETRIC_RANK = 5
 
+# DigiKey writes a dash where a part has no published value for a parameter.
+# It is the absence of a value, not a value, so it never becomes a claim: the
+# attribute is simply missing, which is what "unknown stays unknown" means.
+# Offering it as a filter choice cost a live run its whole parametric search.
+PLACEHOLDER_VALUES = frozenset(
+    {"", "-", "--", "–", "—", "n/a", "na", "none", "not applicable"}
+)
+
 STOCK_LIMITATION = "Snapshot of distributor stock; stock is not compatibility."
 SPEC_LIMITATION = "Published catalogue value; test conditions are not restated."
 
@@ -101,6 +109,11 @@ def evidence_id(subject: PartIdentity, claim: str, locator: str) -> str:
 def _digest(*parts: str) -> str:
     joined = "\0".join(parts)
     return hashlib.sha256(joined.encode("utf-8")).hexdigest()[:10]
+
+
+def is_placeholder(value: Any) -> bool:
+    """True when a source published no value, however it spelled that."""
+    return str(value if value is not None else "").strip().casefold() in PLACEHOLDER_VALUES
 
 
 def mpn_identity(mpn: str, manufacturer: str | None) -> PartIdentity:
@@ -685,6 +698,8 @@ def build_evidence(
     )
 
     for name, value in merged.specifications:
+        if is_placeholder(value):
+            continue
         records.append(
             _evidence(
                 subject,
@@ -699,7 +714,7 @@ def build_evidence(
     for parameter in detail_product.get("Parameters") or []:
         name = parameter.get("ParameterText") or parameter.get("Parameter")
         value = parameter.get("ValueText") or parameter.get("Value")
-        if not name or not value:
+        if not name or is_placeholder(value):
             continue
         records.append(
             _evidence(
@@ -714,7 +729,7 @@ def build_evidence(
 
     status = (detail_product.get("ProductStatus") or {}).get("Status")
     lifecycle = status or merged.records[0].lifecycle_label
-    if lifecycle:
+    if lifecycle and not is_placeholder(lifecycle):
         records.append(
             _evidence(
                 subject,

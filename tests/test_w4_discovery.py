@@ -322,6 +322,35 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(len(stock), 1)
         self.assertIn("1200", stock[0]["claim"])
 
+    def test_a_placeholder_never_becomes_a_claim(self) -> None:
+        # DigiKey writes a dash where nothing is published. A live run turned
+        # that into 'DigiKey lists Frequency = "-"', which reads as a claim
+        # about the part. The attribute should simply be absent.
+        evidence = build_evidence(
+            self.merged(specs=[("Frequency", "-"), ("Package / Case", "32-VFQFN")])
+        )
+
+        claims = [record["claim"] for record in evidence]
+        self.assertNotIn('DigiKey lists Frequency = "-"', claims)
+        self.assertFalse([claim for claim in claims if "Frequency" in claim])
+        self.assertTrue([claim for claim in claims if "32-VFQFN" in claim])
+
+    def test_a_placeholder_in_product_details_is_dropped_too(self) -> None:
+        details = {
+            "Product": {
+                "ProductUrl": "https://www.digikey.com/x",
+                "Parameters": [
+                    {"ParameterText": "Frequency", "ValueText": "-"},
+                    {"ParameterText": "Data Rate (Max)", "ValueText": "1Mbps"},
+                ],
+            }
+        }
+
+        claims = [record["claim"] for record in build_evidence(self.merged(), details=details)]
+
+        self.assertFalse([claim for claim in claims if "Frequency" in claim])
+        self.assertTrue([claim for claim in claims if "1Mbps" in claim])
+
     def test_lifecycle_comes_from_product_details(self) -> None:
         details = fixture("digikey", "product_details.json")
 

@@ -292,6 +292,37 @@ class PruningTests(unittest.TestCase):
 
         self.assertLessEqual(len(json.dumps(pruned)), FILTER_OPTIONS_BUDGET)
 
+    def test_placeholder_values_are_never_offered(self) -> None:
+        # DigiKey lists a dash where a part has no published value. Offering it
+        # let the live run select "DigiKey Programmable = -", which matched
+        # none of the category's 5181 parts.
+        self.assertTrue(
+            any(
+                (value["value_name"] or "").strip() == "-"
+                for option in self.options
+                for value in option["values"]
+            ),
+            "the recording really does contain placeholders",
+        )
+
+        pruned = prune_filter_options(self.options, requirements=["2.4 GHz"])
+
+        for option in pruned:
+            for value in option["values"]:
+                self.assertNotIn(
+                    (value["value_name"] or "").strip(), {"-", "", "N/A"}
+                )
+
+    def test_a_filter_of_only_placeholders_is_dropped(self) -> None:
+        options = [
+            {
+                "parameter_id": 1,
+                "parameter_name": "Empty Parameter",
+                "values": [{"value_id": "1", "value_name": "-", "product_count": 5}],
+            }
+        ]
+        self.assertEqual(prune_filter_options(options, requirements=["anything"]), [])
+
     def test_an_empty_category_prunes_to_nothing(self) -> None:
         self.assertEqual(prune_filter_options([], requirements=["anything"]), [])
 
@@ -401,6 +432,15 @@ class ChooseFiltersTests(unittest.TestCase):
         )
         frequency = next(o for o in pruned if o["parameter_name"] == "Frequency")
         return str(frequency["parameter_id"]), str(frequency["values"][0]["value_id"])
+
+    def test_each_filter_array_is_bounded(self) -> None:
+        # An unbounded enum array lets the grammar repeat values until
+        # max_tokens runs out, which cost a live run its filter selection.
+        model, _ = self.answer_for({"filters": {}})
+
+        for spec in model.last_schema["properties"]["filters"]["properties"].values():
+            self.assertLessEqual(spec["maxItems"], 4)
+            self.assertGreaterEqual(spec["maxItems"], 1)
 
     def test_a_valid_selection_is_kept(self) -> None:
         parameter_id, value_id = self.offered_frequency()

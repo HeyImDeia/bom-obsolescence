@@ -17,6 +17,7 @@ silent, and each reports itself as a source that did not run.
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
@@ -28,10 +29,19 @@ from .contracts import (
     Issue,
     Outcome,
     PartIdentity,
+    ReplacementCandidate,
 )
 from .digikey import DigiKeyClient, DigiKeyError
 from .nexar import NexarClient, NexarError
 from .w4_cache import W4Cache
+from .w4_model import (
+    VLLMClient,
+    W4ModelError,
+    choose_parametric_filters,
+    explain_candidates,
+    explain_near_misses,
+    extract_successors,
+)
 from .w4_discovery import (
     SOURCE_DIGIKEY,
     SOURCE_NEXAR,
@@ -43,8 +53,11 @@ from .w4_discovery import (
     build_evidence,
     describe_candidate,
     extract_candidates,
+    fetch_filter_options,
     fetch_parametric,
     fetch_product_details,
+    filter_options_for_model,
+    leaf_category_id,
     merge_and_rank,
     missing_information,
     mpn_identity,
@@ -55,6 +68,10 @@ from .w4_discovery import (
 
 
 SCOPE = "invoke_alternative_finder"
+
+# "Not supplied" and "deliberately absent" are different instructions: passing
+# model=None means run without one, which is what --no-model asks for.
+UNSET: Any = object()
 W4_LIVE_FLAG = "W4_LIVE_CALLS"
 _ENABLED_VALUES = {"1", "true", "yes", "on"}
 
@@ -337,6 +354,7 @@ def run_discovery(
     parametric_keywords: str = "",
     parametric_category_id: int | str | None = None,
     extra_issues: Sequence[Issue] = (),
+    trace: list[str] | None = None,
 ) -> Outcome[AlternativeSearchResult]:
     """Run the cascade for one part and return the contract's Outcome.
 
@@ -371,7 +389,9 @@ def run_discovery(
                 evidence_ids=[check.evidence_id] if check.evidence_id else None,
             ))
     accepted = [check for check in checks if check.accepted]
+    _note(trace, f"successors: {len(accepted)} verified of {len(checks)} proposed")
     if accepted:
+        _note(trace, "crosses: skipped, a verified successor stands")
         return _assemble(
             original=original,
             merged=[_successor_candidate(check) for check in accepted],
@@ -403,6 +423,12 @@ def run_discovery(
         ))
 
     for result in source_results:
+        _note(
+            trace,
+            f"source {result.source}: {result.status}"
+            + (f" ({result.error_code})" if result.error_code else "")
+            + (" from cache" if result.from_cache else ""),
+        )
         if result.failed:
             issues.append(_issue(
                 "operational",
@@ -419,6 +445,11 @@ def run_discovery(
         raw_candidates.extend(extract_candidates(result))
 
     merged, dropped = merge_and_rank(raw_candidates, original_mpn=original["value"])
+    _note(
+        trace,
+        f"merge: {len(raw_candidates)} rows -> {len(merged)} candidates"
+        + (f", {dropped} dropped by the cap" if dropped else ""),
+    )
     if dropped:
         # Truncation does not make the run partial: the cap is a designed
         # bound applied after a defined ordering, not a source or model
@@ -552,11 +583,345 @@ def _outcome(
     }
 
 
+# --------------------------------------------------------------------------
+# The boundary: both passes
+# --------------------------------------------------------------------------
+
+
+def _model_client() -> tuple[Any | None, list[Issue]]:
+    """Build the model client, or report why there is none.
+
+    The endpoint is optional. Without it the run still returns candidates and
+    evidence, with Python template reasons and an operational issue.
+    """
+    try:
+        return VLLMClient.from_environment(), []
+    except W4ModelError as exc:
+        return None, [_issue("operational", exc.code, str(exc), f"{SCOPE}:model")]
+
+
+def _plan_parametric(
+    request: AlternativeSearchRequest,
+    original: PartIdentity,
+    sources: Sources,
+    model: Any | None,
+    trace: list[str] | None,
+) -> tuple[dict[str, list[str]], int | str | None, list[Issue]]:
+    """Filter options in, chosen filters out. Two KeywordSearch calls, cached.
+
+    The category comes from the original's ProductDetails, descended to the
+    leaf: parametric filters exist only there.
+    """
+    issues: list[Issue] = []
+    details = fetch_product_details(sources.digikey, sources.cache, original["value"])
+    if details.status != "ok":
+        _note(trace, f"parametric: skipped, no product details ({details.error_code})")
+        return {}, None, issues
+
+    category_id, category_name = leaf_category_id(details.raw)
+    if category_id is None:
+        _note(trace, "parametric: skipped, the part reports no category")
+        return {}, None, issues
+    _note(trace, f"parametric: leaf category {category_id} ({category_name})")
+
+    options_result = fetch_filter_options(
+        sources.digikey, sources.cache, category_id=category_id
+    )
+    if options_result.status != "ok":
+        issues.append(_issue(
+            "operational",
+            options_result.error_code or "w4_filter_options_unavailable",
+            f"Filter options for category {category_id} could not be read, so the "
+            "parametric search was skipped.",
+            f"{SCOPE}:parametric",
+        ))
+        return {}, category_id, issues
+
+    options = filter_options_for_model(options_result.raw)
+    _note(trace, f"parametric: {len(options)} filters offered by the category")
+    if model is None:
+        issues.append(_issue(
+            "operational",
+            "w4_model_unavailable",
+            "No model was available to choose parametric filters, so the "
+            "parametric search was skipped.",
+            f"{SCOPE}:parametric",
+        ))
+        return {}, category_id, issues
+
+    chosen = choose_parametric_filters(
+        model,
+        options=options,
+        requirements=(request.get("context") or {}).get("requirements") or [],
+        specifications=_known_specifications(request),
+    )
+    issues.extend(chosen.issues)
+    _note(trace, f"parametric: model selected {len(chosen.value)} filters")
+    return chosen.value, category_id, issues
+
+
+def _known_specifications(request: AlternativeSearchRequest) -> list[tuple[str, str]]:
+    """Attribute and value pairs from the specifications W3 already gathered."""
+    pairs = []
+    for record in request.get("known_specifications") or []:
+        match = re.search(r"lists (.+?) = \"(.+?)\"", record.get("claim") or "")
+        if match:
+            pairs.append((match.group(1).strip(), match.group(2).strip()))
+    return pairs
+
+
+def _apply_explanations(
+    outcome: Outcome[AlternativeSearchResult],
+    result: Any,
+) -> None:
+    """Put the model's text where the template was, in both places it lives."""
+    value = outcome["value"]
+    if value is None:
+        return
+    explanations = result.value.get("explanations") or {}
+    gaps = result.value.get("missing_information") or {}
+    for candidate in value["candidates"]:
+        candidate_id = candidate["candidate_id"]
+        text = explanations.get(candidate_id)
+        if text:
+            candidate["reason"] = text
+            value["explanations"][candidate_id] = text
+        if candidate_id in gaps and gaps[candidate_id]:
+            value["missing_information"][candidate_id] = gaps[candidate_id]
+    for question in result.value.get("unresolved_questions") or []:
+        if question not in value["unresolved_questions"]:
+            value["unresolved_questions"].append(question)
+    outcome["issues"].extend(result.issues)
+    if result.issues and outcome["status"] == "complete":
+        # "A source or the model failed" is what partial means.
+        outcome["status"] = "partial"
+
+
+def _note(trace: list[str] | None, line: str) -> None:
+    if trace is not None:
+        trace.append(line)
+
+
+def rank_near_misses(
+    candidates: Sequence[ReplacementCandidate],
+    checks: Mapping[str, Any],
+) -> list[ReplacementCandidate]:
+    """Fewest failed checks first, then most passed. Nothing is dropped."""
+
+    def score(candidate: ReplacementCandidate) -> tuple[int, int, str]:
+        assessment = _assessment_for(checks, candidate["candidate_id"])
+        return (
+            len(assessment.get("checks_failed") or []),
+            -len(assessment.get("checks_passed") or []),
+            candidate["candidate_id"],
+        )
+
+    return sorted(candidates, key=score)
+
+
+def _assessment_for(checks: Mapping[str, Any], candidate_id: str) -> dict[str, Any]:
+    """Read one candidate's assessment out of W5's Outcome wrapper."""
+    entry = checks.get(candidate_id)
+    if not isinstance(entry, dict):
+        return {}
+    if "value" in entry or "status" in entry:  # an Outcome[CandidateAssessment]
+        return entry.get("value") or {}
+    return entry
+
+
+def near_miss_pass(
+    request: AlternativeSearchRequest,
+    *,
+    model: Any | None = None,
+    cache: W4Cache | None = None,
+    trace: list[str] | None = None,
+) -> Outcome[AlternativeSearchResult]:
+    """Explain W5's near misses. No new searching, no check is ever reversed."""
+    candidates = list(request.get("candidates") or [])
+    checks = dict(request.get("checks") or {})
+    evidence = list(request.get("known_specifications") or [])
+    for candidate in candidates:
+        evidence.extend(candidate.get("specifications") or [])
+
+    ranked = rank_near_misses(candidates, checks)
+    _note(trace, f"near-miss pass: {len(ranked)} candidates ranked by failed checks")
+
+    assessments = {
+        candidate["candidate_id"]: _assessment_for(checks, candidate["candidate_id"])
+        for candidate in ranked
+    }
+    templates = {
+        candidate["candidate_id"]: _near_miss_template(
+            candidate, assessments[candidate["candidate_id"]]
+        )
+        for candidate in ranked
+    }
+
+    issues: list[Issue] = []
+    explanations = dict(templates)
+    gaps = {
+        candidate["candidate_id"]: list(
+            assessments[candidate["candidate_id"]].get("checks_unknown") or []
+        )
+        for candidate in ranked
+    }
+    questions: list[str] = list(request.get("questions") or [])
+
+    if model is None:
+        issues.append(_issue(
+            "operational",
+            "w4_model_unavailable",
+            "No model was available, so each near miss carries a Python template.",
+            f"{SCOPE}:near_miss",
+        ))
+    elif ranked:
+        result = explain_near_misses(
+            model,
+            candidates=ranked,
+            checks=assessments,
+            evidence=evidence,
+            templates=templates,
+            cache=cache,
+        )
+        for candidate_id, text in (result.value.get("explanations") or {}).items():
+            if text:
+                explanations[candidate_id] = text
+        for candidate_id, listed in (result.value.get("missing_information") or {}).items():
+            if listed:
+                gaps[candidate_id] = listed
+        questions.extend(result.value.get("unresolved_questions") or [])
+        issues.extend(result.issues)
+
+    for candidate in ranked:
+        candidate["reason"] = explanations[candidate["candidate_id"]]
+
+    value: AlternativeSearchResult = {
+        "candidates": ranked,
+        "explanations": explanations,
+        "missing_information": gaps,
+        "unresolved_questions": questions,
+    }
+    status = "partial" if issues else "complete"
+    return _outcome(status, value, issues, [])
+
+
+def _near_miss_template(
+    candidate: ReplacementCandidate, assessment: Mapping[str, Any]
+) -> str:
+    """The Python wording used when the model cannot be trusted or reached."""
+    failed = list(assessment.get("checks_failed") or [])
+    unknown = list(assessment.get("checks_unknown") or [])
+    passed = list(assessment.get("checks_passed") or [])
+    parts = [f"{candidate['proposed']['value']} did not pass its checks."]
+    if failed:
+        parts.append(f"Failed: {', '.join(failed)}.")
+    if passed:
+        parts.append(f"Passed: {', '.join(passed)}.")
+    if unknown:
+        parts.append(f"No published value for: {', '.join(unknown)}.")
+    parts.append("Whether any of this can be accepted is a human decision.")
+    return " ".join(parts)
+
+
 def invoke_alternative_finder(
     request: AlternativeSearchRequest,
+    *,
+    sources: Sources | None = None,
+    model: Any | None = UNSET,
+    cache: W4Cache | None = None,
+    trace: list[str] | None = None,
 ) -> Outcome[AlternativeSearchResult]:
-    """Boundary for candidate research and later explanation by the same logical role.
+    """Research replacement candidates, or explain why W5's near misses failed.
 
-    Wired end to end in M6, on top of ``run_discovery`` and the model layer.
+    One part per call; nothing here loops over a BOM. The keyword arguments
+    exist so tests and the smoke command can inject doubles. Left alone, the
+    sources and the model are built from the environment, and both are
+    optional: without them the run degrades to cached data and Python
+    templates rather than failing.
     """
-    raise NotImplementedError("The Alternative Finder is wired end to end in M6")
+    owned_cache = cache is None and sources is None
+    cache = cache or (sources.cache if sources is not None else W4Cache())
+    issues: list[Issue] = []
+    try:
+        if sources is None:
+            sources, source_issues = build_sources(cache)
+            issues.extend(source_issues)
+        if model is UNSET:
+            model, model_issues = _model_client()
+            issues.extend(model_issues)
+
+        if request.get("candidates") and request.get("checks"):
+            _note(trace, "entry: candidates and checks present, near-miss pass")
+            outcome = near_miss_pass(request, model=model, cache=cache, trace=trace)
+            outcome["issues"] = issues + outcome["issues"]
+            return outcome
+
+        _note(trace, "entry: first pass")
+        entry = validate_entry(request, sources)
+        if not entry.supported:
+            _note(trace, "entry: unsupported identity")
+            return _outcome("unsupported", None, issues + entry.issues, entry.evidence)
+        original = entry.identity
+        issues.extend(entry.issues)
+        _note(trace, f"entry: {original['value']} ({original['namespace']})")
+
+        successors: list[Mapping[str, Any]] = []
+        lifecycle_evidence = ((request.get("lifecycle") or {}).get("evidence")) or []
+        if model is not None and lifecycle_evidence:
+            found = extract_successors(model, evidence=lifecycle_evidence)
+            successors = list(found.value)
+            issues.extend(found.issues)
+            _note(trace, f"successors: model proposed {len(successors)} after the text check")
+        elif not lifecycle_evidence:
+            _note(trace, "successors: no change notice evidence to read")
+
+        filters, category_id, parametric_issues = _plan_parametric(
+            request, original, sources, model, trace
+        )
+        issues.extend(parametric_issues)
+
+        outcome = run_discovery(
+            request,
+            sources,
+            successors=successors,
+            parametric_filters=filters,
+            parametric_category_id=category_id,
+            extra_issues=issues,
+            trace=trace,
+        )
+
+        value = outcome["value"]
+        if value and value["candidates"]:
+            templates = {
+                candidate["candidate_id"]: candidate["reason"]
+                for candidate in value["candidates"]
+            }
+            if model is None:
+                outcome["issues"].append(_issue(
+                    "operational",
+                    "w4_model_unavailable",
+                    "No model was available, so each candidate carries a Python "
+                    "template reason.",
+                    f"{SCOPE}:explain",
+                ))
+                if outcome["status"] == "complete":
+                    outcome["status"] = "partial"
+            else:
+                explained = explain_candidates(
+                    model,
+                    candidates=value["candidates"],
+                    evidence=outcome["evidence"],
+                    templates=templates,
+                    requirements=(request.get("context") or {}).get("requirements") or [],
+                    cache=cache,
+                )
+                _apply_explanations(outcome, explained)
+                _note(
+                    trace,
+                    "explain: "
+                    + ("templates used" if explained.used_template else "model text accepted"),
+                )
+        return outcome
+    finally:
+        if owned_cache:
+            cache.close()

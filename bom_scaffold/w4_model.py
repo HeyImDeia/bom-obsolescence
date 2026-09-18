@@ -55,7 +55,7 @@ SCOPE = "invoke_alternative_finder:model"
 # Bump this whenever a prompt, a schema or a validator changes in a way that
 # should discard answers already cached. It is part of the cache key, so a bump
 # invalidates every stored explanation without touching the database.
-PROMPT_VERSION = "2026-09-18.1"
+PROMPT_VERSION = "2026-09-18.2"
 
 CACHE_SOURCE = "model"
 
@@ -399,7 +399,7 @@ def prune_filter_options(
     pruned = []
     for _, _, option in scored[:max_filters]:
         values = sorted(
-            option.get("values") or [],
+            [value for value in option.get("values") or [] if not _is_placeholder(value)],
             key=lambda value: (
                 -len(_words([value.get("value_name") or ""]) & spec_values),
                 -(value.get("product_count") or 0),
@@ -430,6 +430,17 @@ def prune_filter_options(
         else:
             pruned.remove(widest)
     return pruned
+
+
+# DigiKey lists a dash for parts with no published value for a parameter.
+# Selecting it asks for parts whose value is blank, which is never what a
+# requirement means: the live run picked "DigiKey Programmable = -" and the
+# search returned nothing out of 5181 parts.
+_PLACEHOLDER_VALUES = {"", "-", "--", "–", "—", "n/a", "na", "none", "not applicable"}
+
+
+def _is_placeholder(value: Mapping[str, Any]) -> bool:
+    return str(value.get("value_name") or "").strip().casefold() in _PLACEHOLDER_VALUES
 
 
 def _words(values: Iterable[Any]) -> set[str]:
@@ -563,6 +574,12 @@ def filter_schema(options: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         properties[parameter_id] = {
             "type": "array",
             "items": {"type": "string", "enum": value_ids},
+            # Bounded like every other enum array here: without it the grammar
+            # repeats values until the completion budget runs out, which is how
+            # a live run lost its filter selection to model_output_truncated.
+            # Selecting more than a few values of one parameter is barely a
+            # filter anyway.
+            "maxItems": min(len(value_ids), MAX_FILTER_VALUES),
         }
     return {
         "type": "object",
@@ -681,10 +698,14 @@ EXPLAIN_SYSTEM = """You write the explanation layer for a BOM obsolescence tool.
 
 Python has already searched the sources, gathered the evidence and ranked the candidates. Those results are final.
 
+Write like a catalogue, not like a reviewer. Report what each source published and stop.
+
 Rules:
 - Explain the evidence you are given. Never change, soften or second-guess it.
+- Quote every value exactly as the evidence writes it, character for character, including its units and any range. Write: DigiKey lists Frequency = "769MHz ~ 935MHz". Do not reword, round, convert or summarise a value.
 - Only mention values that appear in the evidence. Do not add numbers or specifications of your own.
 - Refer to parts by their exact part number as written in the evidence.
+- Do not compare a value to a requirement, in either direction. "Frequency is 769MHz ~ 935MHz" is right; "meets the requirement" and "does not meet the requirement" are both wrong, because a separate step decides that and it has not run.
 - A missing specification is unknown, not a mismatch. List it under missing_information.
 - Distributor stock is availability, never technical fit.
 - Never say whether a candidate meets, satisfies or fails a requirement. A separate checking step decides that, and it has not run yet. State what the sources publish and stop there.
@@ -713,6 +734,7 @@ def attribute_names(evidence: Sequence[Evidence]) -> set[str]:
 
 
 MAX_GAP_OPTIONS = 8
+MAX_FILTER_VALUES = 4
 
 
 def gap_options(
@@ -1143,3 +1165,272 @@ def _issue(code: str, message: str, stage: str) -> Issue:
         "message": message,
         "scope": f"{SCOPE}:{stage}",
     }
+
+
+# --------------------------------------------------------------------------
+# Near-miss pass [D8-6]
+# --------------------------------------------------------------------------
+
+# A near-miss explanation may not talk a failed check into passing. Verdict
+# wording is refused everywhere already; these are the quieter forms that read
+# as "actually it is fine".
+AGREEMENT_WORDS = re.compile(
+    r"\b(matches|matching|identical|equivalent|interchangeable|the same as"
+    r"|passes|acceptable|within (?:the )?(?:limit|limits|range|tolerance))\b",
+    re.I,
+)
+
+NEAR_MISS_SYSTEM = """You explain why a replacement candidate did not pass its checks, for a BOM obsolescence tool.
+
+A separate checking step has already run. Its results are final and you cannot change them.
+
+Rules:
+- Say why the candidate failed and how close it came, using only the check results and the evidence given.
+- Never argue that a failed check actually passes, and never call a failing value acceptable, equivalent or within tolerance.
+- Never suggest relaxing, waiving or reinterpreting a requirement. Only a person can decide that.
+- An unknown check means the value was not published. That is missing information, not a failure and not a pass.
+- Only mention values that appear in the evidence. Refer to parts by their exact part number.
+- Never call a part approved, suitable, compatible or a drop-in replacement."""
+
+
+def contradicts_failed_checks(text: str, checks_failed: Sequence[str]) -> list[str]:
+    """Sentences that claim a failed check is fine after all."""
+    problems = []
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        agreement = AGREEMENT_WORDS.search(sentence)
+        if not agreement:
+            continue
+        for check in checks_failed:
+            terms = [word for word in re.split(r"[^A-Za-z0-9]+", check) if len(word) > 3]
+            if any(term.casefold() in sentence.casefold() for term in terms):
+                problems.append(
+                    f"{agreement.group(0)!r} written about the failed check {check!r}"
+                )
+                break
+    return problems
+
+
+def near_miss_schema(
+    candidate_ids: Sequence[str], unknowns: Mapping[str, Sequence[str]] | None = None
+) -> dict[str, Any]:
+    """Keyed by candidate_id; the gaps enum is that candidate's unknown checks."""
+
+    def entry_for(candidate_id: str) -> dict[str, Any]:
+        gaps = list((unknowns or {}).get(candidate_id) or [NO_GAPS])
+        return {
+            "type": "object",
+            "properties": {
+                "reason": {"type": "string", "maxLength": 400},
+                "missing_information": {
+                    "type": "array",
+                    "items": {"type": "string", "enum": gaps},
+                    "maxItems": min(len(gaps), MAX_GAP_OPTIONS),
+                },
+            },
+            "required": ["reason", "missing_information"],
+            "additionalProperties": False,
+        }
+
+    return {
+        "type": "object",
+        "properties": {
+            "candidates": {
+                "type": "object",
+                "properties": {
+                    candidate_id: entry_for(candidate_id)
+                    for candidate_id in candidate_ids
+                },
+                "required": list(candidate_ids),
+                "additionalProperties": False,
+            },
+            "unresolved_questions": {
+                "type": "array",
+                "items": {"type": "string", "maxLength": 200},
+                "maxItems": 5,
+            },
+        },
+        "required": ["candidates", "unresolved_questions"],
+        "additionalProperties": False,
+    }
+
+
+def explain_near_misses(
+    client: VLLMClient,
+    *,
+    candidates: Sequence[Mapping[str, Any]],
+    checks: Mapping[str, Mapping[str, Any]],
+    evidence: Sequence[Evidence],
+    templates: Mapping[str, str],
+    cache: Any | None = None,
+) -> ModelResult:
+    """Explain why each candidate failed, without arguing with the checks.
+
+    ``checks`` maps a candidate_id to that candidate's assessment, from which
+    only ``checks_failed``, ``checks_unknown`` and ``checks_passed`` are read.
+    The first pass's gates all apply, plus one more: text that tells a failed
+    check it actually passes is refused and the template stands.
+    """
+    candidate_ids = [candidate["candidate_id"] for candidate in candidates]
+    if not candidate_ids:
+        return ModelResult(value=_template_value(candidate_ids, templates))
+
+    failed = {
+        candidate_id: list((checks.get(candidate_id) or {}).get("checks_failed") or [])
+        for candidate_id in candidate_ids
+    }
+    unknown = {
+        candidate_id: list((checks.get(candidate_id) or {}).get("checks_unknown") or [])
+        for candidate_id in candidate_ids
+    }
+    known_ids = [candidate["proposed"]["value"] for candidate in candidates]
+    known_ids += [
+        candidate["original"]["value"]
+        for candidate in candidates
+        if candidate.get("original")
+    ]
+    by_candidate = _evidence_by_candidate(candidates, evidence)
+    allowed_values = [record["claim"] for record in evidence]
+    for candidate_id in candidate_ids:
+        allowed_values.extend(failed[candidate_id])
+        allowed_values.extend(unknown[candidate_id])
+
+    key = None
+    if cache is not None:
+        # The checks are part of the question, so they belong in the key.
+        key = explanation_cache_key(
+            candidates,
+            evidence,
+            requirements=[
+                f"near_miss:{candidate_id}:{'|'.join(failed[candidate_id])}"
+                f":{'|'.join(unknown[candidate_id])}"
+                for candidate_id in candidate_ids
+            ],
+            model=getattr(client, "model", DEFAULT_MODEL),
+        )
+        cached = cache.get(CACHE_SOURCE, "explanations", key)
+        if cached is not None and cached.status == "ok" and cached.payload:
+            return ModelResult(value=cached.payload)
+
+    messages = [
+        {"role": "system", "content": NEAR_MISS_SYSTEM},
+        {"role": "user", "content": _near_miss_prompt(candidates, checks, by_candidate)},
+    ]
+    try:
+        answer = client.complete_json(
+            messages,
+            schema=near_miss_schema(candidate_ids, unknown),
+            schema_name="w4_near_misses",
+        )
+    except W4ModelError as exc:
+        if cache is not None and key is not None:
+            cache.put(
+                CACHE_SOURCE,
+                "explanations",
+                key,
+                status="failed",
+                error_code=exc.code,
+                payload={"rejections": [str(exc)]},
+            )
+        return ModelResult(
+            value=_template_value(candidate_ids, templates),
+            issues=[
+                _issue(exc.code, f"{exc} Python templates were used instead.", "near_miss")
+            ],
+            used_template=True,
+        )
+
+    explanations: dict[str, str] = {}
+    gaps: dict[str, list[str]] = {}
+    issues: list[Issue] = []
+    used_template = False
+    entries = (answer or {}).get("candidates") or {}
+
+    for candidate_id in candidate_ids:
+        entry = entries.get(candidate_id)
+        template = templates.get(candidate_id, "")
+        text = ""
+        if isinstance(entry, dict):
+            text = (entry.get("reason") or "").strip()
+        if not text:
+            problems = ["no explanation was written"]
+        else:
+            problems = validate_text(
+                text, known_ids=known_ids, allowed_values=allowed_values
+            ) + contradicts_failed_checks(text, failed[candidate_id])
+        if problems:
+            explanations[candidate_id] = template
+            gaps[candidate_id] = []
+            used_template = True
+            issues.append(
+                _issue(
+                    "w4_near_miss_rejected",
+                    f"The near-miss explanation for {candidate_id} was rejected "
+                    f"({'; '.join(problems)}). The Python template was used.",
+                    "near_miss",
+                )
+            )
+            continue
+        explanations[candidate_id] = text
+        gaps[candidate_id] = _unique(
+            str(item).strip()
+            for item in (entry or {}).get("missing_information") or []
+            if str(item).strip() and str(item).strip() != NO_GAPS
+        )
+
+    questions = []
+    for item in (answer or {}).get("unresolved_questions") or []:
+        question = str(item).strip()
+        if not question:
+            continue
+        if validate_text(question, known_ids=known_ids, allowed_values=allowed_values):
+            issues.append(
+                _issue(
+                    "w4_question_rejected",
+                    "An unresolved question was dropped for banned wording.",
+                    "near_miss",
+                )
+            )
+            continue
+        questions.append(question)
+
+    value = {
+        "explanations": explanations,
+        "missing_information": gaps,
+        "unresolved_questions": _unique(questions),
+    }
+    if cache is not None and key is not None and not used_template:
+        cache.put(CACHE_SOURCE, "explanations", key, status="ok", payload=value)
+    return ModelResult(value=value, issues=issues, used_template=used_template)
+
+
+def _near_miss_prompt(
+    candidates: Sequence[Mapping[str, Any]],
+    checks: Mapping[str, Mapping[str, Any]],
+    by_candidate: Mapping[str, list[Evidence]],
+) -> str:
+    selected = prompt_evidence(candidates, by_candidate)
+    blocks = []
+    for candidate in candidates:
+        candidate_id = candidate["candidate_id"]
+        assessment = checks.get(candidate_id) or {}
+        kept, omitted = selected[candidate_id]
+        lines = [f"- {record['claim']}" for record in kept]
+        if omitted:
+            lines.append("- (further published values omitted)")
+        blocks.append(
+            f"{candidate_id} ({candidate['proposed']['value']}):\n"
+            f"  checks that failed: "
+            f"{', '.join(assessment.get('checks_failed') or []) or 'none'}\n"
+            f"  checks with no published value: "
+            f"{', '.join(assessment.get('checks_unknown') or []) or 'none'}\n"
+            f"  checks that passed: "
+            f"{', '.join(assessment.get('checks_passed') or []) or 'none'}\n"
+            "  evidence:\n    " + ("\n    ".join(lines) or "none")
+        )
+    return (
+        "None of these candidates passed its checks. For each one write:\n"
+        "- reason: one or two sentences on which checks failed and how close it came\n"
+        "- missing_information: the checks whose value was not published\n"
+        "Then unresolved_questions: what a person still has to decide.\n\n"
+        + "\n\n".join(blocks)
+    )
