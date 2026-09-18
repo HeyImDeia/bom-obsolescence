@@ -104,6 +104,12 @@ class EvidenceResearchRequest(TypedDict):
     questions: list[str]
 
 
+class PcnClassification(TypedDict):
+    evidence_id: str
+    category: Literal["end_of_life", "design_or_part_change", "unclear"]
+    quote: str | None
+
+
 class EvidenceResearchResult(TypedDict):
     findings: list[Evidence]
     conflicts: list[str]
@@ -111,6 +117,8 @@ class EvidenceResearchResult(TypedDict):
     limitations: list[str]
     unresolved_questions: list[str]
     identity_mismatches: list[str]
+    # Proposed (W3, see docs/coordination.md): one entry per reported change notice.
+    pcn_classifications: NotRequired[list[PcnClassification]]
 
 
 class AlternativeSearchRequest(TypedDict):

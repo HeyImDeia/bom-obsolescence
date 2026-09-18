@@ -1,4 +1,4 @@
-"""Python-owned two-phase Qwen boundary: one tool, one analysis, one repair."""
+"""Python-owned Qwen boundary: one tool, one analysis, one repair (plus a PCN call)."""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -12,12 +12,14 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
-from ..contracts import Evidence, EvidenceResearchRequest, EvidenceResearchResult, Issue, Outcome, PartIdentity
+from ..contracts import (Evidence, EvidenceResearchRequest, EvidenceResearchResult, Issue, Outcome,
+                         PartIdentity, PcnClassification)
 from .evidence_records import (
     IDENTITY_SCHEMA, MAX_QUESTIONS, MAX_RECORDS, TOOL_NAME, SourceBatch, SourceRecord,
     list_schema, object_schema, parse_json, string_schema, validate_records,
     validate_request, validate_shape,
 )
+from .pcn_classifier import PcnReport, classify_notices, report, validate_notices
 
 
 _MESSAGES = {
@@ -211,13 +213,24 @@ class EvidenceResearcher:
                 issues = [_issue(code if code in _TOOL_FAILURES else "evidence_researcher_tool_failed")
                           for code in dict.fromkeys(batch.failure_codes)]
                 records = validate_records(batch, self.approved_hosts)
+                validate_notices(batch.notices)
+                validate_records(SourceBatch(records=records + [n.record for n in batch.notices]),
+                                 self.approved_hosts)
             except (ValueError, TypeError):
                 return failed("evidence_researcher_source_invalid", issues)
+            pcn: PcnReport | None = None
+            if batch.notices:
+                # Separate call: PDF text never reaches the analysis call (R5).
+                pcn = report(classify_notices(self._completion, batch.notices, _choice))
+                try:
+                    records = validate_records(SourceBatch(records=records + pcn.records), self.approved_hosts)
+                except (ValueError, TypeError):
+                    return failed("evidence_researcher_source_invalid", issues)
             context = _context(request, records, batch)
             if len(json.dumps(context)) > 18_000:
                 return failed("evidence_researcher_source_invalid", issues)
             analysis = self._analyze(context)
-            result = _assemble(request, records, analysis, batch.limitations, self.evidence_id_factory)
+            result = _assemble(request, records, analysis, batch.limitations, self.evidence_id_factory, pcn)
             return {"status": "partial" if issues else "complete", "value": result,
                     "issues": issues, "evidence": result["findings"]}
         except ResearchFailure as exc:
@@ -324,7 +337,8 @@ def _validate_analysis(analysis: dict[str, Any], context: dict[str, Any]) -> Non
 
 
 def _assemble(request: EvidenceResearchRequest, records: list[SourceRecord], analysis: dict[str, Any],
-              tool_limits: list[str], make_id: Callable[[], str]) -> EvidenceResearchResult:
+              tool_limits: list[str], make_id: Callable[[], str],
+              pcn: PcnReport | None = None) -> EvidenceResearchResult:
     subject = request["subject"]
     exact = [r for r in records if r["subject"] == subject]
     findings: list[Evidence] = []
@@ -349,7 +363,15 @@ def _assemble(request: EvidenceResearchRequest, records: list[SourceRecord], ana
         a, b = left["lifecycle_status"], right["lifecycle_status"]
         if a and b and _normalized(a) != _normalized(b):
             conflicts.append(f"Source status disagreement: {references[left['record_id']]} reports {a}; {references[right['record_id']]} reports {b}.")
-    limits = list(analysis["limitations"]) + tool_limits
+    classifications: list[PcnClassification] = []
+    if pcn:
+        for rid, decision in pcn.decisions.items():
+            category = decision.category
+            if rid in references and category != "routine_change":  # report() already drops routine
+                classifications.append({"evidence_id": references[rid], "category": category,
+                                        "quote": decision.quote})
+        conflicts.extend(f"{references[rid]}: {text}" for rid, text in pcn.conflicts.items() if rid in references)
+    limits = list(analysis["limitations"]) + tool_limits + (pcn.limitations if pcn else [])
     limits.extend(note for r in records for note in r["limitations"])
     if any(r["authority"] != "manufacturer" for r in exact):
         limits.append("Distributor status is distributor-scoped, not a manufacturer lifecycle declaration.")
@@ -366,4 +388,5 @@ def _assemble(request: EvidenceResearchRequest, records: list[SourceRecord], ana
             "missing_information": list(dict.fromkeys(missing)), "limitations": list(dict.fromkeys(limits)),
             "unresolved_questions": list(dict.fromkeys(unresolved)),
             "identity_mismatches": [f"{r['record_id']}: source subject {json.dumps(r['subject'], sort_keys=True)} differs from the requested subject. Source: {r['source_locator']}"
-                                    for r in records if r["subject"] != subject]}
+                                    for r in records if r["subject"] != subject],
+            "pcn_classifications": classifications}

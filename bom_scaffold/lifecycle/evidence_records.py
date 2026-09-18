@@ -6,10 +6,13 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 import json
 import re
-from typing import Any, Literal, TypedDict, cast
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, cast
 from urllib.parse import urlsplit
 
 from ..contracts import Evidence, EvidenceResearchRequest, PartIdentity
+
+if TYPE_CHECKING:
+    from .pcn_classifier import PcnNotice
 
 
 MAX_RECORDS = 8
@@ -38,6 +41,8 @@ class SourceBatch:
     records: list[SourceRecord] = field(default_factory=list)
     failure_codes: list[str] = field(default_factory=list)
     limitations: list[str] = field(default_factory=list)
+    # Change notices for the separate classification call; they become records only after it.
+    notices: list[PcnNotice] = field(default_factory=list)
 
 
 def object_schema(properties: dict[str, Any]) -> dict[str, Any]:

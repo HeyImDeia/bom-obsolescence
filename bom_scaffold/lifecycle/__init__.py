@@ -8,6 +8,7 @@ Other workstreams import only from here. Modules in this package are W3 internal
 - sources.py              approved source adapter for the Evidence Researcher
 - evidence_records.py     bounded source records and request/record validation
 - evidence_researcher.py  Qwen boundary: one tool call, one analysis, one repair
+- pcn_classifier.py       PCN classification call, quote check, end-of-life guard, reporting
 """
 from .service import (
     assess_lifecycle,

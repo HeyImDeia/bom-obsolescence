@@ -66,3 +66,26 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   report the distributor's manufacturer. W3 currently rejects these with
   `lifecycle_manufacturer_required`; a duplicate MPN would stay ambiguous.
   Needs W2/W3 agreement.
+
+### PCN classifications in `EvidenceResearchResult` (W3 → W1, W5)
+
+- **Finding (W3, 2026-09-18):** manufacturer change notices (PCNs) are read by a
+  separate Qwen call. Each reported notice has a category and a verified quote
+  that W5 needs in typed form, not buried in a claim string.
+- **Affected:** W3 produces `EvidenceResearchResult`; W1 carries it; W5 (and
+  later `assess_lifecycle`) consumes it.
+- **Proposal:** add `pcn_classifications: NotRequired[list[PcnClassification]]`,
+  already in `contracts.py` on `lifecycle-evidence`. `NotRequired` keeps existing
+  consumers working; W3 always sends it, empty when there are no notices.
+
+  ```python
+  {"evidence_id": "ev_…", "category": "design_or_part_change",   # or end_of_life / unclear
+   "quote": "The datasheets will be changing as a result of the above mentioned changes."}
+  ```
+
+  `evidence_id` points at the matching finding, whose `claim` is Python-written
+  (`Texas Instruments PCN 20260326003.1 (PCN date 2026-03-27): design_or_part_change. Quote: "…"`).
+  `quote` is `None` when it could not be verified or the notice had no document.
+  Routine changes are not listed; they are named in `limitations`. The category
+  is a classification of one notice, not a lifecycle verdict for the part.
+- **Status:** awaiting W1/W5 agreement before merge.
