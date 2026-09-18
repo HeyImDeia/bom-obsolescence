@@ -57,6 +57,7 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   match, or several DigiKey IDs in the closest tier → `digikey_product_ambiguous`.
   A raw `Atmel` namespace would pick the Rochester listing, so W3 relies on W2
   sending the canonical name.
+  The Evidence Researcher's DigiKey adapter applies the same rule (2026-09-18).
 - **Proposal:** the namespace stays W2's canonical name; `canonical_manufacturer`
   becomes the single shared name table and W3 imports it after `bom-ingestion`
   merges, deleting the copy. Table changes go to W2.

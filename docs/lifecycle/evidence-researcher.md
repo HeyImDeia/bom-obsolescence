@@ -44,6 +44,12 @@ records below are evaluation data, not additional production adapters.
 
 ### Change-notice adapter (`sources.py`, `pcn_documents.py`)
 
+- **Product:** a duplicate MPN ("Duplicate Products found") is resolved by
+  manufacturer name exactly as in `lookup_lifecycle`; no single match is a
+  limitation with no records, not a tool failure. When DigiKey's names are the
+  same part and manufacturer (`Microchip` vs `Microchip Technology`), records carry
+  the requested identity and a limitation quotes DigiKey's names; a different
+  manufacturer stays an identity mismatch.
 - **List:** the DigiKey part number from ProductDetails goes to the PCN endpoint
   (user login). No login, or an expired one, adds "PCNs were not searched" and
   nothing else changes. Other list errors make the outcome `partial`.

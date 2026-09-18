@@ -11,10 +11,11 @@ import re
 from typing import Any, Callable
 
 from ..contracts import PartIdentity
-from .digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from .digikey import DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord
 from .evidence_records import MAX_RECORDS, SourceBatch, SourceRecord
 from .pcn_classifier import MAX_NOTICES, PcnNotice, eol_signal
-from .service import _normalized, _pcn_product_number
+from .manufacturers import same_manufacturer
+from .service import _duplicate_manufacturer_id, _normalized, _pcn_product_number
 from .pcn_documents import (
     PCN_DOCUMENT_HOST, NoticeUnreadable, PdfReaderMissing, approved_document_url, parse_notice, read_notice,
 )
@@ -41,7 +42,14 @@ class DigiKeyLifecycleSources:
         if subject["kind"] != "mpn":
             return SourceBatch(limitations=limits + ["This source adapter supports MPN identities only."])
         try:
-            response = self.client.product_details(subject["value"])
+            try:
+                response = self.client.product_details(subject["value"])
+            except DigiKeyDuplicateProducts:
+                # Same rule as lookup_lifecycle: pick the listing by manufacturer name.
+                manufacturer_id, ambiguity = _duplicate_manufacturer_id(subject, self.client)
+                if ambiguity:
+                    return SourceBatch(limitations=limits + [_short(ambiguity)])
+                response = self.client.product_details(subject["value"], manufacturer_id)
         except DigiKeyNoRecord:
             return SourceBatch(limitations=limits + ["DigiKey returned no product record."])
         except DigiKeyError:
@@ -58,8 +66,14 @@ class DigiKeyLifecycleSources:
                 or not isinstance(namespace, str) or not namespace.strip()
                 or not isinstance(locator, str) or not locator.strip()):
             raise ValueError("Incomplete provider identity or source locator")
-        # Preserve the identity returned by the provider, including any mismatch.
+        # The requested identity when DigiKey's names the same part and manufacturer
+        # ("Microchip" vs "Microchip Technology"); otherwise the returned one, as a mismatch.
         returned_subject: PartIdentity = {"kind": "mpn", "value": mpn, "namespace": namespace}
+        same_part = (_normalized(mpn) == _normalized(subject["value"])
+                     and same_manufacturer(subject["namespace"], namespace))
+        if same_part and returned_subject != subject:
+            returned_subject = {"kind": "mpn", "value": subject["value"], "namespace": subject["namespace"]}
+            limits.append(_short(f"DigiKey names the manufacturer {namespace!r} and the part {mpn!r}."))
         record: SourceRecord = {
             "record_id": "digikey_status", "subject": returned_subject,
             "claim": "", "source_locator": locator, "publisher": "DigiKey",
@@ -172,6 +186,10 @@ class DigiKeyLifecycleSources:
             batch.limitations.append(_listing("Change notices not read: ", failed))
         if omitted:
             batch.limitations.append(_listing("Change notices omitted over the evidence budget: ", omitted))
+
+
+def _short(text: str, limit: int = 240) -> str:
+    return text if len(text) <= limit else text[:limit - 1] + "…"
 
 
 def _label(entry: dict[str, Any]) -> str:
