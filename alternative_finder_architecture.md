@@ -94,9 +94,21 @@ Near-miss pass [D8-6] ◄──────────────────�
 ### Merge and rank (Python)
 
 - Key on (normalized MPN, manufacturer). Normalization is explicit rules only (trim, casefold, known packaging suffixes). The raw string is always kept. A distributor number never becomes an MPN without a lookup.
-- Drop the original part and duplicates.
-- `found_by` is the set of sources. Rank by source count (2+ first), then crosses over parametric.
-- Cap at 8 candidates to bound W5's checks and the model context. Report truncation as an issue.
+- Drop the original part and duplicates. DigiKey lists one row per product variation, so the same MPN arrives several times with different `QuantityAvailable`; collapse those into one candidate and keep the highest published quantity.
+- **Rank by DigiKey's `SubstituteType`**, strongest first:
+
+    | Rank | `SubstituteType` | Meaning |
+    |---|---|---|
+    | 1 | `Direct` | DigiKey's closest equivalent |
+    | 2 | `Parametric Equivalent` | matched on published parameters |
+    | 3 | `Upgrade` | a superseding part |
+    | 4 | `Similar` | same family, weaker claim |
+    | 5 | *(parametric search hit)* | found by our own filter query, not claimed as a substitute by anyone |
+
+    Parametric hits rank below every substitute type: a cross list is a distributor's own equivalence claim, while a parametric hit is only "matches the filters we chose".
+- Source agreement is no longer a ranking signal. Nexar's evaluation app has a lifetime allowance of 10 parts, so it is a recorded source rather than a runtime one and `found_by` is usually a single source. Keep `found_by` in the evidence, but do not rank on it.
+- Cap at 8 candidates **after** that ordering, so the cap drops the weakest candidates rather than an arbitrary slice. Report truncation as an issue.
+- **Zero substitutes does not mean a healthy part.** `CC2400-RTB1` is `Not For New Designs` and DigiKey lists no substitutes for it at all, while a healthy `GRM1885C1H330GA01D` lists 52. Substitute coverage tracks how commodity a part is, not how replaceable it is, so parametric search is the only discovery path for exactly the parts that most need replacing. This is why it runs alongside crosses rather than as a fallback.
 
 ### Build evidence (Python)
 

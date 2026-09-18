@@ -160,8 +160,10 @@ class DigiKeyClient:
         ``ManufacturerProductNumber``, ``Manufacturer``, ``DigiKeyProductNumber``,
         ``QuantityAvailable``, ``ProductUrl`` and ``Description``.
 
-        A DigiKey product number works here; a manufacturer part number is
-        resolved through ProductDetails first.
+        A bare manufacturer part number works as well as a DigiKey product
+        number, so no ProductDetails lookup is needed first: production answered
+        ``GRM1885C1H330GA01D`` with 52 substitutes directly. Part numbers
+        containing a slash, such as ``MCP23S17-E/SS``, are encoded for the path.
         """
         path_number = quote(product_number, safe="")
         url = f"{self.base_url}/products/v4/search/{path_number}/substitutions"
