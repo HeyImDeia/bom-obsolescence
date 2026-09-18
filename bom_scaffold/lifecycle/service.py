@@ -637,27 +637,36 @@ def assess_lifecycle(
 ) -> Outcome[LifecycleResult]:
     """Python interprets evidence and preserves lookup/research problems.
 
-    The label comes from the DigiKey status in the lookup; stock and other
-    records stay in ``Outcome.evidence`` but are never cited.
+    The label comes from the DigiKey status in the lookup (or in the research
+    findings when the lookup has none); stock and other records stay in
+    ``Outcome.evidence`` but are never cited. One failed input makes the
+    outcome ``partial``, both failed ``failed``.
     """
-    issues = list(lookup["issues"])
+    issues = _input_issues(subject, lookup, research)
     evidence = _merge_evidence(
         lookup["evidence"],
         research["value"]["findings"] if research["value"] else [],
     )
+    lookup_ok, research_ok = _worked(lookup), _worked(research)
+    if lookup["status"] == "unsupported" or not (lookup_ok or research_ok):
+        return {
+            "status": "unsupported" if lookup["status"] == "unsupported" else "failed",
+            "value": None, "issues": issues, "evidence": evidence,
+        }
+    status: Literal["complete", "partial"] = (
+        "complete" if lookup_ok and research_ok else "partial"
+    )
     status_evidence = next(
         (
-            item for item in lookup["value"] or []
+            item for item in _status_sources(lookup, research)
             if _status_from_claim(item["claim"]) is not None
         ),
         None,
     )
     if status_evidence is None:
-        result = _lifecycle_result(
-            subject, "UNKNOWN", "no source lists this part.",
-            "No source lists a lifecycle status for this part.", [],
-        )
-        return {"status": "complete", "value": result, "issues": issues, "evidence": evidence}
+        reason, explanation = _no_status_text(lookup_ok, research_ok)
+        result = _lifecycle_result(subject, "UNKNOWN", reason, explanation, [])
+        return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
     status_name = _status_from_claim(status_evidence["claim"]) or ""
     key = status_name.casefold()
@@ -689,7 +698,63 @@ def assess_lifecycle(
     else:
         reason = f"DigiKey lists this part as {status_name}."
     result = _lifecycle_result(subject, label, reason, explanation, cited)
-    return {"status": "complete", "value": result, "issues": issues, "evidence": evidence}
+    return {"status": status, "value": result, "issues": issues, "evidence": evidence}
+
+
+def _worked(outcome: Outcome[Any]) -> bool:
+    """A partial input still answered; failed/unsupported/not_attempted did not."""
+    return outcome["status"] in ("complete", "partial") and outcome["value"] is not None
+
+
+def _status_sources(
+    lookup: Outcome[list[Evidence]], research: Outcome[EvidenceResearchResult],
+) -> list[Evidence]:
+    """Lookup records first; research findings answer when the lookup could not."""
+    return list(lookup["value"] or []) + (
+        research["value"]["findings"] if research["value"] else []
+    )
+
+
+def _no_status_text(lookup_ok: bool, research_ok: bool) -> tuple[str, str]:
+    """Only say no source lists the part when both inputs actually looked."""
+    if not lookup_ok:
+        return (
+            "the DigiKey lookup failed and the research found no lifecycle status.",
+            "The DigiKey lookup failed, and the Evidence Researcher found no "
+            "lifecycle status for this part.",
+        )
+    if not research_ok:
+        return (
+            "DigiKey gave no lifecycle status and the research failed.",
+            "DigiKey gave no lifecycle status for this part, and the Evidence "
+            "Researcher failed.",
+        )
+    return "no source lists this part.", "No source lists a lifecycle status for this part."
+
+
+def _input_issues(
+    subject: PartIdentity, lookup: Outcome[list[Evidence]],
+    research: Outcome[EvidenceResearchResult],
+) -> list[Issue]:
+    """Lookup and research issues, plus each research gap as an uncertainty."""
+    issues = list(lookup["issues"]) + list(research["issues"])
+    value = research["value"]
+    gaps = [
+        ("research_unresolved_question", "Unresolved question", value["unresolved_questions"]),
+        ("research_missing_information", "Missing information", value["missing_information"]),
+        ("research_limitation", "Research limitation", value["limitations"]),
+    ] if value else []
+    for code, prefix, texts in gaps:
+        for text in texts:
+            issues.append(
+                {
+                    "kind": "uncertainty",
+                    "code": code,
+                    "message": f"{prefix}: {text}",
+                    "scope": f"assess_lifecycle:{subject['value']}",
+                }
+            )
+    return issues
 
 
 def _lifecycle_result(
