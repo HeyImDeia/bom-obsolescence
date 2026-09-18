@@ -1,6 +1,7 @@
 """Workstream 3: normal lookups, Evidence Researcher and lifecycle interpretation."""
 from __future__ import annotations
 
+import ast
 from datetime import date, datetime, timezone
 from functools import lru_cache
 import re
@@ -19,13 +20,26 @@ from .manufacturers import match_rank, same_manufacturer
 from .evidence_researcher import EvidenceResearcher, failed
 
 
-_KNOWN_DIGIKEY_STATUSES = {
-    "active",
-    "obsolete",
-    "discontinued at digi-key",
-    "last time buy",
-    "not for new designs",
-    "preliminary",
+# DigiKey ProductStatus (casefolded) -> project lifecycle label. A new DigiKey
+# word is a one-line change here; anything missing is reported as unrecognized.
+_DIGIKEY_LABELS = {
+    "active": "ACTIVE",
+    "preliminary": "ACTIVE",
+    "not for new designs": "NRND",
+    "last time buy": "EOL",
+    "obsolete": "OBSOLETE",
+    "discontinued at digi-key": "UNKNOWN",
+}
+_KNOWN_DIGIKEY_STATUSES = frozenset(_DIGIKEY_LABELS)
+_RISK_LEVELS = {
+    "ACTIVE": "Low", "NRND": "Medium", "EOL": "High", "OBSOLETE": "High",
+    "UNKNOWN": "Unknown",
+}
+_STATUS_NOTES = {
+    "preliminary": "The part is not yet in full production.",
+    "discontinued at digi-key": (
+        "This means only DigiKey stopped selling it, not necessarily the manufacturer."
+    ),
 }
 # Evidence field limits shared with the Evidence Researcher request validation.
 _MAX_CLAIM = 800
@@ -367,6 +381,20 @@ def _status_claim(status_name: str, product: dict[str, Any]) -> str:
     return "DigiKey reports " + ", ".join(facts) + "."
 
 
+_STATUS_CLAIM = re.compile(
+    r"DigiKey reports ProductStatus=('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\")"
+)
+
+
+def _status_from_claim(claim: str) -> str | None:
+    """Read back the status written by ``_status_claim``; None for other claims."""
+    match = _STATUS_CLAIM.match(claim)
+    if not match:
+        return None
+    value = ast.literal_eval(match.group(1))
+    return value if isinstance(value, str) else None
+
+
 def _variation_numbers(product: dict[str, Any]) -> list[str]:
     variations = product.get("ProductVariations")
     if not isinstance(variations, list):
@@ -607,5 +635,84 @@ def assess_lifecycle(
     subject: PartIdentity, lookup: Outcome[list[Evidence]],
     research: Outcome[EvidenceResearchResult],
 ) -> Outcome[LifecycleResult]:
-    """Python interprets evidence and preserves lookup/research problems."""
-    raise NotImplementedError("The team will implement lifecycle assessment")
+    """Python interprets evidence and preserves lookup/research problems.
+
+    The label comes from the DigiKey status in the lookup; stock and other
+    records stay in ``Outcome.evidence`` but are never cited.
+    """
+    issues = list(lookup["issues"])
+    evidence = _merge_evidence(
+        lookup["evidence"],
+        research["value"]["findings"] if research["value"] else [],
+    )
+    status_evidence = next(
+        (
+            item for item in lookup["value"] or []
+            if _status_from_claim(item["claim"]) is not None
+        ),
+        None,
+    )
+    if status_evidence is None:
+        result = _lifecycle_result(
+            subject, "UNKNOWN", "no source lists this part.",
+            "No source lists a lifecycle status for this part.", [],
+        )
+        return {"status": "complete", "value": result, "issues": issues, "evidence": evidence}
+
+    status_name = _status_from_claim(status_evidence["claim"]) or ""
+    key = status_name.casefold()
+    cited = [status_evidence["evidence_id"]]
+    explanation = (
+        f"DigiKey lists this part as {status_name} "
+        f"(retrieved {status_evidence['retrieved_at'][:10]})."
+    )
+    if key in _STATUS_NOTES:
+        explanation += " " + _STATUS_NOTES[key]
+    label = _DIGIKEY_LABELS.get(key)
+    if label is None:
+        label = "UNKNOWN"
+        reason = f"DigiKey status {status_name!r} is not recognised."
+        issues.append(
+            {
+                "kind": "uncertainty",
+                "code": "lifecycle_status_unrecognized",
+                "message": (
+                    f"DigiKey returned the unrecognized status {status_name!r}; "
+                    "the lifecycle label stays UNKNOWN."
+                ),
+                "scope": f"assess_lifecycle:{subject['value']}",
+                "evidence_ids": cited,
+            }
+        )
+    elif key == "discontinued at digi-key":
+        reason = "DigiKey stopped selling this part; the manufacturer may still make it."
+    else:
+        reason = f"DigiKey lists this part as {status_name}."
+    result = _lifecycle_result(subject, label, reason, explanation, cited)
+    return {"status": "complete", "value": result, "issues": issues, "evidence": evidence}
+
+
+def _lifecycle_result(
+    subject: PartIdentity, label: str, reason: str, explanation: str,
+    evidence_ids: list[str],
+) -> LifecycleResult:
+    return {
+        "subject": subject,
+        "state": "unknown" if label == "UNKNOWN" else "known",
+        "lifecycle_label": label,
+        "risk_summary": f"{_RISK_LEVELS[label]}: {reason}",
+        "explanation": explanation,
+        "evidence_ids": evidence_ids,
+    }
+
+
+def _merge_evidence(*groups: list[Evidence]) -> list[Evidence]:
+    """Keep every record once, in arrival order."""
+    seen: set[str] = set()
+    merged: list[Evidence] = []
+    for group in groups:
+        for item in group:
+            if item["evidence_id"] not in seen:
+                seen.add(item["evidence_id"])
+                merged.append(item)
+    return merged
