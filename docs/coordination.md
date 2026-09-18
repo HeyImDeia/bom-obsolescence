@@ -34,3 +34,35 @@ No baseline commit existed when inspected. Commit this scaffold before branching
 5. Update [contracts](contracts.md), [interfaces](interfaces.md) and affected branches together.
 
 Handoff: branch, supported scope, checked outcomes, sources, uncertainty and remaining limitations.
+
+## Open conventions
+
+### Manufacturer names (W2 → W3; W1 to settle)
+
+- **Finding (W3, 2026-09-18):** DigiKey answers some common MPNs (LM358DR,
+  ATMEGA328P-PU) with 404 "Duplicate Products found … provide manufacturerId".
+  W3 then picks the manufacturer by name. W2 sends its canonical name as
+  `namespace` (`Microchip`, `TDK`, `Rohm`), while DigiKey writes `Microchip
+  Technology`, `TDK Corporation`, `Rohm Semiconductor`, so an exact match fails
+  for most major vendors.
+- **Affected:** W2 produces `PartIdentity.namespace`; W3 consumes it for DigiKey
+  matching and returns DigiKey's name in `Evidence.subject.namespace`, which W2's
+  `confirm_manufacturer` canonicalizes again.
+- **Interim (W3):** `bom_scaffold/lifecycle/manufacturers.py` vendors W2's
+  `canonical_manufacturer` (`bom-ingestion` a8478c6) and compares canonical
+  forms on both sides, as W2's `_link_evidence` already does. Only the closest
+  names count: exact name, then the canonical name as a word in DigiKey's name,
+  then an acquired brand. Live ATMEGA328P-PU lists both `Microchip Technology`
+  and `Atmel` (Rochester Electronics stock); `Microchip` picks the former. No
+  match, or several DigiKey IDs in the closest tier → `digikey_product_ambiguous`.
+  A raw `Atmel` namespace would pick the Rochester listing, so W3 relies on W2
+  sending the canonical name.
+- **Proposal:** the namespace stays W2's canonical name; `canonical_manufacturer`
+  becomes the single shared name table and W3 imports it after `bom-ingestion`
+  merges, deleting the copy. Table changes go to W2.
+- **Known table issues:** `\bti\b` and `\bst\b` are loose; `Rohm` relies on
+  suffix stripping rather than an alias entry.
+- **Related gap:** W2 sends `namespace: None` for MPN-only rows and expects W3 to
+  report the distributor's manufacturer. W3 currently rejects these with
+  `lifecycle_manufacturer_required`; a duplicate MPN would stay ambiguous.
+  Needs W2/W3 agreement.

@@ -1,7 +1,9 @@
 import unittest
 
 from bom_scaffold.contracts import PartIdentity
-from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.lifecycle.digikey import (
+    DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord,
+)
 from bom_scaffold.lifecycle.evidence_records import validate_request
 from bom_scaffold.lifecycle.service import _lookup_digikey, lookup_lifecycle
 
@@ -44,6 +46,50 @@ class FakeClient:
 
     def product_change_notifications(self, digikey_product_number):
         return self.pcns
+
+
+def search_hit(mpn_value, manufacturer_id, name):
+    return {
+        "ManufacturerProductNumber": mpn_value,
+        "Manufacturer": {"Id": manufacturer_id, "Name": name},
+    }
+
+
+# Shape of DigiKey's live keyword search for LM358DR on 2026-09-18.
+LM358DR_SEARCH = {
+    "ExactMatches": [
+        search_hit("LM358DR", 296, "Texas Instruments"),
+        search_hit("LM358DR", 846, "Rohm Semiconductor"),
+    ],
+    "Products": [
+        search_hit("LM358DR2G", 488, "onsemi"),
+        search_hit("LM358DR", 296, "Texas Instruments"),
+        search_hit("LM358DR", 846, "Rohm Semiconductor"),
+    ],
+}
+
+
+class DuplicateClient(FakeClient):
+    """productdetails needs a manufacturer ID; keyword search lists the choices."""
+
+    def __init__(self, search=None, search_error=None, **kwargs):
+        super().__init__(**kwargs)
+        self.search = search if search is not None else LM358DR_SEARCH
+        self.search_error = search_error
+        self.details_calls = []
+        self.searches = []
+
+    def product_details(self, product_number, manufacturer_id=None):
+        self.details_calls.append((product_number, manufacturer_id))
+        if manufacturer_id is None:
+            raise DigiKeyDuplicateProducts("digikey_duplicate_products", "duplicate")
+        return self.details
+
+    def keyword_search(self, keywords):
+        self.searches.append(keywords)
+        if self.search_error:
+            raise self.search_error
+        return self.search
 
 
 class LookupLifecycleTests(unittest.TestCase):
@@ -196,6 +242,106 @@ class LookupLifecycleTests(unittest.TestCase):
         self.assertEqual(result["status"], "partial")
         self.assertIn("Mystery", result["value"][0]["claim"])
         self.assertEqual(result["issues"][0]["code"], "digikey_status_unrecognized")
+
+    def lm358(self, namespace="Texas Instruments"):
+        return {"kind": "mpn", "value": "LM358DR", "namespace": namespace}
+
+    def ti_details(self):
+        return product(
+            ManufacturerProductNumber="LM358DR",
+            Manufacturer={"Id": 296, "Name": "Texas Instruments"},
+        )
+
+    def test_duplicate_mpn_resolves_by_manufacturer_name_ignoring_case(self):
+        client = DuplicateClient(details=self.ti_details())
+
+        result = self.lookup(self.lm358("texas instruments"), client)
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(client.searches, ["LM358DR"])
+        self.assertEqual(client.details_calls, [("LM358DR", None), ("LM358DR", 296)])
+        self.assertIn("ProductStatus='Active'", result["value"][0]["claim"])
+
+    def test_duplicate_mpn_resolves_w2_canonical_names(self):
+        # W2 sends "TI" -> "Texas Instruments" and "Rohm Semiconductor" -> "Rohm".
+        for namespace, expected_id in (("TI", 296), ("Rohm", 846)):
+            with self.subTest(namespace=namespace):
+                client = DuplicateClient(details=self.ti_details())
+                self.lookup(self.lm358(namespace), client)
+                self.assertEqual(client.details_calls[-1], ("LM358DR", expected_id))
+
+    def test_identity_check_accepts_digikey_spelling_of_canonical_name(self):
+        subject = {"kind": "mpn", "value": "ABC123", "namespace": "Microchip"}
+        details = product(Manufacturer={"Name": "Microchip Technology"})
+
+        result = self.lookup(subject, FakeClient(details=details))
+
+        self.assertEqual(result["status"], "complete")
+
+    def test_duplicate_mpn_prefers_owner_listing_over_acquired_brand(self):
+        # Live ATMEGA328P-PU search, 2026-09-18: "Atmel" is Rochester Electronics stock.
+        search = {"ExactMatches": [
+            search_hit("ATMEGA328P-PU", 150, "Microchip Technology"),
+            search_hit("ATMEGA328P-PU", 313, "Atmel"),
+        ]}
+        details = product(
+            ManufacturerProductNumber="ATMEGA328P-PU",
+            Manufacturer={"Id": 150, "Name": "Microchip Technology"},
+        )
+        client = DuplicateClient(search=search, details=details)
+        subject = {"kind": "mpn", "value": "ATMEGA328P-PU", "namespace": "Microchip"}
+
+        result = self.lookup(subject, client)
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(client.details_calls[-1], ("ATMEGA328P-PU", 150))
+
+    def test_duplicate_mpn_without_matching_manufacturer_is_ambiguous(self):
+        client = DuplicateClient(details=self.ti_details())
+
+        result = self.lookup(self.lm358("Analog Devices"), client)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertIsNone(result["value"])
+        issue = result["issues"][0]
+        self.assertEqual(issue["code"], "digikey_product_ambiguous")
+        self.assertEqual(issue["kind"], "uncertainty")
+        self.assertIn("Rohm Semiconductor, Texas Instruments", issue["message"])
+        self.assertNotIn("onsemi", issue["message"])
+        self.assertEqual(client.details_calls, [("LM358DR", None)])
+
+    def test_duplicate_mpn_with_two_matching_ids_is_ambiguous(self):
+        search = {"ExactMatches": [
+            search_hit("LM358DR", 296, "Texas Instruments"),
+            search_hit("LM358DR", 999, "TEXAS INSTRUMENTS"),
+        ]}
+        client = DuplicateClient(search=search)
+
+        result = self.lookup(self.lm358(), client)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["issues"][0]["code"], "digikey_product_ambiguous")
+        self.assertIn("several", result["issues"][0]["message"])
+
+    def test_duplicate_without_manufacturer_namespace_is_ambiguous(self):
+        subject = {"kind": "distributor", "value": "LM358DR", "namespace": "DigiKey"}
+        client = DuplicateClient()
+
+        result = self.lookup(subject, client)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["issues"][0]["code"], "digikey_product_ambiguous")
+        self.assertEqual(client.searches, [])
+
+    def test_keyword_search_failure_is_operational(self):
+        error = DigiKeyError("digikey_rate_limited", "DigiKey's request limit was reached.")
+        client = DuplicateClient(search_error=error)
+
+        result = self.lookup(self.lm358(), client)
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["issues"][0]["kind"], "operational")
+        self.assertEqual(result["issues"][0]["code"], "digikey_rate_limited")
 
     def test_public_boundary_rejects_unsupported_distributor(self):
         subject = {"kind": "distributor", "value": "123", "namespace": "OtherCo"}

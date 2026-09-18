@@ -9,6 +9,7 @@ from urllib.error import HTTPError
 
 from bom_scaffold.lifecycle.digikey import (
     DigiKeyClient,
+    DigiKeyDuplicateProducts,
     DigiKeyError,
     DigiKeyNoRecord,
     _load_environment_file,
@@ -177,6 +178,65 @@ class DigiKeyClientTests(unittest.TestCase):
 
         self.assertNotIsInstance(caught.exception, DigiKeyNoRecord)
         self.assertEqual(caught.exception.code, "digikey_request_failed")
+
+    def test_duplicate_products_404_is_not_no_record(self):
+        # Response body observed live from DigiKey for LM358DR on 2026-09-18.
+        body = io.BytesIO(json.dumps({
+            "title": "Not Found",
+            "status": 404,
+            "detail": "Duplicate Products found for lm358dr. Please narrow your "
+            "search or provide manufacturerId",
+        }).encode("utf-8"))
+        error = HTTPError("https://api.digikey.com/example", 404, "nf", None, body)
+        api = client()
+        api._two_legged_token = lambda: "two-legged-token"
+
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=error):
+            with self.assertRaises(DigiKeyDuplicateProducts) as caught:
+                api.product_details("LM358DR")
+
+        self.assertNotIsInstance(caught.exception, DigiKeyNoRecord)
+        self.assertEqual(caught.exception.code, "digikey_duplicate_products")
+
+    def test_plain_404_remains_no_record(self):
+        body = io.BytesIO(b'{"status": 404, "detail": "Product not found"}')
+        error = HTTPError("https://api.digikey.com/example", 404, "nf", None, body)
+        api = client()
+        api._two_legged_token = lambda: "two-legged-token"
+
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=error):
+            with self.assertRaises(DigiKeyNoRecord) as caught:
+                api.product_details("ABC123")
+
+        self.assertNotIsInstance(caught.exception, DigiKeyDuplicateProducts)
+
+    def test_manufacturer_id_and_keyword_search_use_app_login(self):
+        calls = []
+
+        def fake_urlopen(request, timeout):
+            calls.append(request)
+            if request.full_url.endswith("/v1/oauth2/token"):
+                return FakeResponse(
+                    {"access_token": "two-legged-token", "expires_in": 600}
+                )
+            return FakeResponse({"Product": {}})
+
+        api = client(three_legged_access_token="user-token")
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=fake_urlopen):
+            api.product_details("LM358DR", manufacturer_id=296)
+            api.keyword_search("LM358DR")
+
+        self.assertTrue(
+            calls[1].full_url.endswith(
+                "/products/v4/search/LM358DR/productdetails?manufacturerId=296"
+            )
+        )
+        search = calls[2]
+        self.assertTrue(search.full_url.endswith("/products/v4/search/keyword"))
+        self.assertEqual(json.loads(search.data)["Keywords"], "LM358DR")
+        headers = {key.casefold(): value for key, value in search.header_items()}
+        self.assertEqual(headers["authorization"], "Bearer two-legged-token")
+        self.assertEqual(headers["content-type"], "application/json")
 
     def test_rate_limit_error_is_safe_and_stable(self):
         error = HTTPError(

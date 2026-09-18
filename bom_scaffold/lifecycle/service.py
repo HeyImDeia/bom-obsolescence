@@ -11,8 +11,11 @@ from ..contracts import (
     Evidence, EvidenceResearchRequest, EvidenceResearchResult,
     Issue, LifecycleResult, Outcome, PartIdentity,
 )
-from .digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from .digikey import (
+    DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord,
+)
 from .evidence_records import validate_request
+from .manufacturers import match_rank, same_manufacturer
 from .evidence_researcher import EvidenceResearcher, failed
 
 
@@ -76,7 +79,20 @@ def _lookup_digikey(
     evidence: list[Evidence] = []
 
     try:
-        response = client.product_details(subject["value"])
+        try:
+            response = client.product_details(subject["value"])
+        except DigiKeyDuplicateProducts:
+            manufacturer_id, ambiguity = _duplicate_manufacturer_id(subject, client)
+            if ambiguity:
+                return {
+                    "status": "failed",
+                    "value": None,
+                    "issues": [
+                        _issue(subject, "uncertainty", "digikey_product_ambiguous", ambiguity)
+                    ],
+                    "evidence": [],
+                }
+            response = client.product_details(subject["value"], manufacturer_id)
     except DigiKeyNoRecord:
         issues.append(
             _issue(
@@ -205,6 +221,61 @@ def _lookup_digikey(
     return {"status": status, "value": evidence, "issues": issues, "evidence": evidence}
 
 
+def _duplicate_manufacturer_id(
+    subject: PartIdentity, client: DigiKeyClient,
+) -> tuple[int | None, str | None]:
+    """Pick the one manufacturer whose name matches the namespace, or explain why not.
+
+    Only the closest-named matches count (see ``match_rank``), so the owner's own
+    listing wins over an acquired brand. Returns (manufacturer_id, None) on a
+    single match, else (None, message).
+    """
+    if subject["kind"] != "mpn" or not _normalized(subject["namespace"]):
+        return None, (
+            "DigiKey lists this part number under several manufacturers and no "
+            "manufacturer namespace is available to choose one."
+        )
+    response = client.keyword_search(subject["value"])
+    requested = _normalized(subject["value"])
+    found: dict[str, set[Any]] = {}
+    for key in ("ExactMatches", "Products"):
+        products = response.get(key)
+        for product in products if isinstance(products, list) else []:
+            if not isinstance(product, dict):
+                continue
+            if _normalized(product.get("ManufacturerProductNumber")) != requested:
+                continue
+            manufacturer = product.get("Manufacturer")
+            if not isinstance(manufacturer, dict):
+                continue
+            name = manufacturer.get("Name")
+            if isinstance(name, str) and name.strip():
+                found.setdefault(name.strip(), set()).add(manufacturer.get("Id"))
+    ranks = {name: match_rank(subject["namespace"], name) for name in found}
+    best = min((rank for rank in ranks.values() if rank is not None), default=None)
+    matching_ids = {
+        manufacturer_id
+        for name, ids in found.items()
+        if best is not None and ranks[name] == best
+        for manufacturer_id in ids
+    }
+    if len(matching_ids) == 1:
+        (manufacturer_id,) = matching_ids
+        if isinstance(manufacturer_id, int) and not isinstance(manufacturer_id, bool):
+            return manufacturer_id, None
+    listed = ", ".join(sorted(found)[:10]) or "none returned by keyword search"
+    if len(matching_ids) > 1:
+        reason = "several DigiKey manufacturer IDs match the namespace"
+    elif matching_ids:
+        reason = "the matching manufacturer has no usable DigiKey ID"
+    else:
+        reason = "none matches the namespace"
+    return None, (
+        "DigiKey lists this part number under several manufacturers "
+        f"({listed}); {reason}."
+    )
+
+
 def _validate_subject(subject: PartIdentity) -> Issue | None:
     if not isinstance(subject, dict):
         return _issue(
@@ -267,7 +338,7 @@ def _identity_mismatch(subject: PartIdentity, product: dict[str, Any]) -> str | 
         )
         if _normalized(returned_mpn) != _normalized(subject["value"]):
             return "DigiKey returned a different manufacturer part number."
-        if _normalized(returned_manufacturer) != _normalized(subject["namespace"]):
+        if not same_manufacturer(subject["namespace"], returned_manufacturer):
             return "DigiKey returned a different manufacturer namespace."
         return None
 

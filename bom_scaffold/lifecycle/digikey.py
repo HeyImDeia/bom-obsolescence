@@ -45,6 +45,10 @@ class DigiKeyNoRecord(DigiKeyError):
     """The request succeeded semantically, but DigiKey has no such record."""
 
 
+class DigiKeyDuplicateProducts(DigiKeyError):
+    """Several manufacturers sell this part number; a manufacturer ID is needed."""
+
+
 class DigiKeyClient:
     """Call the DigiKey Product Information APIs with environment credentials."""
 
@@ -148,11 +152,25 @@ class DigiKeyClient:
             self.token_store is not None and self.token_store.exists()
         )
 
-    def product_details(self, product_number: str) -> dict[str, Any]:
+    def product_details(
+        self, product_number: str, manufacturer_id: int | None = None,
+    ) -> dict[str, Any]:
         path_number = quote(product_number, safe="")
         url = f"{self.base_url}/products/v4/search/{path_number}/productdetails"
+        if manufacturer_id is not None:
+            url += "?" + urlencode({"manufacturerId": manufacturer_id})
         # Never the user token: an expired PCN login must not break lookups.
         return self._request_json(url, token=self._two_legged_token())
+
+    def keyword_search(self, keywords: str) -> dict[str, Any]:
+        """Search by keyword; used to find manufacturers of a duplicate MPN."""
+        body = json.dumps({"Keywords": keywords, "Limit": 50, "Offset": 0})
+        return self._request_json(
+            f"{self.base_url}/products/v4/search/keyword",
+            token=self._two_legged_token(),
+            body=body.encode("utf-8"),
+            content_type="application/json",
+        )
 
     def product_change_notifications(
         self, digikey_product_number: str,
@@ -289,6 +307,12 @@ class DigiKeyClient:
                 raw = response.read()
         except HTTPError as exc:
             if exc.code == 404:
+                if "duplicate products" in _error_message(exc).casefold():
+                    # Observed live 2026-09-18 for LM358DR, in the "detail" field.
+                    raise DigiKeyDuplicateProducts(
+                        "digikey_duplicate_products",
+                        "DigiKey lists this part number under several manufacturers.",
+                    ) from exc
                 raise DigiKeyNoRecord(
                     "digikey_no_record", "DigiKey returned no matching record."
                 ) from exc
@@ -302,7 +326,9 @@ class DigiKeyClient:
                     "digikey_rate_limited",
                     "DigiKey's request limit was reached.",
                 ) from exc
-            if exc.code == 400 and _reports_no_change_notifications(exc):
+            if exc.code == 400 and (
+                "no change notifications" in _error_message(exc).casefold()
+            ):
                 # The PCN endpoint signals "no notices for this product" with a 400.
                 raise DigiKeyNoRecord(
                     "digikey_no_record",
@@ -338,13 +364,19 @@ class DigiKeyClient:
         return payload
 
 
-def _reports_no_change_notifications(error: HTTPError) -> bool:
+def _error_message(error: HTTPError) -> str:
+    """DigiKey's error text: "ErrorMessage" (PCN API) or "detail" (Product API)."""
     try:
         payload = json.loads(error.read(4096).decode("utf-8"))
     except (OSError, ValueError, AttributeError):
-        return False
-    message = payload.get("ErrorMessage") if isinstance(payload, dict) else None
-    return isinstance(message, str) and "no change notifications" in message.casefold()
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+    for key in ("ErrorMessage", "detail"):
+        message = payload.get(key)
+        if isinstance(message, str):
+            return message
+    return ""
 
 
 def _load_environment_file(path: Path | None = None) -> None:
