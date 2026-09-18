@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from bom_scaffold.contracts import (
@@ -25,6 +26,7 @@ def lookup(status="Active", **client_kwargs) -> Outcome[list[Evidence]]:
 def research(
     findings: list[Evidence] | None = None,
     classifications: list[PcnClassification] | None = None,
+    mismatches: list[str] | None = None,
     **gaps: list[str],
 ) -> Outcome[EvidenceResearchResult]:
     findings = findings or []
@@ -36,7 +38,7 @@ def research(
             "missing_information": gaps.get("missing_information", []),
             "limitations": gaps.get("limitations", []),
             "unresolved_questions": gaps.get("unresolved_questions", []),
-            "identity_mismatches": [],
+            "identity_mismatches": mismatches or [],
             "pcn_classifications": classifications or [],
         },
         "issues": [],
@@ -72,6 +74,28 @@ def researched_status(status: str) -> Evidence:
         "evidence_id": "ev_research_status",
         "claim": f"DigiKey reports ProductStatus={status!r}.",
     }
+
+
+WRONG_PART_URL = "https://www.digikey.com/example/ABC123-OTHER"
+
+
+def wrong_part_status(status: str = "Obsolete") -> Evidence:
+    """A status record the researcher flagged as describing a different part."""
+    return {
+        **researched_status(status),
+        "evidence_id": "ev_wrong_part",
+        "subject": {"kind": "mpn", "value": "ABC123", "namespace": "Other Semi"},
+        "source_locator": WRONG_PART_URL,
+    }
+
+
+def mismatch_text(locator: str = WRONG_PART_URL) -> str:
+    """Same shape as the Evidence Researcher's identity_mismatches strings."""
+    other = {"kind": "mpn", "value": "ABC123", "namespace": "Other Semi"}
+    return (
+        f"src_1: source subject {json.dumps(other, sort_keys=True)} differs from "
+        f"the requested subject. Source: {locator}"
+    )
 
 
 class StatusLabelTests(unittest.TestCase):
@@ -480,6 +504,115 @@ class ChangeNoticeTests(unittest.TestCase):
         _, result = self.assess("Active", research_outcome=outcome)
         self.assertEqual(result["risk_summary"], "Low: DigiKey lists this part as Active.")
         self.assertEqual(result["evidence_ids"], ["ev_lookup_1"])
+
+
+class IdentityMismatchTests(unittest.TestCase):
+    def mismatch_issues(self, outcome):
+        return [i for i in outcome["issues"] if i["code"] == "lifecycle_identity_mismatch"]
+
+    def test_mismatched_source_is_not_used_for_label_or_cited(self):
+        outcome = assess_lifecycle(
+            mpn(), failed_lookup(),
+            research([wrong_part_status("Obsolete")], mismatches=[mismatch_text()]),
+        )
+        self.assertEqual(outcome["status"], "partial")
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "UNKNOWN")
+        self.assertEqual(result["evidence_ids"], [])
+        # Kept for W2/W4 review, which the issue's evidence_ids point to.
+        self.assertIn("ev_wrong_part", [e["evidence_id"] for e in outcome["evidence"]])
+
+    def test_mismatch_makes_outcome_partial_with_issue_naming_it(self):
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"),
+            research([wrong_part_status(), stock_finding()], mismatches=[mismatch_text()]),
+        )
+        self.assertEqual(outcome["status"], "partial")
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "ACTIVE")
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1"])
+        self.assertNotIn("researcher's DigiKey record", result["explanation"])
+        self.assertIn("ev_stock", [e["evidence_id"] for e in outcome["evidence"]])
+        issues = self.mismatch_issues(outcome)
+        self.assertEqual(len(issues), 1)
+        issue = issues[0]
+        self.assertEqual(issue["kind"], "uncertainty")
+        self.assertEqual(issue["scope"], "assess_lifecycle:ABC123")
+        self.assertIn(mismatch_text(), issue["message"])
+        self.assertIn("W2", issue["message"])
+        self.assertIn("W4", issue["message"])
+        self.assertEqual(issue.get("evidence_ids"), ["ev_wrong_part"])
+
+    def test_mismatch_without_matching_finding_still_reported(self):
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"), research([stock_finding()], mismatches=[mismatch_text()])
+        )
+        self.assertEqual(outcome["status"], "partial")
+        issues = self.mismatch_issues(outcome)
+        self.assertEqual(len(issues), 1)
+        self.assertNotIn("evidence_ids", issues[0])
+        self.assertIn("ev_stock", [e["evidence_id"] for e in outcome["evidence"]])
+
+    def test_mismatched_change_notice_is_not_used(self):
+        finding, classification = lm3914_discontinuance()
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"),
+            research(
+                [finding], [classification],
+                mismatches=[mismatch_text(finding["source_locator"])],
+            ),
+        )
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "ACTIVE")
+        self.assertNotIn("ev_lm3914_pdn", result["evidence_ids"])
+
+    def test_each_mismatch_gets_its_own_issue(self):
+        texts = [mismatch_text(), mismatch_text("https://example.com/other")]
+        outcome = assess_lifecycle(mpn(), lookup("Active"), research(None, mismatches=texts))
+        messages = [i["message"] for i in self.mismatch_issues(outcome)]
+        self.assertEqual(len(messages), 2)
+        for text in texts:
+            self.assertTrue(any(text in message for message in messages), messages)
+
+
+class StatusCopyTests(unittest.TestCase):
+    def test_differing_researcher_copy_is_named_and_label_follows_lookup(self):
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"), research([researched_status("Obsolete")])
+        )
+        self.assertEqual(outcome["status"], "complete")
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "ACTIVE")
+        self.assertEqual(result["evidence_ids"], ["ev_lookup_1"])
+        self.assertEqual(
+            result["explanation"],
+            "DigiKey lists this part as Active (retrieved 2026-09-17). "
+            "The researcher's DigiKey record showed Obsolete.",
+        )
+
+    def test_same_word_in_other_case_adds_no_note(self):
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"), research([researched_status("ACTIVE")])
+        )
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(
+            result["explanation"],
+            "DigiKey lists this part as Active (retrieved 2026-09-17).",
+        )
+
+    def test_mismatched_researcher_copy_is_not_named(self):
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"),
+            research([wrong_part_status("Obsolete")], mismatches=[mismatch_text()]),
+        )
+        result = outcome["value"]
+        assert result is not None
+        self.assertNotIn("Obsolete", result["explanation"])
 
 
 if __name__ == "__main__":

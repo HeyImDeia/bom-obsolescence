@@ -648,13 +648,17 @@ def assess_lifecycle(
     The label comes from the DigiKey status in the lookup (or in the research
     findings when the lookup has none); stock and other records stay in
     ``Outcome.evidence`` but are never cited. One failed input makes the
-    outcome ``partial``, both failed ``failed``.
+    outcome ``partial``, both failed ``failed``. Records the researcher lists
+    in ``identity_mismatches`` stay in ``Outcome.evidence`` for review but are
+    never used or cited, and make the outcome ``partial``.
     """
     issues = _input_issues(subject, lookup, research)
     evidence = _merge_evidence(
         lookup["evidence"],
         research["value"]["findings"] if research["value"] else [],
     )
+    mismatch_issues, mismatched = _identity_mismatch_issues(subject, research, evidence)
+    issues.extend(mismatch_issues)
     lookup_ok, research_ok = _worked(lookup), _worked(research)
     if lookup["status"] == "unsupported" or not (lookup_ok or research_ok):
         return {
@@ -662,20 +666,14 @@ def assess_lifecycle(
             "value": None, "issues": issues, "evidence": evidence,
         }
     status: Literal["complete", "partial"] = (
-        "complete" if lookup_ok and research_ok else "partial"
+        "complete" if lookup_ok and research_ok and not mismatch_issues else "partial"
     )
-    status_evidence = next(
-        (
-            item for item in _status_sources(lookup, research)
-            if _status_from_claim(item["claim"]) is not None
-        ),
-        None,
-    )
+    status_evidence = next(iter(_status_sources(lookup, research, mismatched)), None)
     if status_evidence is None:
         reason, explanation = _no_status_text(lookup_ok, research_ok)
         result = _with_notices(
             _lifecycle_result(subject, "UNKNOWN", reason, explanation, []),
-            reason, _notices(research),
+            reason, _notices(research, mismatched),
         )
         return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
@@ -688,6 +686,7 @@ def assess_lifecycle(
     )
     if key in _STATUS_NOTES:
         explanation += " " + _STATUS_NOTES[key]
+    explanation += _status_copy_note(status_name, status_evidence, lookup, research, mismatched)
     label = _DIGIKEY_LABELS.get(key)
     if label is None:
         label = "UNKNOWN"
@@ -709,7 +708,7 @@ def assess_lifecycle(
     else:
         reason = f"DigiKey lists this part as {status_name}."
     result = _with_notices(
-        _lifecycle_result(subject, label, reason, explanation, cited), reason, _notices(research),
+        _lifecycle_result(subject, label, reason, explanation, cited), reason, _notices(research, mismatched),
     )
     return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
@@ -721,11 +720,73 @@ def _worked(outcome: Outcome[Any]) -> bool:
 
 def _status_sources(
     lookup: Outcome[list[Evidence]], research: Outcome[EvidenceResearchResult],
+    mismatched: set[str],
 ) -> list[Evidence]:
-    """Lookup records first; research findings answer when the lookup could not."""
-    return list(lookup["value"] or []) + (
-        research["value"]["findings"] if research["value"] else []
+    """DigiKey status records, lookup first; research answers when the lookup could not."""
+    return [
+        item
+        for item in list(lookup["value"] or []) + (
+            research["value"]["findings"] if research["value"] else []
+        )
+        if item["evidence_id"] not in mismatched
+        and _status_from_claim(item["claim"]) is not None
+    ]
+
+
+def _status_copy_note(
+    status_name: str, status_evidence: Evidence, lookup: Outcome[list[Evidence]],
+    research: Outcome[EvidenceResearchResult], mismatched: set[str],
+) -> str:
+    """Name each differing status word in the researcher's copies of the lookup record."""
+    lookup_ids = {item["evidence_id"] for item in lookup["value"] or []}
+    if status_evidence["evidence_id"] not in lookup_ids:
+        return ""
+    words: dict[str, str] = {}
+    for item in research["value"]["findings"] if research["value"] else []:
+        word = _status_from_claim(item["claim"])
+        if (
+            word is not None and item["evidence_id"] not in mismatched
+            and word.casefold() != status_name.casefold()
+        ):
+            words.setdefault(word.casefold(), word)
+    return "".join(
+        f" The researcher's DigiKey record showed {word}." for word in words.values()
     )
+
+
+def _identity_mismatch_issues(
+    subject: PartIdentity, research: Outcome[EvidenceResearchResult],
+    evidence: list[Evidence],
+) -> tuple[list[Issue], set[str]]:
+    """One issue per researcher identity mismatch, plus the evidence IDs it covers.
+
+    Mismatch strings end with ``Source: <locator>`` (see ``evidence_researcher``);
+    any record at exactly that locator is treated as the mismatched source.
+    """
+    issues: list[Issue] = []
+    mismatched: set[str] = set()
+    for text in research["value"]["identity_mismatches"] if research["value"] else []:
+        _, marker, locator = text.rpartition(" Source: ")
+        ids = [
+            item["evidence_id"] for item in evidence
+            if marker and locator.strip()
+            and item["source_locator"].strip() == locator.strip()
+        ]
+        mismatched.update(ids)
+        issue: Issue = {
+            "kind": "uncertainty",
+            "code": "lifecycle_identity_mismatch",
+            "message": (
+                f"A source describes a different part and was left out: {text} "
+                "Return it to W2 if this is an original part, or W4 if it is a "
+                "candidate, to confirm the identity."
+            ),
+            "scope": f"assess_lifecycle:{subject['value']}",
+        }
+        if ids:
+            issue["evidence_ids"] = ids
+        issues.append(issue)
+    return issues, mismatched
 
 
 def _no_status_text(lookup_ok: bool, research_ok: bool) -> tuple[str, str]:
@@ -771,9 +832,12 @@ def _input_issues(
 
 
 def _notices(
-    research: Outcome[EvidenceResearchResult],
+    research: Outcome[EvidenceResearchResult], mismatched: set[str],
 ) -> list[tuple[PcnClassification, Evidence]]:
-    """Classified change notices with their findings; a missing field means none."""
+    """Classified change notices with their findings; a missing field means none.
+
+    Notices whose finding describes a different part are left out.
+    """
     value = research["value"]
     if not value:
         return []
@@ -781,7 +845,9 @@ def _notices(
     return [
         (notice, findings[notice["evidence_id"]])
         for notice in value.get("pcn_classifications", [])
-        if notice["evidence_id"] in findings and notice["category"] in _NOTICE_WORDS
+        if notice["evidence_id"] in findings
+        and notice["evidence_id"] not in mismatched
+        and notice["category"] in _NOTICE_WORDS
     ]
 
 
