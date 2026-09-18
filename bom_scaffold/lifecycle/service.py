@@ -49,6 +49,9 @@ _STATUS_NOTES = {
         "This means only DigiKey stopped selling it, not necessarily the manufacturer."
     ),
 }
+# Last-buy/last-ship dates outside this range are placeholders, not facts.
+_EARLIEST_LIFECYCLE_DATE = date(1980, 1, 1)
+_LATEST_LIFECYCLE_DATE = date(2100, 12, 31)
 # Evidence field limits shared with the Evidence Researcher request validation.
 _MAX_CLAIM = 800
 _MAX_LOCATOR = 2048
@@ -419,14 +422,19 @@ def _last_buy_from_claim(claim: str) -> date | None:
 
 
 def _calendar_date(value: str | None) -> date | None:
-    """The date of an ISO 8601 date or timestamp; anything else is not guessed."""
+    """The date of an ISO 8601 date or timestamp; anything else is not guessed.
+
+    Dates outside the plausible lifecycle range are placeholders ("0001-01-01",
+    "1970-01-01", "9999-12-31"), not facts, so they are treated as missing.
+    """
     match = re.match(r"(\d{4}-\d{2}-\d{2})(?:T|$)", (value or "").strip())
     if not match:
         return None
     try:
-        return date.fromisoformat(match.group(1))
+        day = date.fromisoformat(match.group(1))
     except ValueError:
         return None
+    return day if _EARLIEST_LIFECYCLE_DATE <= day <= _LATEST_LIFECYCLE_DATE else None
 
 
 def _variation_numbers(product: dict[str, Any]) -> list[str]:

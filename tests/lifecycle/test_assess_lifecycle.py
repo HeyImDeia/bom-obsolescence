@@ -718,6 +718,16 @@ class DateTests(unittest.TestCase):
                 self.assertEqual(result["lifecycle_label"], "EOL")
                 self.assertNotIn("date passed", result["risk_summary"])
 
+    def test_placeholder_dates_are_ignored(self):
+        for placeholder in (
+            "0001-01-01T00:00:00Z", "1900-01-01", "1970-01-01T00:00:00Z", "9999-12-31",
+        ):
+            with self.subTest(placeholder=placeholder):
+                result = self.assess(last_time_buy(placeholder), eol_notice(placeholder))
+                self.assertEqual(result["lifecycle_label"], "EOL")
+                self.assertNotIn(placeholder[:10], result["risk_summary"])
+                self.assertNotIn(placeholder[:10], result["explanation"])
+
     def test_unverified_notice_date_and_non_eol_labels_are_not_used(self):
         conflicting = self.assess(lookup("Active"), eol_notice("2018-06-30", quote=None))
         self.assertEqual(conflicting["state"], "conflicting")
@@ -743,7 +753,7 @@ class DateTests(unittest.TestCase):
         outcome = assess_lifecycle(mpn(), last_time_buy("2000-01-31T00:00:00Z"), research())
         assert outcome["value"] is not None
         self.assertEqual(outcome["value"]["lifecycle_label"], "OBSOLETE")
-        outcome = assess_lifecycle(mpn(), last_time_buy("9999-12-31T00:00:00Z"), research())
+        outcome = assess_lifecycle(mpn(), last_time_buy("2099-12-31T00:00:00Z"), research())
         assert outcome["value"] is not None
         self.assertEqual(outcome["value"]["lifecycle_label"], "EOL")
 
