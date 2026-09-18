@@ -123,6 +123,50 @@ class FakeNexar(FakeClient):
         )
 
 
+class FakeModel:
+    """Stands in for VLLMClient: canned answers, recorded requests.
+
+    A queued item may be a decoded answer or an exception to raise, so a test
+    can drive the endpoint-down path without a socket.
+    """
+
+    def __init__(self, *answers: Any) -> None:
+        self.answers = list(answers)
+        self.requests: list[dict[str, Any]] = []
+
+    def complete_json(
+        self,
+        messages: Any,
+        *,
+        schema: Any,
+        schema_name: str,
+        max_tokens: int = 1200,
+    ) -> Any:
+        self.requests.append(
+            {
+                "messages": list(messages),
+                "schema": schema,
+                "schema_name": schema_name,
+                "max_tokens": max_tokens,
+            }
+        )
+        if not self.answers:
+            raise AssertionError(f"FakeModel has no answer left for {schema_name}")
+        answer = self.answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    @property
+    def prompt(self) -> str:
+        """The last user message, for size and content assertions."""
+        return self.requests[-1]["messages"][-1]["content"]
+
+    @property
+    def last_schema(self) -> Any:
+        return self.requests[-1]["schema"]
+
+
 class RecordingTransport:
     """Return queued payloads or raise queued exceptions, recording requests.
 
