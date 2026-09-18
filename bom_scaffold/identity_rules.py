@@ -862,3 +862,133 @@ def apply_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
             note = f"{label} reported an identity mismatch ({reported}); the state is unchanged."
         value["explanation"] = f"{value.get('explanation', '')}\n{note}".lstrip("\n")
     return result
+
+
+# -- MPN-only lookup for lines whose only doubt is the missing manufacturer --------------
+
+# Issue codes that explain why a part number was not selected.
+AMBIGUITY_CODES = {
+    "manufacturer_not_observed", "multiple_manufacturers", "identifier_whitespace_removed",
+    "identifier_from_value_column", "cells_without_header", "identifier_is_distributor_number",
+    "identity_mismatch_reported", "manufacturer_conflict",
+}
+
+
+def _is_outcome(identity: object) -> bool:
+    return (isinstance(identity, dict) and all(k in identity for k in ("status", "value", "issues", "evidence"))
+            and isinstance(identity["issues"], list) and isinstance(identity["evidence"], list))
+
+
+def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None:
+    """The identity Student 3 may look up for this line, or None.
+
+    Resolved lines give their selected MPN. Ambiguous lines give the MPN with
+    namespace None only when the single reason is manufacturer_not_observed.
+    """
+    if not _is_outcome(identity) or identity["status"] not in ("complete", "partial"):
+        return None
+    value = identity["value"]
+    if not isinstance(value, dict):
+        return None
+    if value.get("state") == "resolved":
+        selected = value.get("selected")
+        return dict(selected) if isinstance(selected, dict) else None
+    if value.get("state") != "ambiguous":
+        return None
+    reasons = {i.get("code") for i in identity["issues"] if isinstance(i, dict)} & AMBIGUITY_CODES
+    candidates = [c for c in value.get("candidates") or [] if isinstance(c, dict) and c.get("kind") == "mpn"]
+    if reasons != {"manufacturer_not_observed"} or len(candidates) != 1:
+        return None
+    return {"kind": "mpn", "value": candidates[0]["value"], "namespace": None}
+
+
+def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:
+    """Evidence records from Student 3's lookup Outcome, or a reason they can't be used."""
+    if not _is_outcome(lookup):
+        return [], "the lookup result is not an Outcome"
+    if lookup["status"] not in ("complete", "partial") or not isinstance(lookup["value"], list):
+        return [], f'the lookup finished with status "{lookup["status"]}", which is an operational result, not evidence'
+    records: list[dict] = []
+    seen: set[str] = set()
+    for record in [*lookup["value"], *lookup["evidence"]]:
+        if (isinstance(record, dict) and isinstance(record.get("evidence_id"), str)
+                and isinstance(record.get("subject"), dict) and record["evidence_id"] not in seen):
+            seen.add(record["evidence_id"])
+            records.append(record)
+    return records, None
+
+
+def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+    """Return a new identity outcome using the manufacturer named in Student 3's lookup.
+
+    Only lines that lookup_subject_for() gives with namespace None are changed.
+    Records count only when their subject is the exact same MPN (after norm_mpn)
+    and names a manufacturer in subject.namespace. One manufacturer resolves the
+    line; several keep it ambiguous with one candidate each; none leaves it as is.
+    """
+    if not _is_outcome(identity):
+        return {"status": "failed", "value": None, "evidence": [], "issues": [make_issue(
+            "input", "malformed_identity_outcome",
+            "The identity outcome given for manufacturer confirmation is not an Outcome.",
+            "confirm_manufacturer:line (unknown)")]}
+    result = copy.deepcopy(identity)
+    subject = lookup_subject_for(identity)
+    if subject is None or subject["namespace"] is not None:
+        return result   # resolved already, or not eligible for an MPN-only lookup
+
+    value = result["value"]
+    mpn = subject["value"]
+    scope = f"confirm_manufacturer:line {value.get('line_id') or '(unknown)'}"
+    location = next((i["source_location"] for i in result["issues"]
+                     if isinstance(i, dict) and isinstance(i.get("source_location"), str)), None)
+
+    def note(text: str) -> None:
+        value["explanation"] = f"{value.get('explanation', '')}\n{text}".lstrip("\n")
+
+    records, problem = _lookup_records(lookup)
+    if problem:
+        result["issues"].append(make_issue("uncertainty", "manufacturer_not_confirmed",
+                                           f"Manufacturer of {mpn} not confirmed: {problem}.", scope, location))
+        note(f"Manufacturer not confirmed: {problem}.")
+        return result
+
+    same_part = [r for r in records if r["subject"].get("kind") == "mpn"
+                 and isinstance(r["subject"].get("value"), str) and norm_mpn(r["subject"]["value"]) == mpn]
+    named = [(r, canonical_manufacturer(r["subject"]["namespace"])) for r in same_part
+             if isinstance(r["subject"].get("namespace"), str) and norm_text(r["subject"]["namespace"])
+             and not _GENERIC_MANUFACTURER.match(norm_text(r["subject"]["namespace"]))]
+    others = len(records) - len(same_part)
+    ignored = f" {others} record(s) about other part numbers were ignored." if others else ""
+    if not named:
+        result["issues"].append(make_issue(
+            "uncertainty", "manufacturer_not_confirmed",
+            f"Manufacturer of {mpn} not confirmed: no lookup record for exactly this part number names a manufacturer.{ignored}",
+            scope, location))
+        note(f"Manufacturer not confirmed by the lookup.{ignored}")
+        return result
+
+    names = list(dict.fromkeys(name for _, name in named))
+    ids = list(dict.fromkeys(r["evidence_id"] for r, _ in named))
+    value["evidence_ids"] = list(dict.fromkeys([*value.get("evidence_ids", []), *ids]))
+    carried = {r.get("evidence_id") for r in result["evidence"] if isinstance(r, dict)}
+    result["evidence"] += [copy.deepcopy(r) for r, _ in named if r["evidence_id"] not in carried]
+
+    if len(names) == 1:
+        candidate: PartIdentity = {"kind": "mpn", "value": mpn, "namespace": names[0]}
+        value.update(state="resolved", selected=candidate, candidates=[candidate])
+        # The BOM still does not state the manufacturer; say where it came from instead.
+        result["issues"] = [i for i in result["issues"]
+                            if not (isinstance(i, dict) and i.get("code") == "manufacturer_not_observed")]
+        result["issues"].append(make_issue(
+            "uncertainty", "manufacturer_from_lookup",
+            f"The BOM does not state the manufacturer of {mpn}; {names[0]} comes from lookup evidence {', '.join(ids)}.",
+            scope, location))
+        note(f"Resolved after lookup: the manufacturer {names[0]} comes from evidence {', '.join(ids)}, not from the BOM.{ignored}")
+    else:
+        value["candidates"] = [{"kind": "mpn", "value": mpn, "namespace": name} for name in names]
+        result["issues"].append(make_issue(
+            "uncertainty", "manufacturer_conflict",
+            f"The lookup names several manufacturers for {mpn}: {', '.join(names)} (evidence {', '.join(ids)}).",
+            scope, location))
+        note(f"Still ambiguous: the lookup names several manufacturers ({', '.join(names)}); one candidate is kept for each.{ignored}")
+    return result

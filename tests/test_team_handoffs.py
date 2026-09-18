@@ -45,6 +45,11 @@ def identity_value_problems(value):
 class ContractShapeTests(unittest.TestCase):
     def sources(self):
         paths = [str(CORPUS)] + [str(p) for p in sorted(RAW.glob("*.csv"))]
+        try:
+            import python_calamine  # noqa: F401
+            paths += [str(p) for p in sorted(RAW.glob("board.*"))]
+        except ImportError:
+            pass
         if openpyxl is not None:
             tmp = tempfile.TemporaryDirectory()
             self.addCleanup(tmp.cleanup)

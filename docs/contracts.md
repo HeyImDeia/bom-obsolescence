@@ -24,7 +24,7 @@ Original line. Fields: line_id, source_file, source_location, raw_cells; **optio
 One identifier, not a resolution verdict. Fields: kind (mpn/distributor/other), value, namespace (nullable issuer). **2 originals / 4 candidates → all.** Competing identities stay separate; no invented identifier for a blank input. Open: naming conventions.
 
 ### IdentityResult
-Resolution of an original line. Fields: line_id, observed, candidates, selected (nullable), state, explanation, evidence_ids. **2 → 1/3/4/5.** State: resolved/ambiguous/unresolved/unsupported. Only resolved selects a justified candidate. Agents report mismatches to 2 for originals or 4 for candidates. Open: resolution evidence/method.
+Resolution of an original line. Fields: line_id, observed, candidates, selected (nullable), state, explanation, evidence_ids. **2 → 1/3/4/5.** State: resolved/ambiguous/unresolved/unsupported. Only resolved selects a justified candidate. *Proposed by Student 2, pending Students 1 and 3:* an ambiguous identity whose only doubt is the missing manufacturer may be looked up by MPN alone and resolved from the manufacturer in the lookup evidence ([I/O contract](bom-ingestion-io-contract.md#5-helpers)). Agents report mismatches to 2 for originals or 4 for candidates. Open: resolution evidence/method.
 
 ## Evidence and conclusions
 

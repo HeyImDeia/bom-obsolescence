@@ -58,7 +58,7 @@ nav{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:
 <p class="meta"><strong>Branch:</strong> <code>bom-ingestion</code> · Same content as <a href="bom-ingestion-io-contract.md">bom-ingestion-io-contract.md</a> · <a href="bom-ingestion-notes.html">Notes and rules</a> · <a href="../briefs/02-bom-ingestion.html">Student 2 brief</a></p>
 </header>
 
-<div class="lead"><p>Student 2 turns a BOM file into traceable lines and decides what part each line is. The four functions live in <a href="../bom_scaffold/ingestion.py">ingestion.py</a>. They are plain, deterministic Python: no model calls, no network. Examples are real outputs from this branch, shortened where marked <code>...</code>.</p></div>
+<div class="lead"><p>Student 2 turns a BOM file into traceable lines and decides what part each line is. The six functions live in <a href="../bom_scaffold/ingestion.py">ingestion.py</a>. They are plain, deterministic Python: no model calls, no network. Examples are real outputs from this branch, shortened where marked <code>...</code>.</p></div>
 
 <p class="toc"><strong>On this page:</strong> <a href="#workflow">1. Workflow</a> · <a href="#final-output">2. Input and final output</a> · <a href="#ingest-bom">3. ingest_bom</a> · <a href="#prepare-identity">4. prepare_identity</a> · <a href="#helpers">5. Helpers</a> · <a href="#teammates">6. How teammates use it</a> · <a href="#conventions">7. Open conventions</a></p>
 
@@ -69,8 +69,12 @@ nav{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:
                                           ▼
               prepare_identity ────▶ Outcome[IdentityResult]      once per line
                                           │
-               state == "resolved" ───────┼──▶ Student 3: lookup_lifecycle(subject=selected)
-               any other state ───────────┴──▶ kept with its reason; no lifecycle lookup
+     lookup_subject(identity) ────────────┼──▶ resolved: the selected MPN and manufacturer
+                                          │    ambiguous, only the manufacturer missing: the MPN alone
+                                          │    any other state: None (kept with its reason, no lookup)
+                                          ▼
+              Student 3: lookup_lifecycle(subject) ──▶ confirm_manufacturer (MPN-alone lookups only)
+                                                        ──▶ new Outcome[IdentityResult]: resolved or still ambiguous
 
 Student 3 mismatches ──▶ apply_identity_mismatches ──▶ new Outcome[IdentityResult]
 BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students 1 and 5 (AssessmentContext)</code></pre>
@@ -80,7 +84,7 @@ BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students
 <section id="final-output">
 <h2>2. Input and final output</h2>
 <div class="flow">
-<div class="card"><h4>Input</h4><p><code>ingest_bom(source_locator)</code></p><p>One file path (<code>str</code>) to a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code> or <code>.xlsm</code>.</p></div>
+<div class="card"><h4>Input</h4><p><code>ingest_bom(source_locator)</code></p><p>One file path (<code>str</code>) to a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.xlsb</code> or <code>.ods</code>.</p></div>
 <div class="arrow" aria-hidden="true">→</div>
 <div class="card"><h4>Output 1 · once per file</h4><p><code>Outcome[list[BomLine]]</code></p><p>The file's lines.</p></div>
 <div class="arrow" aria-hidden="true">→</div>
@@ -103,9 +107,9 @@ BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students
  "issues": [],
  "evidence": [...]}</code></pre>
 
-<div class="key"><p><strong>Key field: <code>selected</code>.</strong> When <code>state</code> is <span class="badge resolved">resolved</span>, Student 3 receives it as <code>lookup_lifecycle(subject=selected)</code>. Otherwise it is <code>None</code>, and <code>issues</code> explains why.</p></div>
+<div class="key"><p><strong>Key field: <code>selected</code>.</strong> When <code>state</code> is <span class="badge resolved">resolved</span>, Student 3 receives it as <code>lookup_lifecycle(subject=selected)</code>. Otherwise it is <code>None</code>, and <code>issues</code> explains why. Ambiguous lines whose only doubt is the missing manufacturer can still be looked up by part number alone (<a href="#lookup-subject">section 5</a>).</p></div>
 
-<p>Student 1 stores Output 1 as <code>RunResult.ingestion</code>, and each line with its Output 2 as <code>PartResult.line</code> and <code>PartResult.identity</code>. A 2,511-row BOM gives one list of 2,511 lines and 2,511 identity outcomes; on the corpus, 168 are resolved.</p>
+<p>Student 1 stores Output 1 as <code>RunResult.ingestion</code>, and each line with its Output 2 as <code>PartResult.line</code> and <code>PartResult.identity</code>. A 2,511-row BOM gives one list of 2,511 lines and 2,511 identity outcomes; on the corpus, 168 are resolved and 1,201 more can be looked up by part number alone.</p>
 </section>
 
 <section id="ingest-bom">
@@ -115,7 +119,8 @@ BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students
 <tr><th>Format</th><th>Reading</th></tr>
 <tr><td><code>.csv</code>, <code>.tsv</code></td><td>Delimiter detected (<code>,</code> <code>;</code> tab <code>|</code>). UTF-8/UTF-16; other encodings are read with an <code>encoding_fallback</code> issue.</td></tr>
 <tr><td><code>.xlsx</code>, <code>.xlsm</code></td><td>Every worksheet (needs <code>openpyxl</code>).</td></tr>
-<tr><td>anything else</td><td><code>unsupported</code>.</td></tr>
+<tr><td><code>.xls</code>, <code>.xlsb</code>, <code>.ods</code></td><td>Every worksheet (needs <code>python-calamine</code>).</td></tr>
+<tr><td>anything else (e.g. PDF)</td><td><code>unsupported</code>.</td></tr>
 </table></div>
 <p>The file needs one BOM line per row and a header row within the first 15 rows. Any common header wording works (<code>Manufacturer Part Number</code>, <code>Mfr. Part #</code>, <code>Qty</code>, <code>Ref Mouser</code>, <code>LCSC Part #</code>…). Title rows, blank rows, section rows ("SMT parts") and repeated headers are skipped and reported.</p>
 
@@ -125,7 +130,7 @@ BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students
 <tr><td><code>complete</code></td><td>lines</td><td>Every table has a part-number column.</td></tr>
 <tr><td><code>partial</code></td><td>lines</td><td>Some table has no part-number column; identities will be limited.</td></tr>
 <tr><td><code>failed</code></td><td><code>None</code></td><td>e.g. <code>file_not_found</code>, <code>file_unreadable</code>, <code>empty_file</code>, <code>no_bom_lines</code>.</td></tr>
-<tr><td><code>unsupported</code></td><td><code>None</code></td><td><code>unsupported_format</code>, <code>xlsx_reader_missing</code>, <code>no_bom_table</code>.</td></tr>
+<tr><td><code>unsupported</code></td><td><code>None</code></td><td><code>unsupported_format</code>, <code>xlsx_reader_missing</code>, <code>spreadsheet_reader_missing</code>, <code>no_bom_table</code>.</td></tr>
 </table></div>
 <div class="table-wrap"><table>
 <tr><th><code>BomLine</code> field</th><th>Form</th><th>Example</th></tr>
@@ -151,8 +156,8 @@ BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students
 <p><strong>Output:</strong> <code>Outcome[IdentityResult]</code>. <code>status</code> is <code>complete</code> for any state; <code>partial</code> if the line had no <code>column_roles</code>; <code>failed</code> for a malformed line.</p>
 <div class="table-wrap"><table>
 <tr><th>State</th><th><code>selected</code></th><th>Meaning</th><th>Typical issue codes</th></tr>
-<tr><td><span class="badge resolved">resolved</span></td><td>the MPN</td><td>MPN with an observed manufacturer. <strong>Only this goes to Student 3.</strong></td><td>none (maybe <code>distributor_pn_mismatch</code>)</td></tr>
-<tr><td><span class="badge ambiguous">ambiguous</span></td><td><code>None</code></td><td>Looks like an MPN, but something is missing or doubtful. <code>candidates</code> holds it.</td><td><code>manufacturer_not_observed</code>, <code>identifier_whitespace_removed</code>, <code>identity_mismatch_reported</code></td></tr>
+<tr><td><span class="badge resolved">resolved</span></td><td>the MPN</td><td>MPN with an observed manufacturer (or one confirmed by a lookup). Goes to Student 3.</td><td>none (maybe <code>distributor_pn_mismatch</code>, or <code>manufacturer_from_lookup</code> after confirmation)</td></tr>
+<tr><td><span class="badge ambiguous">ambiguous</span></td><td><code>None</code></td><td>Looks like an MPN, but something is missing or doubtful. <code>candidates</code> holds it. If the only reason is <code>manufacturer_not_observed</code>, Student 3 may look it up by MPN alone.</td><td><code>manufacturer_not_observed</code>, <code>identifier_whitespace_removed</code>, <code>identity_mismatch_reported</code>, <code>manufacturer_conflict</code></td></tr>
 <tr><td><span class="badge unresolved">unresolved</span></td><td><code>None</code></td><td>No manufacturer part number can be read.</td><td><code>value_only</code>, <code>description_only</code>, <code>distributor_only</code>, <code>missing_identifier</code></td></tr>
 <tr><td><span class="badge unsupported">unsupported</span></td><td><code>None</code></td><td>Not a purchased part.</td><td><code>not_populated</code>, <code>board_feature</code>, <code>make_part</code>, <code>document_row</code></td></tr>
 </table></div>
@@ -187,14 +192,38 @@ BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students
 <li>Other states keep their state.</li>
 </ul>
 <p>Candidate mismatches go to Student 4, not here.</p>
+
+<h3 id="lookup-subject"><code>lookup_subject(identity)</code> — what Student 3 may look up</h3>
+<p><strong>Input:</strong> the <code>Outcome[IdentityResult]</code> of one line. <strong>Output:</strong> a <code>PartIdentity</code> or <code>None</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Identity</th><th>Returns</th></tr>
+<tr><td><span class="badge resolved">resolved</span></td><td><code>selected</code>, e.g. <code>{"kind": "mpn", "value": "STM32F405RGT6", "namespace": "STMicroelectronics"}</code></td></tr>
+<tr><td><span class="badge ambiguous">ambiguous</span>, only reason <code>manufacturer_not_observed</code></td><td>the MPN alone: <code>{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}</code></td></tr>
+<tr><td>anything else (other doubts, unresolved, unsupported, failed)</td><td><code>None</code>: no lookup</td></tr>
+</table></div>
+<p>On the corpus this gives 168 + 1,201 lookups (1,201 lines by MPN alone, 501 distinct part numbers).</p>
+
+<h3 id="confirm-manufacturer"><code>confirm_manufacturer(identity, lookup)</code> — after an MPN-alone lookup</h3>
+<p><strong>Input:</strong> the line's <code>Outcome[IdentityResult]</code>, and Student 3's <code>lookup_lifecycle</code> result (<code>Outcome[list[Evidence]]</code>). <strong>Student 3 must put the manufacturer the distributor reports in each record's <code>subject.namespace</code>.</strong></p>
+<p><strong>Output:</strong> a <strong>new</strong> outcome; the one passed in is unchanged. Only records whose <code>subject.value</code> is exactly the same MPN (after upper case / spaces) count; <code>LM358DRG4</code> does not confirm <code>LM358DR</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Lookup result</th><th>New identity</th></tr>
+<tr><td>Exactly one manufacturer named</td><td><span class="badge resolved">resolved</span> with that manufacturer; issue <code>manufacturer_from_lookup</code> (the BOM itself does not state it); the records are added to <code>evidence</code> and <code>evidence_ids</code></td></tr>
+<tr><td>Several manufacturers</td><td>still <span class="badge ambiguous">ambiguous</span>, one candidate per manufacturer; issue <code>manufacturer_conflict</code></td></tr>
+<tr><td>No usable record, or the lookup <code>failed</code> / <code>unsupported</code> / <code>not_attempted</code></td><td>still <span class="badge ambiguous">ambiguous</span>; issue <code>manufacturer_not_confirmed</code></td></tr>
+<tr><td>Line not eligible (already resolved, or other doubts)</td><td>returned unchanged</td></tr>
+</table></div>
+<pre><code>subject = lookup_subject(identity)                        # {"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}
+lookup = lookup_lifecycle(subject)                        # Student 3: Evidence with subject.namespace = "Murata Electronics"
+identity = confirm_manufacturer(identity, lookup)         # resolved, selected namespace "Murata"</code></pre>
 </section>
 
 <section id="teammates">
 <h2>6. How teammates use it</h2>
 <div class="table-wrap"><table>
 <tr><th>Student</th><th>Uses</th></tr>
-<tr><td>1 — integration</td><td>Calls <code>ingest_bom</code>, then <code>prepare_identity</code> per line; shows issues with <code>source_location</code>; passes Student 3's mismatches to <code>apply_identity_mismatches</code>; stores the outcomes in <code>RunResult</code> / <code>PartResult</code>.</td></tr>
-<tr><td>3 — lifecycle</td><td><code>selected</code> of resolved lines as the <code>lookup_lifecycle</code> subject; reports <code>identity_mismatches</code> back.</td></tr>
+<tr><td>1 — integration</td><td>Calls <code>ingest_bom</code>, then <code>prepare_identity</code> per line; asks <code>lookup_subject</code> what to send to Student 3; after an MPN-alone lookup calls <code>confirm_manufacturer</code>; shows issues with <code>source_location</code>; passes Student 3's mismatches to <code>apply_identity_mismatches</code>; stores the outcomes in <code>RunResult</code> / <code>PartResult</code>.</td></tr>
+<tr><td>3 — lifecycle</td><td>Looks up every <code>lookup_subject</code> result, including MPN-alone subjects (namespace <code>None</code>), and puts the reported manufacturer in <code>Evidence.subject.namespace</code>; reports <code>identity_mismatches</code> back. <strong>Needs Student 3's agreement:</strong> their contract currently says the subject is always resolved.</td></tr>
 <tr><td>4 — replacements</td><td>The same <code>selected</code> as <code>AlternativeSearchRequest.original</code>.</td></tr>
 <tr><td>5 — checks/report</td><td><code>selected</code> as <code>candidate.original</code>; <code>declared_fields(line)</code> for the original's package/value; <code>line_id</code> and <code>source_location</code> to link the report back to the BOM row.</td></tr>
 </table></div>

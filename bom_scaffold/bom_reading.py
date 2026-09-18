@@ -13,14 +13,16 @@ import os
 import re
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from typing import Sequence
 
 from .column_mapping import SYNONYM_INDEX, map_columns, normalize_header
 from .contracts import BomLine, ColumnRole, Issue, Outcome
 
 TEXT_DELIMITERS: dict[str, str | None] = {".csv": None, ".tsv": "\t"}
-WORKBOOK_EXTENSIONS = (".xlsx", ".xlsm")
+WORKBOOK_EXTENSIONS = (".xlsx", ".xlsm")           # read with openpyxl
+CALAMINE_EXTENSIONS = (".xls", ".xlsb", ".ods")    # read with python-calamine
+SPREADSHEET_EXTENSIONS = WORKBOOK_EXTENSIONS + CALAMINE_EXTENSIONS
 SNIFF_DELIMITERS = (",", ";", "\t", "|")
 HEADER_SCAN_ROWS = 15
 # A table is a BOM when at least one of these fields has a role.
@@ -221,8 +223,8 @@ def _read_text(path: str, file_label: str, delimiter: str | None,
 
 
 def _cell_text(value: object) -> str | None:
-    """Workbook cell -> text as displayed. Integral numbers lose their '.0'."""
-    if value is None:
+    """Workbook cell -> text as displayed. Integral numbers lose their '.0'; empty cells are None."""
+    if value is None or value == "":
         return None
     if isinstance(value, bool):
         return "TRUE" if value else "FALSE"
@@ -230,6 +232,8 @@ def _cell_text(value: object) -> str | None:
         return str(int(value)) if value.is_integer() else repr(value)
     if isinstance(value, (datetime, date, time)):
         return value.isoformat()
+    if isinstance(value, timedelta):
+        return str(value)
     return str(value)
 
 
@@ -258,6 +262,39 @@ def _read_workbook(path: str, file_label: str) -> list[_Table]:
         ]
     finally:
         workbook.close()
+
+
+def _read_calamine(path: str, file_label: str, issues: list[Issue]) -> list[_Table]:
+    """.xls, .xlsb and .ods through python-calamine, one table per sheet."""
+    scope = "ingest_bom:file"
+    try:
+        import python_calamine
+    except ImportError:
+        raise _ReadFailure("unsupported", make_issue(
+            "operational", "spreadsheet_reader_missing",
+            f'"{file_label}" needs the python-calamine package, which is not installed (pip install -r requirements.txt).',
+            scope, file_label)) from None
+    try:
+        workbook = python_calamine.CalamineWorkbook.from_path(path)
+        names = list(workbook.sheet_names)
+    except Exception as exc:  # calamine raises its own errors for damaged or password-protected files
+        raise _ReadFailure("failed", make_issue(
+            "input", "file_unreadable",
+            f'"{file_label}" could not be opened as a spreadsheet ({type(exc).__name__}: {exc}).',
+            scope, file_label)) from None
+    tables = []
+    for name in names:
+        try:
+            # skip_empty_area=False keeps rows and columns counted from A1, so locations stay true.
+            rows = workbook.get_sheet_by_name(name).to_python(skip_empty_area=False)
+        except Exception as exc:  # e.g. a chart sheet with no cells
+            where = _where(file_label, name)
+            issues.append(make_issue("input", "sheet_unreadable",
+                                     f"{where} could not be read and was skipped ({type(exc).__name__}: {exc}).",
+                                     "ingest_bom:sheet", where))
+            continue
+        tables.append(_Table(name, [[_cell_text(v) for v in row] for row in rows]))
+    return tables
 
 
 # -- table -> sheet -------------------------------------------------------------
@@ -350,12 +387,12 @@ def _without_value(status: str, issues: list[Issue]) -> Outcome[list[BomLine]]:
 # -- entry point ----------------------------------------------------------------
 
 def read_bom_file(source_locator: str) -> Outcome[list[BomLine]]:
-    """Read a .csv, .tsv, .xlsx or .xlsm BOM; see docs/bom-ingestion-notes.md."""
+    """Read a .csv, .tsv, .xlsx, .xlsm, .xls, .xlsb or .ods BOM; see docs/bom-ingestion-notes.md."""
     file_label = os.path.basename(str(source_locator).rstrip("/\\")) or str(source_locator)
     extension = os.path.splitext(file_label)[1].lower()
     file_scope = "ingest_bom:file"
-    if extension not in TEXT_DELIMITERS and extension not in WORKBOOK_EXTENSIONS:
-        supported = ", ".join([*TEXT_DELIMITERS, *WORKBOOK_EXTENSIONS])
+    if extension not in TEXT_DELIMITERS and extension not in SPREADSHEET_EXTENSIONS:
+        supported = ", ".join([*TEXT_DELIMITERS, *SPREADSHEET_EXTENSIONS])
         return _without_value("unsupported", [make_issue(
             "unsupported", "unsupported_format",
             f'"{file_label}" has extension "{extension or "(none)"}"; supported BOM formats are {supported}.',
@@ -366,10 +403,12 @@ def read_bom_file(source_locator: str) -> Outcome[list[BomLine]]:
             file_scope, file_label)])
 
     issues: list[Issue] = []
-    is_workbook = extension in WORKBOOK_EXTENSIONS
+    is_workbook = extension in SPREADSHEET_EXTENSIONS
     try:
-        if is_workbook:
+        if extension in WORKBOOK_EXTENSIONS:
             tables = _read_workbook(source_locator, file_label)
+        elif extension in CALAMINE_EXTENSIONS:
+            tables = _read_calamine(source_locator, file_label, issues)
         else:
             tables = [_Table(None, _read_text(source_locator, file_label, TEXT_DELIMITERS[extension], issues))]
     except _ReadFailure as failure:

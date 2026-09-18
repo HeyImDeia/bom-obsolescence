@@ -1,3 +1,4 @@
 # Python 3.11+ is required (bom_scaffold/contracts.py uses typing.NotRequired).
-# Needed only to read .xlsx/.xlsm BOMs; CSV/TSV reading uses the standard library.
-openpyxl>=3.1
+# Needed only for spreadsheet BOMs; CSV/TSV reading uses the standard library.
+openpyxl>=3.1              # .xlsx, .xlsm
+python-calamine>=0.8       # .xls, .xlsb, .ods

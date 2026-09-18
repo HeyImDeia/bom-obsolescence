@@ -48,7 +48,7 @@ nav{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:
 <header>
 <div class="eyebrow">BOM obsolescence · Student 2 of 5</div>
 <h1>BOM input and identity: notes and rules</h1>
-<p class="meta"><strong>Branch:</strong> <code>bom-ingestion</code> · Updated 2026-09-17 · Same content as <a href="bom-ingestion-notes.md">bom-ingestion-notes.md</a> · <a href="bom-ingestion-io-contract.html">I/O contract</a> · <a href="../briefs/02-bom-ingestion.html">Student 2 brief</a></p>
+<p class="meta"><strong>Branch:</strong> <code>bom-ingestion</code> · Updated 2026-09-18 · Same content as <a href="bom-ingestion-notes.md">bom-ingestion-notes.md</a> · <a href="bom-ingestion-io-contract.html">I/O contract</a> · <a href="../briefs/02-bom-ingestion.html">Student 2 brief</a></p>
 </header>
 
 <div class="lead"><p>This page explains the rules behind Student 2's code, the proposed contract change, results and limits. For inputs, outputs and hand-offs, see the <a href="bom-ingestion-io-contract.html">I/O contract</a>.</p></div>
@@ -75,22 +75,25 @@ class BomLine(TypedDict):
 
 <section id="run">
 <h2>2. Run it</h2>
-<p>Python 3.11+ is required; openpyxl is needed for workbooks.</p>
+<p>Python 3.11+ is required. Spreadsheets need openpyxl (<code>.xlsx</code>, <code>.xlsm</code>) and python-calamine (<code>.xls</code>, <code>.xlsb</code>, <code>.ods</code>).</p>
 <pre><code>python -m pip install -r requirements.txt
 python -m unittest discover -s tests -t .</code></pre>
-<p>83 tests pass on Python 3.12.10 with openpyxl 3.1.5.</p>
+<p>96 tests pass on Python 3.12.10 with openpyxl 3.1.5 and python-calamine 0.8.2.</p>
 </section>
 
 <section id="files">
 <h2>3. Files</h2>
 <div class="table-wrap"><table>
 <tr><th>File</th><th>Purpose</th></tr>
-<tr><td><a href="../bom_scaffold/ingestion.py">ingestion.py</a></td><td>The four public functions.</td></tr>
-<tr><td><a href="../bom_scaffold/bom_reading.py">bom_reading.py</a></td><td>Reading CSV/TSV/XLSX, header detection, skipped rows, line IDs, <code>declared_fields</code>.</td></tr>
+<tr><td><a href="../bom_scaffold/ingestion.py">ingestion.py</a></td><td>The six public functions.</td></tr>
+<tr><td><a href="../bom_scaffold/bom_reading.py">bom_reading.py</a></td><td>Reading CSV/TSV and spreadsheets (XLSX/XLSM, XLS/XLSB/ODS), header detection, skipped rows, line IDs, <code>declared_fields</code>.</td></tr>
 <tr><td><a href="../bom_scaffold/column_mapping.py">column_mapping.py</a></td><td>Header aliases, value checks, one column per field, confidence.</td></tr>
-<tr><td><a href="../bom_scaffold/identity_rules.py">identity_rules.py</a></td><td>Identity rules, manufacturers, distributor numbers, evidence, mismatches.</td></tr>
+<tr><td><a href="../bom_scaffold/identity_rules.py">identity_rules.py</a></td><td>Identity rules, manufacturers, distributor numbers, evidence, mismatches, MPN-only lookup and confirmation.</td></tr>
 <tr><td><a href="../bom_scaffold/data/mpn_prefix_rules.json">data/mpn_prefix_rules.json</a></td><td>Prefix → manufacturer hints (from the <code>more</code> folder).</td></tr>
 <tr><td><a href="../tests">tests/</a></td><td>Unit, fixture, full-corpus and hand-off tests; data described in <a href="../tests/data/README.md">tests/data/README.md</a>.</td></tr>
+<tr><td><a href="../scripts/run_student2.py">scripts/run_student2.py</a></td><td>Runs both steps on one BOM and writes the output files: <code>python scripts/run_student2.py tests/data/sami_bom.csv output</code>.</td></tr>
+<tr><td><a href="../output">output/</a></td><td>Outputs for <code>sami_bom.csv</code> (CSV summary, full and compact JSON) and the contract PDF with its HTML source.</td></tr>
+<tr><td><a href="../.gitignore">.gitignore</a></td><td>Keeps Python caches and the local <code>.venv/</code> out of git.</td></tr>
 </table></div>
 <p>The code ports parts of <code>more/bom_pipeline.py</code> and fixes bugs found there, e.g. Digi-Key numbers such as <code>445-7438-1-ND</code> being read as Mouser numbers.</p>
 </section>
@@ -141,6 +144,7 @@ python -m unittest discover -s tests -t .</code></pre>
 </ul>
 <p><strong>Manufacturer.</strong> A manufacturer from the PX4 parts database (<code>joined:px4_master</code>) counts as observed. That source was checked on 2026-09-16, and the line gets an <code>Evidence</code> record. Names are canonicalised for the namespace (<code>TDK Corporation</code> → <code>TDK</code>, <code>Micrel Inc</code> → <code>Microchip</code>); the raw name stays in <code>observed</code>. Prefix rules only add a hint to the explanation.</p>
 <p><strong>Distributor numbers.</strong> Listed as kind <code>distributor</code>, with the distributor from its column or header (<code>Ref Mouser</code>). If a Mouser number contains a different part number, the line gets <code>distributor_pn_mismatch</code>, and the MPN is kept.</p>
+<p><strong>Lookup by part number alone.</strong> If a line is ambiguous only because of <code>manufacturer_not_observed</code>, <code>lookup_subject</code> gives Student 3 the MPN with namespace <code>None</code>. <code>confirm_manufacturer</code> then reads the manufacturer from Student 3's lookup evidence (<code>subject.namespace</code>, exact same MPN only). One manufacturer resolves the line with issue <code>manufacturer_from_lookup</code>; several give <code>manufacturer_conflict</code>; none gives <code>manufacturer_not_confirmed</code>. This needs Student 3's agreement, because their contract expects resolved subjects.</p>
 </section>
 
 <section id="results">
@@ -153,14 +157,14 @@ python -m unittest discover -s tests -t .</code></pre>
 <tr><td><span class="badge unresolved">unresolved</span></td><td class="num">753</td><td>values, descriptions, distributor numbers only</td></tr>
 <tr><td><span class="badge unsupported">unsupported</span></td><td class="num">379</td><td>not fitted, board features, printed parts</td></tr>
 </table></div>
-<p>Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. Student 3 should expect about 168 lookups.</p>
+<p>Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,201 of the ambiguous lines (501 distinct part numbers) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 501 by MPN alone.</p>
 </section>
 
 <section id="limits">
 <h2>8. Known limits</h2>
 <ul>
 <li>Raw formats are tested with synthetic files only; the 46 original BOMs were not available.</li>
-<li><code>.xls</code>, <code>.ods</code>, PDF and Arabic-header files are untested.</li>
+<li>PDF BOMs are not read. <code>.xls</code>, <code>.xlsb</code> and <code>.ods</code> are tested with one Excel-made workbook only. Arabic-header files are untested.</li>
 <li>Workbook formulas without saved values read as empty; merged cells keep only the top-left value.</li>
 <li>One column per field, so second-source columns (<code>Manufacturer 2</code>) are not offered as candidates.</li>
 <li>Multi-level BOMs are not interpreted.</li>
@@ -168,6 +172,7 @@ python -m unittest discover -s tests -t .</code></pre>
 <li>Canonical manufacturer names may not match every lookup source; the raw name stays in <code>observed</code>.</li>
 <li><code>apply_identity_mismatches</code> cannot tell a real mismatch from a wrong report.</li>
 <li><code>declared_fields</code> returns raw text only (<code>0u1</code>, <code>0402-CAP</code> are not interpreted).</li>
+<li>A manufacturer confirmed by a lookup comes from distributor data, not from the BOM, and is only as good as that data.</li>
 </ul>
 </section>
 

@@ -1,0 +1,6 @@
+# Python bytecode caches (regenerated automatically)
+__pycache__/
+*.py[cod]
+
+# Local virtual environment
+.venv/

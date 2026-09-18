@@ -1,6 +1,6 @@
 # Student 2 — BOM input and identity: notes and rules
 
-**Branch:** `bom-ingestion` · Updated 2026-09-17 · **Easier to read:** [HTML version](bom-ingestion-notes.html) (same content; open it from your local clone) · [I/O contract](bom-ingestion-io-contract.md) · [Student 2 brief](../briefs/02-bom-ingestion.html)
+**Branch:** `bom-ingestion` · Updated 2026-09-18 · **Easier to read:** [HTML version](bom-ingestion-notes.html) (same content; open it from your local clone) · [I/O contract](bom-ingestion-io-contract.md) · [Student 2 brief](../briefs/02-bom-ingestion.html)
 
 This page explains the rules behind Student 2's code, the proposed contract change, results and limits. For inputs, outputs and hand-offs, see the [I/O contract](bom-ingestion-io-contract.md).
 
@@ -29,25 +29,28 @@ Only `accepted` roles are used; `maybe` roles are only explained. Only Student 2
 
 ## 2. Run it
 
-Python 3.11+ is required; openpyxl is needed for workbooks.
+Python 3.11+ is required. Spreadsheets need openpyxl (`.xlsx`, `.xlsm`) and python-calamine (`.xls`, `.xlsb`, `.ods`).
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -t .
 ```
 
-83 tests pass on Python 3.12.10 with openpyxl 3.1.5.
+96 tests pass on Python 3.12.10 with openpyxl 3.1.5 and python-calamine 0.8.2.
 
 ## 3. Files
 
 | File | Purpose |
 |---|---|
-| [ingestion.py](../bom_scaffold/ingestion.py) | The four public functions. |
-| [bom_reading.py](../bom_scaffold/bom_reading.py) | Reading CSV/TSV/XLSX, header detection, skipped rows, line IDs, `declared_fields`. |
+| [ingestion.py](../bom_scaffold/ingestion.py) | The six public functions. |
+| [bom_reading.py](../bom_scaffold/bom_reading.py) | Reading CSV/TSV and spreadsheets (XLSX/XLSM, XLS/XLSB/ODS), header detection, skipped rows, line IDs, `declared_fields`. |
 | [column_mapping.py](../bom_scaffold/column_mapping.py) | Header aliases, value checks, one column per field, confidence. |
-| [identity_rules.py](../bom_scaffold/identity_rules.py) | Identity rules, manufacturers, distributor numbers, evidence, mismatches. |
+| [identity_rules.py](../bom_scaffold/identity_rules.py) | Identity rules, manufacturers, distributor numbers, evidence, mismatches, MPN-only lookup and confirmation. |
 | [data/mpn_prefix_rules.json](../bom_scaffold/data/mpn_prefix_rules.json) | Prefix → manufacturer hints (from the `more` folder). |
 | [tests/](../tests) | Unit, fixture, full-corpus and hand-off tests; data described in [tests/data/README.md](../tests/data/README.md). |
+| [scripts/run_student2.py](../scripts/run_student2.py) | Runs both steps on one BOM and writes the output files: `python scripts/run_student2.py tests/data/sami_bom.csv output`. |
+| [output/](../output) | Outputs for `sami_bom.csv` (CSV summary, full and compact JSON) and the contract PDF with its HTML source. |
+| [.gitignore](../.gitignore) | Keeps Python caches and the local `.venv/` out of git. |
 
 The code ports parts of `more/bom_pipeline.py` and fixes bugs found there, e.g. Digi-Key numbers such as `445-7438-1-ND` being read as Mouser numbers.
 
@@ -97,6 +100,8 @@ It is **resolved** only if none of these apply; otherwise it is **ambiguous** wi
 
 **Distributor numbers.** Listed as kind `distributor`, with the distributor from its column or header (`Ref Mouser`). If a Mouser number contains a different part number, the line gets `distributor_pn_mismatch`, and the MPN is kept.
 
+**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`; several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
+
 ## 7. Results on `sami_bom.csv`
 
 All 2,511 rows are read exactly, and their line IDs are kept.
@@ -108,12 +113,12 @@ All 2,511 rows are read exactly, and their line IDs are kept.
 | unresolved | 753 | values, descriptions, distributor numbers only |
 | unsupported | 379 | not fitted, board features, printed parts |
 
-Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. Student 3 should expect about 168 lookups.
+Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,201 of the ambiguous lines (501 distinct part numbers) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 501 by MPN alone.
 
 ## 8. Known limits
 
 - Raw formats are tested with synthetic files only; the 46 original BOMs were not available.
-- `.xls`, `.ods`, PDF and Arabic-header files are untested.
+- PDF BOMs are not read. `.xls`, `.xlsb` and `.ods` are tested with one Excel-made workbook only. Arabic-header files are untested.
 - Workbook formulas without saved values read as empty; merged cells keep only the top-left value.
 - One column per field, so second-source columns (`Manufacturer 2`) are not offered as candidates.
 - Multi-level BOMs are not interpreted.
@@ -121,3 +126,4 @@ Only 177 corpus rows have an observed or checked manufacturer, so most lines are
 - Canonical manufacturer names may not match every lookup source; the raw name stays in `observed`.
 - `apply_identity_mismatches` cannot tell a real mismatch from a wrong report.
 - `declared_fields` returns raw text only (`0u1`, `0402-CAP` are not interpreted).
+- A manufacturer confirmed by a lookup comes from distributor data, not from the BOM, and is only as good as that data.

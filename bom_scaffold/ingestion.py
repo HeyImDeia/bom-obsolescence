@@ -6,14 +6,14 @@ docs/bom-ingestion-io-contract.md; rules and limits in docs/bom-ingestion-notes.
 """
 from .bom_reading import declared_fields as _declared_fields
 from .bom_reading import read_bom_file
-from .contracts import BomLine, Evidence, IdentityResult, Outcome
-from .identity_rules import apply_mismatches, identify_line
+from .contracts import BomLine, Evidence, IdentityResult, Outcome, PartIdentity
+from .identity_rules import apply_mismatches, confirm_with_lookup, identify_line, lookup_subject_for
 
 
 def ingest_bom(source_locator: str) -> Outcome[list[BomLine]]:
     """Read a submitted file while keeping original cells and locations.
 
-    Reads .csv, .tsv, .xlsx and .xlsm (every worksheet). Each BomLine carries
+    Reads .csv, .tsv, .xlsx, .xlsm, .xls, .xlsb and .ods (every worksheet). Each BomLine carries
     its raw cells, original headers and column_roles; skipped rows, weak column
     mappings and unreadable input are reported as issues.
     """
@@ -47,3 +47,22 @@ def declared_fields(line: BomLine) -> dict[str, str | None]:
     description...). Absent key: no accepted column; None: empty cell.
     """
     return _declared_fields(line)
+
+
+def lookup_subject(identity: Outcome[IdentityResult]) -> PartIdentity | None:
+    """What Student 3 may look up for this line, or None.
+
+    Resolved lines give their selected MPN. Ambiguous lines whose only doubt is
+    the missing manufacturer give the MPN with namespace None (lookup by MPN alone).
+    """
+    return lookup_subject_for(identity)
+
+
+def confirm_manufacturer(identity: Outcome[IdentityResult],
+                         lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+    """Use the manufacturer named in Student 3's lookup evidence for an MPN-only lookup.
+
+    Returns a new outcome. Exactly one manufacturer for the exact same MPN resolves
+    the line; several keep it ambiguous; none (or a failed lookup) leaves it ambiguous.
+    """
+    return confirm_with_lookup(identity, lookup)

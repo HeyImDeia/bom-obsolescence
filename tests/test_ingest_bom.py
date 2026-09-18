@@ -12,6 +12,11 @@ try:
 except ImportError:
     openpyxl = None
 
+try:
+    import python_calamine
+except ImportError:
+    python_calamine = None
+
 
 def fields(line):
     return [role["field"] if role else None for role in line["column_roles"]]
@@ -82,7 +87,7 @@ class TemporaryFileTests(unittest.TestCase):
         self.assertNoValue(ingest_bom(str(self.folder / "absent.csv")), "failed", "file_not_found")
 
     def test_unsupported_extensions(self):
-        for name in ("old.xls", "bom.pdf", "noextension"):
+        for name in ("bom.pdf", "bom.xml", "noextension"):
             with self.subTest(name=name):
                 self.assertNoValue(ingest_bom(self.write(name, b"x")), "unsupported", "unsupported_format")
 
@@ -136,6 +141,43 @@ class TemporaryFileTests(unittest.TestCase):
     @unittest.skipIf(openpyxl is None, "openpyxl is not installed")
     def test_damaged_workbook(self):
         self.assertNoValue(ingest_bom(self.write("broken.xlsx", b"not a zip file")), "failed", "file_unreadable")
+
+    @unittest.skipIf(python_calamine is None, "python-calamine is not installed")
+    def test_damaged_calamine_files(self):
+        for name in ("broken.xls", "broken.xlsb", "broken.ods"):
+            with self.subTest(name=name):
+                self.assertNoValue(ingest_bom(self.write(name, b"not a spreadsheet")), "failed", "file_unreadable")
+
+    def test_calamine_formats_without_the_package_are_unsupported(self):
+        path = self.write("board.ods", b"")
+        with mock.patch.dict(sys.modules, {"python_calamine": None}):
+            outcome = ingest_bom(path)
+        self.assertNoValue(outcome, "unsupported", "spreadsheet_reader_missing")
+        self.assertEqual(outcome["issues"][0]["kind"], "operational")
+
+
+@unittest.skipIf(python_calamine is None, "python-calamine is not installed")
+class OtherSpreadsheetFormatTests(unittest.TestCase):
+    """board.xls / .xlsb / .ods were saved by Excel from the same workbook as build_workbook()."""
+
+    def test_same_lines_as_the_xlsx_workbook(self):
+        for extension in ("xls", "xlsb", "ods"):
+            with self.subTest(extension=extension):
+                name = f"board.{extension}"
+                outcome = ingest_bom(str(RAW / name))
+                self.assertEqual(outcome["status"], "complete", issue_codes(outcome))
+                lines = by_line_id(outcome["value"])
+                self.assertEqual(list(lines), [f"{name}#BOM!4", f"{name}#BOM!5", f"{name}#BOM!7", f"{name}#BOM!8",
+                                               f"{name}#Mechanical!2", f"{name}#Mechanical!3"])
+                first = lines[f"{name}#BOM!4"]
+                self.assertEqual(first["source_location"], f'{name} sheet "BOM" row 4')
+                self.assertEqual(first["raw_cells"], ["1", "2", "Yageo", "RC0402FR-0710KL", "RES 10K 1% 0402",
+                                                      "Digi-Key", "311-10.0KLRCT-ND"])
+                self.assertEqual(lines[f"{name}#BOM!7"]["raw_cells"][2:4], [None, "742792664"])
+                self.assertEqual(fields(first), [None, "quantity", "manufacturer", "part_identifier",
+                                                 "description", "distributor", "distributor_pn"])
+                for code in ("not_a_bom_table", "row_above_header", "section_row", "repeated_header_row"):
+                    self.assertIn(code, issue_codes(outcome))
 
 
 @unittest.skipIf(openpyxl is None, "openpyxl is not installed")
