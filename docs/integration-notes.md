@@ -12,3 +12,15 @@ needed. Feature details remain in their linked GitHub issues and commits.
   shared import path. Behaviour is unchanged; the 613-test suite still passes
   with the same seven environment-dependent skips.
 
+## Wave 1
+
+- Rewired W3's Evidence Researcher and W4's Alternative Finder/model wrapper to
+  one `model_client.py`. Their prompts, validation, repair, fallback and caching
+  remain role-owned; only duplicate vLLM transport and settings code moved to
+  shared infrastructure. The required Lightning probe could not authenticate
+  non-interactively (`Permission denied (publickey)`), so compatibility is
+  covered by offline response-shape tests pending the live integration run.
+- Added the adapter-layer `coordinate_bom` and `assemble_run` path plus shared
+  interface/contract documentation. This does not alter a workstream's internal
+  behaviour: it sequences the existing W2 identity, W3 lifecycle and W5 report
+  interfaces and converts boundary failures into reportable issues.
