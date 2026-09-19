@@ -114,5 +114,41 @@ class AssessSkippedResearchTests(unittest.TestCase):
         self.assertEqual(result["status"], "partial")
 
 
+class LightCheckGateTests(unittest.TestCase):
+    """A light check never reaches the model: unchecked notices are not a question."""
+
+    def tearDown(self):
+        configure_evidence_researcher(None)
+
+    def test_light_check_asks_no_questions(self):
+        self.assertEqual(needs_research(lookup(include_notices=False)), [])
+
+    def test_light_check_asks_no_questions_whatever_the_status(self):
+        for status in ("Obsolete", "Not For New Designs", "Discontinued at Digi-Key",
+                       "Something New"):
+            with self.subTest(status=status):
+                self.assertEqual(needs_research(lookup(status, include_notices=False)), [])
+
+    def test_a_failed_light_check_still_needs_research(self):
+        # Nothing was skipped: the lookup never got as far as the notices.
+        result = lookup(error=DigiKeyError("digikey_timeout", "timed out"), include_notices=False)
+        self.assertTrue(needs_research(result))
+
+    def test_light_check_skips_the_model_under_its_own_code(self):
+        runner = RecordingRunner()
+        configure_evidence_researcher(runner)
+        result = research_if_needed(mpn(), lookup("Obsolete", include_notices=False))
+        self.assertEqual(runner.requests, [])
+        self.assertEqual(result["status"], "not_attempted")
+        self.assertEqual([i["code"] for i in result["issues"]], ["research_light_check"])
+        self.assertIn("change notices not checked", result["issues"][0]["message"])
+
+    def test_full_check_of_the_same_part_still_reaches_the_model(self):
+        runner = RecordingRunner()
+        configure_evidence_researcher(runner)
+        research_if_needed(mpn(), lookup("Obsolete"))
+        self.assertEqual(len(runner.requests), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

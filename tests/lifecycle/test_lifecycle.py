@@ -38,6 +38,7 @@ class FakeClient:
         }
         self.error = error
         self.can_fetch_pcns = can_fetch_pcns
+        self.pcn_calls: list[str] = []
 
     def product_details(self, product_number):
         if self.error:
@@ -45,6 +46,7 @@ class FakeClient:
         return self.details
 
     def product_change_notifications(self, digikey_product_number):
+        self.pcn_calls.append(digikey_product_number)
         return self.pcns
 
 
@@ -350,6 +352,90 @@ class LookupLifecycleTests(unittest.TestCase):
 
         self.assertEqual(result["status"], "unsupported")
         self.assertEqual(result["issues"][0]["code"], "lifecycle_distributor_unsupported")
+
+
+class LightCheckTests(unittest.TestCase):
+    """include_notices=False: no PCN call, so none of the 50-per-window quota."""
+
+    def lookup(self, client, *, include_notices=False, subject=None):
+        counter = iter(range(20))
+        return _lookup_digikey(
+            subject or mpn(),
+            client,
+            NOW,
+            lambda: f"ev_test_{next(counter)}",
+            include_notices=include_notices,
+        )
+
+    def test_full_check_still_requests_the_change_notices(self):
+        client = FakeClient()
+
+        result = self.lookup(client, include_notices=True)
+
+        self.assertEqual(client.pcn_calls, ["ABC123-ND"])
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["issues"], [])
+
+    def test_light_check_makes_no_pcn_request(self):
+        client = FakeClient()
+
+        result = self.lookup(client)
+
+        self.assertEqual(client.pcn_calls, [])
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([issue["code"] for issue in result["issues"]], ["digikey_pcn_skipped"])
+        self.assertIn("change notices not checked", result["issues"][0]["message"])
+
+    def test_light_check_keeps_the_digikey_status_evidence(self):
+        result = self.lookup(FakeClient())
+
+        self.assertEqual(len(result["value"]), 1)
+        self.assertIn("ProductStatus='Active'", result["value"][0]["claim"])
+
+    def test_light_check_leaves_listed_notices_unread(self):
+        client = FakeClient(pcns={
+            "DigiKeyPartNumber": "ABC123-ND",
+            "ProductChangeNotifications": [{
+                "PcnChangeDate": "2025-04-10", "PcnType": "PCN End of Life",
+                "PcnLink": "https://media.digikey.com/pcn/example.pdf",
+            }],
+        })
+
+        result = self.lookup(client)
+
+        self.assertEqual(client.pcn_calls, [])
+        self.assertEqual(len(result["value"]), 1)
+
+    def test_light_check_needs_no_digikey_user_login(self):
+        client = FakeClient(can_fetch_pcns=False)
+
+        result = self.lookup(client)
+
+        self.assertEqual([issue["code"] for issue in result["issues"]], ["digikey_pcn_skipped"])
+
+    def test_light_check_without_a_pcn_product_number_says_nothing_more(self):
+        client = FakeClient(details=product(ProductVariations=[]))
+
+        result = self.lookup(client)
+
+        self.assertEqual([issue["code"] for issue in result["issues"]], ["digikey_pcn_skipped"])
+
+    def test_light_check_keeps_the_other_lookup_issues(self):
+        client = FakeClient(details=product(ProductStatus={"Status": "Mystery"}))
+
+        result = self.lookup(client)
+
+        self.assertEqual(
+            [issue["code"] for issue in result["issues"]],
+            ["digikey_status_unrecognized", "digikey_pcn_skipped"],
+        )
+
+    def test_public_boundary_takes_the_keyword(self):
+        subject = {"kind": "distributor", "value": "123", "namespace": "OtherCo"}
+
+        result = lookup_lifecycle(subject, include_notices=False)
+
+        self.assertEqual(result["status"], "unsupported")
 
 
 if __name__ == "__main__":

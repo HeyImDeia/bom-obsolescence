@@ -63,8 +63,9 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 
 ## lookup_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python performs standard provider lookup.
-- **Receives:** resolved PartIdentity.
+- **Receives:** resolved PartIdentity; optional keyword `include_notices` (a `bool`, default `True`).
 - **Returns:** Outcome[list[Evidence]].
+- **Light check:** `lookup_lifecycle(subject, include_notices=False)` makes no change-notice (PCN) request, so it spends none of the 50-per-window notice quota and needs no DigiKey user login. It records the issue `digikey_pcn_skipped` (which makes the outcome `partial`), `research_if_needed` then skips the Evidence Researcher, and `assess_lifecycle` ends the result's explanation with "change notices not checked". The default (`True`) behaves exactly as before.
 - **Must preserve:** exact subject correspondence and dated sources.
 - **Can fail when:** access fails or coverage is absent; distinguish those cases.
 - **Owner:** 3.
@@ -84,6 +85,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Purpose:** run the model only when Python cannot already answer.
 - **needs_research(lookup):** returns the researcher's questions, or `[]` when the lookup is complete, has no issues and holds a single clean Active status (no end-of-life or discontinued flag, no last-buy date, change notices checked and none listed). Any other status, no record, a failed or partial lookup, or a listed notice returns the questions.
 - **research_if_needed(subject, lookup):** calls `invoke_evidence_researcher` when there are questions; otherwise returns `not_attempted` with the issue `research_not_needed`, which `assess_lifecycle` treats as complete when the lookup was complete.
+- **Light check:** a lookup carrying `digikey_pcn_skipped` gets no questions at all — its unchecked notices would otherwise send every part to the model — and `research_if_needed` returns `not_attempted` with the issue `research_light_check`.
 
 ## assess_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python interprets and retains lifecycle findings.

@@ -62,6 +62,17 @@ _MAX_CLAIM = 800
 _MAX_LOCATOR = 2048
 # A bare snake_case field name the model sometimes lists as a gap.
 _RAW_KEY = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)+")
+# A light check (``lookup_lifecycle(..., include_notices=False)``) leaves this
+# issue behind. It is the one marker the rest of W3 reads to recognise one.
+_PCN_SKIPPED_CODE = "digikey_pcn_skipped"
+_PCN_SKIPPED_MESSAGE = (
+    "This was a light check: change notices not checked, so no manufacturer "
+    "change or discontinuance announcement was looked for."
+)
+_PCN_SKIPPED_LIMITATION = (
+    "Limitation: change notices not checked, so a manufacturer change or "
+    "discontinuance announcement would not appear here."
+)
 
 
 _evidence_researcher_runner: EvidenceResearcher | None = None
@@ -73,11 +84,22 @@ def configure_evidence_researcher(runner: EvidenceResearcher | None) -> None:
     _evidence_researcher_runner = runner
 
 
-def lookup_lifecycle(subject: PartIdentity) -> Outcome[list[Evidence]]:
+def lookup_lifecycle(
+    subject: PartIdentity, *, include_notices: bool = True,
+) -> Outcome[list[Evidence]]:
     """Look up exact DigiKey lifecycle facts and return source-backed evidence.
 
     The function preserves DigiKey's raw status. Mapping that evidence to the
     project's ACTIVE/NRND/EOL/UNKNOWN labels belongs in ``assess_lifecycle``.
+
+    ``include_notices`` (default on, the full check) decides whether the
+    manufacturer change notices (PCNs) are fetched. A *light check*
+    (``include_notices=False``) makes no PCN request at all, so it spends none
+    of the change-notice quota (50 calls per window) and needs no DigiKey user
+    login. It records the ``digikey_pcn_skipped`` issue instead, which makes
+    the outcome ``partial``, keeps the Evidence Researcher from running (see
+    ``needs_research``) and is carried into the lifecycle result by
+    ``assess_lifecycle``.
     """
     issue = _validate_subject(subject)
     if issue:
@@ -90,7 +112,9 @@ def lookup_lifecycle(subject: PartIdentity) -> Outcome[list[Evidence]]:
         client = _default_digikey_client()
     except DigiKeyError as exc:
         return _failed_provider_outcome(subject, exc)
-    return _lookup_digikey(subject, client, _utc_now())
+    return _lookup_digikey(
+        subject, client, _utc_now(), include_notices=include_notices
+    )
 
 
 @lru_cache(maxsize=1)
@@ -104,6 +128,8 @@ def _lookup_digikey(
     client: DigiKeyClient,
     retrieved_at: str,
     evidence_id_factory: Callable[[], str] | None = None,
+    *,
+    include_notices: bool = True,
 ) -> Outcome[list[Evidence]]:
     """Testable lookup core with transport and time supplied by the caller."""
     make_id = evidence_id_factory or (lambda: f"ev_{uuid4().hex}")
@@ -217,7 +243,13 @@ def _lookup_digikey(
         )
 
     digikey_number = _pcn_product_number(subject, product)
-    if not digikey_number:
+    if not include_notices:
+        # A light check: the PCN request is never sent, so the notice quota and
+        # the DigiKey user login are both left alone.
+        issues.append(
+            _issue(subject, "operational", _PCN_SKIPPED_CODE, _PCN_SKIPPED_MESSAGE)
+        )
+    elif not digikey_number:
         issues.append(
             _issue(
                 subject,
@@ -679,6 +711,11 @@ _RESEARCH_QUESTIONS = (
 )
 
 
+def _notices_skipped(lookup: Outcome[list[Evidence]]) -> bool:
+    """True when the lookup was a light check that made no change-notice call."""
+    return any(issue["code"] == _PCN_SKIPPED_CODE for issue in lookup["issues"])
+
+
 def needs_research(lookup: Outcome[list[Evidence]]) -> list[str]:
     """Questions for the Evidence Researcher; empty when the lookup already answers.
 
@@ -687,7 +724,14 @@ def needs_research(lookup: Outcome[list[Evidence]]) -> list[str]:
     record. Anything else (another status, no record, a failed or partial
     lookup, listed change notices, an end-of-life flag or a last-buy date)
     goes to the researcher.
+
+    A light check (``include_notices=False``) is the one exception: its unchecked
+    change notices would otherwise send every part to the researcher, which is
+    the opposite of what a cheap check asked for, so it gets no questions. The
+    unchecked notices stay on the record as ``digikey_pcn_skipped``.
     """
+    if _notices_skipped(lookup):
+        return []
     records = lookup["value"] or []
     if (
         lookup["status"] == "complete" and not lookup["issues"] and len(records) == 1
@@ -703,7 +747,8 @@ def research_if_needed(
     """Run the Evidence Researcher only when ``needs_research`` has questions.
 
     A skipped part gets a ``not_attempted`` outcome that says why, ready to pass
-    to ``assess_lifecycle``.
+    to ``assess_lifecycle``. A light check (``include_notices=False``) is always
+    skipped, under its own code ``research_light_check``.
     """
     questions = needs_research(lookup)
     if questions:
@@ -711,16 +756,26 @@ def research_if_needed(
             "subject": subject, "lookup": lookup,
             "known_evidence": lookup["evidence"], "questions": questions,
         })
+    code, message = (
+        (
+            "research_light_check",
+            "This was a light check: change notices not checked, so the Evidence "
+            "Researcher was not run either.",
+        )
+        if _notices_skipped(lookup)
+        else (
+            "research_not_needed",
+            "DigiKey lists this exact part as Active, with no change notices, "
+            "end-of-life flag or last-buy date, so the Evidence Researcher was not run.",
+        )
+    )
     return {
         "status": "not_attempted",
         "value": None,
         "issues": [{
             "kind": "operational",
-            "code": "research_not_needed",
-            "message": (
-                "DigiKey lists this exact part as Active, with no change notices, "
-                "end-of-life flag or last-buy date, so the Evidence Researcher was not run."
-            ),
+            "code": code,
+            "message": message,
             "scope": f"research_if_needed:{subject['value']}",
         }],
         "evidence": [],
@@ -756,6 +811,8 @@ def assess_lifecycle(
     never used or cited, and make the outcome ``partial``.
     ``today`` (default: the current UTC date) decides whether an EOL part's
     last buy/ship date has passed.
+    After a light check (``lookup_lifecycle(..., include_notices=False)``) the
+    result's explanation ends with the limitation "change notices not checked".
     """
     issues = _input_issues(subject, lookup, research)
     evidence = _merge_evidence(
@@ -783,12 +840,13 @@ def assess_lifecycle(
     )
     status_evidence = next(iter(_status_sources(lookup, research, mismatched)), None)
     if status_evidence is None:
-        reason, explanation = _no_status_text(lookup_ok, research_ok)
+        reason, explanation = _no_status_text(lookup_ok, research_ok, research["status"])
         result = _with_notices(
             _lifecycle_result(subject, "UNKNOWN", reason, explanation, []),
             reason, _notices(research, mismatched),
         )
         result = _with_dates(result, None, _notices(research, mismatched), today)
+        result = _with_skipped_notices(result, lookup)
         return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
     status_name = _status_from_claim(status_evidence["claim"]) or ""
@@ -825,6 +883,7 @@ def assess_lifecycle(
         _lifecycle_result(subject, label, reason, explanation, cited), reason, _notices(research, mismatched),
     )
     result = _with_dates(result, status_evidence, _notices(research, mismatched), today)
+    result = _with_skipped_notices(result, lookup)
     return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
 
@@ -904,13 +963,35 @@ def _identity_mismatch_issues(
     return issues, mismatched
 
 
-def _no_status_text(lookup_ok: bool, research_ok: bool) -> tuple[str, str]:
+def _with_skipped_notices(
+    result: LifecycleResult, lookup: Outcome[list[Evidence]],
+) -> LifecycleResult:
+    """Name the light check's unchecked change notices on the result itself."""
+    if not _notices_skipped(lookup):
+        return result
+    return {
+        **result,
+        "explanation": result["explanation"] + " " + _PCN_SKIPPED_LIMITATION,
+    }
+
+
+def _no_status_text(
+    lookup_ok: bool, research_ok: bool, research_status: str,
+) -> tuple[str, str]:
     """Only say no source lists the part when both inputs actually looked."""
     if not lookup_ok:
         return (
             "the DigiKey lookup failed and the research found no lifecycle status.",
             "The DigiKey lookup failed, and the Evidence Researcher found no "
             "lifecycle status for this part.",
+        )
+    if research_status == "not_attempted":
+        # Skipped on purpose (a clean Active part, or a light check); saying the
+        # research failed would be untrue. The reason is already an issue.
+        return (
+            "DigiKey gave no lifecycle status and no research was run.",
+            "DigiKey gave no lifecycle status for this part, and the Evidence "
+            "Researcher was not run.",
         )
     if not research_ok:
         return (
