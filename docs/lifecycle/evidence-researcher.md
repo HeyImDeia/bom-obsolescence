@@ -10,21 +10,25 @@
 ```python
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
 from bom_scaffold.digikey import DigiKeyClient
-from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient
+from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
 from bom_scaffold.lifecycle.sources import DigiKeyLifecycleSources, DIGIKEY_SOURCE_HOSTS
+from bom_scaffold.model_client import OpenAICompatibleClient
 
+model = OpenAICompatibleClient.from_environment()
 configure_evidence_researcher(EvidenceResearcher(
-    transport=OpenAICompatibleClient("http://127.0.0.1:8000/v1"),
+    transport=model,
     search=DigiKeyLifecycleSources(DigiKeyClient.from_environment()),
     approved_hosts=DIGIKEY_SOURCE_HOSTS,
+    model=model.model,
 ))
 result = invoke_evidence_researcher(request)
 ```
 
 Use an SSH-forwarded loopback address for Lightning; the model server need not be
-public. `OpenAICompatibleClient` accepts an optional API key and request timeout.
-It uses the standard library, rejects redirects, limits response size, and has no
-hidden retries. A callable transport and source adapter can be injected for tests.
+public. The shared client reads `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`,
+and `VLLM_TIMEOUT_SECONDS`, and the Alternative Finder uses the same client and
+settings. It uses the standard library, rejects redirects, limits response size,
+and has no hidden retries. A callable transport and source adapter can be injected for tests.
 Clearing configuration with `configure_evidence_researcher(None)` makes invocation
 fail explicitly. Invalid requests fail before any model or source call.
 

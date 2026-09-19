@@ -15,8 +15,9 @@ from typing import Any
 
 from bom_scaffold.contracts import EvidenceResearchRequest
 from bom_scaffold.lifecycle.evidence_records import SourceBatch
-from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient
+from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
+from bom_scaffold.model_client import OpenAICompatibleClient
 # The lookup's client, so lookup and research share one change-notice call per part.
 from bom_scaffold.lifecycle.service import _default_digikey_client
 from bom_scaffold.lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
@@ -63,7 +64,9 @@ def main() -> None:
 
         hosts = (DIGIKEY_SOURCE_HOSTS | {"www.yageogroup.com", "www.lcsc.com"}
                  if args.reference_case else DIGIKEY_SOURCE_HOSTS)
-        configure_evidence_researcher(EvidenceResearcher(transport, search, hosts))
+        configure_evidence_researcher(
+            EvidenceResearcher(transport, search, hosts, model=client.model)
+        )
         started = time.monotonic()
         outcome = invoke_evidence_researcher(request)
         elapsed = round(time.monotonic() - started, 2)
@@ -116,7 +119,9 @@ def pcn_case(args: argparse.Namespace) -> None:
             batches.append(batch)
             return batch
 
-        configure_evidence_researcher(EvidenceResearcher(client, search, DIGIKEY_SOURCE_HOSTS))
+        configure_evidence_researcher(
+            EvidenceResearcher(client, search, DIGIKEY_SOURCE_HOSTS, model=client.model)
+        )
         started = time.monotonic()
         outcome = invoke_evidence_researcher(request)
         result = outcome["value"]

@@ -5,8 +5,9 @@ from unittest.mock import patch
 from urllib.error import URLError
 
 from bom_scaffold.lifecycle.evidence_records import SourceBatch, TOOL_NAME, validate_request
-from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient, ResearchFailure
+from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, ResearchFailure
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
+from bom_scaffold.model_client import ModelClientError, OpenAICompatibleClient
 
 
 NOW = "2026-09-18T08:00:00+00:00"
@@ -360,12 +361,25 @@ class TransportTests(unittest.TestCase):
     def test_http_failure_does_not_expose_credentials(self):
         client = OpenAICompatibleClient(api_key="PRIVATE")
         self.assertNotIn("PRIVATE", repr(client))
-        with patch("bom_scaffold.lifecycle.evidence_researcher.build_opener") as opener:
+        with patch("bom_scaffold.model_client.build_opener") as opener:
             opener.return_value.open.side_effect = URLError("secret PRIVATE")
-            with self.assertRaises(ResearchFailure) as caught:
+            with self.assertRaises(ModelClientError) as caught:
                 client({})
-        self.assertEqual(caught.exception.code, "evidence_researcher_transport_failed")
+        self.assertEqual(caught.exception.code, "model_unavailable")
         self.assertNotIn("PRIVATE", str(caught.exception))
+
+    def test_shared_client_timeout_keeps_the_researcher_error_contract(self):
+        def timeout(_):
+            raise ModelClientError("model_timeout", "safe shared timeout")
+
+        result = EvidenceResearcher(
+            timeout,
+            lambda _: SourceBatch(),
+            frozenset({"manufacturer.example"}),
+        ).invoke(request())
+
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["issues"][0]["code"], "evidence_researcher_timeout")
 
 
 if __name__ == "__main__":

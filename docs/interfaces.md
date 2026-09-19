@@ -67,6 +67,15 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owns:** product details, duplicate-product handling, substitutions, keyword search and filter options; change notices use the adjacent stored-login support in `digikey_tokens.py`.
 - **Must preserve:** simple keyword search is the default call shape, and provider errors keep their stable issue codes.
 
+## OpenAICompatibleClient — [model_client.py](../bom_scaffold/model_client.py)
+
+- **Purpose:** one Qwen/vLLM HTTP client shared by the Evidence Researcher and Alternative Finder.
+- **Configuration:** `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`, and `VLLM_TIMEOUT_SECONDS`; `from_environment()` reads this set once for either role.
+- **Receives:** an OpenAI-compatible chat payload, or messages plus a strict JSON schema through `complete_json`.
+- **Returns:** the raw response envelope for the Evidence Researcher, or decoded JSON for the Alternative Finder.
+- **Must preserve:** one request at a time, no automatic retries, non-thinking mode for structured calls, bounded responses, loopback-only plain HTTP, and credentials excluded from errors and representations.
+- **Owner:** shared infrastructure; prompts, repair, validation, and caching remain in their role modules.
+
 ## lookup_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python performs standard provider lookup.
 - **Receives:** resolved PartIdentity; optional keyword `include_notices` (a `bool`, default `True`).

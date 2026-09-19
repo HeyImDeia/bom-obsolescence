@@ -23,7 +23,8 @@ from bom_scaffold.lifecycle import (
     assess_lifecycle, configure_evidence_researcher, invoke_evidence_researcher, lookup_lifecycle,
 )
 from bom_scaffold.lifecycle import digikey
-from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient
+from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
+from bom_scaffold.model_client import OpenAICompatibleClient
 # The lookup's client, so lookup and research share one change-notice call per part.
 from bom_scaffold.lifecycle.service import _RESEARCH_QUESTIONS, _default_digikey_client, research_if_needed
 from bom_scaffold.lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
@@ -113,7 +114,9 @@ def main() -> None:
     throttle_digikey()
     model = OpenAICompatibleClient(args.base_url, timeout_seconds=120)
     source = DigiKeyLifecycleSources(_default_digikey_client())
-    configure_evidence_researcher(EvidenceResearcher(model, source, DIGIKEY_SOURCE_HOSTS))
+    configure_evidence_researcher(
+        EvidenceResearcher(model, source, DIGIKEY_SOURCE_HOSTS, model=model.model)
+    )
     today = date.today()
     results: list[dict[str, Any]] = []
     try:

@@ -1,4 +1,4 @@
-"""Python-owned Qwen boundary: one tool, one analysis, one repair (plus a PCN call)."""
+"""Python-owned Qwen role: one tool, one analysis, one repair (plus a PCN call)."""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -7,13 +7,11 @@ from itertools import combinations
 import json
 import re
 from typing import Any, Callable
-from urllib.error import URLError
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
 from ..contracts import (Evidence, EvidenceResearchRequest, EvidenceResearchResult, Issue, Outcome,
                          PartIdentity, PcnClassification)
+from ..model_client import DEFAULT_MODEL, ModelClientError
 from .evidence_records import (
     IDENTITY_SCHEMA, MAX_QUESTIONS, MAX_RECORDS, TOOL_NAME, SourceBatch, SourceRecord,
     list_schema, object_schema, parse_json, string_schema, validate_records,
@@ -41,56 +39,6 @@ class ResearchFailure(Exception):
     def __init__(self, code: str) -> None:
         self.code = code if code in _MESSAGES else "evidence_researcher_failed"
         super().__init__(_MESSAGES[self.code])
-
-
-class _NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req: Any, fp: Any, code: int, msg: str,
-                         headers: Any, newurl: str) -> None:
-        return None
-
-
-@dataclass
-class OpenAICompatibleClient:
-    """Small standard-library transport; SDK-style extra_body is flattened on wire.
-
-    No automatic retries: the runtime, not the HTTP library, owns the call budget.
-    Plain HTTP is allowed only for an explicitly configured loopback endpoint.
-    """
-    base_url: str = "http://127.0.0.1:8000/v1"
-    api_key: str | None = field(default=None, repr=False)
-    timeout_seconds: float = 45
-
-    def __post_init__(self) -> None:
-        url = urlsplit(self.base_url)
-        if (not url.hostname or url.username or url.password or url.query or url.fragment
-                or url.scheme not in ("https", "http")
-                or (url.scheme == "http" and url.hostname not in ("127.0.0.1", "localhost", "::1"))
-                or not 0 < self.timeout_seconds <= 120):
-            raise ValueError("Invalid model endpoint or timeout")
-
-    def __call__(self, payload: dict[str, Any]) -> dict[str, Any]:
-        body = deepcopy(payload)
-        body.update(body.pop("extra_body", {}))
-        headers = {"Content-Type": "application/json", "Accept": "application/json"}
-        if self.api_key:
-            headers["Authorization"] = f"Bearer {self.api_key}"
-        req = Request(self.base_url.rstrip("/") + "/chat/completions",
-                      data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
-        try:
-            with build_opener(_NoRedirect()).open(req, timeout=self.timeout_seconds) as response:
-                raw = response.read(100_001)
-            result = parse_json(raw.decode("utf-8"))
-            if not isinstance(result, dict):
-                raise ValueError("Invalid model envelope")
-            return result
-        except TimeoutError as exc:
-            raise ResearchFailure("evidence_researcher_timeout") from exc
-        except URLError as exc:
-            code = ("evidence_researcher_timeout" if isinstance(exc.reason, TimeoutError)
-                    else "evidence_researcher_transport_failed")
-            raise ResearchFailure(code) from exc
-        except (ValueError, OSError) as exc:
-            raise ResearchFailure("evidence_researcher_transport_failed") from exc
 
 
 _IDS = list_schema(string_schema(40), MAX_RECORDS * 2)
@@ -143,12 +91,13 @@ class EvidenceResearcher:
     transport: Callable[[dict[str, Any]], dict[str, Any]]
     search: Callable[[PartIdentity], SourceBatch]
     approved_hosts: frozenset[str]
-    model: str = "Qwen/Qwen3-8B-AWQ"
+    model: str | None = None
     evidence_id_factory: Callable[[], str] = field(default=lambda: f"ev_{uuid4().hex}", repr=False)
 
     def _completion(self, messages: list[dict[str, Any]], **options: Any) -> dict[str, Any]:
         payload = {
-            "model": self.model, "messages": deepcopy(messages),
+            "model": self.model or getattr(self.transport, "model", DEFAULT_MODEL),
+            "messages": deepcopy(messages),
             "temperature": 0.7, "top_p": 0.8, "max_tokens": 1600,
             "extra_body": {"top_k": 20, "repetition_penalty": 1.05,
                            "chat_template_kwargs": {"enable_thinking": False}},
@@ -156,6 +105,10 @@ class EvidenceResearcher:
         }
         try:
             return self.transport(payload)
+        except ModelClientError as exc:
+            code = ("evidence_researcher_timeout" if exc.code == "model_timeout"
+                    else "evidence_researcher_transport_failed")
+            raise ResearchFailure(code) from exc
         except ResearchFailure:
             raise
         except TimeoutError as exc:
