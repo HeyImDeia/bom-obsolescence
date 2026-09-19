@@ -50,6 +50,12 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
         lines.append(f"- Identity: {identity['value']['state']}" + (f" — selected {sel['value']} ({sel['namespace']})" if sel else ""))
     else:
         lines.append(f"- Identity: {identity['status']}")
+    choices = identity["value"]["candidates"] if identity["value"] and identity["value"]["state"] == "ambiguous" else []
+    if len(choices) > 1:
+        lines.append("- Identity choices: " + "; ".join(
+            c["value"] + (f" ({c['namespace']})" if c["namespace"] else "") for c in choices))
+    if any(issue.get("code") == "manufacturer_from_lookup" for issue in identity["issues"]):
+        lines.append("- Identity source: manufacturer taken from DigiKey, not from your BOM")
     for issue in identity["issues"]:
         lines.append(f"  - {_describe_issue(issue)}")
 

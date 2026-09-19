@@ -7,8 +7,10 @@ from .contracts import (
     AssessmentContext, BomLine, Evidence, LifecycleResult, Outcome, PartResult,
     ReplacementCandidate, RunResult,
 )
-from .ingestion import ingest_bom, lookup_subject, prepare_identity
-from .lifecycle import assess_lifecycle, lookup_lifecycle, research_if_needed
+from .ingestion import confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity
+from .lifecycle import (
+    assess_lifecycle, lookup_lifecycle, lookup_manufacturers, research_if_needed,
+)
 
 
 def _evidence_ids(value: object) -> set[str]:
@@ -129,6 +131,9 @@ def coordinate_bom(source_locator: str, context: AssessmentContext) -> RunResult
     for line in ingestion["value"] or []:
         identity = prepare_identity(line, [])
         subject = lookup_subject(identity)
+        if subject is not None and subject["namespace"] is None:
+            identity = confirm_manufacturer(identity, lookup_manufacturers(subject))
+            subject = lookup_subject(identity)
         if (
             subject is None
             or identity["value"] is None

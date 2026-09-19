@@ -161,9 +161,11 @@ class AssembleRunTests(unittest.TestCase):
 class _FakeDigiKey:
     can_fetch_pcns = False
 
-    def __init__(self):
+    def __init__(self, keyword_products=None):
         self.product_calls = []
+        self.keyword_calls = []
         self.pcn_calls = []
+        self.keyword_products = keyword_products or []
 
     def product_details(self, product_number):
         self.product_calls.append(product_number)
@@ -180,6 +182,13 @@ class _FakeDigiKey:
     def product_change_notifications(self, product_number):
         self.pcn_calls.append(product_number)
         raise AssertionError("the coordinator must not request PCNs")
+
+    def keyword_search(self, keywords):
+        self.keyword_calls.append(keywords)
+        return {
+            "ExactMatches": self.keyword_products,
+            "Products": list(self.keyword_products),
+        }
 
 
 class _FakeModelRunner:
@@ -242,6 +251,137 @@ class CoordinateBomTests(unittest.TestCase):
                 self.assertEqual(report["status"], "complete")
                 self.assertIn("OPA2350UA", report["value"])
                 self.assertIn("NE555P", report["value"])
+
+    def test_missing_manufacturer_is_confirmed_by_one_exact_keyword_search(self):
+        fake_digikey = _FakeDigiKey(keyword_products=[{
+            "ManufacturerProductNumber": "OPA2350UA",
+            "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+            "ProductUrl": "https://example.test/OPA2350UA",
+        }])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "missing-maker.csv"
+            path.write_text(
+                "Part Number,Qty\n"
+                "OPA2350UA,1\n",
+                encoding="utf-8",
+            )
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        identity = run["parts"][0]["identity"]
+        self.assertEqual(fake_digikey.keyword_calls, ["OPA2350UA"])
+        self.assertEqual(fake_digikey.product_calls, ["OPA2350UA"])
+        self.assertEqual(fake_digikey.pcn_calls, [])
+        self.assertEqual(identity["value"]["state"], "resolved")
+        self.assertEqual(
+            identity["value"]["selected"]["namespace"], "Texas Instruments",
+        )
+        report = render_report(run, "markdown")["value"]
+        self.assertIn(
+            "manufacturer taken from DigiKey, not from your BOM", report,
+        )
+
+    def test_only_missing_manufacturer_only_lines_use_keyword_search(self):
+        fake_digikey = _FakeDigiKey(keyword_products=[{
+            "ManufacturerProductNumber": "OPA2350UA",
+            "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+            "ProductUrl": "https://example.test/OPA2350UA",
+        }])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "mixed-identities.csv"
+            path.write_text(
+                "Manufacturer,Part Number,Qty\n"
+                ",OPA2350UA,1\n"
+                ",MIC5332-SSYMT TR,1\n"
+                "Texas Instruments,NE555P,1\n",
+                encoding="utf-8",
+            )
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        self.assertEqual(fake_digikey.keyword_calls, ["OPA2350UA"])
+        self.assertEqual(fake_digikey.product_calls, ["OPA2350UA", "NE555P"])
+        self.assertEqual(fake_digikey.pcn_calls, [])
+        self.assertEqual(
+            [part["identity"]["value"]["state"] for part in run["parts"]],
+            ["resolved", "ambiguous", "resolved"],
+        )
+
+    def test_several_keyword_manufacturers_stay_ambiguous_with_choices_shown(self):
+        fake_digikey = _FakeDigiKey(keyword_products=[
+            {
+                "ManufacturerProductNumber": "2N7002",
+                "Manufacturer": {"Id": 1727, "Name": "Nexperia"},
+                "ProductUrl": "https://example.test/nexperia/2N7002",
+            },
+            {
+                "ManufacturerProductNumber": "2N7002",
+                "Manufacturer": {"Id": 488, "Name": "onsemi"},
+                "ProductUrl": "https://example.test/onsemi/2N7002",
+            },
+        ])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "ambiguous-maker.csv"
+            path.write_text("Part Number,Qty\n2N7002,1\n", encoding="utf-8")
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        identity = run["parts"][0]["identity"]
+        self.assertEqual(fake_digikey.keyword_calls, ["2N7002"])
+        self.assertEqual(fake_digikey.product_calls, [])
+        self.assertEqual(fake_digikey.pcn_calls, [])
+        self.assertEqual(identity["value"]["state"], "ambiguous")
+        self.assertEqual(
+            [candidate["namespace"] for candidate in identity["value"]["candidates"]],
+            ["Nexperia", "onsemi"],
+        )
+        report = render_report(run, "markdown")["value"]
+        self.assertIn(
+            "Identity choices: 2N7002 (Nexperia); 2N7002 (onsemi)", report,
+        )
+
+    def test_keyword_search_without_exact_mpn_leaves_line_ambiguous(self):
+        fake_digikey = _FakeDigiKey(keyword_products=[{
+            "ManufacturerProductNumber": "LM358DR2G",
+            "Manufacturer": {"Id": 488, "Name": "onsemi"},
+            "ProductUrl": "https://example.test/onsemi/LM358DR2G",
+        }])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "no-maker-found.csv"
+            path.write_text("Part Number,Qty\nLM358DR,1\n", encoding="utf-8")
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        identity = run["parts"][0]["identity"]
+        self.assertEqual(fake_digikey.keyword_calls, ["LM358DR"])
+        self.assertEqual(fake_digikey.product_calls, [])
+        self.assertEqual(fake_digikey.pcn_calls, [])
+        self.assertEqual(identity["value"]["state"], "ambiguous")
+        self.assertIn(
+            "manufacturer_not_confirmed",
+            [issue["code"] for issue in identity["issues"]],
+        )
+        self.assertEqual(run["parts"][0]["lifecycle"]["status"], "not_attempted")
 
     def test_rejected_and_unresolved_rows_are_reported_without_lookup(self):
         fake_digikey = _FakeDigiKey()

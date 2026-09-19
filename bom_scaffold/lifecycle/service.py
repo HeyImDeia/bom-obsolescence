@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from functools import lru_cache
 import re
 from typing import Any, Callable, Literal
+from urllib.parse import quote
 from uuid import uuid4
 
 from ..contracts import (
@@ -117,10 +118,94 @@ def lookup_lifecycle(
     )
 
 
+def lookup_manufacturers(subject: PartIdentity) -> Outcome[list[Evidence]]:
+    """Return DigiKey's manufacturers for one exact MPN using one search call.
+
+    This narrow lookup exists only to resolve a BOM identity whose sole missing
+    fact is its manufacturer. It deliberately does not request product details
+    or change notices; a confirmed identity goes through ``lookup_lifecycle``
+    afterward like every other resolved part.
+    """
+    issue = _validate_manufacturer_lookup_subject(subject)
+    if issue:
+        return {"status": "failed", "value": None, "issues": [issue], "evidence": []}
+    try:
+        client = _default_digikey_client()
+    except DigiKeyError as exc:
+        return _failed_provider_outcome(subject, exc)
+    return _lookup_manufacturers_digikey(subject, client, _utc_now())
+
+
 @lru_cache(maxsize=1)
 def _default_digikey_client() -> DigiKeyClient:
     """Reuse OAuth tokens across all part lookups in one process."""
     return DigiKeyClient.from_environment()
+
+
+def _lookup_manufacturers_digikey(
+    subject: PartIdentity,
+    client: DigiKeyClient,
+    retrieved_at: str,
+    evidence_id_factory: Callable[[], str] | None = None,
+) -> Outcome[list[Evidence]]:
+    """Shape one exact DigiKey keyword result for ``confirm_manufacturer``."""
+    make_id = evidence_id_factory or (lambda: f"ev_{uuid4().hex}")
+    try:
+        response = client.keyword_search(subject["value"])
+    except DigiKeyError as exc:
+        return _failed_provider_outcome(subject, exc)
+    if not isinstance(response, dict):
+        return _failed_shape_outcome(subject, "DigiKey keyword search returned no object.")
+
+    requested = _normalized(subject["value"])
+    evidence: list[Evidence] = []
+    seen: set[str] = set()
+    search_url = (
+        "https://www.digikey.com/en/products?keywords="
+        + quote(subject["value"], safe="")
+    )
+    for key in ("ExactMatches", "Products"):
+        products = response.get(key)
+        for product in products if isinstance(products, list) else []:
+            if not isinstance(product, dict):
+                continue
+            if _normalized(product.get("ManufacturerProductNumber")) != requested:
+                continue
+            manufacturer = product.get("Manufacturer")
+            name = manufacturer.get("Name") if isinstance(manufacturer, dict) else None
+            if not isinstance(name, str) or not name.strip():
+                continue
+            name = name.strip()
+            dedupe_key = _normalized(name)
+            if dedupe_key in seen:
+                continue
+            seen.add(dedupe_key)
+            product_url = product.get("ProductUrl")
+            source_locator = (
+                product_url.strip()
+                if isinstance(product_url, str) and product_url.strip()
+                else search_url
+            )
+            found_subject: PartIdentity = {
+                "kind": "mpn", "value": subject["value"], "namespace": name,
+            }
+            evidence.append({
+                "evidence_id": make_id(),
+                "subject": found_subject,
+                "claim": (
+                    f"DigiKey keyword search lists {subject['value']!r} "
+                    f"under manufacturer {name!r}."
+                ),
+                "source_locator": source_locator,
+                "publisher": "DigiKey",
+                "retrieved_at": retrieved_at,
+                "published_on": None,
+                "effective_on": None,
+                "limitations": [
+                    "The manufacturer is taken from DigiKey, not from the BOM."
+                ],
+            })
+    return {"status": "complete", "value": evidence, "issues": [], "evidence": evidence}
 
 
 def _lookup_digikey(
@@ -338,6 +423,28 @@ def _duplicate_manufacturer_id(
         "DigiKey lists this part number under several manufacturers "
         f"({listed}); {reason}."
     )
+
+
+def _validate_manufacturer_lookup_subject(subject: PartIdentity) -> Issue | None:
+    """Keep the discovery call unavailable to already resolved or doubtful IDs."""
+    if not isinstance(subject, dict):
+        return _issue(
+            {"kind": "other", "value": "<invalid>", "namespace": None},
+            "input", "manufacturer_lookup_subject_invalid",
+            "Manufacturer lookup requires a PartIdentity dictionary.",
+        )
+    if (
+        subject.get("kind") != "mpn"
+        or not isinstance(subject.get("value"), str)
+        or not subject["value"].strip()
+        or subject.get("namespace") is not None
+    ):
+        return _issue(
+            subject,
+            "input", "manufacturer_lookup_subject_invalid",
+            "Manufacturer lookup requires one non-empty MPN with no namespace.",
+        )
+    return None
 
 
 def _validate_subject(subject: PartIdentity) -> Issue | None:
