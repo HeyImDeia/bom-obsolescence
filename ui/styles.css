@@ -477,3 +477,44 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
   #tbody td.c-line { padding-right: 28px; }
 }
 .nb { white-space: nowrap; }
+
+/* Dark theme (GitHub Dark palette). Light is the default token set above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0d1117;
+  --panel: #161b22;
+  --hover: #1c2128;
+  --rule: #30363d;
+  --rule-strong: #484f58;
+  --ink: #e6edf3;
+  --muted: #9da7b3;
+  --faint: #7d8590;
+  --accent: #4493f8;
+  --accent-dark: #79c0ff;
+  --accent-tint: #0c2d6b;
+  --accent-tint-2: #0a1f4a;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --risk: #ff7b72;
+  --neutral: #9da7b3;
+  --warn-tint: #2a2110;
+  --warn-rule: #5a4310;
+}
+:root[data-theme="dark"] ::selection { background: var(--accent-tint); }
+:root[data-theme="dark"] .skip:focus { color: var(--ground); }
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .is-current .step-dot { color: #06121f; }
+:root[data-theme="dark"] .scrim { background: rgba(1, 4, 9, 0.7); }
+:root[data-theme="dark"] .demo { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+:root[data-theme="dark"] input:focus-visible,
+:root[data-theme="dark"] textarea:focus-visible,
+:root[data-theme="dark"] select:focus-visible { box-shadow: 0 0 0 3px rgba(68, 147, 248, 0.3); }
+
+/* Theme toggle */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: transparent; color: var(--muted); cursor: pointer; }
+.theme-toggle:hover { background: var(--hover); color: var(--ink); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
