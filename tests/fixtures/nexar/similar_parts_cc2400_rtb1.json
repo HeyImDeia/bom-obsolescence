@@ -1,0 +1,3023 @@
+{
+ "data": {
+  "supMultiMatch": [
+   {
+    "error": null,
+    "hits": 1,
+    "parts": [
+     {
+      "akaMpns": [
+       "CC2400RTB1"
+      ],
+      "category": {
+       "id": "6298",
+       "name": "RF Receivers, Transceivers",
+       "path": "/electronic-parts/integrated-circuits-ics/rf-semiconductors-and-devices/rf-receivers-transceivers"
+      },
+      "estimatedFactoryLeadDays": null,
+      "id": "2348210",
+      "manufacturer": {
+       "id": "370",
+       "name": "Texas Instruments"
+      },
+      "mpn": "CC2400-RTB1",
+      "name": "Texas Instruments CC2400-RTB1",
+      "octopartUrl": "https://octopart.com/part/texas-instruments/CC2400-RTB1",
+      "sellers": [
+       {
+        "company": {
+         "name": "DigiKey"
+        },
+        "isAuthorized": true,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 0,
+          "moq": 129,
+          "packaging": "Tube",
+          "sku": "CC2400-RTB1-ND",
+          "updated": "2026-09-17T12:40:23.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Win Source"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 20,
+          "moq": 3,
+          "packaging": null,
+          "sku": "WS-CC2400-RTB1",
+          "updated": "2026-09-17T08:13:25.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Worldway Electronics"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 22560,
+          "moq": 7,
+          "packaging": "Tape & Reel",
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T09:35:18.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "ICPartonline"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 21379,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-07T15:41:45.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "TIST Technology Co., Limited"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 15870,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-08-25T09:57:28.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Fmall Co., Limited"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 9610,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-15T16:53:56.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Aztech"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 4256,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T13:06:52.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Ansinor"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 7377,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T14:16:17.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "SHENGYU ELECTRONICS"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 6096,
+          "moq": 1,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-14T03:48:09.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Bettlink"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 5500,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T06:44:52.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Anlinkda"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 2280,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T07:41:12.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "ALLICDATA ELECTRONICS"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 1000,
+          "moq": null,
+          "packaging": "Tape & Reel",
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T10:42:52.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Suntronic"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 151,
+          "moq": null,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T07:03:31.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Lingto Electronic Ltd."
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 33340,
+          "moq": 1,
+          "packaging": null,
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-17T08:35:31.000Z"
+         }
+        ]
+       },
+       {
+        "company": {
+         "name": "Abacus Technologies"
+        },
+        "isAuthorized": false,
+        "isBroker": false,
+        "offers": [
+         {
+          "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+          "inventoryLevel": 0,
+          "moq": 1,
+          "packaging": "Tube",
+          "sku": "CC2400-RTB1",
+          "updated": "2026-09-15T18:14:22.000Z"
+         }
+        ]
+       }
+      ],
+      "shortDescription": "RF Transceiver FSK 1.8V/2.5V/3.3V 48-Pin QFN EP Tube",
+      "similarParts": [
+       {
+        "akaMpns": [
+         "CC2640F128RGZT ."
+        ],
+        "category": {
+         "id": "6298",
+         "name": "RF Receivers, Transceivers",
+         "path": "/electronic-parts/integrated-circuits-ics/rf-semiconductors-and-devices/rf-receivers-transceivers"
+        },
+        "estimatedFactoryLeadDays": 182,
+        "id": "56243166",
+        "manufacturer": {
+         "id": "370",
+         "name": "Texas Instruments"
+        },
+        "mpn": "CC2640F128RGZT",
+        "name": "Texas Instruments CC2640F128RGZT",
+        "octopartUrl": "https://octopart.com/part/texas-instruments/CC2640F128RGZT",
+        "sellers": [
+         {
+          "company": {
+           "name": "DigiKey"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2374,
+            "moq": 1,
+            "packaging": "Cut Tape",
+            "sku": "296-39655-1-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           },
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2374,
+            "moq": 250,
+            "packaging": "Tape & Reel",
+            "sku": "296-39655-2-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Texas Instruments"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 94782,
+            "moq": 1,
+            "packaging": "Cut Tape",
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T02:02:35.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Mouser"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 7,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "595-CC2640F128RGZT",
+            "updated": "2026-09-17T01:23:54.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "UnikeyIC"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2374,
+            "moq": 250,
+            "packaging": "Tape & Reel",
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T08:14:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Component Stockers USA"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 4793,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-07T15:39:22.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Weyland Electronics Group Pte. Ltd."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 864,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T10:10:19.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Win Source"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 26860,
+            "moq": 18,
+            "packaging": null,
+            "sku": "WS-CC2640F128RGZT",
+            "updated": "2026-09-17T08:13:25.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Worldway Electronics"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 9973,
+            "moq": 7,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T09:35:18.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "TIST Technology Co., Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 13420,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-08-25T09:57:28.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Fmall Co., Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 16940,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-15T16:53:56.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Ansinor"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 8307,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T14:16:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "SHENGYU ELECTRONICS"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 7476,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-14T03:48:09.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Chipsmall Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 7423,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T15:38:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Bettlink"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 7000,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T06:44:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Quest"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T10:25:35.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ODG (Origin Data Global)"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2500,
+            "moq": 4,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T11:19:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Suntronic"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 9687,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T07:03:31.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Lingto Electronic Ltd."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 49026,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-17T08:35:31.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Unikeyic (ICkey)"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2374,
+            "moq": 250,
+            "packaging": "Tape & Reel",
+            "sku": "CC2640F128RGZT",
+            "updated": "2026-09-16T09:25:45.000Z"
+           }
+          ]
+         }
+        ],
+        "shortDescription": "97dBm 3.8V 2.4GHz(Typ) 1Mbps I\u00b2C\uff0cI\u00b2S\uff0cJTAG\uff0cSPI\uff0cUART 1.8V QFN\uff0cVQFN(EP) SMD mount 1mm(height)",
+        "specs": [
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Case/Package",
+           "shortname": "case_package"
+          },
+          "displayValue": "VQFN",
+          "siValue": "",
+          "units": "",
+          "value": "VQFN"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Contact Plating",
+           "shortname": "contactplating"
+          },
+          "displayValue": "Gold",
+          "siValue": "",
+          "units": "",
+          "value": "Gold"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Current - Receiving",
+           "shortname": "current_receiving"
+          },
+          "displayValue": "6.1 mA",
+          "siValue": "0.0061",
+          "units": "mA",
+          "value": "6.1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Current - Transmitting",
+           "shortname": "current_transmitting"
+          },
+          "displayValue": "9.1 mA",
+          "siValue": "0.0091",
+          "units": "mA",
+          "value": "9.1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Data Rate",
+           "shortname": "datarate"
+          },
+          "displayValue": "1 Mbps",
+          "siValue": "1e+06",
+          "units": "Mbps",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Density",
+           "shortname": "density"
+          },
+          "displayValue": "1 Mb",
+          "siValue": "1",
+          "units": "Mb",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Frequency",
+           "shortname": "frequency"
+          },
+          "displayValue": "2.4 GHz",
+          "siValue": "2.4e+09",
+          "units": "GHz",
+          "value": "2.4"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Height",
+           "shortname": "height"
+          },
+          "displayValue": "1 mm",
+          "siValue": "0.001",
+          "units": "mm",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Interface",
+           "shortname": "interface"
+          },
+          "displayValue": "I2C, SPI, UART",
+          "siValue": "",
+          "units": "",
+          "value": "I2C, SPI, UART"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "Lead Free",
+           "shortname": "leadfree"
+          },
+          "displayValue": "Lead Free",
+          "siValue": "",
+          "units": "",
+          "value": "Lead Free"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Length",
+           "shortname": "length"
+          },
+          "displayValue": "7 mm",
+          "siValue": "0.007",
+          "units": "mm",
+          "value": "7"
+         },
+         {
+          "attribute": {
+           "group": "Supply Chain",
+           "name": "Lifecycle Status",
+           "shortname": "lifecyclestatus"
+          },
+          "displayValue": "Production (Last Updated: 1 week ago)",
+          "siValue": "",
+          "units": "",
+          "value": "Production"
+         },
+         {
+          "attribute": {
+           "group": "Supply Chain",
+           "name": "Manufacturer Lifecycle Status",
+           "shortname": "manufacturerlifecyclestatus"
+          },
+          "displayValue": "ACTIVE (Last Updated: 1 week ago)",
+          "siValue": "",
+          "units": "",
+          "value": "ACTIVE"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Operating Temperature",
+           "shortname": "maxoperatingtemperature"
+          },
+          "displayValue": "85 \u00b0C",
+          "siValue": "358.15",
+          "units": "\u00b0C",
+          "value": "85"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Supply Voltage",
+           "shortname": "maxsupplyvoltage"
+          },
+          "displayValue": "3.8 V",
+          "siValue": "3.8",
+          "units": "V",
+          "value": "3.8"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Memory Size",
+           "shortname": "memorysize"
+          },
+          "displayValue": "28 kB",
+          "siValue": "28",
+          "units": "kB",
+          "value": "28"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Min Operating Temperature",
+           "shortname": "minoperatingtemperature"
+          },
+          "displayValue": "-40 \u00b0C",
+          "siValue": "233.15",
+          "units": "\u00b0C",
+          "value": "-40"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Min Supply Voltage",
+           "shortname": "minsupplyvoltage"
+          },
+          "displayValue": "1.8 V",
+          "siValue": "1.8",
+          "units": "V",
+          "value": "1.8"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Mount",
+           "shortname": "mount"
+          },
+          "displayValue": "Surface Mount",
+          "siValue": "",
+          "units": "",
+          "value": "Surface Mount"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of GPIO",
+           "shortname": "numberofgpio"
+          },
+          "displayValue": "31",
+          "siValue": "31",
+          "units": "",
+          "value": "31"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of I/Os",
+           "shortname": "numberofi_os"
+          },
+          "displayValue": "31",
+          "siValue": "31",
+          "units": "",
+          "value": "31"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Number of Pins",
+           "shortname": "numberofpins"
+          },
+          "displayValue": "48",
+          "siValue": "48",
+          "units": "",
+          "value": "48"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "RAM Size",
+           "shortname": "ramsize"
+          },
+          "displayValue": "20 kB",
+          "siValue": "20",
+          "units": "kB",
+          "value": "20"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "REACH SVHC",
+           "shortname": "reachsvhc"
+          },
+          "displayValue": "Unaffected",
+          "siValue": "",
+          "units": "",
+          "value": "Unaffected"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "RoHS",
+           "shortname": "rohs"
+          },
+          "displayValue": "Compliant",
+          "siValue": "",
+          "units": "",
+          "value": "Compliant"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Schedule B",
+           "shortname": "scheduleB"
+          },
+          "displayValue": "8542310000, 8542310000|8542310000|8542310000|8542310000|8542310000",
+          "siValue": "",
+          "units": "",
+          "value": "8542310000, 8542310000|8542310000|8542310000|8542310000|8542310000"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Sensitivity (dBm)",
+           "shortname": "sensitivity_dbm_"
+          },
+          "displayValue": "-97 dBm",
+          "siValue": "-97",
+          "units": "dBm",
+          "value": "-97"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Thickness",
+           "shortname": "thickness"
+          },
+          "displayValue": "900 \u00b5m",
+          "siValue": "0.0009",
+          "units": "\u00b5m",
+          "value": "900"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Width",
+           "shortname": "width"
+          },
+          "displayValue": "7 mm",
+          "siValue": "0.007",
+          "units": "mm",
+          "value": "7"
+         }
+        ],
+        "totalAvail": 0
+       },
+       {
+        "akaMpns": [
+         "CC2650F128RGZT ."
+        ],
+        "category": {
+         "id": "6298",
+         "name": "RF Receivers, Transceivers",
+         "path": "/electronic-parts/integrated-circuits-ics/rf-semiconductors-and-devices/rf-receivers-transceivers"
+        },
+        "estimatedFactoryLeadDays": 182,
+        "id": "56243167",
+        "manufacturer": {
+         "id": "370",
+         "name": "Texas Instruments"
+        },
+        "mpn": "CC2650F128RGZT",
+        "name": "Texas Instruments CC2650F128RGZT",
+        "octopartUrl": "https://octopart.com/part/texas-instruments/CC2650F128RGZT",
+        "sellers": [
+         {
+          "company": {
+           "name": "DigiKey"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2433,
+            "moq": 1,
+            "packaging": "Cut Tape",
+            "sku": "296-39656-1-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           },
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2433,
+            "moq": 250,
+            "packaging": "Tape & Reel",
+            "sku": "296-39656-2-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Texas Instruments"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 21614,
+            "moq": 1,
+            "packaging": "Cut Tape",
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T02:02:35.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Mouser"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 189,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "595-CC2650F128RGZT",
+            "updated": "2026-09-17T01:23:54.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "UnikeyIC"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2433,
+            "moq": 250,
+            "packaging": "Tape & Reel",
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T08:14:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Component Stockers USA"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 1539,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-07T15:39:22.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Win Source"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 20000,
+            "moq": 7,
+            "packaging": null,
+            "sku": "WS-CC2650F128RGZT",
+            "updated": "2026-09-17T08:13:25.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Worldway Electronics"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 29640,
+            "moq": 7,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T09:35:18.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ICPartonline"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 15996,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-07T15:41:45.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "IC Components Ltd."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 7347,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-15T10:01:03.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "TIST Technology Co., Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5600,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-08-25T09:57:28.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Fmall Co., Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 19060,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-15T16:53:56.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Anlinkda"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 8124,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T07:41:12.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "SHENGYU ELECTRONICS"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 7642,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-14T03:48:09.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Ansinor"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 6342,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T14:16:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Bettlink"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5100,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T06:44:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Quest"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 14,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T10:25:35.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "LCSC"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 0,
+            "moq": 1,
+            "packaging": null,
+            "sku": "C108345",
+            "updated": "2026-09-16T23:37:03.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Suntronic"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 155,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T07:03:31.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Lingto Electronic Ltd."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 46964,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-17T08:35:31.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Unikeyic (ICkey)"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2433,
+            "moq": 250,
+            "packaging": "Tape & Reel",
+            "sku": "CC2650F128RGZT",
+            "updated": "2026-09-16T09:25:45.000Z"
+           }
+          ]
+         }
+        ],
+        "shortDescription": "IC RF TXRX+MCU 802.15.4/BT 48QFN / wireless MCU targeting Bluetooth, ZigBee remote control applications",
+        "specs": [
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Ambient Temperature Range High",
+           "shortname": "ambienttemperaturerangehigh"
+          },
+          "displayValue": "85 \u00b0C",
+          "siValue": "358.15",
+          "units": "\u00b0C",
+          "value": "85"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Bandwidth",
+           "shortname": "bandwidth"
+          },
+          "displayValue": "3.7 MHz",
+          "siValue": "3.7e+06",
+          "units": "MHz",
+          "value": "3.7"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Case/Package",
+           "shortname": "case_package"
+          },
+          "displayValue": "VQFN",
+          "siValue": "",
+          "units": "",
+          "value": "VQFN"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Core Architecture",
+           "shortname": "corearchitecture"
+          },
+          "displayValue": "ARM",
+          "siValue": "",
+          "units": "",
+          "value": "ARM"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Current - Receiving",
+           "shortname": "current_receiving"
+          },
+          "displayValue": "6.1 mA",
+          "siValue": "0.0061",
+          "units": "mA",
+          "value": "6.1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Current - Transmitting",
+           "shortname": "current_transmitting"
+          },
+          "displayValue": "9.1 mA",
+          "siValue": "0.0091",
+          "units": "mA",
+          "value": "9.1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Data Bus Width",
+           "shortname": "databuswidth"
+          },
+          "displayValue": "32 b",
+          "siValue": "32",
+          "units": "b",
+          "value": "32"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Data Rate",
+           "shortname": "datarate"
+          },
+          "displayValue": "1 Mbps",
+          "siValue": "1e+06",
+          "units": "Mbps",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Density",
+           "shortname": "density"
+          },
+          "displayValue": "1 Mb",
+          "siValue": "1",
+          "units": "Mb",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Frequency",
+           "shortname": "frequency"
+          },
+          "displayValue": "2.4 GHz",
+          "siValue": "2.4e+09",
+          "units": "GHz",
+          "value": "2.4"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Height",
+           "shortname": "height"
+          },
+          "displayValue": "1 mm",
+          "siValue": "0.001",
+          "units": "mm",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Interface",
+           "shortname": "interface"
+          },
+          "displayValue": "I2C, I2S, SPI, UART",
+          "siValue": "",
+          "units": "",
+          "value": "I2C, I2S, SPI, UART"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "Lead Free",
+           "shortname": "leadfree"
+          },
+          "displayValue": "Lead Free",
+          "siValue": "",
+          "units": "",
+          "value": "Lead Free"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Length",
+           "shortname": "length"
+          },
+          "displayValue": "7 mm",
+          "siValue": "0.007",
+          "units": "mm",
+          "value": "7"
+         },
+         {
+          "attribute": {
+           "group": "Supply Chain",
+           "name": "Lifecycle Status",
+           "shortname": "lifecyclestatus"
+          },
+          "displayValue": "Production (Last Updated: 1 week ago)",
+          "siValue": "",
+          "units": "",
+          "value": "Production"
+         },
+         {
+          "attribute": {
+           "group": "Supply Chain",
+           "name": "Manufacturer Lifecycle Status",
+           "shortname": "manufacturerlifecyclestatus"
+          },
+          "displayValue": "ACTIVE (Last Updated: 1 week ago)",
+          "siValue": "",
+          "units": "",
+          "value": "ACTIVE"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Frequency",
+           "shortname": "maxfrequency"
+          },
+          "displayValue": "2.4 GHz",
+          "siValue": "2.4e+09",
+          "units": "GHz",
+          "value": "2.4"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Operating Temperature",
+           "shortname": "maxoperatingtemperature"
+          },
+          "displayValue": "85 \u00b0C",
+          "siValue": "358.15",
+          "units": "\u00b0C",
+          "value": "85"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Supply Voltage",
+           "shortname": "maxsupplyvoltage"
+          },
+          "displayValue": "3.8 V",
+          "siValue": "3.8",
+          "units": "V",
+          "value": "3.8"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Memory Size",
+           "shortname": "memorysize"
+          },
+          "displayValue": "128 kB",
+          "siValue": "128",
+          "units": "kB",
+          "value": "128"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Memory Type",
+           "shortname": "memorytype"
+          },
+          "displayValue": "FLASH",
+          "siValue": "",
+          "units": "",
+          "value": "FLASH"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Min Operating Temperature",
+           "shortname": "minoperatingtemperature"
+          },
+          "displayValue": "-40 \u00b0C",
+          "siValue": "233.15",
+          "units": "\u00b0C",
+          "value": "-40"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Min Supply Voltage",
+           "shortname": "minsupplyvoltage"
+          },
+          "displayValue": "1.8 V",
+          "siValue": "1.8",
+          "units": "V",
+          "value": "1.8"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Mount",
+           "shortname": "mount"
+          },
+          "displayValue": "Surface Mount",
+          "siValue": "",
+          "units": "",
+          "value": "Surface Mount"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of ADC Channels",
+           "shortname": "numberofadcchannels"
+          },
+          "displayValue": "8",
+          "siValue": "8",
+          "units": "",
+          "value": "8"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of GPIO",
+           "shortname": "numberofgpio"
+          },
+          "displayValue": "31",
+          "siValue": "31",
+          "units": "",
+          "value": "31"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of I2C Channels",
+           "shortname": "numberofi2cchannels"
+          },
+          "displayValue": "1",
+          "siValue": "1",
+          "units": "",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of I/Os",
+           "shortname": "numberofi_os"
+          },
+          "displayValue": "31",
+          "siValue": "31",
+          "units": "",
+          "value": "31"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Number of Pins",
+           "shortname": "numberofpins"
+          },
+          "displayValue": "48",
+          "siValue": "48",
+          "units": "",
+          "value": "48"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of SPI Channels",
+           "shortname": "numberofspichannels"
+          },
+          "displayValue": "1",
+          "siValue": "1",
+          "units": "",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of UART Channels",
+           "shortname": "numberofuartchannels"
+          },
+          "displayValue": "1",
+          "siValue": "1",
+          "units": "",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "RAM Size",
+           "shortname": "ramsize"
+          },
+          "displayValue": "20 kB",
+          "siValue": "20",
+          "units": "kB",
+          "value": "20"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "REACH SVHC",
+           "shortname": "reachsvhc"
+          },
+          "displayValue": "Unaffected",
+          "siValue": "",
+          "units": "",
+          "value": "Unaffected"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "RoHS",
+           "shortname": "rohs"
+          },
+          "displayValue": "Compliant",
+          "siValue": "",
+          "units": "",
+          "value": "Compliant"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Sensitivity (dBm)",
+           "shortname": "sensitivity_dbm_"
+          },
+          "displayValue": "-100 dBm",
+          "siValue": "-100",
+          "units": "dBm",
+          "value": "-100"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Thickness",
+           "shortname": "thickness"
+          },
+          "displayValue": "900 \u00b5m",
+          "siValue": "0.0009",
+          "units": "\u00b5m",
+          "value": "900"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Width",
+           "shortname": "width"
+          },
+          "displayValue": "7 mm",
+          "siValue": "0.007",
+          "units": "mm",
+          "value": "7"
+         }
+        ],
+        "totalAvail": 0
+       },
+       {
+        "akaMpns": [
+         "CC2540F256RHAR .",
+         "CC2540F256RHAR."
+        ],
+        "category": {
+         "id": "6298",
+         "name": "RF Receivers, Transceivers",
+         "path": "/electronic-parts/integrated-circuits-ics/rf-semiconductors-and-devices/rf-receivers-transceivers"
+        },
+        "estimatedFactoryLeadDays": 182,
+        "id": "18911643",
+        "manufacturer": {
+         "id": "370",
+         "name": "Texas Instruments"
+        },
+        "mpn": "CC2540F256RHAR",
+        "name": "Texas Instruments CC2540F256RHAR",
+        "octopartUrl": "https://octopart.com/part/texas-instruments/CC2540F256RHAR",
+        "sellers": [
+         {
+          "company": {
+           "name": "Arrow Electronics"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 647,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T16:09:29.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Verical"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 647,
+            "moq": 6,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-16T19:09:50.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "DigiKey"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5800,
+            "moq": 1,
+            "packaging": "Cut Tape",
+            "sku": "296-28232-1-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           },
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5800,
+            "moq": 2500,
+            "packaging": "Tape & Reel",
+            "sku": "296-28232-2-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           },
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 0,
+            "moq": 1,
+            "packaging": "Custom Reel",
+            "sku": "296-28232-6-ND",
+            "updated": "2026-09-17T12:40:23.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Texas Instruments"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 14508,
+            "moq": 1,
+            "packaging": "Cut Tape",
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T02:02:35.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Mouser"
+          },
+          "isAuthorized": true,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 19382,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "595-CC2540F256RHAR",
+            "updated": "2026-09-17T01:23:54.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "UnikeyIC"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2006,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T08:14:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Component Stockers USA"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 32693,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-07T15:39:22.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Weyland Electronics Group Pte. Ltd."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 205,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T10:10:19.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Win Source"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 39230,
+            "moq": 21,
+            "packaging": null,
+            "sku": "WS-CC2540F256RHAR",
+            "updated": "2026-09-17T08:13:25.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Worldway Electronics"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 26938,
+            "moq": 7,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T09:35:18.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ICPartonline"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 16719,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-07T15:41:45.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "GreenTree Electronics"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 100000,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-14T05:27:59.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Utmel Electronic"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 3441,
+            "moq": null,
+            "packaging": null,
+            "sku": "2502-CC2540F256RHAR",
+            "updated": "2026-09-16T23:18:53.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "TIST Technology Co., Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 9400,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-08-25T09:57:28.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ICSuperman Co."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5810,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-15T09:28:34.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Maritex"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2006,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR-U1",
+            "updated": "2026-09-17T05:25:55.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Fmall Co., Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 24430,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-15T16:53:56.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Epart123"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 15000,
+            "moq": 2500,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-02T09:38:19.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "LCSC"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 948,
+            "moq": 1,
+            "packaging": null,
+            "sku": "C22649",
+            "updated": "2026-09-16T23:37:03.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Ansinor"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 34997,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T14:16:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Bettlink"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 30412,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T06:44:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ZTZ Technology Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 23238,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T06:45:27.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ALLICDATA ELECTRONICS"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 22500,
+            "moq": null,
+            "packaging": "Tape & Reel",
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T10:42:52.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Anlinkda"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 15433,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T07:41:12.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "RC Electronics"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 13855,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T06:45:40.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "SHENGYU ELECTRONICS"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 10818,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-14T03:48:09.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Lixinc"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 9957,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-08-26T07:06:14.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Chipsmall Limited"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 5000,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T15:38:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "GoKey Chip Technology Co. Inc."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 1302,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-14T08:02:16.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "ODG (Origin Data Global)"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 41012,
+            "moq": 46,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T11:19:17.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Bison Technologies"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 10000,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR-63017",
+            "updated": "2026-09-03T06:37:56.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Jak Electronics"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 228,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T02:15:43.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Suntronic"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 48672,
+            "moq": null,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T07:03:31.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Lingto Electronic Ltd."
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 28725,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-17T08:35:31.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Abacus Technologies"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 0,
+            "moq": 1,
+            "packaging": null,
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-15T18:14:22.000Z"
+           }
+          ]
+         },
+         {
+          "company": {
+           "name": "Unikeyic (ICkey)"
+          },
+          "isAuthorized": false,
+          "isBroker": false,
+          "offers": [
+           {
+            "clickUrl": "https://octopart.com/opatz8j6/a1?t=REDACTED",
+            "inventoryLevel": 2006,
+            "moq": 1,
+            "packaging": "Tape & Reel",
+            "sku": "CC2540F256RHAR",
+            "updated": "2026-09-16T09:25:45.000Z"
+           }
+          ]
+         }
+        ],
+        "shortDescription": "1Mbps Bluetooth 2.4GHz SPI, USART, USB QFN-40-EP(6x6) RF Transceiver ICs ROHS",
+        "specs": [
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Case/Package",
+           "shortname": "case_package"
+          },
+          "displayValue": "VQFN",
+          "siValue": "",
+          "units": "",
+          "value": "VQFN"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Contact Plating",
+           "shortname": "contactplating"
+          },
+          "displayValue": "Gold",
+          "siValue": "",
+          "units": "",
+          "value": "Gold"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Core Architecture",
+           "shortname": "corearchitecture"
+          },
+          "displayValue": "8051",
+          "siValue": "",
+          "units": "",
+          "value": "8051"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Current - Receiving",
+           "shortname": "current_receiving"
+          },
+          "displayValue": "22.1 mA",
+          "siValue": "0.0221",
+          "units": "mA",
+          "value": "22.1"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Current - Transmitting",
+           "shortname": "current_transmitting"
+          },
+          "displayValue": "31.6 mA",
+          "siValue": "0.0316",
+          "units": "mA",
+          "value": "31.6"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Data Bus Width",
+           "shortname": "databuswidth"
+          },
+          "displayValue": "8 b",
+          "siValue": "8",
+          "units": "b",
+          "value": "8"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Data Rate",
+           "shortname": "datarate"
+          },
+          "displayValue": "1 Mbps",
+          "siValue": "1e+06",
+          "units": "Mbps",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Height",
+           "shortname": "height"
+          },
+          "displayValue": "0 m",
+          "siValue": "0",
+          "units": "m",
+          "value": "0"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Interface",
+           "shortname": "interface"
+          },
+          "displayValue": "SPI, UART",
+          "siValue": "",
+          "units": "",
+          "value": "SPI, UART"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "Lead Free",
+           "shortname": "leadfree"
+          },
+          "displayValue": "Lead Free",
+          "siValue": "",
+          "units": "",
+          "value": "Lead Free"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Length",
+           "shortname": "length"
+          },
+          "displayValue": "6 mm",
+          "siValue": "0.006",
+          "units": "mm",
+          "value": "6"
+         },
+         {
+          "attribute": {
+           "group": "Supply Chain",
+           "name": "Lifecycle Status",
+           "shortname": "lifecyclestatus"
+          },
+          "displayValue": "Production (Last Updated: 1 week ago)",
+          "siValue": "",
+          "units": "",
+          "value": "Production"
+         },
+         {
+          "attribute": {
+           "group": "Supply Chain",
+           "name": "Manufacturer Lifecycle Status",
+           "shortname": "manufacturerlifecyclestatus"
+          },
+          "displayValue": "ACTIVE (Last Updated: 1 week ago)",
+          "siValue": "",
+          "units": "",
+          "value": "ACTIVE"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Operating Temperature",
+           "shortname": "maxoperatingtemperature"
+          },
+          "displayValue": "85 \u00b0C",
+          "siValue": "358.15",
+          "units": "\u00b0C",
+          "value": "85"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Supply Current",
+           "shortname": "maxsupplycurrent"
+          },
+          "displayValue": "400 \u00b5A",
+          "siValue": "0.0004",
+          "units": "\u00b5A",
+          "value": "400"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Max Supply Voltage",
+           "shortname": "maxsupplyvoltage"
+          },
+          "displayValue": "3.6 V",
+          "siValue": "3.6",
+          "units": "V",
+          "value": "3.6"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Memory Size",
+           "shortname": "memorysize"
+          },
+          "displayValue": "8 kB",
+          "siValue": "8",
+          "units": "kB",
+          "value": "8"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Min Operating Temperature",
+           "shortname": "minoperatingtemperature"
+          },
+          "displayValue": "-40 \u00b0C",
+          "siValue": "233.15",
+          "units": "\u00b0C",
+          "value": "-40"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Min Supply Voltage",
+           "shortname": "minsupplyvoltage"
+          },
+          "displayValue": "2 V",
+          "siValue": "2",
+          "units": "V",
+          "value": "2"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of GPIO",
+           "shortname": "numberofgpio"
+          },
+          "displayValue": "21",
+          "siValue": "21",
+          "units": "",
+          "value": "21"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of I/Os",
+           "shortname": "numberofi_os"
+          },
+          "displayValue": "21",
+          "siValue": "21",
+          "units": "",
+          "value": "21"
+         },
+         {
+          "attribute": {
+           "group": "Physical",
+           "name": "Number of Pins",
+           "shortname": "numberofpins"
+          },
+          "displayValue": "40",
+          "siValue": "40",
+          "units": "",
+          "value": "40"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of Timers/Counters",
+           "shortname": "numberoftimers_counters"
+          },
+          "displayValue": "3",
+          "siValue": "3",
+          "units": "",
+          "value": "3"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Number of UART Channels",
+           "shortname": "numberofuartchannels"
+          },
+          "displayValue": "1",
+          "siValue": "1",
+          "units": "",
+          "value": "1"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "Radiation Hardening",
+           "shortname": "radiationhardening"
+          },
+          "displayValue": "No",
+          "siValue": "",
+          "units": "",
+          "value": "No"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "RAM Size",
+           "shortname": "ramsize"
+          },
+          "displayValue": "8 kB",
+          "siValue": "8",
+          "units": "kB",
+          "value": "8"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "REACH SVHC",
+           "shortname": "reachsvhc"
+          },
+          "displayValue": "Unaffected",
+          "siValue": "",
+          "units": "",
+          "value": "Unaffected"
+         },
+         {
+          "attribute": {
+           "group": "Compliance",
+           "name": "RoHS",
+           "shortname": "rohs"
+          },
+          "displayValue": "Compliant",
+          "siValue": "",
+          "units": "",
+          "value": "Compliant"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Schedule B",
+           "shortname": "scheduleB"
+          },
+          "displayValue": "8542310000, 8542310000|8542310000|8542310000|8542310000|8542310000",
+          "siValue": "",
+          "units": "",
+          "value": "8542310000, 8542310000|8542310000|8542310000|8542310000|8542310000"
+         },
+         {
+          "attribute": {
+           "group": "Technical",
+           "name": "Sensitivity (dBm)",
+           "shortname": "sensitivity_dbm_"
+          },
+          "displayValue": "-93 dBm",
+          "siValue": "-93",
+          "units": "dBm",
+          "value": "-93"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Thickness",
+           "shortname": "thickness"
+          },
+          "displayValue": "900 \u00b5m",
+          "siValue": "0.0009",
+          "units": "\u00b5m",
+          "value": "900"
+         },
+         {
+          "attribute": {
+           "group": "Dimensions",
+           "name": "Width",
+           "shortname": "width"
+          },
+          "displayValue": "6 mm",
+          "siValue": "0.006",
+          "units": "mm",
+          "value": "6"
+         }
+        ],
+        "totalAvail": 0
+       }
+      ],
+      "specs": [
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Bandwidth",
+         "shortname": "bandwidth"
+        },
+        "displayValue": "2.483 GHz",
+        "siValue": "2.483e+09",
+        "units": "GHz",
+        "value": "2.483"
+       },
+       {
+        "attribute": {
+         "group": "Physical",
+         "name": "Case/Package",
+         "shortname": "case_package"
+        },
+        "displayValue": "VQFN",
+        "siValue": "",
+        "units": "",
+        "value": "VQFN"
+       },
+       {
+        "attribute": {
+         "group": "Physical",
+         "name": "Contact Plating",
+         "shortname": "contactplating"
+        },
+        "displayValue": "Gold, Tin",
+        "siValue": "",
+        "units": "",
+        "value": "Gold, Tin"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Current - Receiving",
+         "shortname": "current_receiving"
+        },
+        "displayValue": "24 mA",
+        "siValue": "0.024",
+        "units": "mA",
+        "value": "24"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Current - Transmitting",
+         "shortname": "current_transmitting"
+        },
+        "displayValue": "19 mA",
+        "siValue": "0.019",
+        "units": "mA",
+        "value": "19"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Data Rate",
+         "shortname": "datarate"
+        },
+        "displayValue": "1 Mbps",
+        "siValue": "1e+06",
+        "units": "Mbps",
+        "value": "1"
+       },
+       {
+        "attribute": {
+         "group": "Dimensions",
+         "name": "Depth",
+         "shortname": "depth"
+        },
+        "displayValue": "7 mm",
+        "siValue": "0.007",
+        "units": "mm",
+        "value": "7"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Interface",
+         "shortname": "interface"
+        },
+        "displayValue": "SPI",
+        "siValue": "",
+        "units": "",
+        "value": "SPI"
+       },
+       {
+        "attribute": {
+         "group": "Compliance",
+         "name": "Lead Free",
+         "shortname": "leadfree"
+        },
+        "displayValue": "Contains Lead",
+        "siValue": "",
+        "units": "",
+        "value": "Contains Lead"
+       },
+       {
+        "attribute": {
+         "group": "Dimensions",
+         "name": "Length",
+         "shortname": "length"
+        },
+        "displayValue": "7 mm",
+        "siValue": "0.007",
+        "units": "mm",
+        "value": "7"
+       },
+       {
+        "attribute": {
+         "group": "Supply Chain",
+         "name": "Lifecycle Status",
+         "shortname": "lifecyclestatus"
+        },
+        "displayValue": "NRND (Last Updated: 1 week ago)",
+        "siValue": "",
+        "units": "",
+        "value": "NRND"
+       },
+       {
+        "attribute": {
+         "group": "Supply Chain",
+         "name": "Manufacturer Lifecycle Status",
+         "shortname": "manufacturerlifecyclestatus"
+        },
+        "displayValue": "NRND (Last Updated: 1 week ago)",
+        "siValue": "",
+        "units": "",
+        "value": "NRND"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Max Frequency",
+         "shortname": "maxfrequency"
+        },
+        "displayValue": "2.4835 GHz",
+        "siValue": "2.4835e+09",
+        "units": "GHz",
+        "value": "2.4835"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Max Operating Temperature",
+         "shortname": "maxoperatingtemperature"
+        },
+        "displayValue": "85 \u00b0C",
+        "siValue": "358.15",
+        "units": "\u00b0C",
+        "value": "85"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Max Supply Voltage",
+         "shortname": "maxsupplyvoltage"
+        },
+        "displayValue": "2 V",
+        "siValue": "2",
+        "units": "V",
+        "value": "2"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Min Operating Temperature",
+         "shortname": "minoperatingtemperature"
+        },
+        "displayValue": "-40 \u00b0C",
+        "siValue": "233.15",
+        "units": "\u00b0C",
+        "value": "-40"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Min Supply Voltage",
+         "shortname": "minsupplyvoltage"
+        },
+        "displayValue": "1.6 V",
+        "siValue": "1.6",
+        "units": "V",
+        "value": "1.6"
+       },
+       {
+        "attribute": {
+         "group": "Physical",
+         "name": "Mount",
+         "shortname": "mount"
+        },
+        "displayValue": "Surface Mount",
+        "siValue": "",
+        "units": "",
+        "value": "Surface Mount"
+       },
+       {
+        "attribute": {
+         "group": "Physical",
+         "name": "Number of Pins",
+         "shortname": "numberofpins"
+        },
+        "displayValue": "48",
+        "siValue": "48",
+        "units": "",
+        "value": "48"
+       },
+       {
+        "attribute": {
+         "group": "Compliance",
+         "name": "REACH SVHC",
+         "shortname": "reachsvhc"
+        },
+        "displayValue": "Unaffected",
+        "siValue": "",
+        "units": "",
+        "value": "Unaffected"
+       },
+       {
+        "attribute": {
+         "group": "Compliance",
+         "name": "RoHS",
+         "shortname": "rohs"
+        },
+        "displayValue": "Non-Compliant",
+        "siValue": "",
+        "units": "",
+        "value": "Non-Compliant"
+       },
+       {
+        "attribute": {
+         "group": "Technical",
+         "name": "Sensitivity (dBm)",
+         "shortname": "sensitivity_dbm_"
+        },
+        "displayValue": "-101 dBm",
+        "siValue": "-101",
+        "units": "dBm",
+        "value": "-101"
+       },
+       {
+        "attribute": {
+         "group": "Dimensions",
+         "name": "Thickness",
+         "shortname": "thickness"
+        },
+        "displayValue": "900 \u00b5m",
+        "siValue": "0.0009",
+        "units": "\u00b5m",
+        "value": "900"
+       },
+       {
+        "attribute": {
+         "group": "Dimensions",
+         "name": "Width",
+         "shortname": "width"
+        },
+        "displayValue": "7 mm",
+        "siValue": "0.007",
+        "units": "mm",
+        "value": "7"
+       }
+      ],
+      "totalAvail": 129439
+     }
+    ],
+    "reference": "w4-original"
+   }
+  ]
+ },
+ "extensions": {
+  "requestId": "c46c646b-ec49-49ac-a33b-e348ccf75bdb"
+ }
+}

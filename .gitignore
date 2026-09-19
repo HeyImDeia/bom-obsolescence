@@ -8,12 +8,21 @@ __pycache__/
 # Local settings and credentials (never commit)
 .env
 .env.*
+*.env
+.bom-obsolescence.env
 !.env.example
+!.bom-obsolescence.env.example
+
+# Response caches
+*.sqlite3
+*.sqlite3-journal
+*.db
 
 # Generated run outputs (regenerate with scripts/run_student2.py)
 output/
 
-# Personal study notes and AI handoffs (not project docs)
+# AI working files, kept local and out of the product
+Claude outputs/
 HANDOFF_*.md
 REPO_WALKTHROUGH.md
 

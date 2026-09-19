@@ -1,0 +1,17 @@
+{
+ "errors": [
+  {
+   "message": "You have exceeded your part limit of 0. Please upgrade your plan. Contact us at api@nexar.com for assistance.",
+   "extensions": {
+    "remote": {
+     "message": "You have exceeded your part limit of 0. Please upgrade your plan. Contact us at api@nexar.com for assistance."
+    },
+    "schemaName": "Supply"
+   }
+  }
+ ],
+ "data": null,
+ "extensions": {
+  "requestId": "831cd5d1-cb4d-4e5b-bcf1-b27e67d0499c"
+ }
+}
