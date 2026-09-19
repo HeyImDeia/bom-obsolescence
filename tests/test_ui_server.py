@@ -220,6 +220,14 @@ class RunStoreTests(unittest.TestCase):
         again = RunStore(self.root)
         self.assertEqual(again.status(run_id)["state"], "interrupted")
 
+    def test_progress_never_returns_to_an_earlier_ui_stage(self):
+        store = RunStore(self.root)
+        run_id = store.create("bom.csv", BOM, [], "")
+        store.mark(run_id, "running")
+        for step in ("reading", "identity", "lifecycle", "research", "candidates", "lifecycle"):
+            store.progress(run_id, step, 1, 2)
+        self.assertEqual(store.status(run_id)["stage"], 4)
+
     def test_list_is_newest_first_and_skips_stray_folders(self):
         store = RunStore(self.root)
         first = store.create("a.csv", BOM, [], "")

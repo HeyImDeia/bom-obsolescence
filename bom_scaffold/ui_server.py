@@ -192,7 +192,7 @@ class RunStore:
             return
         with self._lock:
             live = self._live.setdefault(run_id, _progress_state())
-            live.update(stage=stage, done=done, total=total)
+            live.update(stage=max(stage, live["stage"] or 0), done=done, total=total)
             live["seen"].add(stage)
 
     def start_report(self, run_id: str) -> list[int]:
