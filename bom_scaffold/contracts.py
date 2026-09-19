@@ -80,6 +80,11 @@ class LifecycleResult(TypedDict):
     risk_summary: str
     explanation: str
     evidence_ids: list[str]
+    # Optional (#22): which cited evidence_ids the Evidence Researcher (the AI)
+    # found, and the change-notice classifications that fed risk_level, so the
+    # report can mark what the AI contributed. Absent means none were recorded.
+    ai_evidence_ids: NotRequired[list[str]]
+    pcn_classifications: NotRequired[list["PcnClassification"]]
 
 
 class AssessmentContext(TypedDict):

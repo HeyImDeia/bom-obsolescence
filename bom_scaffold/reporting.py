@@ -6,10 +6,31 @@ carried in the RunResult must show up in the rendered text. See
 docs/replacement-checks-reporting-contract.md for the agreed shape.
 """
 import html as _html
+import re
 
-from .contracts import Evidence, Issue, Outcome, PartResult, RunResult
+from .contracts import (
+    Evidence, Issue, LifecycleResult, Outcome, PartResult, PcnClassification, RunResult,
+)
 
 SUPPORTED_FORMATS = ("html", "markdown")
+# Report order, most concerning first. Unknown sits above Medium: nothing rules
+# out a problem. A part with no lifecycle result ranks just below Unknown.
+_RISK_PRIORITY = {"Low": 0, "Medium": 1, "Unknown": 2, "High": 3}
+_RISK_LEGEND = (
+    "Parts are sorted by risk level (High, Unknown, not assessed, Medium, Low). "
+    "Python sets each level from the evidence listed under it. Evidence marked "
+    "AI-sourced was found or classified by the Evidence Researcher (a language model)."
+)
+_PCN_WORDS = {
+    "end_of_life": "end of life",
+    "design_or_part_change": "design or part change",
+    "unclear": "unclear",
+}
+_UNCLEAR_REASONS = {
+    "eol_signal": "Python found an end-of-life word the model did not confirm",
+    "quote_unverified": "the model's quote could not be found in the notice",
+    "model_unclear": "the model could not decide",
+}
 
 
 def _index_evidence(*groups: list[Evidence]) -> dict[str, Evidence]:
@@ -28,6 +49,52 @@ def _describe_evidence(record: Evidence | None, evidence_id: str) -> str:
     return f"{publisher}, {record['source_locator']} ({dated})"
 
 
+def _describe_risk_evidence(record: Evidence | None, evidence_id: str) -> str:
+    """Keep the risk claim next to a link so readers can audit the decision."""
+    if record is None:
+        return f"{evidence_id} (unresolved)"
+    publisher = record["publisher"] or "unknown publisher"
+    dated = record["published_on"] or record["retrieved_at"]
+    text = (
+        f"[{evidence_id}]({record['source_locator']}) — {record['claim']} "
+        f"({publisher}, {dated})"
+    )
+    if record["limitations"]:
+        text += " Limitations: " + "; ".join(record["limitations"])
+    return text
+
+
+def _describe_classification(notice: PcnClassification) -> str:
+    """The model's category for a change notice, with the quote Python verified."""
+    text = f"AI classification: {_PCN_WORDS.get(notice['category'], notice['category'])} — "
+    text += f'quote: "{notice["quote"]}"' if notice["quote"] else "no verified quote"
+    reason = notice.get("reason")
+    if reason:
+        text += f" ({_UNCLEAR_REASONS.get(reason, reason)})"
+    return text
+
+
+def _render_risk_markdown(lc: LifecycleResult, evidence: dict[str, Evidence]) -> list[str]:
+    """The risk level, why Python gave it, and each record that set it."""
+    lines = [
+        f"- Risk level: {lc['risk_level']} — {lc['risk_summary']}",
+        f"  - Why this level: {lc['explanation']}",
+    ]
+    if not lc["evidence_ids"]:
+        return lines
+    ai_ids = set(lc.get("ai_evidence_ids", []))
+    notices = {n["evidence_id"]: n for n in lc.get("pcn_classifications", [])}
+    lines.append("  - Evidence that set it:")
+    for evidence_id in lc["evidence_ids"]:
+        text = _describe_risk_evidence(evidence.get(evidence_id), evidence_id)
+        if evidence_id in ai_ids:
+            text += " — AI-sourced: found by the Evidence Researcher"
+        lines.append("    - " + text)
+        if evidence_id in notices:
+            lines.append("      - " + _describe_classification(notices[evidence_id]))
+    return lines
+
+
 def _identity_label(identity: object) -> str:
     if isinstance(identity, dict) and "value" in identity:
         return str(identity["value"])
@@ -39,9 +106,27 @@ def _describe_issue(issue: Issue) -> str:
     return f"{issue['kind']}/{issue['code']} at {issue['scope']}{location}: {issue['message']}"
 
 
+def _risk_level(part: PartResult) -> str | None:
+    """The part's risk level, or None when no lifecycle result was reached."""
+    lifecycle = part["lifecycle"]
+    value = lifecycle["value"]
+    if lifecycle["status"] in {"complete", "partial"} and value:
+        return value["risk_level"]
+    return None
+
+
+def _risk_priority(part: PartResult) -> tuple[int, int]:
+    """Put confirmed danger first and unresolved risk ahead of reassurance."""
+    level = _risk_level(part)
+    if level is None:
+        return _RISK_PRIORITY["Unknown"], 0
+    return _RISK_PRIORITY.get(level, _RISK_PRIORITY["Unknown"]), 1
+
+
 def _render_part_markdown(part: PartResult, index: int) -> list[str]:
     lines: list[str] = []
     src = part["line"]
+    part_index = _index_evidence(part["evidence"], part["lifecycle"]["evidence"])
     lines.append(f"## Part {index}: {src['source_file']} — {src['source_location']} (line {src['line_id']})")
 
     identity = part["identity"]
@@ -54,18 +139,19 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
         lines.append(f"  - {_describe_issue(issue)}")
 
     lifecycle = part["lifecycle"]
-    if lifecycle["status"] == "complete" and lifecycle["value"]:
-        lc = lifecycle["value"]
-        lines.append(f"- Original part lifecycle: {lc['state']} — {lc['lifecycle_label'] or 'no label'} — {lc['risk_summary']}")
+    lc = lifecycle["value"] if _risk_level(part) else None
+    if lc:
+        qualifier = "" if lifecycle["status"] == "complete" else f" ({lifecycle['status']})"
+        lines.append(f"- Original part lifecycle{qualifier}: {lc['state']} — {lc['lifecycle_label'] or 'no label'}")
+        lines.extend(_render_risk_markdown(lc, part_index))
     else:
         lines.append(f"- Original part lifecycle: {lifecycle['status']}")
+        lines.append(f"- Risk level: not assessed (lifecycle {lifecycle['status']})")
     for issue in lifecycle["issues"]:
         lines.append(f"  - {_describe_issue(issue)}")
 
     context = part["context"]
     lines.append(f"- Requirements ({context['scope']}): {', '.join(context['requirements']) or 'none declared'}")
-
-    part_index = _index_evidence(part["evidence"])
 
     candidates_outcome = part["candidates"]
     candidate_by_id = {c["candidate_id"]: c for c in (candidates_outcome["value"] or [])}
@@ -118,7 +204,10 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
 
 
 def _render_markdown(run: RunResult) -> str:
-    lines = [f"# Report for run {run['run_id']}", f"Input: {run['input_source']} — status: {run['status']}", ""]
+    lines = [
+        f"# Report for run {run['run_id']}", f"Input: {run['input_source']} — status: {run['status']}",
+        _RISK_LEGEND, "",
+    ]
     if run["issues"]:
         lines.append("## Run-level issues")
         for issue in run["issues"]:
@@ -126,27 +215,53 @@ def _render_markdown(run: RunResult) -> str:
         lines.append("")
     if not run["parts"]:
         lines.append("_No parts were carried into this run._")
-    for index, part in enumerate(run["parts"], start=1):
+    parts = sorted(run["parts"], key=_risk_priority, reverse=True)
+    for index, part in enumerate(parts, start=1):
         lines.extend(_render_part_markdown(part, index))
         lines.append("")
     return "\n".join(lines)
+
+
+# Risk colours: red for High, amber for Unknown and unassessed, yellow for
+# Medium, green for Low. The level is also written out, so colour is never the only cue.
+_HTML_STYLE = """<style>
+.risk { border-left: 6px solid; padding: 2px 8px; color: #1f2328; }
+.risk-high { border-color: #b42318; background: #fde8e7; }
+.risk-unknown, .risk-none { border-color: #b54708; background: #fdf0e1; }
+.risk-medium { border-color: #a58a00; background: #fdf7d8; }
+.risk-low { border-color: #1a7f37; background: #e6f4ea; }
+.ai { font-weight: bold; }
+</style>"""
+_RISK_LINE = re.compile(r"^- Risk level: (High|Medium|Low|Unknown|not assessed)\b")
+# A Markdown link to an http(s) locator, matched after HTML escaping.
+_LINK = re.compile(r"\[([^\]\s]+)\]\((https?://[^)\s\"]+)\)")
+
+
+def _html_line(line: str) -> str:
+    """Escape one Markdown line, then restore safe links and the AI marker."""
+    text = _LINK.sub(r'<a href="\2">\1</a>', _html.escape(line))
+    for marker in ("AI-sourced", "AI classification"):
+        text = text.replace(marker, f'<span class="ai">{marker}</span>')
+    return text
 
 
 def _render_html(run: RunResult) -> str:
     body = _render_markdown(run)
     escaped_lines = []
     for line in body.split("\n"):
+        risk = _RISK_LINE.match(line)
         if line.startswith("## "):
             escaped_lines.append(f"<h2>{_html.escape(line[3:])}</h2>")
         elif line.startswith("### "):
             escaped_lines.append(f"<h3>{_html.escape(line[4:])}</h3>")
         elif line.startswith("# "):
             escaped_lines.append(f"<h1>{_html.escape(line[2:])}</h1>")
-        elif line.strip().startswith("- "):
-            escaped_lines.append(f"<p>{_html.escape(line)}</p>")
+        elif risk:
+            level = "none" if risk.group(1) == "not assessed" else risk.group(1).lower()
+            escaped_lines.append(f'<p class="risk risk-{level}">{_html_line(line)}</p>')
         elif line.strip():
-            escaped_lines.append(f"<p>{_html.escape(line)}</p>")
-    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>BOM report</title></head><body>" + "\n".join(escaped_lines) + "</body></html>"
+            escaped_lines.append(f"<p>{_html_line(line)}</p>")
+    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>BOM report</title>" + _HTML_STYLE + "</head><body>" + "\n".join(escaped_lines) + "</body></html>"
 
 
 def render_report(run: RunResult, format_name: str) -> Outcome[str | bytes]:

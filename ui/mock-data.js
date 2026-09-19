@@ -34,11 +34,15 @@
   // risk_level is required on LifecycleResult: "Low" | "Medium" | "High" | "Unknown".
   // Python decides it in assess_lifecycle; the UI only displays it, so each
   // fixture states its own level rather than deriving one from the summary text.
-  function lifecycle(part, state, label, level, risk, explanation, ids, evidence, status) {
-    return out(status || "complete", {
+  // Optional ai: { ids, pcn } fills ai_evidence_ids (records the Evidence
+  // Researcher found) and pcn_classifications (its change-notice categories).
+  function lifecycle(part, state, label, level, risk, explanation, ids, evidence, status, ai) {
+    var value = {
       subject: pid(part), state: state, lifecycle_label: label,
       risk_level: level, risk_summary: risk, explanation: explanation, evidence_ids: ids
-    }, [], evidence);
+    };
+    if (ai) { value.ai_evidence_ids = ai.ids; value.pcn_classifications = ai.pcn || []; }
+    return out(status || "complete", value, [], evidence);
   }
   function line(n, row, cells) {
     return {
@@ -114,7 +118,8 @@
     line: line(4, 5, ["C21", "6", "EP-C0805-106K16", "CAP 10 uF 16 V X5R 0805", "0805"]),
     identity: identity("L04", "resolved", "EP-C0805-106K16", ["EP-C0805-106K16"], [], "One part number in the file, matching one catalogue entry."),
     lifecycle: lifecycle("EP-C0805-106K16", "conflicting", null, "Unknown", "Unclear: two sources disagree.",
-      "A distributor lists the part as active. The manufacturer change notice says it is discontinued. The disagreement is not resolved.", ["E-L04-1", "E-L04-2"], [e04a, e04b]),
+      "A distributor lists the part as active. The manufacturer change notice says it is discontinued. The disagreement is not resolved.", ["E-L04-1", "E-L04-2"], [e04a, e04b], null,
+      { ids: ["E-L04-2"], pcn: [{ evidence_id: "E-L04-2", category: "unclear", quote: null, reason: "quote_unverified" }] }),
     context: CONTEXT,
     candidates: out("complete", [c04a, c04b], [], [s04a, s04b]),
     assessments: {
@@ -136,7 +141,8 @@
   var p5 = {
     line: line(5, 6, ["Q1", "1", "ET-X3225-25M", "CRYSTAL 25 MHz 3225", "3225"]),
     identity: identity("L05", "resolved", "ET-X3225-25M", ["ET-X3225-25M"], [], "One part number in the file, matching one catalogue entry."),
-    lifecycle: lifecycle("ET-X3225-25M", "known", "Obsolete", "High", "High: the manufacturer has discontinued it. Any remaining stock is not a supported source.", "The manufacturer end-of-life notice is dated and effective 2026-03-31.", ["E-L05-1"], [e05]),
+    lifecycle: lifecycle("ET-X3225-25M", "known", "Obsolete", "High", "High: the manufacturer has discontinued it. Any remaining stock is not a supported source.", "The manufacturer end-of-life notice is dated and effective 2026-03-31.", ["E-L05-1"], [e05], null,
+      { ids: ["E-L05-1"], pcn: [{ evidence_id: "E-L05-1", category: "end_of_life", quote: "The part is discontinued and no longer manufactured." }] }),
     context: CONTEXT,
     candidates: out("failed", null, [issue("operational", "source_timeout", "The replacement search stopped when the distributor source timed out. This is a failed search, not an empty result.", "L05")]),
     assessments: {}, evidence: [e05]
@@ -175,7 +181,7 @@
     line: line(9, 10, ["U9", "1", "XS-2210B", "LDO 1.2 V 1 A DFN8", "DFN8"]),
     identity: identity("L09", "resolved", "XS-2210B", ["XS-2210B"], [], "One part number in the file, matching one catalogue entry."),
     lifecycle: lifecycle("XS-2210B", "unknown", null, "Unknown", "Unknown: no source states a lifecycle status.",
-      "The researcher checked the manufacturer site and two distributors. None states a lifecycle status, so the result stays unknown. Open question: does the manufacturer publish a lifecycle list for this family?", [ "E-L09-1" ], [e09]),
+      "The researcher checked the manufacturer site and two distributors. None states a lifecycle status, so the result stays unknown. Open question: does the manufacturer publish a lifecycle list for this family?", [ "E-L09-1" ], [e09], null, { ids: ["E-L09-1"] }),
     context: CONTEXT,
     candidates: out("complete", []),
     assessments: {}, evidence: [e09]

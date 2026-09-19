@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+from copy import copy
 from datetime import date, datetime, timezone
 from functools import lru_cache
 import re
@@ -847,6 +848,7 @@ def assess_lifecycle(
         )
         result = _with_dates(result, None, _notices(research, mismatched), today)
         result = _with_skipped_notices(result, lookup)
+        result = _with_ai_sources(result, research, mismatched)
         return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
     status_name = _status_from_claim(status_evidence["claim"]) or ""
@@ -884,6 +886,7 @@ def assess_lifecycle(
     )
     result = _with_dates(result, status_evidence, _notices(research, mismatched), today)
     result = _with_skipped_notices(result, lookup)
+    result = _with_ai_sources(result, research, mismatched)
     return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
 
@@ -972,6 +975,29 @@ def _with_skipped_notices(
     return {
         **result,
         "explanation": result["explanation"] + " " + _PCN_SKIPPED_LIMITATION,
+    }
+
+
+def _with_ai_sources(
+    result: LifecycleResult, research: Outcome[EvidenceResearchResult],
+    mismatched: set[str],
+) -> LifecycleResult:
+    """Mark the cited records the Evidence Researcher found and the notices it classified.
+
+    Lookup records are Python's; research findings came from searches the model
+    chose, and change-notice categories are the model's (Python-checked).
+    """
+    findings = {
+        item["evidence_id"]
+        for item in (research["value"]["findings"] if research["value"] else [])
+    }
+    return {
+        **result,
+        "ai_evidence_ids": [
+            evidence_id for evidence_id in result["evidence_ids"]
+            if evidence_id in findings and evidence_id not in mismatched
+        ],
+        "pcn_classifications": [copy(notice) for notice, _ in _notices(research, mismatched)],
     }
 
 

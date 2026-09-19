@@ -33,6 +33,7 @@
   --ok: #12664d;
   --warn: #8a4b00;
   --risk: #a8231b;
+  --medium: #6b5a00;
   --neutral: #44546a;
   --warn-tint: #fff6e5;
   --warn-rule: #f0dcb0;
@@ -133,6 +134,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .st.ok { color: var(--ok); }
 .st.warn { color: var(--warn); }
 .st.risk { color: var(--risk); }
+.st.medium { color: var(--medium); }
 .st.neutral { color: var(--neutral); }
 .sub { display: block; color: var(--muted); font-size: var(--t-xs); font-weight: 400; margin-top: 2px; line-height: 1.35; white-space: normal; }
 
@@ -392,6 +394,27 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .evid .lim { color: var(--warn); font-size: var(--t-xs); display: block; margin-top: 2px; }
 a.eref { font-family: var(--mono); font-size: var(--t-xs); text-decoration: none; padding: 0 3px; border-radius: 3px; background: var(--accent-tint-2); }
 a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
+
+/* ---------- risk level (#22): colour edge per row, reasons in the drawer ---------- */
+#tbody tr.risk-high { --edge: var(--risk); }
+#tbody tr.risk-unknown { --edge: var(--warn); }
+#tbody tr.risk-medium { --edge: var(--medium); }
+#tbody tr.risk-low { --edge: var(--ok); }
+#tbody tr.risk-none { --edge: var(--rule-strong); }
+#tbody td:first-child { box-shadow: inset 4px 0 0 var(--edge, transparent); }
+@media (max-width: 759px) {
+  #tbody tr { box-shadow: inset 4px 0 0 var(--edge, transparent); }
+  #tbody td:first-child { box-shadow: none; }
+}
+.risk-row .lbl, .d-sec .subhead { display: block; color: var(--muted); font-size: var(--t-xs); font-weight: 700; }
+.d-sec .subhead { margin-top: 14px; }
+.why { display: grid; gap: 10px; margin-top: 6px; }
+.why li { font-size: var(--t-sm); }
+.why .claim { display: block; margin: 2px 0; }
+.why .src { display: block; color: var(--muted); font-size: var(--t-xs); }
+.why .pcn, .evid .pcn { display: block; margin-top: 2px; font-size: var(--t-xs); color: var(--ink); }
+.ai-badge { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent-dark); font-size: var(--t-xs); font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; }
+.evid .src a { overflow-wrap: anywhere; }
 .scrim { position: fixed; inset: 0; background: rgba(20, 32, 43, 0.32); z-index: 25; animation: fade 200ms var(--ease) both; }
 @keyframes fade { from { opacity: 0; } }
 
@@ -496,6 +519,7 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
   --ok: #3fb950;
   --warn: #d29922;
   --risk: #ff7b72;
+  --medium: #e3d27a;
   --neutral: #9da7b3;
   --warn-tint: #2a2110;
   --warn-rule: #5a4310;
