@@ -153,6 +153,9 @@ it. The researcher then:
 4. Applies the end-of-life guard (R6): a signal from `PcnType` or an excerpt
    keyword allows only `end_of_life` or `unclear`; any other answer becomes
    `unclear` with a conflict naming both sides. The model may raise to EOL.
+   Keywords in a sentence that reinstates devices ("reinstate select devices
+   originally notified as discontinued") are not a signal; the prompt asks for
+   `unclear` on such notices.
    A notice without a document is kept only when `PcnType` signals EOL, and is
    `end_of_life` without a model call.
 5. Reports (R10): EOL, design-change and unclear notices become records with a

@@ -22,6 +22,9 @@ DIE_QUOTE = "The die was also changed as a result of the process change."
 MATERIAL_QUOTE = "Texas Instruments is pleased to announce the qualification of a new material set"
 EOL_QUOTE = ("Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row "
              "leadframe packaged devices.")
+# Wording of the TI revision behind the LM386N-1/NOPB false alarm (live run 2, 2026-09-19).
+REINSTATE_QUOTE = "The purpose of Revision A is to reinstate select devices originally notified as discontinued."
+REINSTATE_TEXT = "PCN Details " + REINSTATE_QUOTE + " Refer to the attached list of reinstated devices."
 
 
 def excerpt(name, extra=""):
@@ -109,6 +112,24 @@ class EolSignalTests(unittest.TestCase):
         n.excerpt = "This device is NRND."
         self.assertIsNotNone(eol_signal(n))
 
+    def test_reinstatement_is_not_an_eol_signal(self):
+        n = ne555p_notices()[0]
+        n.excerpt = REINSTATE_TEXT
+        self.assertIsNone(eol_signal(n))
+        # A PDF line break inside the sentence does not split it.
+        n.excerpt = REINSTATE_TEXT.replace("originally ", "originally\n")
+        self.assertIsNone(eol_signal(n))
+
+    def test_reinstatement_never_hides_a_real_eol_signal(self):
+        n = ne555p_notices()[0]
+        n.excerpt = REINSTATE_TEXT + " All other devices are discontinued; last time buy ends 2027-01-31."
+        self.assertIn("keyword 'discontinu'", eol_signal(n))
+        n.excerpt = REINSTATE_TEXT + "\n\nDiscontinued devices are listed below"
+        self.assertIn("keyword 'Discontinu'", eol_signal(n))
+        n.excerpt = REINSTATE_TEXT
+        n.pcn_type = "PCN Obsolescence/EOL"
+        self.assertIn("PcnType", eol_signal(n))
+
 
 class ClassifyTests(unittest.TestCase):
     def classify(self, notices, *replies):
@@ -194,6 +215,19 @@ class ClassifyTests(unittest.TestCase):
         pdn = notice("pcn_0", "20171214001", "PCN20171214001.txt", "2017-12-19")
         [decision] = self.classify([pdn], answer(("pcn_0", "end_of_life", EOL_QUOTE)))
         self.assertEqual((decision.category, decision.quote, decision.conflict), ("end_of_life", EOL_QUOTE, None))
+
+    def test_reinstatement_notice_answered_unclear_has_no_conflict(self):
+        n = ne555p_notices()[0]
+        n.excerpt = REINSTATE_TEXT
+        [decision] = self.classify([n], answer(("pcn_0", "unclear", REINSTATE_QUOTE)))
+        self.assertEqual((decision.category, decision.eol_signal, decision.conflict), ("unclear", None, None))
+        self.assertIn("reinstates devices", self.model.calls[0]["messages"][0]["content"])
+
+    def test_reinstatement_exception_never_lowers_a_model_eol(self):
+        n = ne555p_notices()[0]
+        n.excerpt = REINSTATE_TEXT
+        [decision] = self.classify([n], answer(("pcn_0", "end_of_life", REINSTATE_QUOTE)))
+        self.assertEqual(decision.category, "end_of_life")
 
     def test_documentless_eol_notice_needs_no_model_call(self):
         n = notice("pcn_0", "20171214001", "PCN20171214001.txt", None, pcn_type="PCN Obsolescence/EOL", text=False)

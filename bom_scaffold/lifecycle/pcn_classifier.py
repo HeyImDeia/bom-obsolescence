@@ -26,6 +26,11 @@ CATEGORIES: list[Category] = ["end_of_life", "design_or_part_change", "routine_c
 # R6: "EOL"/"NRND" are matched as capitalized words; the rest ignore case.
 _EOL_WORDS = re.compile(r"(?i:discontinu|obsolet|end[- ]of[- ]life|last[- ]time[- ]buy|not recommended for new)"
                         r"|\bEOL\b|\bNRND\b")
+# A sentence that reinstates devices names the earlier discontinuance without announcing one
+# (LM386N-1/NOPB: "The purpose of Revision A is to reinstate select devices originally
+# notified as discontinued"). Sentences end at . ! ? or a blank line, not a PDF line break.
+_REINSTATEMENT = re.compile(r"(?i)\breinstat")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n[ \t]*\n")
 # Section headings of the supported layouts (TI PCN, TI PDN, Microchip); compared loosely.
 _HEADINGS = frozenset({
     "pcn details", "product discontinuance notification details", "description of change",
@@ -94,6 +99,9 @@ For every notice_id, return exactly one entry:
 - design_or_part_change: die/design change, datasheet/specification change, or part-number/marking change that an engineer must re-evaluate.
 - routine_change: material, assembly/test site, fab site or packing change with no stated form/fit/function impact.
 - unclear: the text does not let you decide.
+A notice that reinstates devices earlier announced as discontinued, or cancels or
+revises that discontinuance, is NOT end_of_life because it mentions the earlier
+discontinuance: answer unclear unless it also discontinues devices in its own words.
 quote: copy ONE sentence from that notice's text exactly, character for character,
 that best supports the category. It must be at least 12 characters, must come from
 the same notice, and must not be a section heading. Do not paraphrase, shorten
@@ -114,14 +122,26 @@ def _heading_key(text: str) -> str:
 
 
 def eol_signal(notice: PcnNotice) -> str | None:
-    """R6: Python's end-of-life signal, from PcnType or the excerpt the model sees."""
+    """R6: Python's end-of-life signal, from PcnType or the excerpt the model sees.
+
+    End-of-life words in a sentence that reinstates devices do not count; the
+    same words anywhere else in the text, and an EOL PcnType, still do.
+    """
     signals = []
     if notice.pcn_type and _EOL_WORDS.search(notice.pcn_type):
         signals.append(f"DigiKey PcnType {notice.pcn_type!r}")
-    found = _EOL_WORDS.search(notice.excerpt or "")
-    if found:
-        signals.append(f"notice text keyword {found.group(0)!r}")
+    word = _excerpt_eol_word(notice.excerpt or "")
+    if word:
+        signals.append(f"notice text keyword {word!r}")
     return " and ".join(signals) or None
+
+
+def _excerpt_eol_word(excerpt: str) -> str | None:
+    for sentence in _SENTENCE_END.split(excerpt):
+        found = _EOL_WORDS.search(sentence)
+        if found and not _REINSTATEMENT.search(sentence):
+            return found.group(0)
+    return None
 
 
 def quote_problem(quote: str, excerpt: str) -> str | None:
