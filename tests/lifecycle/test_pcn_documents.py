@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from bom_scaffold.lifecycle.digikey import DigiKeyError
+from bom_scaffold.digikey import DigiKeyError
 from bom_scaffold.lifecycle.evidence_records import validate_records
 from bom_scaffold.lifecycle.pcn_classifier import validate_notices
 from bom_scaffold.lifecycle.pcn_documents import (

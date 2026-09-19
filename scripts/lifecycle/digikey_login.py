@@ -20,8 +20,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-from bom_scaffold.lifecycle.digikey import _load_environment_file
-from bom_scaffold.lifecycle.digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
+from bom_scaffold.digikey import _load_environment_file
+from bom_scaffold.digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
 
 BASE = "https://api.digikey.com/v1/oauth2"
 

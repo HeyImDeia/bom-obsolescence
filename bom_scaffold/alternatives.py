@@ -31,7 +31,7 @@ from .contracts import (
     PartIdentity,
     ReplacementCandidate,
 )
-from .lifecycle.digikey import DigiKeyClient, DigiKeyError
+from .digikey import DigiKeyClient, DigiKeyError
 from .nexar import NexarClient, NexarError
 from .w4_cache import W4Cache
 from .w4_model import (

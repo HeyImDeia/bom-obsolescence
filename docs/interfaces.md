@@ -61,6 +61,12 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 2; used by 1/5 for AssessmentContext.
 - **Details:** [BOM ingestion I/O contract](bom-ingestion-io-contract.md).
 
+## DigiKeyClient — [digikey.py](../bom_scaffold/digikey.py)
+
+- **Purpose:** one provider client shared by lifecycle lookup and alternative discovery.
+- **Owns:** product details, duplicate-product handling, substitutions, keyword search and filter options; change notices use the adjacent stored-login support in `digikey_tokens.py`.
+- **Must preserve:** simple keyword search is the default call shape, and provider errors keep their stable issue codes.
+
 ## lookup_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python performs standard provider lookup.
 - **Receives:** resolved PartIdentity; optional keyword `include_notices` (a `bool`, default `True`).

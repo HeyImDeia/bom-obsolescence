@@ -1,6 +1,6 @@
 import unittest
 
-from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle.service import (
     assess_lifecycle, configure_evidence_researcher, needs_research, research_if_needed,
 )

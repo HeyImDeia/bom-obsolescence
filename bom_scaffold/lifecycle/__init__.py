@@ -1,13 +1,10 @@
 """Workstream 3: normal lookups, Evidence Researcher and lifecycle interpretation.
 
-Other workstreams import only from here, except for ``digikey``: that module is
-the one shared DigiKey client, imported directly by W4's alternative finder as
-well. Every other module in this package is a W3 internal:
+Other workstreams import only from here. The shared DigiKey client and token
+store live one level up in ``bom_scaffold`` because W3 and W4 both use them.
+Every module in this package is a W3 internal:
 
 - service.py              public functions (lookup, research gate, researcher runner, assessment)
-- digikey.py              shared DigiKey HTTP client (app login for lookups and
-                          searches, user login for PCNs)
-- digikey_tokens.py       stored DigiKey user login, refreshed on demand
 - sources.py              approved source adapter for the Evidence Researcher (DigiKey + PCNs)
 - pcn_documents.py        PCN PDF download, text and layout table (pypdf, lazy)
 - evidence_records.py     bounded source records and request/record validation

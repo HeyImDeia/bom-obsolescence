@@ -1,6 +1,6 @@
 import unittest
 
-from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle.sources import DigiKeyLifecycleSources, DIGIKEY_SOURCE_HOSTS
 from bom_scaffold.lifecycle.evidence_records import validate_records
 from .test_evidence_researcher import NOW, subject

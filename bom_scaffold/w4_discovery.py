@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .contracts import Evidence, PartIdentity, ReplacementCandidate
-from .lifecycle.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from .digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
 from .nexar import NexarClient, NexarError, NexarNoRecord
 from .w4_cache import W4Cache
 

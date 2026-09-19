@@ -16,7 +16,7 @@ from bom_scaffold.alternatives import (
     verify_successors,
 )
 from bom_scaffold.contracts import AlternativeSearchResult, Evidence, Outcome, ReplacementCandidate
-from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.nexar import NexarError
 from bom_scaffold.w4_cache import W4Cache
 from bom_scaffold.w4_discovery import SOURCE_DIGIKEY, SOURCE_NEXAR, SOURCE_PARAMETRIC

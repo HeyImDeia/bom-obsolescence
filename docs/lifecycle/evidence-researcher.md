@@ -9,7 +9,7 @@
 
 ```python
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
-from bom_scaffold.lifecycle.digikey import DigiKeyClient
+from bom_scaffold.digikey import DigiKeyClient
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient
 from bom_scaffold.lifecycle.sources import DigiKeyLifecycleSources, DIGIKEY_SOURCE_HOSTS
 

@@ -13,9 +13,9 @@ FilterOptionsRequest, ParameterFilterRequest, ParametricCategory, FilterId,
 KeywordResponse, FilterOptions, ParameterFilterOptionsResponse, FilterValue
 and BaseFilterV4. Every test runs offline.
 
-W3 owns this client, so the last group pins the behaviour the additions must
-not disturb. Both workstreams now import that one client from
-``bom_scaffold.lifecycle.digikey``; ``SharedClientTests`` pins that.
+Neither workstream owns this client, so the last group pins the behaviour the
+additions must not disturb. Both workstreams import the shared client from
+``bom_scaffold.digikey``; ``SharedClientTests`` pins that.
 """
 import json
 import unittest
@@ -23,8 +23,8 @@ from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError, URLError
 
-from bom_scaffold.lifecycle import digikey
-from bom_scaffold.lifecycle.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from bom_scaffold import digikey
+from bom_scaffold.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
 from tests.support import RecordingTransport
 
 
