@@ -75,7 +75,7 @@ check_candidate(
 
 **candidate** The proposal itself, straight from Student 4. `specifications` may be thin or empty — that's an expected shape to check against, not an error to reject before it reaches you.
 
-**context** The requirement fields this category needs, and the scope they're judged within. W5 defines what strings appear in `requirements` and what each one means to the check logic; W1 only collects the values from the user. A check outside the declared `scope` isn't meaningful.
+**context** The requirement fields this category needs, and the scope they're judged within. W5 defines what strings appear in `requirements` and what each one means to the check logic; W1 only collects the values from the user. Since #21 the strings are the keys in `assessment.REQUIREMENTS` (`supply_voltage_range`, `temperature_range`, `package`), which the UI shows by label; any other string is listed in `checks_not_run` as not checked automatically and never passed or failed. A check outside the declared `scope` isn't meaningful.
 
 **evidence** Every evidence record the comparison may cite, resolving the IDs referenced in `candidate.specifications` and `candidate.evidence_ids`. If an ID doesn't resolve here, that specification can't be used in a check.
 
@@ -92,12 +92,13 @@ Outcome(
         candidate_id="cand-7",
         technical_status="undetermined",   # compatible | incompatible | undetermined | unsupported
         availability_status="not_checked",  # available | unavailable | unknown | not_checked
-        checks_passed=["supply_voltage_range: 2.5V-5.5V within required 3V-5.5V"],
+        checks_passed=["Same or wider voltage range: 2.5V-5.5V within required 3V-5.5V"],
         checks_failed=[],
         checks_unknown=[
-            "package: no package data in specifications",
-            "temperature_range: no data",
+            "Same package: no package data for candidate",
+            "Same or wider temperature range: no C-range data for candidate",
         ],
+        checks_not_run=[],  # optional (#21): "<requirement>: not checked automatically"
         explanation="1 of 3 requirements checked; 2 unknown for lack of specification data.",
         missing_information=["package", "temperature_range"],
         limitations=["Voltage range taken at typical, not worst-case, per source"],
@@ -111,7 +112,7 @@ Outcome(
 
 **status** `failed`/`unsupported` mean the comparison itself couldn't run — bad input data, or a category outside what's implemented. That's not the same as "checked, and it failed." A candidate that fails every requirement is still `status="complete"`, with `technical_status="incompatible"`.
 
-**value.technical_status** Derived only from `checks_passed`/`checks_failed`/`checks_unknown`. Two unknowns and zero failures is `undetermined`, never `incompatible` — missing data is not a confirmed mismatch.
+**value.technical_status** Derived only from `checks_passed`/`checks_failed`/`checks_unknown`. Two unknowns and zero failures is `undetermined`, never `incompatible` — missing data is not a confirmed mismatch. `checks_not_run` never counts; with no ruled requirement at all the status is `undetermined`.
 
 **value.availability_status** Deliberately independent of `technical_status`. A candidate can be `incompatible` and `available`, or `compatible` and `unavailable`; this function never lets one answer stand in for the other.
 

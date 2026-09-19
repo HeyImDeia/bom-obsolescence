@@ -144,6 +144,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Receives:** candidate, context, evidence and Student 3's candidate lifecycle outcome.
 - **Returns:** Outcome[CandidateAssessment].
 - **Must preserve:** passed/failed/unknown checks; separate technical fit, availability and lifecycle.
+- **Requirements (#21):** W5 owns the keys in `REQUIREMENTS` (`requirement_options()` gives the UI `{key, label}` pairs). `supply_voltage_range` and `temperature_range` compare ranges (DigiKey's `~` form included); `package` compares the package W4's specification records list (`<publisher> lists Supplier Device Package = "8-SOIC"`, `Package / Case`, Octopart's `Case/Package`) or a free-text `package SOIC-8` claim. Equal packages pass; different values fail only when one source lists both parts under the same field; anything else, including a missing value, is unknown. Any other requirement goes to `checks_not_run` as not checked automatically.
 - **Can fail when:** requirements/data are missing or category unsupported. Missing is not a confirmed mismatch.
 - **Owner:** 5 defines rules and checks units/conditions/scope.
 - **Next component:** Alternative Finder explanation if useful, then assembly. Only Student 5 can justify a recheck from new evidence.

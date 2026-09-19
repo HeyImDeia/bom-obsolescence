@@ -8,6 +8,7 @@ docs/replacement-checks-reporting-contract.md for the agreed shape.
 import html as _html
 import re
 
+from .assessment import NOT_CHECKED, REQUIREMENTS
 from .contracts import (
     Evidence, Issue, LifecycleResult, Outcome, PartResult, PcnClassification, RunResult,
 )
@@ -169,7 +170,10 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
         lines.append(f"  - {_describe_issue(issue)}")
 
     context = part["context"]
-    lines.append(f"- Requirements ({context['scope']}): {', '.join(context['requirements']) or 'none declared'}")
+    requirements = [
+        REQUIREMENTS[r] if r in REQUIREMENTS else f"{r} ({NOT_CHECKED})" for r in context["requirements"]
+    ]
+    lines.append(f"- Requirements ({context['scope']}): {', '.join(requirements) or 'none declared'}")
 
     candidates_outcome = part["candidates"]
     candidate_by_id = {c["candidate_id"]: c for c in (candidates_outcome["value"] or [])}
@@ -217,6 +221,9 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
         ):
             if entries:
                 lines.append(f"  - {label}: " + "; ".join(entries))
+        # Each note already says "not checked automatically" (#21); absent before #21.
+        for note in assessment.get("checks_not_run", []):
+            lines.append(f"  - {note}")
         if assessment["missing_information"]:
             lines.append(f"  - Missing information: {', '.join(assessment['missing_information'])}")
         if assessment["limitations"]:

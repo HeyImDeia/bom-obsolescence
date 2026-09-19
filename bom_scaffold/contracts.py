@@ -89,6 +89,8 @@ class LifecycleResult(TypedDict):
 
 class AssessmentContext(TypedDict):
     scope: str
+    # W5's requirement keys (assessment.REQUIREMENTS, e.g. "package"); any
+    # other text is carried and reported as not checked automatically (#21).
     requirements: list[str]
     source_notes: str
 
@@ -114,6 +116,10 @@ class CandidateAssessment(TypedDict):
     limitations: list[str]
     evidence_ids: list[str]
     lifecycle: Outcome[LifecycleResult]
+    # #21: one "<requirement>: not checked automatically" note per requirement
+    # that is not one of W5's keys (assessment.REQUIREMENTS). These are never
+    # passed or failed. Absent in runs saved before #21.
+    checks_not_run: NotRequired[list[str]]
 
 
 class EvidenceResearchRequest(TypedDict):
