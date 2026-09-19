@@ -1,14 +1,24 @@
-"""Small DigiKey HTTP client used by lifecycle lookup.
+"""The one DigiKey HTTP client, shared by lifecycle lookup and alternative finding.
 
 The client keeps authentication and transport details out of lifecycle policy.
 It uses only the Python standard library and never includes credentials in
 raised error messages.
+
+Two callers share it. Lifecycle lookup (W3) needs ProductDetails, the keyword
+search that resolves a duplicate part number to one manufacturer, and the
+ChangeNotifications endpoint behind the stored user login. Alternative finding
+(W4) needs Substitutions, the same keyword search narrowed by parametric
+filters, and the filter options a category offers. Paths, request bodies and
+response field names for the W4 additions come from DigiKey's Product
+Information V4 swagger ("ProductSearch Api" v4, host api.digikey.com, basePath
+/products/v4), downloaded 2026-09-18 from developer.digikey.com.
 """
 from __future__ import annotations
 
 import json
 import os
 import time
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -166,15 +176,123 @@ class DigiKeyClient:
         # Never the user token: an expired PCN login must not break lookups.
         return self._request_json(url, token=self._two_legged_token())
 
-    def keyword_search(self, keywords: str) -> dict[str, Any]:
-        """Search by keyword; used to find manufacturers of a duplicate MPN."""
-        body = json.dumps({"Keywords": keywords, "Limit": 50, "Offset": 0})
+    def keyword_search(
+        self,
+        keywords: str,
+        *,
+        limit: int = 50,
+        offset: int = 0,
+        category_id: int | str | None = None,
+        manufacturer_ids: Sequence[int | str] = (),
+        parametric_filters: Mapping[int | str, Sequence[int | str]] | None = None,
+        search_options: Sequence[str] = (),
+        minimum_quantity_available: int | None = None,
+        includes: str | None = None,
+    ) -> dict[str, Any]:
+        """Search by keyword, optionally narrowed by parametric filters.
+
+        Called bare -- ``keyword_search(mpn)`` -- this is the lifecycle lookup's
+        search for the manufacturers of a duplicate MPN, and asks for the widest
+        page the swagger allows.
+
+        Product Information V4: ``POST /products/v4/search/keyword`` with a
+        ``KeywordRequest`` body, answering ``KeywordResponse`` with ``Products``,
+        ``ExactMatches``, ``ProductsCount`` and ``FilterOptions``.
+
+        ``parametric_filters`` maps a DigiKey ``ParameterId`` to the ``ValueId``
+        values selected for it, exactly as ``FilterOptions.ParametricFilters``
+        publishes them, so no identifier here is invented by the caller.
+        ``search_options`` takes the swagger's enum (``InStock``,
+        ``NormallyStocking``, ``HasDatasheet``, ``RohsCompliant`` and so on).
+        """
+        request: dict[str, Any] = {
+            "Keywords": keywords,
+            # The swagger allows 1 to 50 products per request.
+            "Limit": max(1, min(int(limit), 50)),
+            "Offset": max(0, int(offset)),
+        }
+
+        filters: dict[str, Any] = {}
+        if category_id is not None:
+            filters["CategoryFilter"] = [{"Id": str(category_id)}]
+        if manufacturer_ids:
+            filters["ManufacturerFilter"] = [
+                {"Id": str(identifier)} for identifier in manufacturer_ids
+            ]
+        if search_options:
+            filters["SearchOptions"] = list(search_options)
+        if minimum_quantity_available is not None:
+            filters["MinimumQuantityAvailable"] = int(minimum_quantity_available)
+
+        selected = [
+            {
+                "ParameterId": int(parameter_id),
+                "FilterValues": [{"Id": str(value)} for value in values],
+            }
+            for parameter_id, values in (parametric_filters or {}).items()
+            if values
+        ]
+        if selected:
+            parameter_request: dict[str, Any] = {"ParameterFilters": selected}
+            if category_id is not None:
+                parameter_request["CategoryFilter"] = {"Id": str(category_id)}
+            filters["ParameterFilterRequest"] = parameter_request
+
+        if filters:
+            request["FilterOptionsRequest"] = filters
+
+        url = _with_query(
+            f"{self.base_url}/products/v4/search/keyword", {"includes": includes}
+        )
+        # Never the user token: an expired PCN login must not break searches.
         return self._request_json(
-            f"{self.base_url}/products/v4/search/keyword",
+            url,
             token=self._two_legged_token(),
-            body=body.encode("utf-8"),
+            body=json.dumps(request).encode("utf-8"),
             content_type="application/json",
         )
+
+    def substitutions(
+        self, product_number: str, *, includes: str | None = None
+    ) -> dict[str, Any]:
+        """Retrieve the substitutes DigiKey lists for a product.
+
+        Product Information V4: ``GET /products/v4/search/{productNumber}/substitutions``,
+        answering ``ProductSubstitutesResponse`` with ``ProductSubstitutesCount``
+        and ``ProductSubstitutes``. Each substitute carries ``SubstituteType``,
+        ``ManufacturerProductNumber``, ``Manufacturer``, ``DigiKeyProductNumber``,
+        ``QuantityAvailable``, ``ProductUrl`` and ``Description``.
+
+        A bare manufacturer part number works as well as a DigiKey product
+        number, so no ProductDetails lookup is needed first: production answered
+        ``GRM1885C1H330GA01D`` with 52 substitutes directly. Part numbers
+        containing a slash, such as ``MCP23S17-E/SS``, are encoded for the path.
+        """
+        path_number = quote(product_number, safe="")
+        url = f"{self.base_url}/products/v4/search/{path_number}/substitutions"
+        return self._request_json(
+            _with_query(url, {"includes": includes}),
+            token=self._two_legged_token(),
+        )
+
+    def category_filter_options(
+        self,
+        keywords: str,
+        *,
+        category_id: int | str | None = None,
+        limit: int = 1,
+    ) -> dict[str, Any]:
+        """Return the filter options DigiKey offers for a category.
+
+        Product Information V4 publishes no standalone filter-options endpoint:
+        the options arrive inside ``KeywordResponse.FilterOptions``, so this
+        runs the smallest keyword search that still carries them. Read
+        ``FilterOptions.ParametricFilters`` for each filter's ``ParameterId``,
+        ``ParameterName`` and ``FilterValues`` (``ValueId``, ``ValueName``,
+        ``ProductCount``, ``RangeFilterType``); those identifiers are what a
+        later ``keyword_search`` call selects from.
+        """
+        return self.keyword_search(keywords, limit=limit, category_id=category_id)
 
     def product_change_notifications(
         self, digikey_product_number: str,
@@ -377,6 +495,12 @@ class DigiKeyClient:
                 "DigiKey returned an unexpected response shape.",
             )
         return payload
+
+
+def _with_query(url: str, params: dict[str, Any]) -> str:
+    """Append the optional query parameters the V4 swagger documents."""
+    query = urlencode({k: v for k, v in params.items() if v is not None})
+    return f"{url}?{query}" if query else url
 
 
 def _error_message(error: HTTPError) -> str:

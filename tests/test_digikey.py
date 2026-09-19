@@ -14,7 +14,8 @@ KeywordResponse, FilterOptions, ParameterFilterOptionsResponse, FilterValue
 and BaseFilterV4. Every test runs offline.
 
 W3 owns this client, so the last group pins the behaviour the additions must
-not disturb.
+not disturb. Both workstreams now import that one client from
+``bom_scaffold.lifecycle.digikey``; ``SharedClientTests`` pins that.
 """
 import json
 import unittest
@@ -22,8 +23,8 @@ from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError, URLError
 
-from bom_scaffold import digikey
-from bom_scaffold.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.lifecycle import digikey
+from bom_scaffold.lifecycle.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
 from tests.support import RecordingTransport
 
 
@@ -491,6 +492,32 @@ class RecordedProductionTests(ClientTestCase):
         self.assertEqual(problem["status"], 404)
         self.assertEqual(problem["title"], "Not Found")
         self.assertIn("W4-NO-SUCH-PART-0000", problem["detail"])
+
+
+class SharedClientTests(unittest.TestCase):
+    """One client, imported by both workstreams from the same module."""
+
+    def test_both_call_sites_hold_the_same_class(self) -> None:
+        from bom_scaffold import alternatives, w4_discovery
+        from bom_scaffold.lifecycle import service, sources
+
+        for module in (alternatives, w4_discovery, service, sources):
+            with self.subTest(module=module.__name__):
+                self.assertIs(module.DigiKeyClient, DigiKeyClient)
+
+    def test_the_one_client_carries_both_workstreams_methods(self) -> None:
+        for name in (
+            # W3: lookups, duplicate handling, change notices, stored login.
+            "product_details",
+            "product_change_notifications",
+            "can_fetch_pcns",
+            # W4: substitutes, filtered search, category filter options.
+            "substitutions",
+            "keyword_search",
+            "category_filter_options",
+        ):
+            with self.subTest(method=name):
+                self.assertTrue(hasattr(DigiKeyClient, name))
 
 
 def _http_error(code: int) -> HTTPError:
