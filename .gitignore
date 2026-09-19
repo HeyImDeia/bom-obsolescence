@@ -11,3 +11,6 @@
 # Python
 __pycache__/
 *.py[cod]
+
+# W4 write-up, kept local
+Claude outputs/w4-shipped-report.md
