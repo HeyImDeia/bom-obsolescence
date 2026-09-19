@@ -1,0 +1,344 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from bom_scaffold.ingestion import ingest_bom, prepare_identity
+from bom_scaffold.identity_rules import VERIFIED_JOIN_SOURCES
+from tests.support import RAW, accepted, build_workbook, by_line_id, evidence_record, issue_codes, make_line, maybe
+
+try:
+    import openpyxl
+except ImportError:
+    openpyxl = None
+
+HEADERS = ["Part Number", "Manufacturer", "Qty", "Description", "Value", "Package", "Supplier", "Supplier PN"]
+ROLES = [accepted("part_identifier"), accepted("manufacturer"), accepted("quantity"), accepted("description"),
+         accepted("value"), accepted("package"), accepted("distributor"), accepted("distributor_pn")]
+NAMES = ["part", "manufacturer", "qty", "description", "value", "package", "supplier", "sku"]
+
+
+def line_with(**cells):
+    return make_line(HEADERS, [cells.get(name, "") for name in NAMES], ROLES)
+
+
+def identify(line, evidence=None):
+    return prepare_identity(line, evidence or [])
+
+
+class IdentityAssertions(unittest.TestCase):
+    def assertState(self, outcome, state, code=None):
+        self.assertEqual(outcome["status"], "complete", outcome["issues"])
+        result = outcome["value"]
+        self.assertEqual(result["state"], state, result["explanation"])
+        if state != "resolved":
+            self.assertIsNone(result["selected"])
+        if code is not None:
+            self.assertIn(code, issue_codes(outcome), result["explanation"])
+        return result
+
+
+class LineValidationTests(IdentityAssertions):
+    def test_malformed_lines_fail_with_an_input_issue(self):
+        bad_lines = [
+            "not a line",
+            make_line(["Part Number"], ["LM358DR", "extra"], [accepted("part_identifier"), None]),
+            make_line(["Part Number"], ["LM358DR"], [accepted("part_identifier", confidence=0.5)]),
+            {**make_line(["Part Number"], ["LM358DR"]), "line_id": ""},
+        ]
+        for line in bad_lines:
+            with self.subTest(line=line):
+                outcome = identify(line)
+                self.assertEqual(outcome["status"], "failed")
+                self.assertIsNone(outcome["value"])
+                self.assertEqual(issue_codes(outcome), ["malformed_bom_line"])
+
+    def test_line_without_roles_or_headers_fails(self):
+        line = make_line([], ["LM358DR"])
+        del line["headers"]
+        outcome = identify(line)
+        self.assertEqual((outcome["status"], issue_codes(outcome)), ("failed", ["no_column_information"]))
+
+    def test_line_without_roles_uses_header_aliases_and_is_partial(self):
+        outcome = identify(make_line(["Part Number", "Manufacturer"], ["LM358DR", "Texas Instruments"]))
+        self.assertEqual(outcome["status"], "partial")
+        self.assertIn("column_roles_missing", issue_codes(outcome))
+        self.assertEqual(outcome["value"]["selected"], {"kind": "mpn", "value": "LM358DR", "namespace": "Texas Instruments"})
+
+
+class ManufacturerPartNumberTests(IdentityAssertions):
+    def test_resolved_with_observed_manufacturer(self):
+        outcome = identify(line_with(part="GRM155R61H104KE19D", manufacturer="Murata Electronics North America", qty="10"))
+        result = self.assertState(outcome, "resolved")
+        self.assertEqual(result["selected"], {"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": "Murata"})
+        self.assertEqual(result["candidates"], [result["selected"]])
+        self.assertEqual(result["observed"][0],
+                         {"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": "Murata Electronics North America"})
+        self.assertIn('written as "Murata"', result["explanation"])
+
+    def test_observed_value_is_raw_and_candidate_is_normalized_without_losing_suffixes(self):
+        result = self.assertState(identify(line_with(part=" lm358drg4 ", manufacturer="Texas Instruments")), "resolved")
+        self.assertEqual(result["observed"][0]["value"], "lm358drg4")
+        self.assertEqual(result["selected"]["value"], "LM358DRG4")
+
+    def test_no_manufacturer_is_ambiguous_with_prefix_hint_only_in_explanation(self):
+        result = self.assertState(identify(line_with(part="GRM155R61H104KE19D")), "ambiguous", "manufacturer_not_observed")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}])
+        self.assertIn("Hint only", result["explanation"])
+        self.assertIn("Murata", result["explanation"])
+
+    def test_generic_and_multiple_manufacturers_are_not_observed(self):
+        self.assertState(identify(line_with(part="BAT54", manufacturer="Generic")), "ambiguous", "manufacturer_not_observed")
+        self.assertState(identify(line_with(part="BAT54", manufacturer="Nexperia; onsemi")), "ambiguous",
+                         "multiple_manufacturers")
+
+    def test_inner_spaces_are_never_resolved(self):
+        result = self.assertState(identify(line_with(part="MIC5332-SSYMT TR", manufacturer="Micrel Inc")),
+                                  "ambiguous", "identifier_whitespace_removed")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "MIC5332-SSYMTTR", "namespace": "Microchip"}])
+        self.assertEqual(result["observed"][0]["value"], "MIC5332-SSYMT TR")
+
+    def test_bracket_text_is_kept_in_the_candidate(self):
+        result = self.assertState(identify(line_with(part="MT3608(SOT23-6)")), "ambiguous")
+        self.assertEqual(result["candidates"][0]["value"], "MT3608(SOT23-6)")
+        self.assertIn("brackets", result["explanation"])
+
+    def test_bracket_notes_do_not_hide_the_part_number(self):
+        result = self.assertState(identify(line_with(part="SWPA4018S1R5NT(1.5uH/3.35A/DCR<0.1R/CD43)")),
+                                  "ambiguous", "manufacturer_not_observed")
+        self.assertEqual(result["candidates"][0]["value"], "SWPA4018S1R5NT(1.5UH/3.35A/DCR<0.1R/CD43)")
+        self.assertState(identify(line_with(part="KSZ9031RNXCC(QFN48_1DRILL(PADPITCH-0.5MM))")), "ambiguous")
+        self.assertState(identify(line_with(part="MT41K256M16HA-125IT:E(DDR3L-1600_11-11-11)")), "ambiguous")
+        self.assertState(identify(line_with(part="AMS1117-1.2 (INDUSTRIAL)", manufacturer="AMS")),
+                         "ambiguous", "identifier_whitespace_removed")
+
+    def test_numbers(self):
+        self.assertState(identify(line_with(part="742792664")), "ambiguous", "manufacturer_not_observed")
+        result = self.assertState(identify(line_with(part="5015", manufacturer="Keystone Electronics")), "resolved")
+        self.assertEqual(result["selected"], {"kind": "mpn", "value": "5015", "namespace": "Keystone"})
+        self.assertState(identify(line_with(part="60")), "unresolved", "value_only")
+        result = self.assertState(identify(line_with(part="5-146135-4", manufacturer="TE Connectivity")), "resolved")
+        self.assertEqual(result["selected"]["value"], "5-146135-4")
+
+    def test_value_column_is_read_only_when_no_part_number_column(self):
+        line = make_line(["Designator", "Qty", "Value"], ["U1", "1", "MT3608(SOT23-6)"],
+                         [accepted("reference_designators"), accepted("quantity"), accepted("value")])
+        result = self.assertState(identify(line), "ambiguous", "identifier_from_value_column")
+        self.assertEqual(result["candidates"][0]["value"], "MT3608(SOT23-6)")
+
+    def test_cells_under_no_header_block_resolution(self):
+        line = make_line(["Part Number", "Manufacturer", None], ["LM358DR", "Texas Instruments", "extra"],
+                         [accepted("part_identifier"), accepted("manufacturer"), None])
+        self.assertState(identify(line), "ambiguous", "cells_without_header")
+
+
+class DistributorTests(IdentityAssertions):
+    def test_mouser_number_for_another_part_is_flagged_but_mpn_kept(self):
+        outcome = identify(line_with(part="GRM1555C1HR50CZ01D", manufacturer="Murata", supplier="Mouser", sku="81-GRM36C0R5C50"))
+        result = self.assertState(outcome, "resolved", "distributor_pn_mismatch")
+        self.assertEqual(result["observed"][1], {"kind": "distributor", "value": "81-GRM36C0R5C50", "namespace": "Mouser"})
+
+    def test_matching_mouser_digikey_and_rs_numbers_are_not_flagged(self):
+        for sku in ("595-OPA1678IDR", "445-7438-1-ND", "123-4567", "C25744"):
+            with self.subTest(sku=sku):
+                outcome = identify(line_with(part="OPA1678IDR", manufacturer="Texas Instruments", sku=sku))
+                self.assertNotIn("distributor_pn_mismatch", issue_codes(outcome))
+
+    def test_digikey_number_is_not_labelled_mouser(self):
+        result = self.assertState(identify(line_with(part="C1608X6S1C225K080AC", manufacturer="TDK", sku="445-7438-1-ND")), "resolved")
+        self.assertIn("Digi-Key numbering", result["explanation"])
+        self.assertIsNone(result["observed"][1]["namespace"])
+
+    def test_distributor_number_alone_stays_unresolved(self):
+        result = self.assertState(identify(line_with(sku="595-OPA1678IDR")), "unresolved", "distributor_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertEqual(result["observed"], [{"kind": "distributor", "value": "595-OPA1678IDR", "namespace": None}])
+
+    def test_part_number_cell_repeating_the_distributor_number(self):
+        outcome = identify(line_with(part="81-GCM1555C1H180FA6J", supplier="Mouser", sku="81-GCM1555C1H180FA6J"))
+        result = self.assertState(outcome, "unresolved", "distributor_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertEqual(result["observed"], [{"kind": "distributor", "value": "81-GCM1555C1H180FA6J", "namespace": "Mouser"}])
+        self.assertIn('"GCM1555C1H180FA6J"', result["explanation"])
+        self.assertNotIn("distributor_pn_mismatch", issue_codes(outcome))
+
+    def test_repeated_distributor_number_with_a_manufacturer_is_not_selected(self):
+        outcome = identify(line_with(part="301-330-RC", manufacturer="Xicon", supplier="Mouser", sku="301-330-RC"))
+        result = self.assertState(outcome, "ambiguous", "identifier_is_distributor_number")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "301-330-RC", "namespace": "Xicon"}])
+        self.assertNotIn("distributor_pn_mismatch", issue_codes(outcome))
+
+    def test_distributor_named_by_header(self):
+        line = make_line(["Qty", "Ref Mouser"], ["1", "667-ERJ-2RKF1001X"], [accepted("quantity"), accepted("distributor_pn")])
+        result = self.assertState(identify(line), "unresolved", "distributor_only")
+        self.assertEqual(result["observed"][0]["namespace"], "Mouser")
+
+
+class NonPartTests(IdentityAssertions):
+    def test_not_populated_markers(self):
+        for text in ("DNP", "NA", "N/A", "NA(10k)", "n.a(0R)", "10k DNP", "Do not populate"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")), "unsupported", "not_populated")
+        self.assertState(identify(line_with(qty="DNP")), "unsupported", "not_populated")
+        self.assertState(identify(line_with(part="RC0402FR-0710KL", manufacturer="Yageo", value="DNP")), "unsupported", "not_populated")
+
+    def test_populate_flag_column(self):
+        def flagged(header, cell):
+            line = make_line(["Part Number", "Manufacturer", header], ["LM358DR", "Texas Instruments", cell],
+                             [accepted("part_identifier"), accepted("manufacturer"), accepted("populate_flag")])
+            return identify(line)["value"]["state"]
+        self.assertEqual(flagged("DNP", "x"), "unsupported")
+        self.assertEqual(flagged("Fitted", "No"), "unsupported")
+        self.assertEqual(flagged("Fitted", "Yes"), "resolved")
+
+    def test_placeholders(self):
+        for text in ("Val**", "TBD", "???"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")), "unsupported", "placeholder_identifier")
+
+    def test_document_rows(self):
+        self.assertState(identify(line_with(part="BOM REVISION", qty="Name", manufacturer="PART NUMBER (3DR ERP)")),
+                         "unsupported", "document_row")
+        self.assertState(identify(line_with(part="60", qty="Juan V.", manufacturer="Total parts =")),
+                         "unsupported", "document_row")
+        self.assertState(identify(line_with(part="Thread locker", qty="A/R")), "unresolved", "description_only")
+
+    def test_make_parts(self):
+        def line(procurement):
+            return make_line(["Part", "Qty", "Make/Buy"], ["front-left-leg", "1", procurement],
+                             [accepted("part_identifier"), accepted("quantity"), accepted("procurement_type")])
+        self.assertState(identify(line("Make")), "unsupported", "make_part")
+        self.assertState(identify(line("Buy")), "unresolved", "description_only")
+
+    def test_board_features(self):
+        for text in ("TESTPAD", "Fiducial", "FID1", "Mounting_hole_3.3mm", "CE_Sign", "PCB_WIFI_ANT",
+                     "Opened(2-3);Closed(1-2)", "HN1x2(Opened)", "Solder jumper"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")), "unsupported", "board_feature")
+
+    def test_footprint_only_marks_non_part_numbers_as_features(self):
+        self.assertState(identify(line_with(part="0R", package="SJ_2_SMALL")), "unsupported", "board_feature")
+        self.assertState(identify(line_with(part="STM32F405RGT6", package="SJ_TEST")), "ambiguous")
+
+
+class ValueAndDescriptionTests(IdentityAssertions):
+    def test_values(self):
+        for text in ("22R", "10M", "220nF", "4k7", "2.2k", "100nF 50V X7R", "33pF\\50V/5%", "0R(Board_Mounted)",
+                     "12.1k/1%/R0603", "47uF/6.3V/20%/X5R/C0805", "1nF/50V/5%/NPO(COG)/C0603"):
+            with self.subTest(text=text):
+                result = self.assertState(identify(line_with(part=text, qty="1")), "unresolved", "value_only")
+                self.assertEqual(result["observed"][0]["kind"], "other")
+
+    def test_descriptions(self):
+        for text in ("Vertical jack connector", "10k linear pot, 15mm shaft", "MMBT 3906 LT1", "USB-OTG"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")), "unresolved", "description_only")
+
+    def test_missing_and_unrecognized(self):
+        self.assertState(identify(line_with(qty="1")), "unresolved", "missing_identifier")
+        self.assertState(identify(line_with(part="C1", qty="1")), "unresolved", "unrecognized_identifier")
+        self.assertState(identify(line_with(part="TB3-3.5ММ(HD-351 3P)", qty="1")), "unresolved", "unrecognized_identifier")
+        line = make_line(["Qty"], ["1"], [accepted("quantity")])
+        self.assertState(identify(line), "unresolved", "no_identifier_column")
+
+
+class RoleAndProvenanceTests(IdentityAssertions):
+    def test_maybe_roles_are_explained_but_not_used(self):
+        line = make_line(["Thing", "Qty"], ["LM358DR", "1"], [maybe("part_identifier"), accepted("quantity")])
+        result = self.assertState(identify(line), "unresolved", "no_identifier_column")
+        self.assertEqual(result["observed"], [])
+        self.assertIn("Maybe column roles (0.60-0.79)", result["explanation"])
+        self.assertIn('column "Thing" may be part_identifier', result["explanation"])
+        self.assertIn('cell "LM358DR"', result["explanation"])
+
+    def provenance_line(self, tag_cell):
+        return make_line(["part_identifier", "manufacturer", "field_provenance"], ["STM32F405RGT6", "STMicroelectronics", tag_cell],
+                         [accepted("part_identifier"), accepted("manufacturer"), accepted("field_provenance")])
+
+    def test_provenance_decides_whether_the_manufacturer_is_observed(self):
+        self.assertState(identify(self.provenance_line('{"manufacturer":"observed"}')), "resolved")
+        self.assertState(identify(self.provenance_line('{"manufacturer":"derived:mpn_prefix"}')), "ambiguous", "manufacturer_not_observed")
+        self.assertState(identify(self.provenance_line('{"manufacturer":"joined:unchecked_db"}')), "ambiguous", "manufacturer_not_observed")
+        self.assertState(identify(self.provenance_line('')), "ambiguous", "manufacturer_not_observed")
+        self.assertState(identify(self.provenance_line('not json')), "ambiguous", "provenance_unreadable")
+
+    def test_checked_join_source_resolves_with_evidence(self):
+        outcome = identify(self.provenance_line('{"manufacturer":"joined:px4_master"}'))
+        result = self.assertState(outcome, "resolved")
+        self.assertEqual(len(outcome["evidence"]), 1)
+        record = outcome["evidence"][0]
+        self.assertEqual(record["source_locator"], VERIFIED_JOIN_SOURCES["px4_master"]["source_locator"])
+        self.assertEqual(record["subject"], result["selected"])
+        self.assertIsNone(record["published_on"])
+        self.assertTrue(record["limitations"])
+        self.assertEqual(result["evidence_ids"], [record["evidence_id"]])
+
+    def test_known_evidence_is_linked_without_changing_state(self):
+        evidence = [
+            evidence_record("ev-1", "mpn", "lm358dr", "Texas Instruments Inc"),
+            evidence_record("ev-2", "mpn", "BSS138"),
+            {"claim": "no id"},
+        ]
+        outcome = identify(line_with(part="LM358DR", manufacturer="Texas Instruments"), evidence)
+        result = self.assertState(outcome, "resolved", "evidence_malformed")
+        self.assertEqual(result["evidence_ids"], ["ev-1"])
+
+
+class RawFixtureIdentityTests(IdentityAssertions):
+    def identities(self, name):
+        outcome = ingest_bom(str(RAW / name))
+        return {line_id: identify(line) for line_id, line in by_line_id(outcome["value"]).items()}
+
+    def test_semicolon_value_column(self):
+        ids = self.identities("semicolon_value_column.csv")
+        expected = {"#2": ("unresolved", "value_only"), "#3": ("ambiguous", "identifier_from_value_column"),
+                    "#4": ("unsupported", "not_populated"), "#5": ("unsupported", "board_feature"),
+                    "#6": ("unsupported", "board_feature"), "#7": ("unsupported", "placeholder_identifier"),
+                    "#8": ("ambiguous", "manufacturer_not_observed")}
+        for suffix, (state, code) in expected.items():
+            with self.subTest(line=suffix):
+                self.assertState(ids["semicolon_value_column.csv" + suffix], state, code)
+
+    def test_title_sections_mouser(self):
+        ids = self.identities("title_sections_mouser.csv")
+        result = self.assertState(ids["title_sections_mouser.csv#5"], "unresolved", "distributor_only")
+        self.assertEqual(result["observed"], [{"kind": "distributor", "value": "667-ERJ-2RKF1001X", "namespace": "Mouser"}])
+        self.assertState(ids["title_sections_mouser.csv#9"], "unresolved", "no_identifier_column")
+
+    def test_multiline_headers_supplier(self):
+        ids = self.identities("multiline_headers_supplier.csv")
+        name = "multiline_headers_supplier.csv#"
+        result = self.assertState(ids[name + "2"], "resolved", "distributor_pn_mismatch")
+        self.assertEqual(result["selected"]["namespace"], "Murata")
+        self.assertNotIn("distributor_pn_mismatch", issue_codes(ids[name + "3"]))
+        result = self.assertState(ids[name + "4"], "resolved")
+        self.assertEqual(result["selected"], {"kind": "mpn", "value": "LPC1758FBD80,551", "namespace": "NXP Semiconductors"})
+        self.assertState(ids[name + "5"], "ambiguous", "manufacturer_not_observed")
+        self.assertState(ids[name + "6"], "ambiguous", "identifier_whitespace_removed")
+        self.assertState(ids[name + "7"], "unsupported", "not_populated")
+        self.assertState(ids[name + "8"], "ambiguous", "cells_without_header")
+
+    def test_jlcpcb_comment_lcsc(self):
+        ids = self.identities("jlcpcb_comment_lcsc.csv")
+        result = self.assertState(ids["jlcpcb_comment_lcsc.csv#2"], "unresolved", "value_only")
+        self.assertEqual(result["observed"][1], {"kind": "distributor", "value": "C25744", "namespace": "LCSC"})
+        self.assertState(ids["jlcpcb_comment_lcsc.csv#3"], "ambiguous", "identifier_from_value_column")
+
+    @unittest.skipIf(openpyxl is None, "openpyxl is not installed")
+    def test_workbook(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "board.xlsx"
+            build_workbook(path)
+            lines = by_line_id(ingest_bom(str(path))["value"])
+        ids = {line_id: identify(line) for line_id, line in lines.items()}
+        self.assertEqual(self.assertState(ids["board.xlsx#BOM!4"], "resolved")["selected"],
+                         {"kind": "mpn", "value": "RC0402FR-0710KL", "namespace": "Yageo"})
+        self.assertState(ids["board.xlsx#BOM!5"], "resolved")
+        self.assertNotIn("distributor_pn_mismatch", issue_codes(ids["board.xlsx#BOM!5"]))
+        self.assertState(ids["board.xlsx#BOM!7"], "ambiguous", "manufacturer_not_observed")
+        self.assertEqual(self.assertState(ids["board.xlsx#BOM!8"], "resolved")["selected"]["value"], "5015")
+        self.assertState(ids["board.xlsx#Mechanical!2"], "unsupported", "make_part")
+        self.assertState(ids["board.xlsx#Mechanical!3"], "unresolved", "description_only")
+
+
+if __name__ == "__main__":
+    unittest.main()

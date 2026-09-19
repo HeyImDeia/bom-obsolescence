@@ -1,0 +1,12 @@
+# Python bytecode caches (regenerated automatically)
+__pycache__/
+*.py[cod]
+
+# Local virtual environment
+.venv/
+
+# Generated run outputs (regenerate with scripts/run_student2.py)
+output/
+
+# Agent worktrees and local tooling state
+.claude/

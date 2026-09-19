@@ -1,6 +1,6 @@
 # What each component exchanges
 
-Use these handoffs while coding. [Contracts](contracts.md) define fields; all linked functions currently raise **NotImplementedError**.
+Use these handoffs while coding. [Contracts](contracts.md) define fields. Student 2's functions are implemented on `bom-ingestion`; the other linked functions currently raise **NotImplementedError**.
 
 **Shared rules:** validate inputs and agent replies; preserve original locations, exact identities, evidence references and source/retrieval dates. Carry operational failures, uncertainty, gaps and unanswered questions to the report. A completed investigation may conclude unknown. Python checks remain authoritative; AI explanations cannot reverse a failed required check. No assessment is engineering approval.
 
@@ -17,19 +17,49 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields; all li
 - **Purpose:** read a supported BOM.
 - **Receives:** file reference.
 - **Returns:** Outcome[list[BomLine]].
-- **Must preserve:** raw cells, headers and locations; locate rejected input.
+- **Must preserve:** raw cells, headers, column roles with confidence and locations; locate rejected input.
 - **Can fail when:** input is unreadable, malformed or unsupported.
 - **Owner:** 2.
 - **Next component:** identity preparation; Student 1 displays input issues.
 
 ## prepare_identity — [ingestion.py](../bom_scaffold/ingestion.py)
 - **Purpose:** identify an original line's part.
-- **Receives:** BomLine and known evidence.
+- **Receives:** BomLine (with column_roles when available) and known evidence.
 - **Returns:** Outcome[IdentityResult].
-- **Must preserve:** observed values, alternatives and reasons; select only justified identities.
+- **Must preserve:** observed values, alternatives and reasons; select only justified identities; use only accepted column roles and explain maybe roles.
 - **Can fail when:** identifiers are ambiguous, missing or unsupported.
 - **Owner:** 2; candidate identities belong to 4.
 - **Next component:** lifecycle lookup for resolved parts; explain blocked work otherwise.
+
+## apply_identity_mismatches — [ingestion.py](../bom_scaffold/ingestion.py)
+- **Purpose:** record identity mismatches the Evidence Researcher reports for an original part.
+- **Receives:** Outcome[IdentityResult], mismatches (list of text) and a reporter label.
+- **Returns:** a new Outcome[IdentityResult]; a resolved identity becomes ambiguous with its candidate kept.
+- **Must preserve:** the input outcome unchanged; every mismatch as an issue.
+- **Can fail when:** the identity outcome is malformed.
+- **Owner:** 2; Student 1 calls it after Student 3. Candidate mismatches go to 4.
+- **Next component:** assembly; no lifecycle lookup without a selection.
+
+## lookup_subject — [ingestion.py](../bom_scaffold/ingestion.py)
+- **Purpose:** say what Student 3 may look up for a line.
+- **Receives:** Outcome[IdentityResult].
+- **Returns:** PartIdentity or None: the selected MPN for resolved lines; the MPN with namespace None for lines ambiguous only because the manufacturer is not observed.
+- **Owner:** 2; used by 1. MPN-only lookup is proposed by Student 2, pending Student 3's agreement.
+
+## confirm_manufacturer — [ingestion.py](../bom_scaffold/ingestion.py)
+- **Purpose:** use the manufacturer named in Student 3's lookup evidence after an MPN-only lookup.
+- **Receives:** Outcome[IdentityResult] and Student 3's Outcome[list[Evidence]] (manufacturer in subject.namespace).
+- **Returns:** a new Outcome[IdentityResult]: resolved for exactly one manufacturer of the exact MPN; ambiguous for several or none.
+- **Must preserve:** the input outcome unchanged; the source evidence of the manufacturer.
+- **Owner:** 2; Student 1 calls it after Student 3's lookup.
+
+## declared_fields — [ingestion.py](../bom_scaffold/ingestion.py)
+- **Purpose:** give the original line's declared values (package, value, description…) by accepted column role.
+- **Receives:** BomLine.
+- **Returns:** dict of field → raw cell text (None for an empty cell; absent when no accepted column).
+- **Must preserve:** raw text; nothing parsed or guessed.
+- **Owner:** 2; used by 1/5 for AssessmentContext.
+- **Details:** [BOM ingestion I/O contract](bom-ingestion-io-contract.md).
 
 ## lookup_lifecycle — [lifecycle.py](../bom_scaffold/lifecycle.py)
 - **Purpose:** Python performs standard provider lookup.

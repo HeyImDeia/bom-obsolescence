@@ -37,7 +37,7 @@ D10 ERP and D11 formal approval/audit workflows remain deferred.
 
 ## Start here
 
-Read your brief, then use the short [interfaces](docs/interfaces.md), [contracts](docs/contracts.md) and [coordination guide](docs/coordination.md). Code stubs are in **bom_scaffold/**; **assessment.py** belongs to Student 5. All functions still raise NotImplementedError; no application is implemented.
+Read your brief, then use the short [interfaces](docs/interfaces.md), [contracts](docs/contracts.md) and [coordination guide](docs/coordination.md). Code stubs are in **bom_scaffold/**; **assessment.py** belongs to Student 5. On the `bom-ingestion` branch, Student 2's functions are implemented ([notes](docs/bom-ingestion-notes.md), [I/O contract](docs/bom-ingestion-io-contract.md)); the other students' functions still raise NotImplementedError.
 
 
 Day 1 choices include models/providers, tools/prompts, formats/categories, comparison rules, UI/report format and any needed supporting storage/retry design. D1–D2 remains open. The missing parser and unverified source claims are recorded in [references](docs/reference-review.md). [Preparation checks](docs/preparation-checks.md) cover these documents and stubs only.

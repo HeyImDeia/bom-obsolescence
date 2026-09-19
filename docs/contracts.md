@@ -15,13 +15,16 @@ A contract is a dictionary shape teammates agree to exchange. [contracts.py](../
 ## Input and identity
 
 ### BomLine
-Original line. Fields: line_id, source_file, source_location, raw_cells; **optional:** headers. **2 → 1/2/5.** Headers align with cells. Locate rejected input in issues; disclose when only a corpus row is known. Open: formats/location notation.
+Original line. Fields: line_id, source_file, source_location, raw_cells; **optional:** headers, column_roles. **2 → 1/2/5.** Headers and column_roles align with cells. Locate rejected input in issues; disclose when only a corpus row is known. Formats and location notation: [BOM ingestion notes](bom-ingestion-notes.md).
+
+### ColumnRole
+*Agreed and merged into the shared contracts ([notes](bom-ingestion-notes.md#1-contract-change-proposal)).* What one column holds, as decided by the column mapper for the whole file. Fields: field, confidence, status, method, reason. **2 → 2 (prepare_identity), 1 (display).** Status: accepted (confidence ≥ 0.80) or maybe (0.60–0.79); below 0.60 the column_roles entry is None. Only accepted roles may support identities; maybe roles are shown in explanations only.
 
 ### PartIdentity
 One identifier, not a resolution verdict. Fields: kind (mpn/distributor/other), value, namespace (nullable issuer). **2 originals / 4 candidates → all.** Competing identities stay separate; no invented identifier for a blank input. Open: naming conventions.
 
 ### IdentityResult
-Resolution of an original line. Fields: line_id, observed, candidates, selected (nullable), state, explanation, evidence_ids. **2 → 1/3/4/5.** State: resolved/ambiguous/unresolved/unsupported. Only resolved selects a justified candidate. Agents report mismatches to 2 for originals or 4 for candidates. Open: resolution evidence/method.
+Resolution of an original line. Fields: line_id, observed, candidates, selected (nullable), state, explanation, evidence_ids. **2 → 1/3/4/5.** State: resolved/ambiguous/unresolved/unsupported. Only resolved selects a justified candidate. *Proposed by Student 2, pending Students 1 and 3:* an ambiguous identity whose only doubt is the missing manufacturer may be looked up by MPN alone and resolved from the manufacturer in the lookup evidence ([I/O contract](bom-ingestion-io-contract.md#5-helpers)). Agents report mismatches to 2 for originals or 4 for candidates. Open: resolution evidence/method.
 
 ## Evidence and conclusions
 
