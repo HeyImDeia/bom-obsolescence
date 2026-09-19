@@ -12,8 +12,21 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
   `lookup_lifecycle(..., include_notices=False)` → `research_if_needed` →
   `assess_lifecycle` → `assemble_run`. The context scope is fixed to
   `replacement`; requirements and the user's source notes are retained.
-- **Deferred:** replacement discovery and candidate checks return an explicit
-  `not_attempted` outcome until the alternatives integration issue lands.
+- **Alternatives (#20):** a line whose identity is resolved, has no reported
+  identity mismatch and whose `risk_level` is High or Medium goes to
+  `invoke_alternative_finder`; at most 3 candidates are kept (more give
+  `alternatives_capped`). The top-ranked candidate gets the full lifecycle
+  check (`include_notices=True`, research if needed); the others get the light
+  check (no PCN call, no Evidence Researcher). `check_candidate` checks each.
+  A candidate passes when it is technically `compatible`, not `unavailable`
+  and not itself High risk. When none passes, the Alternative Finder's
+  near-miss pass runs once and each explanation is carried as a
+  candidate-scoped `alternatives_near_miss` issue (with
+  `alternatives_none_passed` on the line); finder questions and gaps become
+  `alternatives_question` / `alternatives_missing_information` issues.
+  Unknown risk gives `alternatives_flagged_unknown_risk` and no search; Low
+  and unresolved lines give `alternatives_not_attempted`. The keyword
+  `alternative_finder` replaces W4's entry point, for tests.
 - **Must preserve:** every handoff, evidence and partial result; validate agent output and control tool/API calls.
 - **Can fail when:** a component/tool/AI reply is unusable.
 - **Owner:** 1, application and integration.
