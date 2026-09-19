@@ -4,9 +4,10 @@ The 2026-09-18 run had no working change-notice login, so Qwen saw no notices; t
 2026-09-19 runs. Both: `lookup_lifecycle` → `invoke_evidence_researcher` (Qwen3-8B-AWQ on the Lightning T4,
 vLLM, one request at a time) → `assess_lifecycle`, one pass over 20 parts each, real DigiKey
 data. The driver called the researcher on **every** part; the real flow skips it for a clean
-Active part (see "How often Qwen runs"). Driver, part lists and raw results are outside the
-repository (`tmp/live_e2e_2026-09-18/`: `live_e2e.py`, `parts20.json`, `parts20_b.json`,
-`results_2026-09-19.json`, `results_b_2026-09-19.json`).
+Active part (see "How often Qwen runs"). The driver and part lists are now
+`scripts/lifecycle/live_e2e.py`, `parts20.json` (run 1) and `parts20_b.json` (run 2); the raw
+results stay outside the repository (`tmp/live_e2e_2026-09-18/results_2026-09-19.json`,
+`results_b_2026-09-19.json`).
 
 Open problems are in [open-issues.md](open-issues.md).
 
