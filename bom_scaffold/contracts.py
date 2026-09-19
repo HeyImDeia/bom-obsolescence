@@ -73,6 +73,10 @@ class LifecycleResult(TypedDict):
     subject: PartIdentity
     state: Literal["known", "unknown", "conflicting", "unsupported"]
     lifecycle_label: str | None
+    # Decided by Python in assess_lifecycle from the evidence, never by an agent.
+    # risk_summary keeps the "<Level>: <sentence>" prefix for readability, but
+    # consumers read risk_level.
+    risk_level: Literal["Low", "Medium", "High", "Unknown"]
     risk_summary: str
     explanation: str
     evidence_ids: list[str]
@@ -114,6 +118,15 @@ class EvidenceResearchRequest(TypedDict):
     questions: list[str]
 
 
+class PcnClassification(TypedDict):
+    evidence_id: str
+    category: Literal["end_of_life", "design_or_part_change", "unclear"]
+    quote: str | None
+    # Why an "unclear" notice is unclear; absent for the other categories.
+    # eol_signal wins over the other two: Python found an end-of-life word.
+    reason: NotRequired[Literal["eol_signal", "quote_unverified", "model_unclear"] | None]
+
+
 class EvidenceResearchResult(TypedDict):
     findings: list[Evidence]
     conflicts: list[str]
@@ -121,6 +134,8 @@ class EvidenceResearchResult(TypedDict):
     limitations: list[str]
     unresolved_questions: list[str]
     identity_mismatches: list[str]
+    # Agreed (W3, see docs/coordination.md): one entry per reported change notice.
+    pcn_classifications: NotRequired[list[PcnClassification]]
 
 
 class AlternativeSearchRequest(TypedDict):

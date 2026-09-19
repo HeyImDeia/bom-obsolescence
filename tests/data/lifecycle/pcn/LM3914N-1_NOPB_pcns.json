@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "LM3914N-1/NOPB-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "LM3914N-1/NOPB-ND",
+      "PcnChangeDate": "2017-12-27T14:35:15Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "LM3914N-1/NOPB-ND",
+      "PcnChangeDate": "2026-09-03T15:40:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Devices EOL 19/Dec/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/43/PCN20171214001.pdf"
+    }
+  ]
+}

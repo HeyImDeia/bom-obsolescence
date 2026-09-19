@@ -1,6 +1,6 @@
 # What each component exchanges
 
-Use these handoffs while coding. [Contracts](contracts.md) define fields. Student 2's functions are implemented on `bom-ingestion`; the other linked functions currently raise **NotImplementedError**.
+Use these handoffs while coding. [Contracts](contracts.md) define fields. Students 2 and 3 have implemented their functions on `integration`; some other linked functions remain **NotImplementedError** stubs.
 
 **Shared rules:** validate inputs and agent replies; preserve original locations, exact identities, evidence references and source/retrieval dates. Carry operational failures, uncertainty, gaps and unanswered questions to the report. A completed investigation may conclude unknown. Python checks remain authoritative; AI explanations cannot reverse a failed required check. No assessment is engineering approval.
 
@@ -61,7 +61,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 2; used by 1/5 for AssessmentContext.
 - **Details:** [BOM ingestion I/O contract](bom-ingestion-io-contract.md).
 
-## lookup_lifecycle — [lifecycle.py](../bom_scaffold/lifecycle.py)
+## lookup_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python performs standard provider lookup.
 - **Receives:** resolved PartIdentity.
 - **Returns:** Outcome[list[Evidence]].
@@ -70,7 +70,8 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 3.
 - **Next component:** Evidence Researcher for gaps/conflicts, otherwise lifecycle assessment.
 
-## invoke_evidence_researcher — [lifecycle.py](../bom_scaffold/lifecycle.py)
+## invoke_evidence_researcher — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
+- **Runtime:** [configuration, validation, limits and live checks](lifecycle/evidence-researcher.md).
 - **Purpose:** investigate what credible sources establish about this component.
 - **Receives:** EvidenceResearchRequest: identity, lookup, evidence and questions.
 - **Returns:** Outcome[EvidenceResearchResult].
@@ -79,11 +80,16 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 3; Python coordination by 1.
 - **Next component:** lifecycle assessment; mismatches return to 2 for originals or 4 for candidates.
 
-## assess_lifecycle — [lifecycle.py](../bom_scaffold/lifecycle.py)
+## needs_research / research_if_needed — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
+- **Purpose:** run the model only when Python cannot already answer.
+- **needs_research(lookup):** returns the researcher's questions, or `[]` when the lookup is complete, has no issues and holds a single clean Active status (no end-of-life or discontinued flag, no last-buy date, change notices checked and none listed). Any other status, no record, a failed or partial lookup, or a listed notice returns the questions.
+- **research_if_needed(subject, lookup):** calls `invoke_evidence_researcher` when there are questions; otherwise returns `not_attempted` with the issue `research_not_needed`, which `assess_lifecycle` treats as complete when the lookup was complete.
+
+## assess_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python interprets and retains lifecycle findings.
-- **Receives:** subject, lookup outcome and research outcome.
-- **Returns:** Outcome[LifecycleResult].
-- **Must preserve:** research questions/limitations and lookup errors in final issues/explanations.
+- **Receives:** subject, lookup outcome and research outcome; optional keyword `today` (a `date`, default today's UTC date) against which last buy/ship dates are checked.
+- **Returns:** Outcome[LifecycleResult]; an EOL part whose last buy or last ship date has passed is OBSOLETE, and the date appears in the risk summary. Status is `complete` only when both inputs are complete (or the lookup is complete and research was skipped as `not_attempted`); any failed or `partial` input makes it `partial`, both failed `failed`.
+- **Must preserve:** research questions/limitations and lookup errors in final issues/explanations. Bare field names the model lists as gaps (`lifecycle_status`) and gaps that repeat a lookup issue's message are dropped; the lookup issue itself is kept.
 - **Can fail when:** evidence conflicts, is insufficient or unsupported; unknown can be a completed conclusion.
 - **Owner:** 3, for originals and candidates.
 - **Next component:** replacement research when needed, or assembly; candidate findings go to 5.

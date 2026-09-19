@@ -32,7 +32,7 @@ Resolution of an original line. Fields: line_id, observed, candidates, selected 
 One source-backed claim. Fields: evidence_id, subject, claim, source_locator, publisher (nullable), retrieved_at, published_on (nullable), effective_on (nullable), limitations. **2/3/4 → all.** Locator identifies a URL/document/page. Explain uncertain subject matches and missing dates; keep conflicts as separate claims. Open: sources/freshness/structured specifications.
 
 ### LifecycleResult
-Python's lifecycle interpretation. Fields: subject, state, lifecycle_label (nullable), risk_summary, explanation, evidence_ids. **3 → 1/4/5.** State: known/unknown/conflicting/unsupported. Known labels need evidence; risk can remain unassessed. Preserve lookup/research problems in enclosing issues. Open: labels/risk rules.
+Python's lifecycle interpretation. Fields: subject, state, lifecycle_label (nullable), risk_level, risk_summary, explanation, evidence_ids. **3 → 1/4/5.** State: known/unknown/conflicting/unsupported. Known labels need evidence; risk can remain unassessed. *Agreed (W3 → W1/W5):* risk_level is required and is Low/Medium/High/Unknown, decided by Python in `assess_lifecycle` from the evidence, never by an agent; risk_summary keeps its `"<Level>: <sentence>"` prefix for readability, but consumers read risk_level. Preserve lookup/research problems in enclosing issues. Open: labels/risk rules.
 
 ### AssessmentContext
 Application requirements and scope. Fields: scope, requirements, source_notes. **5 defines; 1 collects from user → 4/5/1.** Identify supplied requirements and assumptions. Missing/conflicting requirements limit conclusions. Open: category-specific requirements.
@@ -67,7 +67,10 @@ Open: wrapper detail. These names do not prescribe retries or scheduling.
 Python's lifecycle research question. Fields: subject, lookup, known_evidence, questions. **1/3 → Evidence Researcher (3).** Subject is resolved; lookup is Outcome[list[Evidence]], including failures. Missing/conflicting information becomes explicit questions. Open: prompts/tools/research limits.
 
 ### EvidenceResearchResult
-Researcher's structured reply. Fields: findings, conflicts, missing_information, limitations, unresolved_questions, identity_mismatches. **Evidence Researcher (3) → Python 3/1 → reporting 5.** Findings are Evidence records. Python validates and carries every meaningful gap/conflict/mismatch/question into final issues/explanations. No silent identity edits. Open: detail of questions/conflicts.
+Researcher's structured reply. Fields: findings, conflicts, missing_information, limitations, unresolved_questions, identity_mismatches; **optional:** pcn_classifications. **Evidence Researcher (3) → Python 3/1 → reporting 5.** Findings are Evidence records. Python validates and carries every meaningful gap/conflict/mismatch/question into final issues/explanations. No silent identity edits. Open: detail of questions/conflicts.
+
+### PcnClassification
+One reported manufacturer change notice, in typed form rather than buried in a claim string. Fields: evidence_id, category, quote (nullable); **optional:** reason. **3 → 1/5.** *Agreed (W3 → W1).* Category: end_of_life/design_or_part_change/unclear. evidence_id points at the matching finding; quote is None when it could not be verified or the notice had no document. Routine changes are not listed, only named in limitations. reason is set only when category is `unclear` and says why: eol_signal (Python found an end-of-life word, and it wins over the other two), quote_unverified (the quote failed its check after one repair) or model_unclear (the model itself answered unclear with a verified quote). The category classifies one notice; it is not a lifecycle verdict for the part.
 
 ### AlternativeSearchRequest
 Python's candidate research request. Fields: original, lifecycle, context, known_specifications, questions; **optional:** candidates, checks. **1 from 3/4/5 data → Alternative Finder (4).** Missing requirements/specs remain questions. Existing candidates/checks allow the same role to explain Student 5's results afterward. Open: tools/prompts/search limits.

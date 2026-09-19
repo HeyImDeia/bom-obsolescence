@@ -5,8 +5,17 @@ __pycache__/
 # Local virtual environment
 .venv/
 
+# Local settings and credentials (never commit)
+.env
+.env.*
+!.env.example
+
 # Generated run outputs (regenerate with scripts/run_student2.py)
 output/
+
+# Personal study notes and AI handoffs (not project docs)
+HANDOFF_*.md
+REPO_WALKTHROUGH.md
 
 # Agent worktrees and local tooling state
 .claude/

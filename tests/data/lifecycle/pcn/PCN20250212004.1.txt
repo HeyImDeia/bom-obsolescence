@@ -1,0 +1,124 @@
+ 
+PCN Number: 20250212004.1 PCN Date: February 12, 2025
+Title: Qualification of RFAB using qualified Process Technology, Die Revision, Datasheet
+and additional Assembly Site/BOM options for select devices
+Customer Contact: Change Management Team Dept: Quality Services
+Proposed 1st Ship Date: May 13, 2025 Sample requests
+accepted until: April 13, 2025*
+*Sample requests received after April 13, 2025 will not be supported.
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Material
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+Texas Instruments is pleased to announce the addition of RFAB using the TIB qualified 
+process technology and additional Assembly Site/BOM options for the devices listed below.
+Current Fab Site Additional Fab Site
+Current Fab
+Site
+Process Wafer
+Diameter
+Additional
+Fab Site
+Process Wafer
+Diameter
+SFAB JI1 150 mm RFAB TIB 300 mm
+The die was also changed as a result of the process change.
+Construction differences are as follows:
+Group 1 BOM Table (RFAB/Process migration, die change plus BOM updates):
+ Current New
+Bond Wire composition/diameter Cu, 0.96 mil Cu, 0.8 mil
+Pin one designator dot or stripe dot
+Group 2 BOM Table (RFAB/Process migration, die change plus FMX as new 
+Assembly site & BOM update):
+ TAI FMX
+Bond Wire composition/diameter Au, 0.96 mil Cu, 0.8 mil
+The datasheets will be changing as a result of the above mentioned changes. The datasheet 
+change details can be reviewed in the datasheet revision history. The links to the revised 
+datasheets are available in the table below.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20250212004.1
+Product Folder
+Current
+Datasheet
+Number
+New
+Datasheet
+Number
+Link to full datasheet
+xx555 SLFS022I SLFS022J http://www.ti.com/product/NA555
+Qual details are provided in the Qual Data Section.
+Reason for Change:
+These changes are part of our multiyear plan to transition products from our 150-millimeter 
+factories to newer, more efficient manufacturing processes and technologies, underscoring 
+our commitment to product longevity and supply continuity.  
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / 
+negative):
+None
+Impact on Environmental Ratings: 
+Checked boxes indicate the status of environmental ratings following implementation of this 
+change. If below boxes are checked, there are no changes to the associated environmental 
+ratings.
+RoHS REACH Green Status IEC 62474
+ No Change  No Change  No Change  No Change
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20250212004.1
+Changes to product identification resulting from this PCN:
+Fab Site 
+Information:
+Chip Site Chip Site Origin
+Code (20L)
+Chip Site Country Code
+(21L) Chip Site City
+SH-BIP-1 SHE USA Sherman
+RFAB RFB USA Richardson
+Die Rev:
+Current                        New    
+Die Rev [2P] Die Rev [2P]
+B, D A
+Assembly Site Information:
+Assembly Site Assembly Site Origin
+(22L)
+Assembly Country Code
+(23L) Assembly City
+TAI TAI TWN Chung Ho, New
+Taipei City
+FMX MEX MEX Aguascalientes
+Sample product shipping label (not actual product label):
+Product Affected: 
+Group 1 Device List: (FAB/Process migration, die change plus BOM update):
+NA555DR SA555DR NE555P SE555P
+NE555DR NA555P SA555P NE555PWR
+Group 2 Device list: (RFAB/Process migration, die change plus FMX as new 
+Assembly site & BOM update):
+SE555DR
+ For alternate parts with similar or improved performance, please visit the product page on 
+TI.com 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20250212004.1
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20250212004.1
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20250212004.1
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20250212004.1

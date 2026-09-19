@@ -1,0 +1,47 @@
+{
+  "description": "Frozen evaluation records based on the handoff case, checked against public pages on 2026-09-18. The fixed retrieval time is test data; these are not live adapter fetches.",
+  "records": [
+    {
+      "record_id": "yageo_spec",
+      "subject": {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "YAGEO"},
+      "claim": "YAGEO's exact-part specification sheet identifies CC0402ZRY5V7BB104 as a 0.1 uF, 16 VDC, Y5V ceramic capacitor in 0402 size.",
+      "source_locator": "https://www.yageogroup.com/download/specsheet/CC0402ZRY5V7BB104",
+      "publisher": "YAGEO",
+      "retrieved_at": "2026-09-18T08:00:00+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": ["This specification sheet does not state a lifecycle label or discontinuation date.", "Its generated-on date is not a lifecycle publication or effective date."],
+      "authority": "manufacturer",
+      "category": "specification",
+      "lifecycle_status": null
+    },
+    {
+      "record_id": "digikey_status",
+      "subject": {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "YAGEO"},
+      "claim": "DigiKey lists Part Status Active for CC0402ZRY5V7BB104.",
+      "source_locator": "https://www.digikey.com/en/products/detail/yageo/CC0402ZRY5V7BB104/302781",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-18T08:00:00+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": ["Distributor status is not a manufacturer lifecycle declaration.", "No manufacturer publication or effective date is supplied."],
+      "authority": "distributor",
+      "category": "lifecycle",
+      "lifecycle_status": "Active"
+    },
+    {
+      "record_id": "lcsc_availability",
+      "subject": {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "YAGEO"},
+      "claim": "LCSC's exact-part C106209 listing says Not available now.",
+      "source_locator": "https://www.lcsc.com/product-detail/C106209.html",
+      "publisher": "LCSC",
+      "retrieved_at": "2026-09-18T08:00:00+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": ["Not available now describes availability, not a lifecycle declaration."],
+      "authority": "distributor",
+      "category": "availability",
+      "lifecycle_status": null
+    }
+  ]
+}
