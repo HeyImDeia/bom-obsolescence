@@ -144,3 +144,28 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   field. `assess_lifecycle` fills it on every result it returns; the two
   failure paths return no `LifecycleResult` at all. The `"<Level>: <sentence>"`
   prefix in `risk_summary` stays, and `RiskLevelTests` checks the two agree.
+
+### What the AI contributed to `risk_level` (W3 → W1, W5)
+
+- **Finding (#22, 2026-09-19):** the report must mark AI-sourced evidence, but
+  `PartResult` does not say which records the Evidence Researcher found, and
+  the `PcnClassification`s stay inside `EvidenceResearchResult`, which
+  `PartResult` does not carry.
+- **Affected:** W3 produces `LifecycleResult`; W1 owns the contract; W5 and the
+  UI show it.
+- **Proposal:** two optional fields on `LifecycleResult`, filled by
+  `assess_lifecycle` on every result it returns:
+
+  ```python
+  ai_evidence_ids: NotRequired[list[str]]
+  pcn_classifications: NotRequired[list["PcnClassification"]]
+  ```
+
+  - `ai_evidence_ids`: the IDs in `evidence_ids` that are Evidence Researcher
+    findings. Lookup records are never listed; mismatched sources never are.
+  - `pcn_classifications`: the classified change notices that fed the level,
+    the same ones `assess_lifecycle` cites.
+
+  Absent means none were recorded, so older results still read correctly.
+- **Status:** added on `feat/22-report-risk-level`; W1 to confirm on merge.
+  `render_report` and the UI read both fields.

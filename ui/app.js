@@ -34,6 +34,28 @@
     unknown: { i: "help", t: "neutral", l: "Unknown" },
     not_checked: { i: "dash", t: "neutral", l: "Not checked" }
   };
+  /* risk_level is set by Python in assess_lifecycle; the UI only shows it.
+     Order matches the report: High, Unknown, not assessed, Medium, Low. */
+  const RISK = {
+    High: { i: "cross", t: "risk", l: "High", rank: 4, key: "high" },
+    Unknown: { i: "help", t: "warn", l: "Unknown", rank: 3, key: "unknown" },
+    none: { i: "dash", t: "neutral", l: "Not assessed", rank: 2.5, key: "none" },
+    Medium: { i: "warn", t: "medium", l: "Medium", rank: 2, key: "medium" },
+    Low: { i: "check", t: "ok", l: "Low", rank: 1, key: "low" }
+  };
+  const PCN_WORDS = { end_of_life: "end of life", design_or_part_change: "design or part change", unclear: "unclear" };
+  const UNCLEAR_REASONS = {
+    eol_signal: "Python found an end-of-life word the model did not confirm",
+    quote_unverified: "the model's quote could not be found in the notice",
+    model_unclear: "the model could not decide"
+  };
+  const AI_BADGE = '<span class="ai-badge" title="Found or classified by the Evidence Researcher, a language model">AI</span>';
+
+  function riskView(p) {
+    const o = p.lifecycle;
+    const v = (o.status === "complete" || o.status === "partial") && o.value;
+    return (v && RISK[v.risk_level]) || RISK.none;
+  }
   const SHORT_LABEL = { "Not recommended for new designs": "NRND" };
 
   function lifecycleView(p) {
@@ -88,15 +110,15 @@
     const lc = lifecycleView(p);
     return {
       id: p.line.line_id, ref: cells[0], part: cells[2] || "", desc: cells[3] || "", loc: p.line.source_location,
-      p: p, idState: idState, idv: IDENTITY[idState], lc: lc, cv: candidateView(p, lc), issues: issuesOf(p)
+      p: p, idState: idState, idv: IDENTITY[idState], lc: lc, risk: riskView(p), cv: candidateView(p, lc), issues: issuesOf(p)
     };
   }
   const ROWS = RUN.parts.map(derive);
 
   const FILTERS = [
     { key: "all", label: "All lines", test: () => true },
-    { key: "risk", label: "Lifecycle risk", test: (r) => r.lc.tag === "obsolete" || r.lc.tag === "nrnd" },
-    { key: "uncertain", label: "Conflicting or unknown", test: (r) => r.lc.tag === "conflicting" || r.lc.tag === "unknown" },
+    { key: "risk", label: "Lifecycle risk", test: (r) => r.risk.key === "high" || r.risk.key === "medium" },
+    { key: "uncertain", label: "Conflicting or unknown", test: (r) => r.lc.tag === "conflicting" || r.lc.tag === "unknown" || r.risk.key === "unknown" },
     { key: "identity", label: "Identity problems", test: (r) => r.idState === "ambiguous" || r.idState === "unresolved" },
     { key: "failed", label: "Failed or unsupported", test: (r) => r.cv.tag === "failed" || r.lc.tag === "unsupported" || r.lc.tag === "failed" },
     { key: "clear", label: "No action", test: (r) => r.lc.tag === "active" }
@@ -104,6 +126,7 @@
   const COLUMNS = [
     { key: "line", label: "Line", cls: "c-line", val: (r) => r.id },
     { key: "part", label: "Part as read", cls: "c-part", val: (r) => r.part || "~" },
+    { key: "risk", label: "Risk", cls: "c-risk", rank: (r) => r.risk.rank },
     { key: "identity", label: "Identity", cls: "c-id", rank: (r) => r.idv.rank },
     { key: "lifecycle", label: "Lifecycle", cls: "c-lc", rank: (r) => r.lc.rank },
     { key: "cand", label: "Replacements", cls: "c-cand", rank: (r) => r.cv.rank },
@@ -394,7 +417,7 @@
   }
 
   /* ---------- results ---------- */
-  const R = { noticesOpen: false, filter: "all", q: "", sort: { key: "line", dir: 1 }, open: null, lastFocus: null };
+  const R = { noticesOpen: false, filter: "all", q: "", sort: { key: "risk", dir: -1 }, open: null, lastFocus: null };
 
   function visibleRows() {
     const f = FILTERS.find((x) => x.key === R.filter);
@@ -404,8 +427,8 @@
     rows.sort((a, b) => {
       let d;
       if (col.rank) d = col.rank(a) - col.rank(b); else { const x = col.val(a), y = col.val(b); d = x < y ? -1 : x > y ? 1 : 0; }
-      if (d === 0) d = a.id < b.id ? -1 : 1;
-      return d * R.sort.dir;
+      if (d !== 0) return d * R.sort.dir;
+      return a.id < b.id ? -1 : 1; // ties keep BOM order in either direction
     });
     return rows;
   }
@@ -428,9 +451,10 @@
   }
 
   function rowHtml(r, i, animate) {
-    return '<tr tabindex="0" data-id="' + r.id + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="drawer" class="' + (animate ? "row-in" : "") + '" style="--i:' + i + '">' +
+    return '<tr tabindex="0" data-id="' + r.id + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="drawer" class="risk-' + r.risk.key + (animate ? " row-in" : "") + '" style="--i:' + i + '">' +
       '<td class="c-line"><span class="line-id">' + r.id + '</span><span class="desc">' + esc(r.ref) + " · " + esc(r.loc) + "</span></td>" +
       '<td class="c-part"><span class="part">' + (r.part ? partHtml(r.part) : '<span class="muted">No part number</span>') + '</span><span class="desc">' + esc(r.desc) + "</span></td>" +
+      '<td class="c-risk" data-label="Risk">' + st(r.risk) + "</td>" +
       '<td class="c-id" data-label="Identity">' + st(r.idv) + "</td>" +
       '<td class="c-lc" data-label="Lifecycle">' + st(r.lc) + (r.lc.sub ? '<span class="sub">' + esc(r.lc.sub) + "</span>" : "") + "</td>" +
       '<td class="c-cand" data-label="Replacements">' + (r.cv.plain ? '<span class="muted">' + esc(r.cv.plain) + "</span>" : st(r.cv) + (r.cv.sub ? '<span class="sub">' + esc(r.cv.sub) + "</span>" : "")) + "</td>" +
@@ -485,6 +509,40 @@
     return ids.map((id) => '<a class="eref" href="#ev-' + esc(id) + '" data-ev="' + esc(id) + '">' + esc(id) + "</a>").join(" ");
   }
 
+  // Only web addresses become links; other locators stay plain text.
+  function sourceHtml(locator) {
+    return /^https?:\/\//i.test(locator || "")
+      ? '<a href="' + esc(locator) + '" target="_blank" rel="noopener noreferrer">' + esc(locator) + "</a>"
+      : esc(locator);
+  }
+
+  function aiIds(lc) {
+    const ids = (lc.ai_evidence_ids || []).slice();
+    (lc.pcn_classifications || []).forEach((n) => { if (ids.indexOf(n.evidence_id) < 0) ids.push(n.evidence_id); });
+    return ids;
+  }
+
+  function classificationHtml(n) {
+    return '<span class="pcn">AI classification: ' + esc(PCN_WORDS[n.category] || n.category) +
+      (n.quote ? " · “" + esc(n.quote) + "”" : " · no verified quote") +
+      (n.reason ? " (" + esc(UNCLEAR_REASONS[n.reason] || n.reason) + ")" : "") + "</span>";
+  }
+
+  // Each record that set the risk level, with what the AI contributed marked.
+  function whyHtml(lc, byId) {
+    if (!lc.evidence_ids.length) return '<p class="muted">No evidence record set this level.</p>';
+    const ai = aiIds(lc);
+    const notices = {};
+    (lc.pcn_classifications || []).forEach((n) => { notices[n.evidence_id] = n; });
+    return '<ul class="why">' + lc.evidence_ids.map((id) => {
+      const e = byId[id];
+      return "<li>" + evidenceRefs([id]) + (ai.indexOf(id) >= 0 ? AI_BADGE : "") +
+        '<span class="claim">' + (e ? esc(e.claim) : '<span class="muted">This record was not carried with the run.</span>') + "</span>" +
+        (e ? '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · " + esc(e.published_on || e.retrieved_at) + "</span>" : "") +
+        (notices[id] ? classificationHtml(notices[id]) : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+
   function checksList(cls, icn, items) {
     return items.map((c) => '<li class="' + cls + '">' + icon(icn) + "<span>" + esc(c) + "</span></li>").join("");
   }
@@ -519,16 +577,22 @@
       if (idv.candidates.length) identity += '<dl class="kv" style="margin-top:10px"><dt>Candidates</dt><dd>' + idv.candidates.map((c) => '<span class="mono">' + esc(c.value) + "</span>").join("<br>") + "</dd></dl>";
     }
 
-    let lifecycle = "<p>" + st(r.lc) + "</p>" + (r.lc.sub ? '<p class="muted" style="margin-top:2px">' + esc(r.lc.sub) + "</p>" : "");
+    const c = p.candidates;
+    const byId = {};
+    const evid = p.evidence.concat(p.lifecycle.evidence || [], c.evidence || []).filter((e) => (byId[e.evidence_id] ? false : (byId[e.evidence_id] = e)));
+    const ai = lc ? aiIds(lc) : [];
+
+    let lifecycle = '<p class="risk-row"><span class="lbl">Risk level</span>' + st(r.risk) + "</p>" +
+      "<p>" + st(r.lc) + "</p>" + (r.lc.sub ? '<p class="muted" style="margin-top:2px">' + esc(r.lc.sub) + "</p>" : "");
     if (lc) {
-      lifecycle += "<p><strong>" + esc(lc.risk_summary) + "</strong></p><p>" + esc(lc.explanation) + "</p>";
-      if (lc.evidence_ids.length) lifecycle += '<p class="muted">Sources: ' + evidenceRefs(lc.evidence_ids) + "</p>";
+      lifecycle += "<p><strong>" + esc(lc.risk_summary) + "</strong></p>" +
+        '<p class="subhead">Why this level</p><p>' + esc(lc.explanation) + "</p>" +
+        '<p class="subhead">Evidence that set it</p>' + whyHtml(lc, byId);
     } else {
       lifecycle += p.lifecycle.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("");
     }
 
     let repl;
-    const c = p.candidates;
     if (c.status === "failed") {
       repl = "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">Try again later. No candidates were assessed for this line.</div>';
     } else if (c.status === "complete" && !(c.value || []).length) {
@@ -539,13 +603,11 @@
       repl = '<p class="muted">' + (r.cv.plain ? "No replacement needed while the lifecycle is active." : "Not attempted: " + (p.lifecycle.issues[0] ? esc(p.lifecycle.issues[0].message) : "an earlier step did not complete.")) + "</p>";
     }
 
-    const seen = {};
-    const evid = p.evidence.concat(c.evidence || []).filter((e) => (seen[e.evidence_id] ? false : (seen[e.evidence_id] = true)));
     const evidence = evid.length
       ? '<ol class="evid">' + evid.map((e) =>
-        '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + '</span><span class="claim">' + esc(e.claim) + "</span>" +
+        '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" + (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") + '<span class="claim">' + esc(e.claim) + "</span>" +
         '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · retrieved " + esc(e.retrieved_at) + (fmtDate(e.published_on) ? " · published " + esc(e.published_on) : "") + (fmtDate(e.effective_on) ? " · effective " + esc(e.effective_on) : "") + "</span>" +
-        '<span class="src">' + esc(e.source_locator) + "</span>" +
+        '<span class="src">' + sourceHtml(e.source_locator) + "</span>" +
         e.limitations.map((l) => '<span class="lim">Limit: ' + esc(l) + "</span>").join("") + "</li>").join("") + "</ol>"
       : '<p class="muted">No evidence was gathered for this line.</p>';
 

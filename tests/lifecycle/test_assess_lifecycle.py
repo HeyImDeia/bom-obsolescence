@@ -953,5 +953,50 @@ class LightCheckAssessmentTests(unittest.TestCase):
         self.assertNotIn("Researcher failed", result["explanation"])
 
 
+class AiSourcedEvidenceTests(unittest.TestCase):
+    """The report marks what the AI contributed to the risk level (#22)."""
+
+    def test_cited_researcher_notice_is_ai_sourced_and_its_classification_carried(self):
+        finding, classification = lm3914_discontinuance()
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"), research([finding], [classification]), today=TODAY,
+        )
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result.get("ai_evidence_ids"), ["ev_lm3914_pdn"])
+        self.assertEqual(result.get("pcn_classifications"), [classification])
+        lookup_ids = [i for i in result["evidence_ids"] if i != "ev_lm3914_pdn"]
+        self.assertTrue(lookup_ids)
+
+    def test_researched_status_is_ai_sourced_when_the_lookup_failed(self):
+        outcome = assess_lifecycle(
+            mpn(), failed_lookup(), research([researched_status("Obsolete")]), today=TODAY,
+        )
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result.get("ai_evidence_ids"), ["ev_research_status"])
+        self.assertEqual(result.get("pcn_classifications"), [])
+
+    def test_lookup_only_answer_has_no_ai_sourced_evidence(self):
+        outcome = assess_lifecycle(mpn(), lookup("Active"), research([stock_finding()]), today=TODAY)
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result.get("ai_evidence_ids"), [])
+        self.assertEqual(result.get("pcn_classifications"), [])
+
+    def test_mismatched_notice_is_neither_ai_sourced_nor_classified(self):
+        finding, classification = lm3914_discontinuance()
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active"),
+            research([finding], [classification],
+                     mismatches=[mismatch_text(finding["source_locator"])]),
+            today=TODAY,
+        )
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result.get("ai_evidence_ids"), [])
+        self.assertEqual(result.get("pcn_classifications"), [])
+
+
 if __name__ == "__main__":
     unittest.main()
