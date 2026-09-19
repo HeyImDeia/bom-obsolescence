@@ -10,7 +10,7 @@ folder, so it stays easy to find after the branches merge.
 | `tests/data/lifecycle/` | Test data: W2 identity sample, YAGEO reference records, recorded PCN notices (`pcn/`). |
 | `requirements-pcn.txt` | Pinned `pypdf`, the only non-standard-library dependency (PCN PDFs). |
 | `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint). |
-| `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md). |
+| `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md), [live runs](live-runs.md), [open issues](open-issues.md). |
 
 Public interface (unchanged, see [interfaces](../interfaces.md)):
 `lookup_lifecycle`, `needs_research`, `research_if_needed`, `invoke_evidence_researcher`,
