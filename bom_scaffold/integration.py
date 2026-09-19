@@ -1,23 +1,25 @@
 """Application coordination that keeps each BOM handoff visible."""
 from collections.abc import Callable
 from copy import deepcopy
-from typing import Literal
+from typing import Any, Literal
 from uuid import uuid4
 
-from .alternatives import invoke_alternative_finder
+from .alternatives import build_sources, invoke_alternative_finder
 from .assessment import check_candidate
 from .contracts import (
     AlternativeSearchRequest, AlternativeSearchResult, AssessmentContext, BomLine,
-    CandidateAssessment, Evidence, IdentityResult, Issue, LifecycleResult, Outcome,
-    PartIdentity, PartResult, ReplacementCandidate, RunResult,
+    CandidateAssessment, Evidence, EvidenceResearchResult, IdentityResult, Issue,
+    LifecycleResult, Outcome, PartIdentity, PartResult, ReplacementCandidate, RunResult,
 )
 from .ingestion import (
     apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_subject,
     prepare_identity,
 )
 from .lifecycle import (
-    assess_lifecycle, lookup_lifecycle, lookup_manufacturers, research_if_needed,
+    assess_lifecycle, lookup_lifecycle, lookup_manufacturers, needs_research,
+    research_if_needed,
 )
+from .w4_cache import W4Cache
 
 AlternativeFinder = Callable[
     [AlternativeSearchRequest], Outcome[AlternativeSearchResult]
@@ -200,8 +202,10 @@ def coordinate_bom(
     High and Medium risk parts then get replacement candidates found and
     checked (``_alternatives_for_part``). ``alternative_finder`` replaces the
     Alternative Finder, for tests; by default W4 builds its own sources and model.
+    A service that fails twice is not called again in this run (``ServiceGuard``).
     """
-    base_finder = alternative_finder or invoke_alternative_finder
+    guard = ServiceGuard()
+    base_finder = alternative_finder or _default_finder(guard)
     report = progress or (lambda step, done, total: None)
     report("reading", 0, 0)
     ingestion = ingest_bom(source_locator)
@@ -209,17 +213,24 @@ def coordinate_bom(
     part_context = _replacement_context(context)
     lines = ingestion["value"] or []
     for number, line in enumerate(lines, 1):
+        def step(name: str, number: int = number) -> None:
+            report(name, number, len(lines))
+
         def finder(
-            request: AlternativeSearchRequest, number: int = number,
+            request: AlternativeSearchRequest, line: BomLine = line,
+            step: Callable[[str], None] = step,
         ) -> Outcome[AlternativeSearchResult]:
-            report("candidates", number, len(lines))
-            return base_finder(request)
+            return _guarded_find(
+                request, base_finder, guard, line,
+                withholds_nexar=alternative_finder is None,
+                on_call=lambda: step("candidates"),
+            )
 
         report("identity", number, len(lines))
         identity = prepare_identity(line, [])
         subject = lookup_subject(identity)
         if subject is not None and subject["namespace"] is None:
-            identity = confirm_manufacturer(identity, lookup_manufacturers(subject))
+            identity = _confirmed_manufacturer(identity, subject, line, guard)
             subject = lookup_subject(identity)
         if (
             subject is None
@@ -228,17 +239,18 @@ def coordinate_bom(
         ):
             lifecycle = _blocked_lifecycle(line)
         else:
-            report("lifecycle", number, len(lines))
-            lookup = lookup_lifecycle(subject, include_notices=False)
-            report("research", number, len(lines))
-            research = research_if_needed(subject, lookup)
-            lifecycle = assess_lifecycle(subject, lookup, research)
-            mismatches = research["value"]["identity_mismatches"] if research["value"] else []
+            lifecycle, research = _guarded_lifecycle(
+                subject, line, guard, full=False, step=step,
+            )
+            mismatches = (
+                research["value"]["identity_mismatches"]
+                if research and research["value"] else []
+            )
             if mismatches:
                 identity = apply_identity_mismatches(identity, mismatches, "Evidence Researcher")
                 lifecycle = _withdrawn_lifecycle(lifecycle, line)
         candidates, assessments, found = _alternatives_for_part(
-            line, identity, lifecycle, part_context, finder,
+            line, identity, lifecycle, part_context, finder, guard,
         )
         parts.append(PartResult(
             line=line,
@@ -249,8 +261,9 @@ def coordinate_bom(
             assessments=assessments,
             evidence=_merge_evidence(identity["evidence"], lifecycle["evidence"], found),
         ))
+    run_id = f"run_{uuid4().hex}"
     return assemble_run(
-        f"run_{uuid4().hex}", source_locator, ingestion, parts,
+        run_id, source_locator, ingestion, parts, run_issues=guard.run_issues(run_id),
     )
 
 
@@ -290,7 +303,7 @@ PartAlternatives = tuple[
 def _alternatives_for_part(
     line: BomLine, identity: Outcome[IdentityResult],
     lifecycle: Outcome[LifecycleResult], context: AssessmentContext,
-    finder: AlternativeFinder,
+    finder: AlternativeFinder, guard: "ServiceGuard",
 ) -> PartAlternatives:
     """Search High and Medium parts; flag Unknown; leave Low and blocked lines."""
     if not _needs_alternatives(identity):
@@ -312,7 +325,7 @@ def _alternatives_for_part(
         return _alternatives_not_attempted(
             line, f"No alternatives were searched: the risk level is {risk}.",
         ), {}, []
-    return _search_alternatives(line, selected, lifecycle, context, finder)
+    return _search_alternatives(line, selected, lifecycle, context, finder, guard)
 
 
 def _alternatives_flagged(line: BomLine) -> Outcome[list[ReplacementCandidate]]:
@@ -333,7 +346,7 @@ def _alternatives_flagged(line: BomLine) -> Outcome[list[ReplacementCandidate]]:
 
 def _search_alternatives(
     line: BomLine, original: PartIdentity, lifecycle: Outcome[LifecycleResult],
-    context: AssessmentContext, finder: AlternativeFinder,
+    context: AssessmentContext, finder: AlternativeFinder, guard: "ServiceGuard",
 ) -> PartAlternatives:
     """Find, check and, when nothing passed, explain up to three candidates."""
     request = AlternativeSearchRequest(
@@ -362,7 +375,9 @@ def _search_alternatives(
     assessments: dict[str, Outcome[CandidateAssessment]] = {}
     checked: list[Evidence] = []
     for rank, candidate in enumerate(candidates):
-        candidate_lifecycle = _candidate_lifecycle(candidate["proposed"], full=rank == 0)
+        candidate_lifecycle, _ = _guarded_lifecycle(
+            candidate["proposed"], line, guard, full=rank == 0,
+        )
         checked = _merge_evidence(checked, candidate_lifecycle["evidence"])
         assessments[candidate["candidate_id"]] = check_candidate(
             candidate, context,
@@ -391,13 +406,6 @@ def _search_alternatives(
         evidence=evidence,
     )
     return outcome, assessments, _merge_evidence(evidence, checked)
-
-
-def _candidate_lifecycle(subject: PartIdentity, *, full: bool) -> Outcome[LifecycleResult]:
-    """Full check reads change notices and may research; a light check does neither."""
-    lookup = lookup_lifecycle(subject, include_notices=full)
-    research = research_if_needed(subject, lookup)
-    return assess_lifecycle(subject, lookup, research)
 
 
 def _candidate_passed(assessment: Outcome[CandidateAssessment]) -> bool:
@@ -495,18 +503,230 @@ def _candidate_issue(code: str, candidate: ReplacementCandidate, message: str) -
     }
 
 
+# --------------------------------------------------------------------------
+# Stop calling a service that failed twice in one run (#23)
+# --------------------------------------------------------------------------
+
+DIGIKEY = "DigiKey"
+# The change-notice endpoint has its own small quota (50 calls per window), so
+# running it dry must not stop the product lookups that still work.
+DIGIKEY_NOTICES = "DigiKey change notices"
+NEXAR = "Nexar"
+MODEL = "the model"
+_FAILURES_BEFORE_SKIP = 2
+
+# Issue codes that mean the service itself failed: it could not be reached,
+# timed out, refused the login or ran out of quota. An answer is not a failure
+# ("no record", an ambiguous part, a model reply that failed validation), and
+# neither is missing configuration, which makes no call there is to stop. The
+# Evidence Researcher's codes stand for the model it calls; its source-tool
+# failures are not counted, since they may be DigiKey or a PCN document host.
+_OUTAGE_CODES = {
+    "digikey_authentication_failed": DIGIKEY,
+    "digikey_connection_failed": DIGIKEY,
+    "digikey_rate_limited": DIGIKEY,
+    "digikey_unavailable": DIGIKEY,
+    "digikey_pcn_login_expired": DIGIKEY_NOTICES,
+    "nexar_authentication_failed": NEXAR,
+    "nexar_quota_exceeded": NEXAR,
+    "nexar_rate_limited": NEXAR,
+    "nexar_unavailable": NEXAR,
+    "model_timeout": MODEL,
+    "model_unavailable": MODEL,
+    "evidence_researcher_timeout": MODEL,
+    "evidence_researcher_transport_failed": MODEL,
+}
+
+
+class ServiceGuard:
+    """Failure counts for one run; a service that failed twice is not called again.
+
+    Services report failures as issue codes rather than exceptions, so each
+    guarded call (a W3 lookup, one research run, one Alternative Finder pass)
+    is read after it returns and counts at most one failure per service. W4
+    may call a source several times inside one pass; that pass is one call.
+    ``coordinate_bom`` makes a new guard for every run, so nothing carries
+    over between runs or between the UI server's jobs.
+    """
+
+    def __init__(self) -> None:
+        self._failures: dict[str, int] = {}
+        self._last: dict[str, Issue] = {}
+
+    def record(self, outcome: Outcome[Any], *, lookup: bool = False) -> None:
+        """Count the service failures among one call's issues.
+
+        ``lookup`` marks a W3 DigiKey lookup: unless it failed, the product
+        details answered, so a DigiKey failure in it came from the change notices.
+        """
+        found: dict[str, Issue] = {}
+        for issue in outcome["issues"]:
+            service = _OUTAGE_CODES.get(issue["code"])
+            if service == DIGIKEY and lookup and outcome["status"] != "failed":
+                service = DIGIKEY_NOTICES
+            if service:
+                found.setdefault(service, issue)
+        for service, issue in found.items():
+            self._failures[service] = self._failures.get(service, 0) + 1
+            self._last[service] = issue
+
+    def down(self, *services: str) -> list[str]:
+        """The given services that are no longer called in this run."""
+        return [
+            service for service in services
+            if self._failures.get(service, 0) >= _FAILURES_BEFORE_SKIP
+        ]
+
+    def skipped(self, service: str, line: BomLine) -> Issue:
+        """The issue a line gets for a call it did not make."""
+        return {
+            "kind": "operational",
+            "code": "service_unavailable",
+            "message": f"{_sentence(service)} was not called for this line: it failed "
+                       f"twice earlier in this run ({self._reason(service)}), so it "
+                       "is skipped for the rest of the run.",
+            "scope": f"line:{line['line_id']}",
+            "source_location": line["source_location"],
+        }
+
+    def run_issues(self, run_id: str) -> list[Issue]:
+        """One issue per stopped service; any of them makes the run partial."""
+        return [{
+            "kind": "operational",
+            "code": "service_stopped",
+            "message": f"{_sentence(service)} failed twice in this run "
+                       f"({self._reason(service)}); it was not called again, so "
+                       "the lines that needed it are incomplete.",
+            "scope": f"run:{run_id}",
+        } for service in self.down(DIGIKEY, DIGIKEY_NOTICES, NEXAR, MODEL)]
+
+    def _reason(self, service: str) -> str:
+        last = self._last[service]
+        return f"last error {last['code']}: {last['message'].rstrip('.')}"
+
+
+def _sentence(service: str) -> str:
+    return service[:1].upper() + service[1:]
+
+
+def _confirmed_manufacturer(
+    identity: Outcome[IdentityResult], subject: PartIdentity, line: BomLine,
+    guard: ServiceGuard,
+) -> Outcome[IdentityResult]:
+    """W2's manufacturer confirmation, or the unresolved line when DigiKey is down."""
+    if guard.down(DIGIKEY):
+        skipped: Outcome[IdentityResult] = deepcopy(identity)
+        skipped["issues"].append(guard.skipped(DIGIKEY, line))
+        return skipped
+    found = lookup_manufacturers(subject)
+    guard.record(found, lookup=True)
+    return confirm_manufacturer(identity, found)
+
+
+def _guarded_lifecycle(
+    subject: PartIdentity, line: BomLine, guard: ServiceGuard, *, full: bool,
+    step: Callable[[str], None] = lambda name: None,
+) -> tuple[Outcome[LifecycleResult], Outcome[EvidenceResearchResult] | None]:
+    """W3's lookup, research and assessment, each left out once its service is down.
+
+    A full check reads change notices and may research; a light check does
+    neither. Without DigiKey nothing is looked up (research is then None);
+    with the change notices down a full check becomes a light one; research
+    needs the model and DigiKey, which its source tool calls.
+    """
+    step("lifecycle")
+    if guard.down(DIGIKEY):
+        return Outcome(
+            status="not_attempted", value=None,
+            issues=[guard.skipped(DIGIKEY, line)], evidence=[],
+        ), None
+    notices_down = full and bool(guard.down(DIGIKEY_NOTICES))
+    lookup = lookup_lifecycle(subject, include_notices=full and not notices_down)
+    guard.record(lookup, lookup=True)
+    step("research")
+    down = guard.down(MODEL, DIGIKEY) if needs_research(lookup) else []
+    research: Outcome[EvidenceResearchResult]
+    if down:
+        # "failed", not "not_attempted": research skipped on purpose would
+        # let a complete lookup read as a complete assessment.
+        research = Outcome(
+            status="failed", value=None,
+            issues=[guard.skipped(service, line) for service in down], evidence=[],
+        )
+    else:
+        research = research_if_needed(subject, lookup)
+        guard.record(research)
+    lifecycle = assess_lifecycle(subject, lookup, research)
+    if notices_down:
+        lifecycle["issues"].append(guard.skipped(DIGIKEY_NOTICES, line))
+    return lifecycle, research
+
+
+def _guarded_find(
+    request: AlternativeSearchRequest, finder: AlternativeFinder, guard: ServiceGuard,
+    line: BomLine, *, withholds_nexar: bool, on_call: Callable[[], None],
+) -> Outcome[AlternativeSearchResult]:
+    """One Alternative Finder pass, not made once a service it needs is down.
+
+    The first pass needs DigiKey (entry, crosses, parametric) and the model;
+    the near-miss pass only the model. Nexar is optional to W4, so only the
+    default finder, which can leave it out, is still called without it; an
+    injected finder is opaque and keeps whatever sources it was given.
+    """
+    near_miss = bool(request.get("candidates") and request.get("checks"))
+    down = guard.down(MODEL) if near_miss else guard.down(DIGIKEY, MODEL)
+    if down:
+        return Outcome(
+            status="not_attempted", value=None,
+            issues=[guard.skipped(service, line) for service in down], evidence=[],
+        )
+    withheld = guard.down(NEXAR) if withholds_nexar and not near_miss else []
+    on_call()
+    found = finder(request)
+    guard.record(found)
+    found["issues"].extend(guard.skipped(service, line) for service in withheld)
+    return found
+
+
+def _default_finder(guard: ServiceGuard) -> AlternativeFinder:
+    """W4's own finder, with Nexar withheld once it is down in this run.
+
+    W4 builds its sources from the environment on every call; this does the
+    same through ``build_sources`` so that a stopped Nexar can be left out.
+    DigiKey and the model are not withheld here: without either the adapter
+    does not call the finder at all (see ``coordinate_bom``).
+    """
+    def find(request: AlternativeSearchRequest) -> Outcome[AlternativeSearchResult]:
+        cache = W4Cache()
+        try:
+            sources, issues = build_sources(cache)
+            if guard.down(NEXAR):
+                sources.nexar = None
+            found = invoke_alternative_finder(request, sources=sources, cache=cache)
+        finally:
+            cache.close()
+        found["issues"] = issues + found["issues"]
+        return found
+    return find
+
+
 def assemble_run(
     run_id: str, input_source: str,
     ingestion: Outcome[list[BomLine]], parts: list[PartResult],
+    *, run_issues: list[Issue] | None = None,
 ) -> RunResult:
-    """Keep all lines, sources, partial results and failures together."""
+    """Keep all lines, sources, partial results and failures together.
+
+    ``run_issues`` are run-level problems found while coordinating (a stopped
+    service); any of them makes the run partial.
+    """
     safe_ingestion: Outcome[list[BomLine]] = deepcopy(ingestion)
     safe_parts: list[PartResult] = deepcopy(parts)
     carried = _evidence_ids({"ingestion": safe_ingestion, "parts": safe_parts})
     dangling = _remove_dangling_references(
         {"ingestion": safe_ingestion, "parts": safe_parts}, carried
     )
-    issues = list(safe_ingestion["issues"])
+    issues = list(safe_ingestion["issues"]) + deepcopy(run_issues or [])
     if dangling:
         issues.append({
             "kind": "operational",
@@ -520,6 +740,8 @@ def assemble_run(
         input_source=input_source,
         ingestion=safe_ingestion,
         parts=safe_parts,
-        status=_run_status(safe_ingestion, safe_parts, assembly_problem=bool(dangling)),
+        status=_run_status(
+            safe_ingestion, safe_parts, assembly_problem=bool(dangling or run_issues),
+        ),
         issues=issues,
     )
