@@ -4,7 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import mock
 
-from bom_scaffold.integration import assemble_run, coordinate_bom
+from bom_scaffold.integration import (
+    _needs_alternatives, _withdrawn_lifecycle, assemble_run, coordinate_bom,
+)
 from bom_scaffold.digikey import DigiKeyError
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.reporting import render_report
@@ -208,6 +210,39 @@ class _FailingDigiKey(_FakeDigiKey):
     def product_details(self, product_number):
         self.product_calls.append(product_number)
         raise DigiKeyError("digikey_rate_limited", "The test quota is exhausted.")
+
+
+_MISMATCH_TEXT = (
+    "ev-other: source subject {\"value\": \"OPA2350UA-Q1\"} differs from the "
+    "requested subject. Source: https://example.test/OPA2350UA-Q1"
+)
+
+
+class _MismatchModelRunner:
+    """Evidence Researcher that finds a status but also a source for another part."""
+
+    def __init__(self):
+        self.requests = []
+
+    def invoke(self, request):
+        self.requests.append(request)
+        subject = request["subject"]
+        finding = {
+            "evidence_id": "ev-research-status",
+            "subject": subject,
+            "claim": "DigiKey reports ProductStatus='Active'.",
+            "source_locator": f"https://example.test/{subject['value']}",
+            "publisher": "DigiKey",
+            "retrieved_at": "2026-09-19T00:00:00+00:00",
+            "published_on": None,
+            "effective_on": None,
+            "limitations": [],
+        }
+        return outcome(value={
+            "findings": [finding], "conflicts": [], "missing_information": [],
+            "limitations": [], "unresolved_questions": [],
+            "identity_mismatches": [_MISMATCH_TEXT],
+        }, evidence=[finding])
 
 
 class CoordinateBomTests(unittest.TestCase):
@@ -433,6 +468,101 @@ class CoordinateBomTests(unittest.TestCase):
         report = render_report(run, "markdown")["value"]
         self.assertIn("digikey_rate_limited", report)
         self.assertIn("unexpected-model-call", report)
+
+    def test_researcher_identity_mismatch_makes_a_wrong_part_line(self):
+        fake_digikey = _FailingDigiKey()
+        fake_model = _MismatchModelRunner()
+        configure_evidence_researcher(fake_model)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "wrong-part.csv"
+            path.write_text(
+                "Manufacturer,Manufacturer Part Number,Qty\n"
+                "Texas Instruments,OPA2350UA,1\n",
+                encoding="utf-8",
+            )
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        part = run["parts"][0]
+        identity = part["identity"]
+        self.assertEqual(len(fake_model.requests), 1)
+        self.assertEqual(identity["value"]["state"], "ambiguous")
+        self.assertIsNone(identity["value"]["selected"])
+        self.assertIn("OPA2350UA", [c["value"] for c in identity["value"]["candidates"]])
+        reported = [i for i in identity["issues"] if i["code"] == "identity_mismatch_reported"]
+        self.assertEqual(len(reported), 1)
+        self.assertIn("OPA2350UA-Q1", reported[0]["message"])
+
+        lifecycle = part["lifecycle"]
+        self.assertEqual(lifecycle["status"], "partial")
+        self.assertIsNotNone(lifecycle["value"])
+        self.assertIn("ev-research-status", [e["evidence_id"] for e in lifecycle["evidence"]])
+        self.assertIn("lifecycle_identity_withdrawn", [i["code"] for i in lifecycle["issues"]])
+
+        self.assertFalse(_needs_alternatives(identity))
+        self.assertEqual(part["candidates"]["status"], "not_attempted")
+        self.assertEqual(
+            [i["code"] for i in part["candidates"]["issues"]],
+            ["alternatives_skipped_identity_mismatch"],
+        )
+        self.assertEqual(run["status"], "partial")
+        report = render_report(run, "markdown")["value"]
+        self.assertIn("OPA2350UA-Q1", report)
+        self.assertIn("lifecycle_identity_withdrawn", report)
+
+    def test_lines_without_a_mismatch_still_need_alternatives(self):
+        fake_digikey = _FakeDigiKey()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "bom.csv"
+            path.write_text(
+                "Manufacturer,Part Number,Qty\nTexas Instruments,NE555P,1\n",
+                encoding="utf-8",
+            )
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        part = run["parts"][0]
+        self.assertTrue(_needs_alternatives(part["identity"]))
+        self.assertEqual(
+            [i["code"] for i in part["candidates"]["issues"]],
+            ["alternatives_not_attempted"],
+        )
+
+
+class WrongPartLifecycleTests(unittest.TestCase):
+    """The adapter step that marks a kept lifecycle result as possibly for another part."""
+
+    def test_complete_lifecycle_becomes_partial_with_a_warning(self):
+        line = AssembleRunTests._part("resolved", "complete")["line"]
+        lifecycle = AssembleRunTests._part("resolved", "complete")["lifecycle"]
+
+        marked = _withdrawn_lifecycle(lifecycle, line)
+
+        self.assertEqual(marked["status"], "partial")
+        self.assertEqual(marked["value"], lifecycle["value"])
+        self.assertEqual(lifecycle["status"], "complete")
+        warning = marked["issues"][-1]
+        self.assertEqual(warning["code"], "lifecycle_identity_withdrawn")
+        self.assertEqual(warning["scope"], "line:bom.csv#2")
+        self.assertEqual(warning["source_location"], "bom.csv row 2")
+
+    def test_failed_lifecycle_stays_failed(self):
+        part = AssembleRunTests._part("resolved", "failed")
+
+        marked = _withdrawn_lifecycle(part["lifecycle"], part["line"])
+
+        self.assertEqual(marked["status"], "failed")
+        self.assertEqual(marked["issues"][-1]["code"], "lifecycle_identity_withdrawn")
 
 
 if __name__ == "__main__":

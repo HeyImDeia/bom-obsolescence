@@ -4,10 +4,13 @@ from typing import Literal
 from uuid import uuid4
 
 from .contracts import (
-    AssessmentContext, BomLine, Evidence, LifecycleResult, Outcome, PartResult,
-    ReplacementCandidate, RunResult,
+    AssessmentContext, BomLine, Evidence, IdentityResult, LifecycleResult, Outcome,
+    PartResult, ReplacementCandidate, RunResult,
 )
-from .ingestion import confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity
+from .ingestion import (
+    apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_subject,
+    prepare_identity,
+)
 from .lifecycle import (
     assess_lifecycle, lookup_lifecycle, lookup_manufacturers, research_if_needed,
 )
@@ -123,6 +126,53 @@ def _alternatives_deferred(line: BomLine) -> Outcome[list[ReplacementCandidate]]
     )
 
 
+def _needs_alternatives(identity: Outcome[IdentityResult]) -> bool:
+    """False for a wrong-part line: the researcher said a source is for another part.
+
+    Alternatives for such a line could replace the wrong part, so none are
+    searched until W2 confirms the identity again.
+    """
+    return not any(
+        issue["code"] == "identity_mismatch_reported" for issue in identity["issues"]
+    )
+
+
+def _alternatives_skipped(line: BomLine) -> Outcome[list[ReplacementCandidate]]:
+    return Outcome(
+        status="not_attempted",
+        value=None,
+        issues=[{
+            "kind": "uncertainty",
+            "code": "alternatives_skipped_identity_mismatch",
+            "message": "No alternatives were searched: the Evidence Researcher "
+                       "reported a source for a different part, so the original "
+                       "part must be confirmed first.",
+            "scope": f"line:{line['line_id']}",
+            "source_location": line["source_location"],
+        }],
+        evidence=[],
+    )
+
+
+def _withdrawn_lifecycle(
+    lifecycle: Outcome[LifecycleResult], line: BomLine,
+) -> Outcome[LifecycleResult]:
+    """Keep the result and its evidence, but never as a complete answer."""
+    marked: Outcome[LifecycleResult] = deepcopy(lifecycle)
+    if marked["status"] == "complete":
+        marked["status"] = "partial"
+    marked["issues"].append({
+        "kind": "uncertainty",
+        "code": "lifecycle_identity_withdrawn",
+        "message": "The Evidence Researcher reported a source for a different "
+                   "part, so this line's identity was withdrawn. This lifecycle "
+                   "result is kept for review but may not describe the BOM part.",
+        "scope": f"line:{line['line_id']}",
+        "source_location": line["source_location"],
+    })
+    return marked
+
+
 def coordinate_bom(source_locator: str, context: AssessmentContext) -> RunResult:
     """Run the original-part path sequentially so one shared model stays safe."""
     ingestion = ingest_bom(source_locator)
@@ -144,12 +194,19 @@ def coordinate_bom(source_locator: str, context: AssessmentContext) -> RunResult
             lookup = lookup_lifecycle(subject, include_notices=False)
             research = research_if_needed(subject, lookup)
             lifecycle = assess_lifecycle(subject, lookup, research)
+            mismatches = research["value"]["identity_mismatches"] if research["value"] else []
+            if mismatches:
+                identity = apply_identity_mismatches(identity, mismatches, "Evidence Researcher")
+                lifecycle = _withdrawn_lifecycle(lifecycle, line)
         parts.append(PartResult(
             line=line,
             identity=identity,
             lifecycle=lifecycle,
             context=deepcopy(part_context),
-            candidates=_alternatives_deferred(line),
+            candidates=(
+                _alternatives_deferred(line) if _needs_alternatives(identity)
+                else _alternatives_skipped(line)
+            ),
             assessments={},
             evidence=_merge_evidence(identity["evidence"], lifecycle["evidence"]),
         ))
