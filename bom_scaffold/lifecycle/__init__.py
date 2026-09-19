@@ -16,6 +16,7 @@ from .service import (
     configure_evidence_researcher,
     invoke_evidence_researcher,
     lookup_lifecycle,
+    lookup_manufacturers,
     needs_research,
     research_if_needed,
 )
@@ -25,6 +26,7 @@ __all__ = [
     "configure_evidence_researcher",
     "invoke_evidence_researcher",
     "lookup_lifecycle",
+    "lookup_manufacturers",
     "needs_research",
     "research_if_needed",
 ]
