@@ -79,6 +79,10 @@ class DigiKeyClient:
         self.base_url = f"https://{host}"
         self._two_legged_access_token: str | None = None
         self._two_legged_expires_at = 0.0
+        # Change-notice answers (the endpoint allows only 50 calls), kept per
+        # process: a part's lookup and its research share one call. Failures
+        # are not kept, so a later call can retry.
+        self._pcn_cache: dict[str, dict[str, Any] | DigiKeyNoRecord] = {}
 
     @classmethod
     def from_environment(cls) -> "DigiKeyClient":
@@ -175,12 +179,23 @@ class DigiKeyClient:
     def product_change_notifications(
         self, digikey_product_number: str,
     ) -> dict[str, Any]:
+        cached = self._pcn_cache.get(digikey_product_number)
+        if isinstance(cached, DigiKeyNoRecord):
+            raise cached
+        if cached is not None:
+            return cached
         token = self._user_token()
         path_number = quote(digikey_product_number, safe="")
         url = (
             f"{self.base_url}/ChangeNotifications/v3/Products/{path_number}"
         )
-        return self._request_json(url, token=token)
+        try:
+            response = self._request_json(url, token=token)
+        except DigiKeyNoRecord as exc:
+            self._pcn_cache[digikey_product_number] = exc
+            raise
+        self._pcn_cache[digikey_product_number] = response
+        return response
 
     def _user_token(self) -> str:
         """Static token if configured; otherwise the stored login, refreshed if due."""

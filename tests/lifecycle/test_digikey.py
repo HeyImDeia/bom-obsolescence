@@ -167,6 +167,42 @@ class DigiKeyClientTests(unittest.TestCase):
             with self.assertRaises(DigiKeyNoRecord):
                 api.product_change_notifications("ABC123-ND")
 
+    def test_pcn_answers_are_reused_so_each_product_costs_one_call(self):
+        calls = []
+
+        def fake_urlopen(request, timeout):
+            calls.append(request)
+            return FakeResponse({"ProductChangeNotifications": []})
+
+        api = client(three_legged_access_token="user-token")
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=fake_urlopen):
+            first = api.product_change_notifications("ABC123-ND")
+            second = api.product_change_notifications("ABC123-ND")
+            api.product_change_notifications("XYZ789-ND")
+
+        self.assertIs(first, second)
+        self.assertEqual(len(calls), 2)
+
+    def test_pcn_no_record_is_reused_but_failures_are_retried(self):
+        no_notices = io.BytesIO(json.dumps({
+            "StatusCode": 400,
+            "ErrorMessage": "There are no change notifications for this product",
+        }).encode("utf-8"))
+        api = client(three_legged_access_token="user-token")
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=HTTPError(
+                "https://api.digikey.com/example", 400, "bad", None, no_notices)) as opened:
+            for _ in range(2):
+                with self.assertRaises(DigiKeyNoRecord):
+                    api.product_change_notifications("ABC123-ND")
+        self.assertEqual(opened.call_count, 1)
+
+        failing = HTTPError("https://api.digikey.com/example", 500, "boom", None, io.BytesIO(b"{}"))
+        with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=failing) as opened:
+            for _ in range(2):
+                with self.assertRaises(DigiKeyError):
+                    api.product_change_notifications("DEF456-ND")
+        self.assertEqual(opened.call_count, 2)
+
     def test_other_400_remains_request_failure(self):
         body = io.BytesIO(b'{"ErrorMessage": "Invalid product number"}')
         error = HTTPError("https://api.digikey.com/example", 400, "bad", None, body)

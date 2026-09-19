@@ -14,10 +14,11 @@ import time
 from typing import Any
 
 from bom_scaffold.contracts import EvidenceResearchRequest
-from bom_scaffold.lifecycle.digikey import DigiKeyClient
 from bom_scaffold.lifecycle.evidence_records import SourceBatch
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
+# The lookup's client, so lookup and research share one change-notice call per part.
+from bom_scaffold.lifecycle.service import _default_digikey_client
 from bom_scaffold.lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
 
 
@@ -34,7 +35,7 @@ def main() -> None:
     if args.pcn_case:
         return pcn_case(args)
     client = OpenAICompatibleClient(args.base_url, timeout_seconds=60)
-    source = None if args.reference_case else DigiKeyLifecycleSources(DigiKeyClient.from_environment())
+    source = None if args.reference_case else DigiKeyLifecycleSources(_default_digikey_client())
     reference = json.loads((Path(__file__).resolve().parents[2] / "tests/data/lifecycle/yageo_reference_records.json").read_text())
     request: EvidenceResearchRequest = {
         "subject": {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "YAGEO"},
@@ -99,7 +100,7 @@ def main() -> None:
 def pcn_case(args: argparse.Namespace) -> None:
     """PRD live smoke: at least 4 NE555P notices; the 2026 notice is a design/part change."""
     client = OpenAICompatibleClient(args.base_url, timeout_seconds=120)
-    source = DigiKeyLifecycleSources(DigiKeyClient.from_environment())
+    source = DigiKeyLifecycleSources(_default_digikey_client())
     request: EvidenceResearchRequest = {
         "subject": {"kind": "mpn", "value": "NE555P", "namespace": "Texas Instruments"},
         "lookup": {"status": "complete", "value": [], "issues": [], "evidence": []},

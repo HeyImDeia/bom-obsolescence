@@ -51,7 +51,7 @@ class TokenRefreshTests(unittest.TestCase):
     def write(self, data):
         self.path.write_text(json.dumps(data), encoding="utf-8")
 
-    def fetch_pcns(self, token_response=None, token_error=None):
+    def fetch_pcns(self, token_response=None, token_error=None, number="ABC123-ND"):
         def fake_urlopen(request, timeout):
             self.calls.append(request)
             if request.full_url.endswith("/v1/oauth2/token"):
@@ -61,7 +61,7 @@ class TokenRefreshTests(unittest.TestCase):
             return FakeResponse({"ProductChangeNotifications": []})
 
         with patch("bom_scaffold.lifecycle.digikey.urlopen", side_effect=fake_urlopen):
-            return self.api.product_change_notifications("ABC123-ND")
+            return self.api.product_change_notifications(number)
 
     def bearer(self, request):
         return {k.casefold(): v for k, v in request.header_items()}["authorization"]
@@ -88,7 +88,7 @@ class TokenRefreshTests(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in self.path.parent.iterdir()), ["tokens.json"])
 
         self.calls.clear()
-        self.fetch_pcns()
+        self.fetch_pcns(number="XYZ789-ND")  # a new product, so not answered from the cache
         self.assertEqual(len(self.calls), 1)
 
     def test_expired_refresh_token_asks_for_login_without_calling_digikey(self):

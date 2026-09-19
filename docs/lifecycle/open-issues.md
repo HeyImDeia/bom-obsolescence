@@ -16,7 +16,7 @@ Found in the live 20-part run of 2026-09-18 (`lookup_lifecycle` → `invoke_evid
 3. `python -m scripts.lifecycle.digikey_login exchange "<that address>"` (code is single-use and short-lived).
 4. Re-run the 20 parts; check a PCN call for NE555P returns notices.
 
-Related: the ChangeNotifications endpoint allows only 50 calls (ProductDetails allows 1000) and each part currently spends 2 PCN calls (`lookup_lifecycle` and again in the researcher's search). Reusing the lookup's DigiKey response in the researcher would halve that.
+Change-notice answers are now cached per client, so a part's lookup and research share one call (the endpoint allows only 50). This holds only when both use the same client: the smoke scripts now use the lookup's shared one; any other runner must do the same.
 
 ## 2. Qwen fails deterministically on an ambiguous part (AMS1117-3.3)
 
