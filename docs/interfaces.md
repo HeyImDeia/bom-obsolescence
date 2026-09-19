@@ -5,9 +5,15 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 **Shared rules:** validate inputs and agent replies; preserve original locations, exact identities, evidence references and source/retrieval dates. Carry operational failures, uncertainty, gaps and unanswered questions to the report. A completed investigation may conclude unknown. Python checks remain authoritative; AI explanations cannot reverse a failed required check. No assessment is engineering approval.
 
 ## coordinate_bom — [integration.py](../bom_scaffold/integration.py)
-- **Purpose:** control the future Python workflow.
+- **Purpose:** control the original-part Python workflow, one BOM line at a time.
 - **Receives:** file reference and AssessmentContext collected by Student 1 using Student 5's requirements.
 - **Returns:** RunResult.
+- **Current path:** `ingest_bom` → `prepare_identity` → `lookup_subject` →
+  `lookup_lifecycle(..., include_notices=False)` → `research_if_needed` →
+  `assess_lifecycle` → `assemble_run`. The context scope is fixed to
+  `replacement`; requirements and the user's source notes are retained.
+- **Deferred:** replacement discovery and candidate checks return an explicit
+  `not_attempted` outcome until the alternatives integration issue lands.
 - **Must preserve:** every handoff, evidence and partial result; validate agent output and control tool/API calls.
 - **Can fail when:** a component/tool/AI reply is unusable.
 - **Owner:** 1, application and integration.
@@ -134,6 +140,12 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Receives:** run ID, input reference, ingestion outcome and PartResults.
 - **Returns:** RunResult.
 - **Must preserve:** each accepted line and candidate outcome, rejected positions, evidence and all issues; no dangling IDs.
+- **Status:** unsupported/failed ingestion determines the run directly; all
+  original-part paths failing makes the run failed; a mixture of completed and
+  incomplete paths, an unresolved identity, partial ingestion, or an assembly
+  inconsistency makes it partial; otherwise it is complete.
+- **Evidence integrity:** missing evidence references are removed and recorded
+  as the run-level `evidence_reference_missing` issue rather than left dangling.
 - **Can fail when:** component data disagrees or is missing.
 - **Owner:** 1.
 - **Next component:** report generation.
