@@ -26,6 +26,11 @@ _PCN_WORDS = {
     "design_or_part_change": "design or part change",
     "unclear": "unclear",
 }
+# Issue codes the adapter (integration.py) sets for the alternatives stage (#20),
+# and W3's marker for a light lifecycle check.
+_UNKNOWN_RISK_FLAG = "alternatives_flagged_unknown_risk"
+_NEAR_MISS = "alternatives_near_miss"
+_PCN_SKIPPED = "digikey_pcn_skipped"
 _UNCLEAR_REASONS = {
     "eol_signal": "Python found an end-of-life word the model did not confirm",
     "quote_unverified": "the model's quote could not be found in the notice",
@@ -123,6 +128,13 @@ def _risk_priority(part: PartResult) -> tuple[int, int]:
     return _RISK_PRIORITY.get(level, _RISK_PRIORITY["Unknown"]), 1
 
 
+def _check_depth(lifecycle: Outcome[LifecycleResult]) -> str:
+    """Which lifecycle check a candidate got: full (change notices read) or light."""
+    if any(issue["code"] == _PCN_SKIPPED for issue in lifecycle["issues"]):
+        return "light check: change notices not checked"
+    return "full check"
+
+
 def _render_part_markdown(part: PartResult, index: int) -> list[str]:
     lines: list[str] = []
     src = part["line"]
@@ -161,11 +173,18 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
 
     candidates_outcome = part["candidates"]
     candidate_by_id = {c["candidate_id"]: c for c in (candidates_outcome["value"] or [])}
-    all_ids = sorted(set(candidate_by_id) | set(part["assessments"]))
-    if not all_ids:
+    # Keep the Alternative Finder's ranking: the first candidate got the full check.
+    all_ids = list(candidate_by_id) + sorted(set(part["assessments"]) - set(candidate_by_id))
+    candidate_scopes = {f"candidate:{candidate_id}" for candidate_id in all_ids}
+    part_issues = [i for i in candidates_outcome["issues"] if i["scope"] not in candidate_scopes]
+    if any(issue["code"] == _UNKNOWN_RISK_FLAG for issue in part_issues):
+        lines.append("- Flag: risk level Unknown — no alternatives were searched; check this part by hand.")
+    if all_ids:
+        lines.append(f"- Candidates: {candidates_outcome['status']}, {len(all_ids)} proposed.")
+    else:
         lines.append(f"- Candidates: {candidates_outcome['status']}, none proposed.")
-        for issue in candidates_outcome["issues"]:
-            lines.append(f"  - {_describe_issue(issue)}")
+    for issue in part_issues:
+        lines.append(f"  - {_describe_issue(issue)}")
 
     for candidate_id in all_ids:
         candidate = candidate_by_id.get(candidate_id)
@@ -173,6 +192,13 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
         lines.append(f"### Candidate {candidate_id}" + (f" — {_identity_label(candidate['proposed'])}" if candidate else ""))
         if candidate:
             lines.append(f"- Reason: {candidate['reason']}")
+        for issue in candidates_outcome["issues"]:
+            if issue["scope"] != f"candidate:{candidate_id}":
+                continue
+            if issue["code"] == _NEAR_MISS:
+                lines.append(f"- Near miss: {issue['message']}")
+            else:
+                lines.append(f"  - {_describe_issue(issue)}")
         if outcome is None:
             lines.append("- No assessment outcome was recorded for this candidate.")
             continue
@@ -197,11 +223,14 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
             lines.append(f"  - Limitations: {', '.join(assessment['limitations'])}")
         lines.append(f"  - {assessment['explanation']}")
         lifecycle_outcome = assessment["lifecycle"]
-        if lifecycle_outcome["status"] == "complete" and lifecycle_outcome["value"]:
+        depth = _check_depth(lifecycle_outcome)
+        if lifecycle_outcome["status"] in {"complete", "partial"} and lifecycle_outcome["value"]:
             lc = lifecycle_outcome["value"]
-            lines.append(f"  - Candidate lifecycle: {lc['state']} — {lc['lifecycle_label'] or 'no label'} — {lc['risk_summary']}")
+            lines.append(f"  - Candidate lifecycle ({depth}, {lifecycle_outcome['status']}): {lc['state']} — {lc['lifecycle_label'] or 'no label'} — {lc['risk_summary']}")
         else:
-            lines.append(f"  - Candidate lifecycle: {lifecycle_outcome['status']}")
+            lines.append(f"  - Candidate lifecycle ({depth}): {lifecycle_outcome['status']}")
+        for issue in lifecycle_outcome["issues"]:
+            lines.append(f"    - {_describe_issue(issue)}")
         if assessment["evidence_ids"]:
             refs = [_describe_evidence(cand_evidence.get(eid) or part_index.get(eid), eid) for eid in assessment["evidence_ids"]]
             lines.append(f"  - Sources: {'; '.join(refs)}")
