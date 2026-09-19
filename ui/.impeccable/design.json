@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-18T22:30:00Z",
+  "title": "Design System: BOM Obsolescence",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": { "role": "primary", "displayName": "Action Blue", "canonical": "#0b6bcb", "oklch": "oklch(53.3% 0.169 254)", "tonalRamp": ["#00005f", "#002985", "#004eac", "#1a73d4", "#4599fd", "#6cc0ff", "#b8e1ff", "#ccf5ff"] },
+      "action-blue-dark": { "role": "primary", "displayName": "Action Blue Dark", "canonical": "#084f96" },
+      "action-tint": { "role": "primary", "displayName": "Action Tint", "canonical": "#e6f0fb" },
+      "action-tint-faint": { "role": "primary", "displayName": "Action Tint Faint", "canonical": "#f2f7fd" },
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#ffffff" },
+      "panel": { "role": "neutral", "displayName": "Panel Grey", "canonical": "#f5f7fa" },
+      "hover-wash": { "role": "neutral", "displayName": "Hover Wash", "canonical": "#f3f6f9" },
+      "register-rule": { "role": "neutral", "displayName": "Register Rule", "canonical": "#e3e8ee" },
+      "register-rule-strong": { "role": "neutral", "displayName": "Register Rule Strong", "canonical": "#c9d2dc" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#14202b", "oklch": "oklch(23.8% 0.027 246)", "tonalRamp": ["#0b1722", "#283440", "#475461", "#687684", "#8b9aa9", "#b0c0cf", "#d7dfe7", "#ebf3fb"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#4a5b6c" },
+      "ink-faint": { "role": "neutral", "displayName": "Faint Ink", "canonical": "#66788a" },
+      "state-ok": { "role": "tertiary", "displayName": "Verified Green", "canonical": "#12664d", "oklch": "oklch(45.6% 0.087 167)", "tonalRamp": ["#00210d", "#00402a", "#096149", "#39856a", "#5faa8d", "#85d0b2", "#c4e8d8", "#d7fcec"] },
+      "state-warn": { "role": "tertiary", "displayName": "Caution Amber", "canonical": "#8a4b00", "oklch": "oklch(47.9% 0.112 59)", "tonalRamp": ["#360000", "#591e00", "#7e4000", "#a46325", "#cb874c", "#f3ac71", "#fbd6b9", "#ffeacd"] },
+      "state-risk": { "role": "tertiary", "displayName": "Risk Red", "canonical": "#a8231b", "oklch": "oklch(47.8% 0.170 28)", "tonalRamp": ["#4a0000", "#720000", "#9b110d", "#c44034", "#ef6758", "#ff8e7c", "#ffc9be", "#ffddd1"] },
+      "state-neutral": { "role": "tertiary", "displayName": "Slate Neutral", "canonical": "#44546a", "oklch": "oklch(44.1% 0.042 256)", "tonalRamp": ["#091629", "#253448", "#44546a", "#65768d", "#889ab2", "#adbfd9", "#d5dfec", "#e9f3ff"] },
+      "warn-tint": { "role": "tertiary", "displayName": "Warn Tint", "canonical": "#fff6e5" },
+      "warn-rule": { "role": "tertiary", "displayName": "Warn Rule", "canonical": "#f0dcb0" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Welcome headline only; 2rem under 760px." },
+      "headline": { "displayName": "Headline", "purpose": "Page titles on the upload and results views." },
+      "title": { "displayName": "Title", "purpose": "Upload step headings; the drawer heading is a smaller 1.125rem." },
+      "body": { "displayName": "Body", "purpose": "Default interface text; tabular figures are set on body." },
+      "table": { "displayName": "Table", "purpose": "Results cells, filters and drawer content at 13px." },
+      "label": { "displayName": "Label", "purpose": "Column headers, tags, sub-lines; sentence case, no tracking." },
+      "identifier": { "displayName": "Identifier", "purpose": "Part numbers, line IDs and evidence IDs in JetBrains Mono." }
+    },
+    "shadows": [
+      { "name": "example-lift", "value": "0 1px 2px rgba(20, 32, 43, 0.08)", "purpose": "Welcome example table only." },
+      { "name": "overlay-drawer", "value": "-16px 0 40px rgba(20, 32, 43, 0.16)", "purpose": "Evidence drawer when it overlays the page below 1100px." },
+      { "name": "focus-glow", "value": "0 0 0 3px rgba(11, 107, 203, 0.22)", "purpose": "Keyboard focus on text inputs, textareas and selects, with an Action Blue border." },
+      { "name": "scrim", "value": "rgba(20, 32, 43, 0.32)", "purpose": "Background fill behind the overlay drawer (a fill, not a shadow)." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing curve; ease-out-expo used for every transition and animation." },
+      { "name": "state-change", "value": "160ms", "purpose": "Background, border and colour transitions on buttons, filters, chips, nav links." },
+      { "name": "row-hover", "value": "120ms", "purpose": "Table row hover wash." },
+      { "name": "step-in", "value": "320ms", "purpose": "Wizard step slide of 16px in the direction of travel; 240ms for list items." },
+      { "name": "row-enter", "value": "360ms + 30ms stagger per row", "purpose": "Results rows rising 8px on first paint; welcome demo rows use 520ms with 80ms stagger." },
+      { "name": "drawer-open", "value": "240ms fade, 320ms slide of 16px", "purpose": "Evidence drawer entering beside the table; 320ms translate when overlaying." },
+      { "name": "view-transition", "value": "140ms out, 280ms in", "purpose": "Route change cross-fade with a 6px lift out and 12px rise in; header is held still." },
+      { "name": "evidence-flash", "value": "1400ms", "purpose": "Action Tint highlight on an evidence item after following a reference." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "Every animation and transition collapses under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "overlay-drawer", "value": "1099px", "purpose": "At or below: single-column pages and drawer becomes a fixed right overlay." },
+      { "name": "compact", "value": "759px", "purpose": "At or below: 16px page padding, row-as-card table, 44px touch targets, sort select." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single main action per view; Action Blue with a trailing arrow that slides on hover.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"button\">Continue <svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h9.5M8.5 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px; font: 600 0.875rem/1 var(--sans, 'Public Sans', system-ui, sans-serif); cursor: pointer; white-space: nowrap; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--accent, #0b6bcb); outline-offset: 2px; } .ds-i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 240ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary { background: var(--accent, #0b6bcb); color: #fff; } .ds-btn-primary:hover { background: var(--accent-dark, #084f96); } .ds-btn-primary:hover .ds-i { transform: translateX(3px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternate actions such as Use the sample BOM, Add and New assessment.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\" type=\"button\">Use the sample BOM</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px; font: 600 0.875rem/1 var(--sans, 'Public Sans', system-ui, sans-serif); cursor: pointer; white-space: nowrap; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:focus-visible { outline: 2px solid var(--accent, #0b6bcb); outline-offset: 2px; } .ds-btn-secondary { background: #fff; border-color: var(--rule-strong, #c9d2dc); color: var(--ink, #14202b); } .ds-btn-secondary:hover { background: var(--hover, #f3f6f9); border-color: var(--faint, #66788a); }"
+    },
+    {
+      "name": "Filter Button",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Filter strip control with a live count; pressed state uses Action Tint.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">All lines <span class=\"ds-n\">12</span></button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"true\">Lifecycle risk <span class=\"ds-n\">4</span></button></div>",
+      "css": ".ds-filter { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--rule-strong, #c9d2dc); border-radius: 6px; background: #fff; color: var(--ink, #14202b); font: 500 0.8125rem/1 var(--sans, 'Public Sans', system-ui, sans-serif); cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), border-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-filter:hover { background: var(--hover, #f3f6f9); border-color: var(--faint, #66788a); } .ds-filter:focus-visible { outline: 2px solid var(--accent, #0b6bcb); outline-offset: 2px; } .ds-filter .ds-n { color: var(--muted, #4a5b6c); font-weight: 400; } .ds-filter[aria-pressed='true'] { background: var(--accent-tint, #e6f0fb); border-color: var(--accent, #0b6bcb); color: var(--accent-dark, #084f96); font-weight: 600; } .ds-filter[aria-pressed='true'] .ds-n { color: var(--accent-dark, #084f96); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "40px field with a leading glyph; focus shows a blue border and a 3px translucent glow.",
+      "html": "<div class=\"ds-search\"><svg class=\"ds-search-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.5\"/><path d=\"m10.4 10.4 3.2 3.2\"/></svg><input class=\"ds-input\" type=\"search\" placeholder=\"Search lines or part numbers\" aria-label=\"Search lines or part numbers\"></div>",
+      "css": ".ds-search { position: relative; width: 280px; } .ds-search-i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: none; stroke: var(--faint, #66788a); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; } .ds-input { width: 100%; height: 40px; padding: 0 12px 0 34px; border: 1px solid var(--rule-strong, #c9d2dc); border-radius: 6px; background: #fff; font: inherit; color: var(--ink, #14202b); transition: border-color 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 160ms cubic-bezier(0.16,1,0.3,1); } .ds-input::placeholder { color: var(--faint, #66788a); } .ds-input:hover { border-color: var(--faint, #66788a); } .ds-input:focus-visible { outline: none; border-color: var(--accent, #0b6bcb); box-shadow: 0 0 0 3px rgba(11,107,203,0.22); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "button-quiet",
+      "description": "56px sticky header: outlined table mark, product name, mock-data tag, right-aligned text links.",
+      "html": "<header class=\"ds-site\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M9 9.5v10\"/></svg><span>BOM Obsolescence</span></a><span class=\"ds-tag\">Prototype · mock data</span><nav class=\"ds-nav\"><a href=\"#\">New assessment</a><a href=\"#\" aria-current=\"page\">Sample results</a></nav></header>",
+      "css": ".ds-site { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--rule, #e3e8ee); font: 400 0.875rem/1.5 var(--sans, 'Public Sans', system-ui, sans-serif); } .ds-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink, #14202b); text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; } .ds-mark { width: 22px; height: 22px; fill: none; stroke: var(--accent, #0b6bcb); stroke-width: 1.7; stroke-linejoin: round; } .ds-tag { border: 1px solid var(--rule-strong, #c9d2dc); border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; color: var(--muted, #4a5b6c); white-space: nowrap; } .ds-nav { margin-left: auto; display: flex; gap: 4px; } .ds-nav a { color: var(--muted, #4a5b6c); text-decoration: none; padding: 6px 10px; border-radius: 6px; font-weight: 500; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover { background: var(--hover, #f3f6f9); color: var(--ink, #14202b); } .ds-nav a[aria-current='page'] { color: var(--ink, #14202b); background: var(--hover, #f3f6f9); font-weight: 600; } .ds-nav a:focus-visible { outline: 2px solid var(--accent, #0b6bcb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Cell",
+      "kind": "custom",
+      "refersTo": "table-cell",
+      "description": "Glyph plus word with an optional sub-line; the state colour only reinforces. Shown for ok, warn, risk and neutral.",
+      "html": "<div style=\"display:grid;gap:12px\"><div><span class=\"ds-st ds-ok\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"m5.3 8.2 1.9 1.9 3.6-3.9\"/></svg>Active</span></div><div><span class=\"ds-st ds-warn\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.2 14.3 13H1.7z\"/><path d=\"M8 6.6v3M8 11.4v.01\"/></svg>NRND</span><span class=\"ds-sub\">Not recommended for new designs</span></div><div><span class=\"ds-st ds-risk\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"m5.7 5.7 4.6 4.6M10.3 5.7l-4.6 4.6\"/></svg>Obsolete</span></div><div><span class=\"ds-st ds-neutral\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"M6.3 6.3a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.9.7-.9 1.3M8 11.3v.01\"/></svg>Unknown</span><span class=\"ds-sub\">No source states it</span></div></div>",
+      "css": ".ds-st { display: inline-flex; align-items: center; gap: 6px; font: 600 0.8125rem/1.4 var(--sans, 'Public Sans', system-ui, sans-serif); white-space: nowrap; } .ds-i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-ok { color: var(--ok, #12664d); } .ds-warn { color: var(--warn, #8a4b00); } .ds-risk { color: var(--risk, #a8231b); } .ds-neutral { color: var(--neutral, #44546a); } .ds-sub { display: block; color: var(--muted, #4a5b6c); font: 400 0.75rem/1.35 var(--sans, 'Public Sans', system-ui, sans-serif); margin-top: 2px; white-space: normal; }"
+    },
+    {
+      "name": "Parametric Results Table",
+      "kind": "card",
+      "refersTo": "table-cell",
+      "description": "The signature table: panel-grey header with sort glyphs, mono line IDs and part numbers, hairline rows, a selected row in Action Tint, and a trailing arrow.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Line</th><th>Part as read</th><th>Lifecycle</th><th class=\"ds-num\">Issues</th></tr></thead><tbody><tr><td><span class=\"ds-line\">L01</span><span class=\"ds-desc\">R12 · row 2</span></td><td><span class=\"ds-part\">EXAMPLE-0001</span></td><td><span class=\"ds-st ds-ok\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"m5.3 8.2 1.9 1.9 3.6-3.9\"/></svg>Active</span></td><td class=\"ds-num\">0</td></tr><tr class=\"ds-on\"><td><span class=\"ds-line\">L02</span><span class=\"ds-desc\">U3 · row 3</span></td><td><span class=\"ds-part\">EXAMPLE-0002</span></td><td><span class=\"ds-st ds-risk\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\"/><path d=\"m5.7 5.7 4.6 4.6M10.3 5.7l-4.6 4.6\"/></svg>Obsolete</span></td><td class=\"ds-num\">2</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { border: 1px solid var(--rule, #e3e8ee); border-radius: 8px; overflow: hidden; background: #fff; } .ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 0.8125rem/1.4 var(--sans, 'Public Sans', system-ui, sans-serif); font-variant-numeric: tabular-nums; text-align: left; color: var(--ink, #14202b); } .ds-table th { font-weight: 600; color: var(--muted, #4a5b6c); font-size: 0.75rem; background: var(--panel, #f5f7fa); padding: 10px 12px; border-bottom: 1px solid var(--rule, #e3e8ee); white-space: nowrap; text-align: left; } .ds-table td { padding: 11px 12px; border-bottom: 1px solid var(--rule, #e3e8ee); vertical-align: top; } .ds-table tbody tr { cursor: pointer; } .ds-table tbody tr:hover td { background: var(--hover, #f3f6f9); } .ds-table tbody tr.ds-on td { background: var(--accent-tint, #e6f0fb); } .ds-table tbody tr:last-child td { border-bottom: 0; } .ds-num { text-align: right; } .ds-line { font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace); font-weight: 700; letter-spacing: -0.01em; } .ds-part { font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace); letter-spacing: -0.01em; } .ds-desc { display: block; color: var(--muted, #4a5b6c); margin-top: 2px; } .ds-st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; } .ds-i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-ok { color: var(--ok, #12664d); } .ds-risk { color: var(--risk, #a8231b); }"
+    },
+    {
+      "name": "Evidence Drawer",
+      "kind": "card",
+      "refersTo": "evidence-drawer",
+      "description": "Bordered panel that opens beside the row: sticky heading, hairline sections, key-value pairs and evidence items with ID, claim, source and limit.",
+      "html": "<aside class=\"ds-drawer\"><div class=\"ds-d-head\"><h2>L02 · EXAMPLE-0002</h2><span class=\"ds-d-sub\">U3 · row 3</span></div><div class=\"ds-d-body\"><section class=\"ds-d-sec\"><h3>Lifecycle</h3><dl class=\"ds-kv\"><dt>Finding</dt><dd>Obsolete</dd><dt>Sources</dt><dd>2 agree</dd></dl></section><section class=\"ds-d-sec\"><h3>Evidence</h3><ul class=\"ds-evid\"><li><span class=\"ds-eid\">EV-01</span><span class=\"ds-claim\">Listed as obsolete by the manufacturer.</span><span class=\"ds-src\">Mock source, retrieved 2026-01-01</span><span class=\"ds-lim\">Limit: mock data, not a real record.</span></li></ul></section></div></aside>",
+      "css": ".ds-drawer { width: 424px; border: 1px solid var(--rule, #e3e8ee); border-radius: 8px; background: #fff; overflow: hidden; font: 400 0.875rem/1.5 var(--sans, 'Public Sans', system-ui, sans-serif); color: var(--ink, #14202b); } .ds-d-head { display: grid; gap: 4px; padding: 14px 14px 12px 18px; border-bottom: 1px solid var(--rule, #e3e8ee); } .ds-d-head h2 { margin: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; } .ds-d-sub { color: var(--muted, #4a5b6c); font-size: 0.8125rem; } .ds-d-body { padding: 4px 18px 20px; } .ds-d-sec { padding: 18px 0 4px; } .ds-d-sec + .ds-d-sec { border-top: 1px solid var(--rule, #e3e8ee); margin-top: 14px; } .ds-d-sec h3 { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 700; } .ds-kv { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 0; font-size: 0.8125rem; } .ds-kv dt { color: var(--muted, #4a5b6c); } .ds-kv dd { margin: 0; } .ds-evid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; font-size: 0.8125rem; } .ds-eid { font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 0.75rem; color: var(--muted, #4a5b6c); } .ds-claim { display: block; margin: 2px 0; font-weight: 500; } .ds-src { display: block; color: var(--muted, #4a5b6c); font-size: 0.75rem; } .ds-lim { display: block; color: var(--warn, #8a4b00); font-size: 0.75rem; margin-top: 2px; }"
+    },
+    {
+      "name": "Run Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Amber-tinted run-level warning row with a triangle glyph, shown above the table.",
+      "html": "<div class=\"ds-notice\"><svg class=\"ds-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2.2 14.3 13H1.7z\"/><path d=\"M8 6.6v3M8 11.4v.01\"/></svg><span>3 lines could not be read and are listed below, not dropped.</span></div>",
+      "css": ".ds-notice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--warn-rule, #f0dcb0); background: var(--warn-tint, #fff6e5); border-radius: 6px; color: var(--ink, #14202b); font: 400 0.875rem/1.5 var(--sans, 'Public Sans', system-ui, sans-serif); } .ds-notice .ds-i { color: var(--warn, #8a4b00); margin-top: 2px; } .ds-i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-notice span { flex: 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Parametric Table",
+    "overview": "A BOM is a table you interrogate, not a dashboard you admire. The system borrows the grammar of a distributor's parametric search: a white ground, hairline register rules, a sticky column header, a filter strip that carries counts, and a right-hand evidence drawer that opens beside the row so the reader keeps their place. It is cool and exact. Ink is a blue-black, the single action colour is a plain product blue, and nothing is warm, soft or decorative.\n\nThe density is compact and confident: 13px table text, 11px vertical cell padding, hairline row rules, mono part numbers. Findings are stated, not staged. Every status is a glyph plus a word (filled check, half circle, triangle, question mark, cross, dash); colour only reinforces what the text and shape already say. Unknown, conflicting and failed appear with the same visual weight as good news, because for this tool they are results, not errors.\n\nThe pages around the table (welcome, three-step upload, running stages) reuse the same rules and the same 6 to 8px corners, so the whole product reads as one instrument. Recognisable with the content removed: the header row, the filter counts, the drawer seam.",
+    "keyCharacteristics": [
+      "White ground, hairline rules (#e3e8ee), one action blue, and nothing else saturated outside the four state colours.",
+      "Public Sans for interface text and JetBrains Mono for part numbers and line IDs; tabular figures set on `body`, so they apply everywhere.",
+      "State cells always pair an icon with a word; colour is a secondary cue.",
+      "Flat at rest. Depth comes from borders and tonal panels, not shadows.",
+      "Motion is short, eased out, and disabled under `prefers-reduced-motion`."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Action Blue means \"you can act here\" or \"this is selected\". It never encodes a finding. A finding's colour comes from the four state colours, and is always accompanied by its glyph and word.", "section": "colors" },
+      { "name": "The Glyph Plus Word Rule", "body": "A status is never a colour, a dot or a bare icon. Every state cell renders its icon and its label together; the sub-line under it explains the reason in plain words (\"Sources disagree\", \"Search completed\").", "section": "colors" },
+      { "name": "The Unknown Is A Result Rule", "body": "Unknown, conflicting, failed, unsupported and not-attempted get the same cell structure and weight (600) as compatible and active. They are never greyed out to look like empty cells.", "section": "colors" },
+      { "name": "The Exact Figures Rule", "body": "Tabular figures are on for the whole body, so counts, dates and sizes align in columns. Anything a person might copy into a supplier search is set in the mono face.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Labels, headers and buttons are sentence case at their natural weight and tracking. There is no uppercase or letter-spaced styling in the system.", "section": "typography" },
+      { "name": "The Seam Not Shadow Rule", "body": "The inline drawer is separated from the table by a 16px gap and a 1px border, not by a shadow. A shadow appears only when the drawer covers content.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do pair every status with its glyph and its word, and add the state colour last (Verified Green, Caution Amber, Risk Red or Slate Neutral).",
+      "Do keep Action Blue (#0b6bcb) for actions, links, focus and selection only.",
+      "Do set part numbers, line IDs and evidence IDs in JetBrains Mono, and everything else in Public Sans.",
+      "Do separate content with 1px Register Rule hairlines and Panel Grey bands rather than shadows or heavy fills.",
+      "Do keep table text at 13px with 11px vertical cell padding, and keep column headers sticky under the 56px header.",
+      "Do open evidence beside the row in the 440px drawer at 1100px and wider, and as an overlay with a scrim below that.",
+      "Do give every animation an ease-out curve of 120 to 320ms, and honour `prefers-reduced-motion` by collapsing durations.",
+      "Do raise touch targets to 44px under 760px."
+    ],
+    "donts": [
+      "Don't use colour alone, or a bare dot or icon, to carry a state.",
+      "Don't replace the table with KPI tiles, donut charts or coloured pills over a list; the findings live in the parametric table.",
+      "Don't use Action Blue to signal a finding, or a state colour to signal an action.",
+      "Don't style an unknown, failed or unsupported result quieter than a good one; they are results.",
+      "Don't add shadows to surfaces at rest; depth on the page comes from borders and tone.",
+      "Don't use uppercase, letter-spaced or eyebrow-style labels; the system is sentence case throughout.",
+      "Don't word or style anything as engineering approval; findings assist judgment."
+    ]
+  }
+}
