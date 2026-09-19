@@ -12,8 +12,8 @@ from bom_scaffold.digikey import (
     DigiKeyDuplicateProducts,
     DigiKeyError,
     DigiKeyNoRecord,
-    _load_environment_file,
 )
+from bom_scaffold.settings import load_environment
 
 
 class FakeResponse:
@@ -47,7 +47,7 @@ def client(**overrides):
 
 
 class DigiKeyClientTests(unittest.TestCase):
-    def test_private_file_loads_known_values_without_overriding_environment(self):
+    def test_shared_settings_loader_configures_the_client(self):
         with tempfile.TemporaryDirectory() as directory:
             env_file = Path(directory) / ".bom-obsolescence.env"
             env_file.write_text(
@@ -64,14 +64,17 @@ class DigiKeyClientTests(unittest.TestCase):
             )
             with patch.dict(
                 os.environ, {"DIGIKEY_CLIENT_ID": "environment-client"}, clear=True
+            ), patch(
+                "bom_scaffold.digikey.load_environment",
+                side_effect=lambda: load_environment(env_file),
             ):
-                _load_environment_file(env_file)
+                api = DigiKeyClient.from_environment()
 
                 self.assertEqual(
-                    os.environ["DIGIKEY_CLIENT_ID"], "environment-client"
+                    api.client_id, "environment-client"
                 )
-                self.assertEqual(os.environ["DIGIKEY_CLIENT_SECRET"], "file-secret")
-                self.assertEqual(os.environ["DIGIKEY_ACCOUNT_ID"], "file-account")
+                self.assertEqual(api.client_secret, "file-secret")
+                self.assertEqual(api.account_id, "file-account")
                 self.assertNotIn("UNRELATED_VALUE", os.environ)
 
     def test_two_legged_token_is_cached_and_not_used_for_pcns(self):
@@ -126,7 +129,7 @@ class DigiKeyClientTests(unittest.TestCase):
             }
             del environment[missing]
             with patch.dict(os.environ, environment, clear=True), patch(
-                "bom_scaffold.digikey._load_environment_file"
+                "bom_scaffold.digikey.load_environment"
             ):
                 with self.assertRaises(DigiKeyError) as caught:
                     DigiKeyClient.from_environment()

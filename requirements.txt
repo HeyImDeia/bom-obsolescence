@@ -1,4 +1,7 @@
 # Python 3.11+ is required (bom_scaffold/contracts.py uses typing.NotRequired).
-# Needed only for spreadsheet BOMs; CSV/TSV reading uses the standard library.
-openpyxl>=3.1              # .xlsx, .xlsm
-python-calamine>=0.8       # .xls, .xlsb, .ods
+# Everything else is the standard library; `pip install -r requirements.txt` is enough.
+openpyxl>=3.1              # .xlsx, .xlsm spreadsheet BOMs
+python-calamine>=0.8       # .xls, .xlsb, .ods spreadsheet BOMs
+# PCN PDFs. Imported lazily in bom_scaffold/lifecycle/pcn_documents.py: without it
+# the lifecycle adapter adds a limitation and skips PCN documents.
+pypdf==6.19.0

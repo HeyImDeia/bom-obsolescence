@@ -127,7 +127,7 @@ class ClientTestCase(unittest.TestCase):
 class FromEnvironmentTests(ClientTestCase):
     def setUp(self) -> None:
         # Never read the user's real settings file during tests.
-        patcher = mock.patch.object(nexar, "load_w4_environment", lambda: None)
+        patcher = mock.patch.object(nexar, "load_environment", lambda: None)
         patcher.start()
         self.addCleanup(patcher.stop)
 
