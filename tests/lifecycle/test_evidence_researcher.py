@@ -38,7 +38,7 @@ def record(**overrides):
 
 def analysis(**overrides):
     result = {"reviewed_record_ids": ["r1"], "conflicts": [], "missing_information": [],
-              "limitations": [], "identity_mismatches": [],
+              "limitations": [],
               "question_reviews": [{"question_id": "q0",
                                     "supporting_record_ids": ["r1"], "remaining_gap": None}]}
     result.update(overrides)
@@ -182,7 +182,7 @@ class EvidenceResearcherTests(unittest.TestCase):
                 self.assertEqual(len(self.transport.calls), 1)
 
     def test_identity_mismatch_is_visible_and_never_evidence(self):
-        reply = analysis(reviewed_record_ids=["r1", "wrong"], identity_mismatches=["wrong"])
+        reply = analysis(reviewed_record_ids=["r1", "wrong"])
         result = self.invoke(records=[record(), record(record_id="wrong", subject={**subject(), "value": "ABC124"})],
                              transport=FakeTransport([reply]))
         self.assertEqual(result["status"], "complete")
@@ -211,6 +211,19 @@ class EvidenceResearcherTests(unittest.TestCase):
         self.assertEqual(result["evidence"], [])
         self.assertTrue(result["value"]["missing_information"])
         self.assertTrue(result["value"]["unresolved_questions"])
+
+    def test_lookup_issue_codes_never_reach_identity_mismatches(self):
+        # AMS1117-3.3, live 2026-09-18: with no source records Qwen copied the lookup's
+        # issue code into identity_mismatches and the part failed. Python owns that list.
+        lookup = {"status": "failed", "value": None, "evidence": [], "issues": [{
+            "kind": "uncertainty", "code": "digikey_product_ambiguous",
+            "message": "DigiKey lists this part under several manufacturers.",
+            "scope": "lookup_lifecycle:ABC123"}]}
+        result = self.invoke(supplied_request=request(lookup=lookup), records=[],
+                             transport=FakeTransport([analysis(reviewed_record_ids=[], question_reviews=unanswered())]))
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["value"]["identity_mismatches"], [])
+        self.assertNotIn("identity_mismatches", json.dumps(self.transport.calls[-1]["response_format"]))
 
     def test_stock_is_not_lifecycle_and_missing_manufacturer_is_explicit(self):
         stock = record(authority="distributor", category="availability", lifecycle_status=None,
@@ -296,9 +309,8 @@ class EvidenceResearcherTests(unittest.TestCase):
         self.assertEqual(result["value"]["conflicts"], [])
         self.assertEqual(len(self.transport.calls), 3)
 
-    def test_false_mismatch_or_unsupported_question_answer_repair(self):
-        for bad in [analysis(identity_mismatches=["r1"]),
-                    analysis(question_reviews=[]),
+    def test_unsupported_question_answer_repair(self):
+        for bad in [analysis(question_reviews=[]),
                     analysis(question_reviews=[{"question_id": "q0",
                         "supporting_record_ids": [], "remaining_gap": None}]),
                     analysis(question_reviews=[{"question_id": "q0",

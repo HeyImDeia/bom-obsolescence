@@ -259,7 +259,7 @@ class ResearcherIntegrationTests(unittest.TestCase):
                 return replies.pop(0)
             return {"choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": json.dumps({
                 "reviewed_record_ids": reviewed, "conflicts": [], "missing_information": [], "limitations": [],
-                "identity_mismatches": [], "question_reviews": [{"question_id": "q0",
+                "question_reviews": [{"question_id": "q0",
                 "supporting_record_ids": ["digikey_status"], "remaining_gap": None}]})}}]}
 
         counter = iter(range(20))

@@ -103,8 +103,6 @@ ANALYSIS_SCHEMA = object_schema({
     }), 4),
     "missing_information": _NOTES,
     "limitations": _NOTES,
-    # These are IDs, not model-written claims about identities.
-    "identity_mismatches": _IDS,
     "question_reviews": list_schema(object_schema({
         "question_id": string_schema(8),
         "supporting_record_ids": _IDS,
@@ -118,7 +116,8 @@ URLs, dates, identities, or final lifecycle/compatibility decisions. Python owns
 them. Cite source claims as source claims, not as your verdict. Availability and
 stock are not lifecycle proof. Distributor status is not a manufacturer declaration.
 Conflicts must cite two exact-subject records. Different fact categories do not
-alone conflict. identity_mismatches must contain exactly the supplied mismatch IDs.
+alone conflict. Records listed in mismatch_record_ids do not match the requested
+part: review them, but never cite them as support.
 Review each input question using its question_id. If the records answer it, list
 supporting exact-subject IDs and set remaining_gap=null. Otherwise describe the
 SPECIFIC information still missing in remaining_gap; do not just
@@ -300,7 +299,6 @@ def _normalized(text: str) -> str:
 
 def _validate_analysis(analysis: dict[str, Any], context: dict[str, Any]) -> None:
     _exact_ids(analysis["reviewed_record_ids"], context["expected_record_ids"], "reviewed_record_ids")
-    _exact_ids(analysis["identity_mismatches"], context["mismatch_record_ids"], "identity_mismatches")
     valid_ids = set(context["expected_record_ids"]) - set(context["mismatch_record_ids"])
     sources = {r["record_id"]: r for r in context["records"]}
     for conflict in analysis["conflicts"]:
