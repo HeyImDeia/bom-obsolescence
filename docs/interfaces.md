@@ -27,6 +27,23 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
   Unknown risk gives `alternatives_flagged_unknown_risk` and no search; Low
   and unresolved lines give `alternatives_not_attempted`. The keyword
   `alternative_finder` replaces W4's entry point, for tests.
+- **Stopped services (#23):** each run has its own `ServiceGuard`. A guarded
+  call (manufacturer lookup, lifecycle lookup, research run, one Alternative
+  Finder pass) counts at most one failure per service, read from its issue
+  codes: unreachable, timed out, login refused or out of quota
+  (`digikey_rate_limited`, `nexar_quota_exceeded`, `model_unavailable`,
+  `evidence_researcher_transport_failed`, ...). Answers such as `digikey_no_record`
+  or an invalid model reply, and missing configuration, do not count. After
+  two failures the service is not called again in that run; each line that
+  needed it gets a `service_unavailable` issue naming the service and its last
+  error, and the run gets a `service_stopped` issue and ends `partial`. The
+  services are DigiKey, DigiKey change notices (a failing PCN call turns later
+  full checks into light checks, product lookups continue), Nexar and the
+  model. Without DigiKey a line gets no lookup (`not_attempted`) and no
+  replacement search; without the model research is skipped (the lifecycle
+  becomes `partial`) and the Alternative Finder is not called. The default
+  finder is still called without Nexar; an injected `alternative_finder` cannot
+  have a source withheld. The next run starts with no failures.
 - **Must preserve:** every handoff, evidence and partial result; validate agent output and control tool/API calls.
 - **Can fail when:** a component/tool/AI reply is unusable.
 - **Owner:** 1, application and integration.
@@ -155,8 +172,9 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Must preserve:** each accepted line and candidate outcome, rejected positions, evidence and all issues; no dangling IDs.
 - **Status:** unsupported/failed ingestion determines the run directly; all
   original-part paths failing makes the run failed; a mixture of completed and
-  incomplete paths, an unresolved identity, partial ingestion, or an assembly
-  inconsistency makes it partial; otherwise it is complete.
+  incomplete paths, an unresolved identity, partial ingestion, an assembly
+  inconsistency, or a `run_issues` entry (a stopped service) makes it
+  partial; otherwise it is complete.
 - **Evidence integrity:** missing evidence references are removed and recorded
   as the run-level `evidence_reference_missing` issue rather than left dangling.
 - **Can fail when:** component data disagrees or is missing.
