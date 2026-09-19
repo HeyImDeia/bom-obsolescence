@@ -21,13 +21,29 @@ from bom_scaffold import bom_reading
 from bom_scaffold.assessment import requirement_options
 from bom_scaffold.integration import assemble_run, coordinate_bom
 from bom_scaffold.lifecycle import configure_evidence_researcher
+from bom_scaffold.alternatives import W4_LIVE_FLAG, live_calls_enabled
 from bom_scaffold.ui_server import (
-    STAGES, RunStore, UploadError, accepted_extensions, safe_filename, start_server,
+    STAGES, RunStore, UploadError, accepted_extensions, enable_live_sources,
+    safe_filename, start_server,
 )
 from tests.test_integration import _FakeDigiKey, _FakeModelRunner
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class LiveSourcesTests(unittest.TestCase):
+    """Starting the server is the operator's opt-in for W4's network sources (#25)."""
+
+    def test_the_server_opts_in_to_live_replacement_sources(self):
+        with mock.patch.dict("os.environ", {}, clear=True):
+            enable_live_sources()
+            self.assertTrue(live_calls_enabled())
+
+    def test_an_explicit_opt_out_is_kept(self):
+        with mock.patch.dict("os.environ", {W4_LIVE_FLAG: "0"}, clear=True):
+            enable_live_sources()
+            self.assertFalse(live_calls_enabled())
 UI = ROOT / "ui"
 W2_EXTENSIONS = [ext.lstrip(".") for ext in (*bom_reading.TEXT_DELIMITERS, *bom_reading.SPREADSHEET_EXTENSIONS)]
 BOM = b"Manufacturer,Part Number,Qty\nTexas Instruments,OPA2350UA,1\nTexas Instruments,NE555P,2\n"

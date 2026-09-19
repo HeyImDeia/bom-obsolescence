@@ -44,6 +44,7 @@ from typing import Any, Callable
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
+from .alternatives import W4_LIVE_FLAG
 from .assessment import requirement_options
 from .bom_reading import SPREADSHEET_EXTENSIONS, TEXT_DELIMITERS
 from .contracts import AssessmentContext, RunResult
@@ -528,6 +529,15 @@ def start_server(store: RunStore, coordinate: Coordinate = coordinate_bom, *, po
     return server
 
 
+def enable_live_sources() -> None:
+    """Let W4 reach DigiKey and Nexar, unless the operator set the flag already.
+
+    ``W4_LIVE_CALLS`` keeps tests and development offline; starting the server
+    is the opt-in, as ``w4_smoke --live`` is. ``W4_LIVE_CALLS=0`` still opts out.
+    """
+    os.environ.setdefault(W4_LIVE_FLAG, "true")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Serve the BOM obsolescence UI on this computer only.")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}")
@@ -539,6 +549,7 @@ def main(argv: list[str] | None = None) -> None:
         load_environment()  # the same settings file every client reads
     except SettingsError as error:
         print(f"Warning: {error}", file=sys.stderr)
+    enable_live_sources()
     server = start_server(RunStore(args.runs_dir), port=args.port, log_requests=True)
     print(f"Serving the UI at {server.url} (runs saved in {args.runs_dir}). Press Ctrl+C to stop.")
     if args.open:
