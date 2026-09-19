@@ -189,7 +189,12 @@ def validate_request(raw: Any) -> EvidenceResearchRequest:
         if previous is not None and previous != item:
             raise ValueError("Prior evidence ID has conflicting content")
         seen[item["evidence_id"]] = item
-    if len(seen) > MAX_RECORDS or len(json.dumps(request)) > 14_000:
+    # The same record usually arrives as known_evidence, lookup.value and
+    # lookup.evidence, but the model is shown it once: budget what it sees.
+    seen_by_model = {"subject": subject, "questions": request["questions"],
+                     "lookup": {"status": lookup["status"], "issues": lookup["issues"]},
+                     "evidence": list(seen.values())}
+    if len(seen) > MAX_RECORDS or len(json.dumps(seen_by_model)) > 14_000:
         raise ValueError("Request exceeds research context budget")
     return request
 

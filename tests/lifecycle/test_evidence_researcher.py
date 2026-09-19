@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import URLError
 
-from bom_scaffold.lifecycle.evidence_records import SourceBatch, TOOL_NAME
+from bom_scaffold.lifecycle.evidence_records import SourceBatch, TOOL_NAME, validate_request
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, OpenAICompatibleClient, ResearchFailure
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
 
@@ -132,6 +132,25 @@ class EvidenceResearcherTests(unittest.TestCase):
                 result = self.invoke(supplied_request=value)
                 self.assert_failed(result, "evidence_research_request_invalid")
                 self.assertEqual(self.transport.calls, [])
+
+    def test_evidence_repeated_across_request_fields_counts_once_toward_the_budget(self):
+        # ATMEGA168-20PU, live 2026-09-19: 8 change-notice records, each sent as
+        # known_evidence, lookup.value and lookup.evidence, were 14,334 characters.
+        def evidence(i, size):
+            return {"evidence_id": f"ev_{i}", "subject": subject(), "claim": "x" * size,
+                    "source_locator": SOURCE, "publisher": "Example Semi", "retrieved_at": NOW,
+                    "published_on": None, "effective_on": None, "limitations": []}
+
+        def three_copies(items):
+            return request(known_evidence=items, lookup={
+                "status": "complete", "value": items, "issues": [], "evidence": items})
+
+        fits = [evidence(i, 700) for i in range(8)]  # about 6 KB once, 18 KB as sent
+        self.assertLess(len(json.dumps(fits)), 14_000)
+        self.assertGreater(len(json.dumps(three_copies(fits))), 14_000)
+        validate_request(three_copies(fits))
+        with self.assertRaises(ValueError):
+            validate_request(three_copies([evidence(i, 1_800) for i in range(8)]))  # too big even once
 
     def test_changed_arguments_unknown_or_missing_tool_are_rejected(self):
         cases = [tool_reply({"subject": {**subject(), "value": "ABC124"}}),

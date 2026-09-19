@@ -30,6 +30,11 @@ With lookup and research both `partial` (including a rejected-credentials error)
 
 Raw keys in `missing_information` (`lifecycle_status`, `manufacturer_lifecycle_declaration`), the lookup's own message repeated as an unresolved question, and gap wording that varies between parts; 8–16 issues per part.
 
+## Fixed since the run
+
+- `Discontinued at DigiKey` spelling (LTC1050CN8) and the doubled change-notice calls.
+- Request size (ATMEGA168-20PU): the 14,000-character budget counted each evidence record three times (known_evidence, lookup.value, lookup.evidence); it now counts what the model sees. Untested: a request whose unique evidence nears 14,000 characters plus the source records may exceed the T4's 8,192-token window.
+
 ## Not covered
 
 No Not-For-New-Designs part beyond the sample file, and no Last Time Buy part, turned up at DigiKey among about 130 tried. One run only, so run-to-run change is unmeasured.
