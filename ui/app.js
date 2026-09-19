@@ -1,10 +1,16 @@
-/* BOM Obsolescence UI. Front-end only prototype: no network, no build step.
-   Data comes from window.MOCK_RUN (mock-data.js), shaped like RunResult in bom_scaffold/contracts.py. */
+/* BOM Obsolescence UI. No build step.
+   Live mode: served by the local server (python -m bom_scaffold.ui_server), which runs the
+   uploaded BOM and returns the real RunResult (bom_scaffold/contracts.py).
+   Mock mode: opened without the server (for example as a file), it shows window.MOCK_RUN
+   (mock-data.js) and simulates the run, as the front-end prototype did. */
 (function () {
   "use strict";
 
-  const RUN = window.MOCK_RUN;
+  const MOCK_RUN = window.MOCK_RUN;
   const HEAD = window.MOCK_BOM_HEADERS;
+  let LIVE = false;          // set once /api/config answers
+  let RUN = MOCK_RUN;        // the run on the results page
+  let RUN_META = null;       // live mode: the server's record of that run
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const overlayMode = () => window.matchMedia("(max-width: 1099px)").matches;
 
@@ -56,7 +62,9 @@
     const v = (o.status === "complete" || o.status === "partial") && o.value;
     return (v && RISK[v.risk_level]) || RISK.none;
   }
-  const SHORT_LABEL = { "Not recommended for new designs": "NRND" };
+  const SHORT_LABEL = { "Not recommended for new designs": "NRND", "End of life": "EOL" };
+  // Labels as Python sets them in assess_lifecycle, in the prototype's words.
+  const LABELS = { ACTIVE: "Active", NRND: "Not recommended for new designs", EOL: "End of life", OBSOLETE: "Obsolete" };
 
   function lifecycleView(p) {
     const o = p.lifecycle;
@@ -65,9 +73,9 @@
     if (o.status === "failed" || !o.value) return { i: "cross", t: "risk", l: "Failed", sub: "", rank: 4, tag: "failed" };
     const v = o.value;
     if (v.state === "conflicting") return { i: "differ", t: "warn", l: "Conflicting", sub: "Sources disagree", rank: 4, tag: "conflicting" };
-    if (v.state === "unknown") return { i: "help", t: "neutral", l: "Unknown", sub: "No source states it", rank: 3, tag: "unknown" };
+    if (v.state === "unknown" || v.lifecycle_label === "UNKNOWN") return { i: "help", t: "neutral", l: "Unknown", sub: "No source states it", rank: 3, tag: "unknown" };
     if (v.state === "unsupported") return { i: "dash", t: "neutral", l: "Unsupported", sub: "", rank: 2, tag: "unsupported" };
-    const label = v.lifecycle_label || "Known";
+    const label = LABELS[v.lifecycle_label] || v.lifecycle_label || "Known";
     const short = SHORT_LABEL[label] || label;
     const sub = short !== label ? label : "";
     if (label === "Active") return { i: "check", t: "ok", l: short, sub: sub, rank: 0, tag: "active" };
@@ -103,17 +111,35 @@
     return all;
   }
 
-  function derive(p) {
+  // The line's own cells by accepted column role, like declared_fields in bom_reading.py.
+  function declared(line) {
+    const out = {};
+    (line.column_roles || []).forEach((role, i) => {
+      if (role && role.status === "accepted" && !(role.field in out)) out[role.field] = line.raw_cells[i] || "";
+    });
+    return out;
+  }
+
+  function derive(p, order) {
     const cells = p.line.raw_cells;
     const idv = p.identity.value;
     const idState = idv ? idv.state : "unsupported";
     const lc = lifecycleView(p);
+    // Real lines say which column is which; the mock lines use fixed positions.
+    const f = p.line.column_roles ? declared(p.line) : { reference_designators: cells[0], part_identifier: cells[2], description: cells[3] };
+    const part = f.part_identifier || f.distributor_pn || (idv && idv.selected ? idv.selected.value : "");
+    const prefix = p.line.source_file + "#";
+    const id = p.line.line_id;
     return {
-      id: p.line.line_id, ref: cells[0], part: cells[2] || "", desc: cells[3] || "", loc: p.line.source_location,
+      id: id, label: id.indexOf(prefix) === 0 ? "#" + id.slice(prefix.length) : id, order: order,
+      ref: f.reference_designators || "", part: part || "", desc: f.description || f.value || "", loc: p.line.source_location,
       p: p, idState: idState, idv: IDENTITY[idState], lc: lc, risk: riskView(p), cv: candidateView(p, lc), issues: issuesOf(p)
     };
   }
-  const ROWS = RUN.parts.map(derive);
+  const MOCK_ROWS = MOCK_RUN.parts.map(derive);
+  let ROWS = MOCK_ROWS;
+  const where = (r) => [r.ref, r.loc].filter(Boolean).map(esc).join(" · ");
+  const rowSel = (id) => '#tbody tr[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]';
 
   const FILTERS = [
     { key: "all", label: "All lines", test: () => true },
@@ -124,7 +150,7 @@
     { key: "clear", label: "No action", test: (r) => r.lc.tag === "active" }
   ];
   const COLUMNS = [
-    { key: "line", label: "Line", cls: "c-line", val: (r) => r.id },
+    { key: "line", label: "Line", cls: "c-line", rank: (r) => r.order },
     { key: "part", label: "Part as read", cls: "c-part", val: (r) => r.part || "~" },
     { key: "risk", label: "Risk", cls: "c-risk", rank: (r) => r.risk.rank },
     { key: "identity", label: "Identity", cls: "c-id", rank: (r) => r.idv.rank },
@@ -135,26 +161,26 @@
 
   /* ---------- welcome demo ---------- */
   function renderDemo() {
-    const shown = ROWS.slice(0, 5);
+    const shown = MOCK_ROWS.slice(0, 5);
     const rows = shown.map((r, i) =>
       '<tr class="' + (r.id === "L02" ? "is-on" : "") + '" style="--i:' + i + '">' +
-      "<td><span class=\"line-id\">" + r.id + '</span><span class="desc">' + esc(r.ref) + " · " + esc(r.loc) + "</span></td>" +
+      "<td><span class=\"line-id\">" + esc(r.label) + '</span><span class="desc">' + where(r) + "</span></td>" +
       '<td><span class="part">' + (r.part ? partHtml(r.part) : "No part number") + "</span></td>" +
       "<td>" + st(r.idv) + "</td>" +
       "<td>" + st(r.lc) + "</td></tr>"
     ).join("");
-    const l02 = ROWS[1].p;
+    const l02 = MOCK_ROWS[1].p;
     const cand = l02.candidates.value[0];
     const a = l02.assessments[cand.candidate_id].value;
     $("#demo").innerHTML =
       "<table><thead><tr><th>Line</th><th>Part as read</th><th>Identity</th><th>Lifecycle</th></tr></thead><tbody>" + rows + "</tbody></table>" +
-      '<div class="mini"><h4>L02 · ' + esc(ROWS[1].part) + "</h4><p>" + esc(l02.evidence[0].claim) + "</p>" +
+      '<div class="mini"><h4>L02 · ' + esc(MOCK_ROWS[1].part) + "</h4><p>" + esc(l02.evidence[0].claim) + "</p>" +
       "<h4>Candidate " + esc(cand.proposed.value) + "</h4>" + st(TECH[a.technical_status]) +
       '<ul class="checks">' + checksList("ok", "check", a.checks_passed.slice(0, 2)) + "</ul></div>";
   }
 
   /* ---------- router ---------- */
-  const VIEWS = { "": "welcome", upload: "upload", results: "results" };
+  const VIEWS = { "": "welcome", upload: "upload", results: "results", runs: "runs" };
   let currentView = null;
   let runTimer = null;
 
@@ -165,10 +191,9 @@
   }
 
   function resetUpload() {
-    U.file = null; U.scope = "direct"; U.reqs = []; U.notes = "";
+    U.file = null; U.reqs = []; U.notes = "";
     $("#notes").value = "";
     setError("");
-    renderScopes();
     renderReqs();
   }
 
@@ -179,7 +204,7 @@
     if (!(r.path in VIEWS) && currentView) return;
     const name = VIEWS[r.path] || "welcome";
     if (name === "upload" && currentView === "results") resetUpload();
-    if (name === "upload" && r.q.get("sample") && !U.file) U.file = sampleFile();
+    if (name === "upload" && r.q.get("sample") && !U.file && !LIVE) U.file = sampleFile();
     if (name === "upload" && (r.q.get("step") === "2" || r.q.get("step") === "3") && !U.file) {
       location.replace("#/upload");
       return;
@@ -205,15 +230,17 @@
     });
     const view = $("#view-" + name);
     if (name !== "results" && R.open) closeDrawer(false);
-    document.title = { welcome: "BOM Obsolescence", upload: "New assessment · BOM Obsolescence", results: "Results · BOM Obsolescence" }[name];
+    document.title = { welcome: "BOM Obsolescence", upload: "New assessment · BOM Obsolescence", results: "Results · BOM Obsolescence", runs: "Saved runs · BOM Obsolescence" }[name];
     if (animate && !document.startViewTransition) {
       view.classList.remove("is-entering");
       void view.offsetWidth;
       view.classList.add("is-entering");
     }
     if (name === "welcome") enterWelcome();
-    if (name === "upload") setStep(q.get("step") || "1", !changed);
+    if (name === "upload" && LIVE && q.get("watch")) watchRun(q.get("watch"));
+    else if (name === "upload") setStep(q.get("step") || "1", !changed);
     if (name === "results") enterResults(q);
+    if (name === "runs") enterRuns();
     if (changed) {
       window.scrollTo(0, 0);
       const h = $("h1", view);
@@ -234,17 +261,14 @@
   }
 
   /* ---------- upload: state ---------- */
-  const SCOPES = [
-    { id: "direct", name: "Direct replacement", desc: "Drop-in: same footprint and pinout, no board changes." },
-    { id: "equivalent", name: "Functional equivalent", desc: "Same function. Small board changes are acceptable." },
-    { id: "broad", name: "Anything close", desc: "Include near matches. Each one needs your review." }
-  ];
   const SUGGESTIONS = ["Same package", "Same or wider voltage range", "Same temperature grade", "Lead-free (RoHS)", "Available from at least one distributor"];
-  const STAGES = ["Reading the file", "Preparing part identities", "Looking up lifecycle status", "Researching gaps and conflicts", "Finding replacement candidates", "Running checks and building the report"];
-  const MAX_BYTES = 10 * 1024 * 1024;
-  const EXTS = ["csv", "tsv", "xlsx", "xls", "ods", "json"];
+  let STAGES = ["Reading the file", "Preparing part identities", "Looking up lifecycle status", "Researching gaps and conflicts", "Finding replacement candidates", "Running checks and building the report"];
+  let MAX_BYTES = 10 * 1024 * 1024;
+  // The types W2 reads (bom_reading.py). In live mode the server's list replaces this one.
+  let EXTS = ["csv", "tsv", "xlsx", "xlsm", "xls", "xlsb", "ods"];
+  const POLL_MS = 2000;
 
-  const U = { file: null, scope: "direct", reqs: [], notes: "", step: "1" };
+  const U = { file: null, reqs: [], notes: "", step: "1" };
 
   function fmtSize(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
 
@@ -267,9 +291,9 @@
   }
 
   function sampleFile() {
-    const rows = [HEAD].concat(RUN.parts.map((p) => p.line.raw_cells)).concat([window.MOCK_BOM_REJECTED_ROW.cells]);
+    const rows = [HEAD].concat(MOCK_RUN.parts.map((p) => p.line.raw_cells)).concat([window.MOCK_BOM_REJECTED_ROW.cells]);
     const text = rows.map((r) => r.join(",")).join("\n");
-    return { name: RUN.input_source, size: text.length, ext: "csv", rows: rows, sample: true };
+    return { name: MOCK_RUN.input_source, size: text.length, ext: "csv", rows: rows, sample: true };
   }
 
   function setError(msg) {
@@ -282,10 +306,10 @@
     setError("");
     if (!f) return;
     const ext = (f.name.split(".").pop() || "").toLowerCase();
-    if (EXTS.indexOf(ext) < 0) { setError("“" + f.name + "” is not a supported type. Use CSV, TSV, XLSX, XLS, ODS or JSON."); return; }
+    if (EXTS.indexOf(ext) < 0) { setError("“" + f.name + "” is not a supported type. Use " + EXTS.map((e) => e.toUpperCase()).join(", ") + "."); return; }
     if (f.size === 0) { setError("“" + f.name + "” is empty. Choose a file that contains a BOM."); return; }
-    if (f.size > MAX_BYTES) { setError("“" + f.name + "” is " + fmtSize(f.size) + ". The limit is 10 MB."); return; }
-    const file = { name: f.name, size: f.size, ext: ext, rows: null, sample: false };
+    if (f.size > MAX_BYTES) { setError("“" + f.name + "” is " + fmtSize(f.size) + ". The limit is " + fmtSize(MAX_BYTES) + "."); return; }
+    const file = { name: f.name, size: f.size, ext: ext, rows: null, sample: false, blob: f };
     if (ext === "csv" || ext === "tsv") {
       try { file.rows = parseDelimited(await f.text(), ext === "tsv" ? "\t" : ","); } catch (e) { setError("The file could not be read. Try saving it again."); return; }
       if (!file.rows.length) { setError("“" + f.name + "” has no rows to read."); return; }
@@ -321,12 +345,6 @@
     }
   }
 
-  function renderScopes() {
-    $("#scope").innerHTML = SCOPES.map((s) =>
-      '<label class="radio"><input type="radio" name="scope" value="' + s.id + '"' + (U.scope === s.id ? " checked" : "") + "><strong>" + esc(s.name) + "</strong><span>" + esc(s.desc) + "</span></label>"
-    ).join("");
-  }
-
   function renderReqs() {
     const list = $("#req-list");
     list.hidden = !U.reqs.length;
@@ -346,10 +364,8 @@
 
   function renderSummary() {
     const f = U.file;
-    const scope = SCOPES.find((s) => s.id === U.scope);
     $("#summary").innerHTML =
       "<div><dt>BOM file</dt><dd>" + esc(f ? f.name : "None") + (f && f.rows ? '<span class="sub">' + (f.rows.length - 1) + " rows</span>" : "") + "</dd></div>" +
-      "<div><dt>Scope</dt><dd>" + esc(scope.name) + '<span class="sub">' + esc(scope.desc) + "</span></dd></div>" +
       "<div><dt>Requirements</dt><dd>" + (U.reqs.length ? "<ul>" + U.reqs.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul>" : '<span class="muted">None added</span>') + "</dd></div>" +
       "<div><dt>Notes</dt><dd>" + (U.notes.trim() ? esc(U.notes.trim()) : '<span class="muted">None</span>') + "</dd></div>";
   }
@@ -379,17 +395,25 @@
 
   function goStep(n) { location.hash = "#/upload" + (n === "1" ? "" : "?step=" + n); }
 
-  /* ---------- upload: simulated run ---------- */
-  function clearRun() { if (runTimer) { window.clearTimeout(runTimer); runTimer = null; } }
+  /* ---------- upload: run (simulated in mock mode) ---------- */
+  let runToken = 0;
+  function clearRun() { runToken += 1; if (runTimer) { window.clearTimeout(runTimer); runTimer = null; } }
+
+  function showRunStep() {
+    $$(".step", $("#steps")).forEach((s) => { s.hidden = s.dataset.step !== "run"; });
+    $("#stepper").setAttribute("aria-hidden", "true");
+    $("#stages").innerHTML = STAGES.map((s) => '<li><span class="stage-mark" aria-hidden="true"></span><span>' + esc(s) + '</span><span class="stage-note"></span></li>').join("");
+    $("#bar-fill").style.transform = "scaleX(0)";
+    $("#steps").style.setProperty("--dir", 1);
+    $("#run-cancel").textContent = LIVE ? "Stop watching" : "Cancel";
+    $("#run-status").textContent = "Starting.";
+  }
 
   function startRun() {
     clearRun();
     if (!U.file) { goStep("1"); return; }
-    $$(".step", $("#steps")).forEach((s) => { s.hidden = s.dataset.step !== "run"; });
-    $("#stepper").setAttribute("aria-hidden", "true");
-    $("#stages").innerHTML = STAGES.map((s) => '<li><span class="stage-mark" aria-hidden="true"></span><span>' + esc(s) + "</span></li>").join("");
-    $("#bar-fill").style.transform = "scaleX(0)";
-    $("#steps").style.setProperty("--dir", 1);
+    if (LIVE) { uploadRun(); return; }
+    showRunStep();
     const lis = $$("#stages li");
     const per = reduceMotion() ? 120 : 620;
     let i = 0;
@@ -413,7 +437,92 @@
   function cancelRun() {
     clearRun();
     $("#stepper").removeAttribute("aria-hidden");
+    if (LIVE) { location.hash = U.file ? "#/upload?step=3" : "#/runs"; return; }
     setStep("3", true);
+  }
+
+  /* ---------- live mode: the local server ---------- */
+  async function api(path, options) {
+    const res = await fetch(path, Object.assign({ cache: "no-store" }, options || {}));
+    let body = null;
+    try { body = await res.json(); } catch (e) { body = null; }
+    if (!res.ok) throw new Error((body && body.error) || "The local server answered " + res.status + ".");
+    return body;
+  }
+
+  function fileBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function runFailed(message) {
+    $("#run-status").textContent = message;
+    $("#run-cancel").textContent = "Back";
+  }
+
+  async function uploadRun() {
+    const token = runToken;
+    showRunStep();
+    $("#run-status").textContent = "Sending the file to the local server.";
+    $("#h-run").focus({ preventScroll: true });
+    try {
+      const body = JSON.stringify({ filename: U.file.name, content: await fileBase64(U.file.blob), requirements: U.reqs, notes: U.notes.trim() });
+      const made = await api("api/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: body });
+      if (token !== runToken) return;
+      location.replace("#/upload?watch=" + encodeURIComponent(made.run_id));
+    } catch (e) {
+      if (token === runToken) runFailed("The run could not start: " + e.message);
+    }
+  }
+
+  // Shows one run's progress from the server, asking again every 2 seconds.
+  function watchRun(id) {
+    clearRun();
+    const token = runToken;
+    showRunStep();
+    $("#h-run").focus({ preventScroll: true });
+    const poll = async () => {
+      let s;
+      try { s = await api("api/runs/" + encodeURIComponent(id)); } catch (e) {
+        if (token !== runToken) return;
+        if (/not found/i.test(e.message)) { runFailed("This run was not found in the runs folder."); return; }
+        $("#run-status").textContent = "Lost contact with the local server. Trying again.";
+        runTimer = window.setTimeout(poll, POLL_MS);
+        return;
+      }
+      if (token !== runToken) return;
+      showProgress(s);
+      if (s.state === "complete") {
+        runTimer = window.setTimeout(() => { $("#stepper").removeAttribute("aria-hidden"); location.hash = "#/results?run=" + encodeURIComponent(id); }, reduceMotion() ? 100 : 550);
+      } else if (s.state === "failed" || s.state === "interrupted") {
+        runFailed(s.error || "The run did not finish.");
+      } else {
+        runTimer = window.setTimeout(poll, POLL_MS);
+      }
+    };
+    poll();
+  }
+
+  function showProgress(s) {
+    const lis = $$("#stages li");
+    (s.stages || []).forEach((mark, i) => {
+      if (!lis[i]) return;
+      lis[i].classList.toggle("is-done", mark === "done");
+      lis[i].classList.toggle("is-active", mark === "active");
+      lis[i].classList.toggle("is-skipped", mark === "skipped");
+      $(".stage-note", lis[i]).textContent = mark === "skipped" ? "Not part of this run" : "";
+    });
+    $("#bar-fill").style.transform = "scaleX(" + (s.fraction || 0) + ")";
+    const active = (s.stages || []).indexOf("active");
+    $("#run-status").textContent =
+      s.state === "queued" ? "Waiting to start. Runs go one at a time." :
+      s.state === "complete" ? "Done. Opening the results." :
+      s.state === "running" && active >= 0 ? "Step " + (s.stage + 1) + " of " + STAGES.length + ": " + STAGES[s.stage] + "." + (s.detail ? " " + s.detail + "." : "") :
+      s.state === "running" ? "Starting." : $("#run-status").textContent;
   }
 
   /* ---------- results ---------- */
@@ -428,7 +537,7 @@
       let d;
       if (col.rank) d = col.rank(a) - col.rank(b); else { const x = col.val(a), y = col.val(b); d = x < y ? -1 : x > y ? 1 : 0; }
       if (d !== 0) return d * R.sort.dir;
-      return a.id < b.id ? -1 : 1; // ties keep BOM order in either direction
+      return a.order - b.order; // ties keep BOM order in either direction
     });
     return rows;
   }
@@ -451,8 +560,8 @@
   }
 
   function rowHtml(r, i, animate) {
-    return '<tr tabindex="0" data-id="' + r.id + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="drawer" class="risk-' + r.risk.key + (animate ? " row-in" : "") + '" style="--i:' + i + '">' +
-      '<td class="c-line"><span class="line-id">' + r.id + '</span><span class="desc">' + esc(r.ref) + " · " + esc(r.loc) + "</span></td>" +
+    return '<tr tabindex="0" data-id="' + esc(r.id) + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="drawer" class="risk-' + r.risk.key + (animate ? " row-in" : "") + '" style="--i:' + i + '">' +
+      '<td class="c-line"><span class="line-id">' + esc(r.label) + '</span><span class="desc">' + where(r) + "</span></td>" +
       '<td class="c-part"><span class="part">' + (r.part ? partHtml(r.part) : '<span class="muted">No part number</span>') + '</span><span class="desc">' + esc(r.desc) + "</span></td>" +
       '<td class="c-risk" data-label="Risk">' + st(r.risk) + "</td>" +
       '<td class="c-id" data-label="Identity">' + st(r.idv) + "</td>" +
@@ -466,23 +575,58 @@
     const rows = visibleRows();
     $("#tbody").innerHTML = rows.map((r, i) => rowHtml(r, i, animate)).join("");
     $("#empty").hidden = rows.length > 0;
+    $("#empty-title").textContent = ROWS.length ? "No lines match." : "No lines to show.";
+    $("#empty-text").textContent = ROWS.length ? "Try a different search or filter." : RUN ? "No lines were read from this file. The notices above say why." : "No finished run yet. Start a new assessment.";
+    $("#clear-filters").hidden = !ROWS.length;
     $("#parts").hidden = rows.length === 0;
     $("#count").textContent = "Showing " + rows.length + " of " + ROWS.length + " lines. Select a row to open its evidence.";
   }
 
+  // The table row a run-level issue is about, when its scope names one.
+  function issueLine(is) {
+    const id = String(is.scope || "").replace(/^line:/, "");
+    return ROWS.find((r) => r.id === id) || null;
+  }
+
   function renderNotices() {
-    const n = RUN.issues.length;
+    const issues = RUN ? RUN.issues : [];
+    const n = issues.length;
+    $("#notices").hidden = !n;
+    if (!n) { $("#notices").innerHTML = ""; return; }
     const open = R.noticesOpen;
-    const summary = RUN.issues.map((is) => (is.code === "row_cell_count" ? "1 row not read" : /^L\d+$/.test(is.scope) ? is.scope + " search failed" : "1 issue")).join(" · ");
-    const head = '<li class="notice-sum">' + icon("warn") + "<span><strong>" + n + " notices.</strong> " + esc(summary) + '</span><button type="button" class="btn btn-secondary" data-notices aria-expanded="' + open + '">' + (open ? "Hide details" : "Details") + "</button></li>";
-    $("#notices").innerHTML = head + (open ? RUN.issues.map((is) => {
-      const line = /^L\d+$/.test(is.scope) ? is.scope : null;
-      return "<li>" + icon("warn") + "<span>" + (line ? "<strong>" + line + ":</strong> " : "") + esc(is.message) + "</span>" +
-        (line ? '<button type="button" class="btn btn-secondary" data-open="' + line + '">Show ' + line + "</button>" : "") + "</li>";
+    const lines = issues.filter(issueLine).length;
+    const rows = issues.filter((is) => !issueLine(is) && is.source_location).length;
+    const rest = n - lines - rows;
+    const summary = [lines ? lines + " about single lines" : "", rows ? rows + " about rows in the file" : "", rest ? rest + " about the whole run" : ""].filter(Boolean).join(" · ");
+    const head = '<li class="notice-sum">' + icon("warn") + "<span><strong>" + n + (n === 1 ? " notice." : " notices.") + "</strong> " + esc(summary) + '</span><button type="button" class="btn btn-secondary" data-notices aria-expanded="' + open + '">' + (open ? "Hide details" : "Details") + "</button></li>";
+    $("#notices").innerHTML = head + (open ? issues.map((is) => {
+      const row = issueLine(is);
+      const at = row ? row.label : is.source_location;
+      return "<li>" + icon("warn") + "<span>" + (at ? "<strong>" + esc(at) + ":</strong> " : "") + esc(is.message) + "</span>" +
+        (row ? '<button type="button" class="btn btn-secondary" data-open="' + esc(row.id) + '">Show ' + esc(row.label) + "</button>" : "") + "</li>";
     }).join("") : "");
   }
 
+  const RUN_STATUS = {
+    complete: { i: "check", t: "ok", l: "Complete run" },
+    partial: { i: "warn", t: "warn", l: "Partial run" },
+    failed: { i: "cross", t: "risk", l: "Failed run" },
+    unsupported: { i: "dash", t: "neutral", l: "Unsupported file" }
+  };
+
   function renderMeta() {
+    $("#report-link").hidden = !(LIVE && RUN_META && RUN_META.has_report);
+    if (LIVE) {
+      if (!RUN) { $("#results-meta").innerHTML = '<span>No finished run yet.</span><a href="#/runs">See saved runs</a>'; return; }
+      $("#report-link").href = "api/runs/" + encodeURIComponent(RUN_META.run_id) + "/report";
+      $("#results-meta").innerHTML =
+        st(RUN_STATUS[RUN.status] || RUN_STATUS.partial) +
+        "<span>Results for " + esc(RUN_META.filename) + "</span>" +
+        "<span>" + ROWS.length + (ROWS.length === 1 ? " line read" : " lines read") + "</span>" +
+        "<span>" + esc(new Date(RUN_META.created_at).toLocaleString()) + "</span>" +
+        '<span class="mono">' + esc(RUN_META.run_id) + "</span>";
+      return;
+    }
     const own = U.file && !U.file.sample ? U.file : null;
     $("#results-meta").innerHTML =
       '<span class="st warn">' + icon("warn") + "Partial run</span>" +
@@ -493,13 +637,83 @@
       (own ? '<span class="own">Your file “' + esc(own.name) + "” was accepted. These are sample results, not an analysis of it.</span>" : "");
   }
 
-  function enterResults(q) {
-    if (!$("#thead").children.length) { renderHead(); renderFilters(); renderNotices(); }
-    renderMeta();
-    renderRows(true);
+  function loadRun(run, meta) {
+    RUN = run;
+    RUN_META = meta;
+    ROWS = run ? run.parts.map(derive) : [];
+    R.open = null;
+    R.noticesOpen = false;
+  }
+
+  let resultsToken = 0;
+  let shownRun;
+  async function enterResults(q) {
+    const token = ++resultsToken;
+    if (LIVE) {
+      let id = q && q.get("run");
+      try {
+        if (!id) {
+          const done = (await api("api/runs")).runs.find((x) => x.state === "complete");
+          id = done ? done.run_id : null;
+        }
+        if (!id) loadRun(null, null);
+        else if (!RUN_META || RUN_META.run_id !== id) {
+          $("#results-meta").innerHTML = "<span>Loading the run.</span>";
+          const data = await api("api/runs/" + encodeURIComponent(id) + "/result");
+          if (token !== resultsToken) return;
+          loadRun(data.run, data.meta);
+        }
+      } catch (e) {
+        if (token !== resultsToken) return;
+        loadRun(null, null);
+        renderShown();
+        $("#results-meta").innerHTML = '<span class="st risk">' + icon("cross") + "Could not open this run</span><span>" + esc(e.message) + '</span><a href="#/runs">See saved runs</a>';
+        return;
+      }
+      if (token !== resultsToken || currentView !== "results") return;
+    }
+    renderShown();
     const open = q && q.get("line");
     if (open && ROWS.some((r) => r.id === open)) openDrawer(open, false);
     else closeDrawer(false);
+  }
+
+  function renderShown() {
+    if (shownRun !== RUN) { shownRun = RUN; renderHead(); renderFilters(); renderNotices(); }
+    renderMeta();
+    renderRows(true);
+  }
+
+  /* ---------- saved runs (live mode) ---------- */
+  const STATE_VIEW = {
+    queued: { i: "help", t: "neutral", l: "Waiting" },
+    running: { i: "half", t: "warn", l: "Running" },
+    complete: { i: "check", t: "ok", l: "Finished" },
+    failed: { i: "cross", t: "risk", l: "Failed" },
+    interrupted: { i: "dash", t: "neutral", l: "Interrupted" }
+  };
+
+  async function enterRuns() {
+    const list = $("#run-list");
+    if (!LIVE) { list.innerHTML = '<li class="muted">Saved runs need the local server. Start it with <span class="mono">python -m bom_scaffold.ui_server</span>.</li>'; return; }
+    list.innerHTML = '<li class="muted">Loading saved runs.</li>';
+    let runs;
+    try { runs = (await api("api/runs")).runs; } catch (e) { list.innerHTML = '<li class="muted">' + esc(e.message) + "</li>"; return; }
+    if (currentView !== "runs") return;
+    list.innerHTML = runs.length ? runs.map((x) => {
+      const id = encodeURIComponent(x.run_id);
+      const go = x.state === "complete"
+        ? '<a class="btn btn-secondary btn-sm" href="#/results?run=' + id + '">Open results</a>' +
+          (x.has_report ? '<a class="btn btn-quiet btn-sm" href="api/runs/' + id + '/report" target="_blank" rel="noopener">Report</a>' : "")
+        : x.state === "running" || x.state === "queued" ? '<a class="btn btn-secondary btn-sm" href="#/upload?watch=' + id + '">Show progress</a>' : "";
+      const facts = [esc(new Date(x.created_at).toLocaleString()),
+        x.line_count != null ? x.line_count + (x.line_count === 1 ? " line" : " lines") : "",
+        x.run_status && RUN_STATUS[x.run_status] ? esc(RUN_STATUS[x.run_status].l) : "",
+        x.requirements.length ? x.requirements.length + (x.requirements.length === 1 ? " requirement" : " requirements") : ""].filter(Boolean).join(" · ");
+      return '<li><div class="run-main"><p><strong>' + esc(x.filename) + "</strong> " + st(STATE_VIEW[x.state] || STATE_VIEW.interrupted) + "</p>" +
+        '<span class="sub">' + facts + '</span><span class="sub mono">' + esc(x.run_id) + "</span>" +
+        (x.error ? '<span class="sub">' + esc(x.error) + "</span>" : "") + '</div><div class="run-go">' + go + "</div></li>";
+    }).join("") : '<li class="muted">No runs yet. Start a new assessment to make one.</li>';
   }
 
   /* ---------- drawer ---------- */
@@ -567,7 +781,7 @@
     const p = r.p;
     const idv = p.identity.value;
     const lc = p.lifecycle.value;
-    const head = p.line.headers || HEAD;
+    const head = p.line.headers || (p.line.column_roles ? [] : HEAD);
     const kv = p.line.raw_cells.map((c, i) => "<dt>" + esc(head[i] || "Column " + (i + 1)) + "</dt><dd>" + (c === "" || c == null ? '<span class="muted">(empty)</span>' : '<span class="mono">' + esc(c) + "</span>") + "</dd>").join("");
 
     let identity = "<p>" + st(r.idv) + "</p>";
@@ -615,9 +829,9 @@
       ? '<div class="d-sec"><h3>Issues (' + r.issues.length + ')</h3><ul class="checks">' + r.issues.map((i) => '<li class="unk">' + icon("warn") + "<span>" + esc(i.message) + ' <span class="muted">(' + esc(i.kind) + ")</span></span></li>").join("") + "</ul></div>"
       : "";
 
-    return '<div class="d-head"><h2 id="drawer-title" tabindex="-1"><span class="line-id">' + r.id + "</span> " + (r.part ? '<span class="part">' + esc(r.part) + "</span>" : '<span class="muted">No part number</span>') + "</h2>" +
+    return '<div class="d-head"><h2 id="drawer-title" tabindex="-1"><span class="line-id">' + esc(r.label) + "</span> " + (r.part ? '<span class="part">' + esc(r.part) + "</span>" : '<span class="muted">No part number</span>') + "</h2>" +
       '<div class="d-tools"><button type="button" class="icon-btn" data-nav-row="-1" aria-label="Previous line"' + (idx <= 0 ? " disabled" : "") + ">" + icon("up") + '</button><button type="button" class="icon-btn" data-nav-row="1" aria-label="Next line"' + (idx >= total - 1 ? " disabled" : "") + ">" + icon("down") + '</button><button type="button" class="icon-btn" data-close aria-label="Close evidence">' + icon("close") + "</button></div>" +
-      '<p class="d-sub">' + esc(r.ref) + " · " + esc(p.line.source_file) + " · " + esc(r.loc) + "</p></div>" +
+      '<p class="d-sub">' + [r.ref, p.line.source_file, r.loc].filter(Boolean).map(esc).join(" · ") + "</p></div>" +
       '<div class="d-body">' +
       '<div class="d-sec"><h3>Original row</h3><dl class="kv">' + kv + "</dl></div>" +
       '<div class="d-sec"><h3>Identity</h3>' + identity + "</div>" +
@@ -648,7 +862,7 @@
     $("#drawer").inert = false;
     $("#grid").classList.add("is-open");
     $$("#tbody tr").forEach((tr) => { if (tr.dataset.id === id) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current"); });
-    const sel = $('#tbody tr[data-id="' + id + '"]');
+    const sel = $(rowSel(id));
     if (sel) sel.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
     if (!overlayMode() && !wasOpen) {
       const top = $("#grid").getBoundingClientRect().top + window.scrollY - 56 - 12;
@@ -667,7 +881,7 @@
     setBackgroundInert(false);
     $$("#tbody tr").forEach((tr) => tr.removeAttribute("aria-current"));
     if (was && restore !== false) {
-      const tr = $('#tbody tr[data-id="' + was + '"]');
+      const tr = $(rowSel(was));
       (tr || R.lastFocus || document.body).focus({ preventScroll: true });
     }
   }
@@ -698,7 +912,6 @@
     $("#to-2").addEventListener("click", () => goStep("2"));
     $$("[data-go]").forEach((b) => b.addEventListener("click", () => goStep(b.dataset.go)));
     $$("#stepper li").forEach((li) => $(".step-btn", li).addEventListener("click", () => goStep(li.dataset.step)));
-    $("#scope").addEventListener("change", (e) => { if (e.target.name === "scope") U.scope = e.target.value; });
     $("#req-add").addEventListener("click", () => { addReq($("#req-input").value); $("#req-input").value = ""; $("#req-input").focus(); });
     $("#req-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#req-add").click(); } });
     $("#req-suggest").addEventListener("click", (e) => { const b = e.target.closest("[data-suggest]"); if (b) addReq(b.dataset.suggest); });
@@ -759,11 +972,29 @@
   }
 
   /* ---------- init ---------- */
+  // Live mode when the local server answers; otherwise the mock prototype.
+  async function detectServer() {
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    try {
+      const config = await api("api/config");
+      LIVE = true;
+      EXTS = config.extensions;
+      MAX_BYTES = config.max_bytes;
+      STAGES = config.stages;
+      loadRun(null, null);
+    } catch (e) { LIVE = false; }
+  }
+
+  function applyMode() {
+    document.documentElement.dataset.mode = LIVE ? "live" : "mock";
+    $("#file").setAttribute("accept", EXTS.map((e) => "." + e).join(","));
+    $("#drop-limit").textContent = "Up to " + fmtSize(MAX_BYTES);
+  }
+
   renderDemo();
-  renderScopes();
   renderReqs();
   bind();
-  onRoute();
+  detectServer().then(() => { applyMode(); onRoute(); });
 })();
 
 // Light / dark toggle. The initial theme is set by the inline script in index.html.

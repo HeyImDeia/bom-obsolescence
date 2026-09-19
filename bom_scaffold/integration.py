@@ -1,6 +1,6 @@
 """Application coordination that keeps each BOM handoff visible."""
 from copy import deepcopy
-from typing import Literal
+from typing import Callable, Literal
 from uuid import uuid4
 
 from .contracts import (
@@ -123,12 +123,23 @@ def _alternatives_deferred(line: BomLine) -> Outcome[list[ReplacementCandidate]]
     )
 
 
-def coordinate_bom(source_locator: str, context: AssessmentContext) -> RunResult:
+# Progress events: ("reading", 0, 0), then per line ("identity" | "lifecycle" |
+# "research", line number, line count). The local UI server (#24) shows them.
+Progress = Callable[[str, int, int], None]
+
+
+def coordinate_bom(
+    source_locator: str, context: AssessmentContext, *, progress: Progress | None = None,
+) -> RunResult:
     """Run the original-part path sequentially so one shared model stays safe."""
+    report = progress or (lambda step, done, total: None)
+    report("reading", 0, 0)
     ingestion = ingest_bom(source_locator)
     parts: list[PartResult] = []
     part_context = _replacement_context(context)
-    for line in ingestion["value"] or []:
+    lines = ingestion["value"] or []
+    for number, line in enumerate(lines, 1):
+        report("identity", number, len(lines))
         identity = prepare_identity(line, [])
         subject = lookup_subject(identity)
         if subject is not None and subject["namespace"] is None:
@@ -141,7 +152,9 @@ def coordinate_bom(source_locator: str, context: AssessmentContext) -> RunResult
         ):
             lifecycle = _blocked_lifecycle(line)
         else:
+            report("lifecycle", number, len(lines))
             lookup = lookup_lifecycle(subject, include_notices=False)
+            report("research", number, len(lines))
             research = research_if_needed(subject, lookup)
             lifecycle = assess_lifecycle(subject, lookup, research)
         parts.append(PartResult(
