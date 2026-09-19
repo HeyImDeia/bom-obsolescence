@@ -150,6 +150,12 @@ class FileTypeTests(unittest.TestCase):
         self.assertNotIn("SUGGESTIONS", app)
         self.assertNotIn("Available from at least one distributor", app)
 
+    def test_ui_keeps_candidates_from_a_partial_search_visible(self):
+        app = (UI / "app.js").read_text(encoding="utf-8")
+        self.assertIn('c.status === "partial" && (c.value || []).length', app)
+        self.assertIn('c.status === "partial" ? "search partial" : ""', app)
+        self.assertIn('The search partially completed; the candidates found are shown below.', app)
+
     def test_ui_has_no_scope_selector(self):
         html = (UI / "index.html").read_text(encoding="utf-8")
         app = (UI / "app.js").read_text(encoding="utf-8")

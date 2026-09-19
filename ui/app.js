@@ -86,7 +86,7 @@
   function candidateView(p, lc) {
     const c = p.candidates;
     if (c.status === "failed") return { i: "cross", t: "risk", l: "Search failed", sub: "Not the same as none found", rank: 4, tag: "failed" };
-    if (c.status === "complete") {
+    if (c.status === "complete" || (c.status === "partial" && (c.value || []).length)) {
       const list = c.value || [];
       if (!list.length) return { i: "dash", t: "neutral", l: "None found", sub: "Search completed", rank: 2, tag: "none" };
       const counts = { compatible: 0, undetermined: 0, incompatible: 0 };
@@ -95,7 +95,7 @@
         const t = a && a.value ? a.value.technical_status : "undetermined";
         counts[t === "unsupported" ? "undetermined" : t] += 1;
       });
-      const sub = ["compatible", "undetermined", "incompatible"].filter((k) => counts[k]).map((k) => counts[k] + " " + k).join(" · ");
+      const sub = ["compatible", "undetermined", "incompatible"].filter((k) => counts[k]).map((k) => counts[k] + " " + k).concat(c.status === "partial" ? "search partial" : "").filter(Boolean).join(" · ");
       const l = list.length + (list.length === 1 ? " candidate" : " candidates");
       if (counts.compatible) return { i: "check", t: "ok", l: l, sub: sub, rank: 1, tag: "found" };
       if (counts.undetermined) return { i: "help", t: "neutral", l: l, sub: sub, rank: 2, tag: "found" };
@@ -819,12 +819,14 @@
     }
 
     let repl;
-    if (c.status === "failed") {
+    if (c.status !== "failed" && (c.value || []).length) {
+      repl = (c.status === "partial"
+        ? "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">The search partially completed; the candidates found are shown below.</div>'
+        : "") + c.value.map((cd) => candidateHtml(p, cd)).join("");
+    } else if (c.status === "failed") {
       repl = "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">Try again later. No candidates were assessed for this line.</div>';
     } else if (c.status === "complete" && !(c.value || []).length) {
       repl = "<p>" + st(r.cv) + '</p><p>The search finished and found no candidates for the requirements given.</p><div class="callout">A finished search with no results is different from a failed one.</div>';
-    } else if (c.status === "complete") {
-      repl = c.value.map((cd) => candidateHtml(p, cd)).join("");
     } else {
       repl = '<p class="muted">' + (r.cv.plain ? "No replacement needed while the lifecycle is active." : "Not attempted: " + (p.lifecycle.issues[0] ? esc(p.lifecycle.issues[0].message) : "an earlier step did not complete.")) + "</p>";
     }
