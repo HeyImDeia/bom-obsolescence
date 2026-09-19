@@ -14,13 +14,16 @@ from bom_scaffold.lifecycle.service import (
 from .test_lifecycle import NOW, FakeClient, mpn, product
 
 
-def lookup(status="Active", **client_kwargs) -> Outcome[list[Evidence]]:
+def lookup(
+    status="Active", *, include_notices=True, **client_kwargs,
+) -> Outcome[list[Evidence]]:
     """Run the real lookup core so assessment reads real DigiKey status claims."""
     if "details" not in client_kwargs and "error" not in client_kwargs:
         client_kwargs["details"] = product(ProductStatus={"Id": 1, "Status": status})
     counter = iter(range(1, 100))
     return _lookup_digikey(
-        mpn(), FakeClient(**client_kwargs), NOW, lambda: f"ev_lookup_{next(counter)}"
+        mpn(), FakeClient(**client_kwargs), NOW, lambda: f"ev_lookup_{next(counter)}",
+        include_notices=include_notices,
     )
 
 
@@ -898,6 +901,56 @@ class RiskLevelTests(unittest.TestCase):
             seen += 1
             self.assertLevelAgrees(result)
         self.assertGreater(seen, 0)
+
+
+class LightCheckAssessmentTests(unittest.TestCase):
+    """A light check's unchecked change notices stay visible on the result."""
+
+    LIMITATION = "change notices not checked"
+
+    def assess(self, **lookup_kwargs):
+        outcome = lookup(**lookup_kwargs)
+        return assess_lifecycle(mpn(), outcome, research_if_needed(mpn(), outcome))
+
+    def test_light_check_result_carries_the_limitation(self):
+        outcome = self.assess(include_notices=False)
+
+        self.assertEqual(outcome["status"], "partial")
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "ACTIVE")
+        self.assertIn(self.LIMITATION, result["explanation"])
+        self.assertTrue(result["explanation"].endswith("appear here."), result["explanation"])
+
+    def test_light_check_limitation_is_also_an_issue(self):
+        codes = [issue["code"] for issue in self.assess(include_notices=False)["issues"]]
+
+        self.assertEqual(codes, ["digikey_pcn_skipped", "research_light_check"])
+
+    def test_full_check_result_says_nothing_about_unchecked_notices(self):
+        result = self.assess()["value"]
+
+        assert result is not None
+        self.assertNotIn(self.LIMITATION, result["explanation"])
+
+    def test_light_check_of_an_obsolete_part_still_carries_it(self):
+        outcome = self.assess(status="Obsolete", include_notices=False)
+
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "OBSOLETE")
+        self.assertEqual(result["risk_level"], "High")
+        self.assertIn(self.LIMITATION, result["explanation"])
+
+    def test_light_check_without_a_status_record_still_carries_it(self):
+        outcome = self.assess(details=product(ProductUrl=None), include_notices=False)
+
+        result = outcome["value"]
+        assert result is not None
+        self.assertEqual(result["lifecycle_label"], "UNKNOWN")
+        self.assertIn(self.LIMITATION, result["explanation"])
+        self.assertIn("was not run", result["explanation"])
+        self.assertNotIn("Researcher failed", result["explanation"])
 
 
 if __name__ == "__main__":
