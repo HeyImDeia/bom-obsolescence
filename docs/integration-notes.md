@@ -36,3 +36,14 @@ needed. Feature details remain in their linked GitHub issues and commits.
   switch and is not read from the file.
 - Folded `requirements-pcn.txt` into `requirements.txt` and added
   `scripts/model_tunnel.ps1` plus [starting the model](model-tunnel.md).
+
+## Local UI server (#24)
+
+- `coordinate_bom` takes an optional keyword `progress(step, line, lines)`
+  callback: `reading` before ingestion, then `identity`, `lifecycle` and
+  `research` for each line. Without it the behaviour is unchanged.
+- `bom_scaffold/ui_server.py` serves `ui/` on 127.0.0.1, runs each upload
+  through `coordinate_bom` on one background thread and saves every run under
+  `runs/` (git-ignored). The accepted file types come from W2's
+  `bom_reading.py`; the UI's scope selector is gone, since the coordinator sets
+  the replacement scope itself.

@@ -184,9 +184,16 @@ def _withdrawn_lifecycle(
     return marked
 
 
+# Progress events: ("reading", 0, 0), then per line ("identity" | "lifecycle" |
+# "research" | "candidates", line number, line count). The local UI server
+# (#24) shows them; "candidates" is sent only when a replacement search runs.
+Progress = Callable[[str, int, int], None]
+
+
 def coordinate_bom(
     source_locator: str, context: AssessmentContext,
     *, alternative_finder: AlternativeFinder | None = None,
+    progress: Progress | None = None,
 ) -> RunResult:
     """Run each BOM line sequentially so one shared model stays safe.
 
@@ -194,11 +201,21 @@ def coordinate_bom(
     checked (``_alternatives_for_part``). ``alternative_finder`` replaces the
     Alternative Finder, for tests; by default W4 builds its own sources and model.
     """
-    finder = alternative_finder or invoke_alternative_finder
+    base_finder = alternative_finder or invoke_alternative_finder
+    report = progress or (lambda step, done, total: None)
+    report("reading", 0, 0)
     ingestion = ingest_bom(source_locator)
     parts: list[PartResult] = []
     part_context = _replacement_context(context)
-    for line in ingestion["value"] or []:
+    lines = ingestion["value"] or []
+    for number, line in enumerate(lines, 1):
+        def finder(
+            request: AlternativeSearchRequest, number: int = number,
+        ) -> Outcome[AlternativeSearchResult]:
+            report("candidates", number, len(lines))
+            return base_finder(request)
+
+        report("identity", number, len(lines))
         identity = prepare_identity(line, [])
         subject = lookup_subject(identity)
         if subject is not None and subject["namespace"] is None:
@@ -211,7 +228,9 @@ def coordinate_bom(
         ):
             lifecycle = _blocked_lifecycle(line)
         else:
+            report("lifecycle", number, len(lines))
             lookup = lookup_lifecycle(subject, include_notices=False)
+            report("research", number, len(lines))
             research = research_if_needed(subject, lookup)
             lifecycle = assess_lifecycle(subject, lookup, research)
             mismatches = research["value"]["identity_mismatches"] if research["value"] else []

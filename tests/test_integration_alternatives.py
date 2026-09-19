@@ -132,7 +132,10 @@ class _FakeFinder:
         }, evidence=records + self.extra_evidence)
 
 
-def run_bom(rows, statuses, finder, *, notices=None, requirements=(), researcher=None):
+def run_bom(
+    rows, statuses, finder, *, notices=None, requirements=(), researcher=None,
+    progress=None,
+):
     digikey = _LifecycleDigiKey(statuses, notices)
     configure_evidence_researcher(researcher or _Researcher())
     with TemporaryDirectory() as folder:
@@ -149,7 +152,7 @@ def run_bom(rows, statuses, finder, *, notices=None, requirements=(), researcher
             run = coordinate_bom(str(path), {
                 "scope": "replacement", "requirements": list(requirements),
                 "source_notes": "",
-            }, alternative_finder=finder)
+            }, alternative_finder=finder, progress=progress)
     return run, digikey
 
 
@@ -208,6 +211,17 @@ class EligibilityTests(unittest.TestCase):
         self.assertEqual(
             [len(part["assessments"]) for part in run["parts"]], [1, 1, 0],
         )
+
+    def test_progress_reports_candidates_only_for_searched_lines(self):
+        events = []
+        run_bom(
+            [(MAKER, "TL072CDR"), (MAKER, "LM358DR")],
+            {"TL072CDR": "Obsolete", "LM358DR": "Active"},
+            _FakeFinder(["NEW1"]), progress=lambda *event: events.append(event),
+        )
+
+        self.assertIn(("candidates", 1, 2), events)
+        self.assertNotIn(("candidates", 2, 2), events)
 
     def test_lines_without_a_resolved_identity_get_no_search(self):
         finder = _FakeFinder(["NEW1"])

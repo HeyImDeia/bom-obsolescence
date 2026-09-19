@@ -21,6 +21,9 @@ __pycache__/
 # Generated run outputs (regenerate with scripts/run_student2.py)
 output/
 
+# Saved UI runs: uploaded BOMs, run JSON and reports (python -m bom_scaffold.ui_server)
+/runs/
+
 # AI working files, kept local and out of the product
 Claude outputs/
 HANDOFF_*.md

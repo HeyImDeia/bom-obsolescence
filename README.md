@@ -39,6 +39,8 @@ D10 ERP and D11 formal approval/audit workflows remain deferred.
 
 Setup: `pip install -r requirements.txt`, then copy [`.bom-obsolescence.env.example`](.bom-obsolescence.env.example) to `~/.bom-obsolescence.env` and fill it in (real environment variables still win). To use the model, see [starting the model](docs/model-tunnel.md).
 
+To run a BOM in the browser: `python -m bom_scaffold.ui_server`, then open <http://127.0.0.1:8765/>. Runs are saved under `runs/`; see [the UI README](ui/README.md).
+
 Read your brief, then use the short [interfaces](docs/interfaces.md), [contracts](docs/contracts.md) and [coordination guide](docs/coordination.md). Code stubs are in **bom_scaffold/**; **assessment.py** belongs to Student 5. On the `bom-ingestion` branch, Student 2's functions are implemented ([notes](docs/bom-ingestion-notes.md), [I/O contract](docs/bom-ingestion-io-contract.md)); the other students' functions still raise NotImplementedError.
 
 
