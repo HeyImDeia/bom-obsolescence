@@ -76,7 +76,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 ## OpenAICompatibleClient — [model_client.py](../bom_scaffold/model_client.py)
 
 - **Purpose:** one Qwen/vLLM HTTP client shared by the Evidence Researcher and Alternative Finder.
-- **Configuration:** `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`, and `VLLM_TIMEOUT_SECONDS`; `from_environment()` reads this set once for either role.
+- **Configuration:** `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`, and `VLLM_TIMEOUT_SECONDS`; `from_environment()` reads this set once for either role. Like the DigiKey and Nexar clients and the W4 cache path, it gets them from `~/.bom-obsolescence.env` through the one loader in [settings.py](../bom_scaffold/settings.py); real environment variables win.
 - **Receives:** an OpenAI-compatible chat payload, or messages plus a strict JSON schema through `complete_json`.
 - **Returns:** the raw response envelope for the Evidence Researcher, or decoded JSON for the Alternative Finder.
 - **Must preserve:** one request at a time, no automatic retries, non-thinking mode for structured calls, bounded responses, loopback-only plain HTTP, and credentials excluded from errors and representations.

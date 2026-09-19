@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .w4_env import W4EnvironmentError, load_w4_environment
+from .settings import SettingsError, load_environment
 
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8000/v1"
@@ -74,8 +74,8 @@ class OpenAICompatibleClient:
     def from_environment(cls) -> "OpenAICompatibleClient":
         """Build from the one shared set of ``VLLM_*`` settings."""
         try:
-            load_w4_environment()
-        except W4EnvironmentError as exc:
+            load_environment()
+        except SettingsError as exc:
             raise ModelClientError("model_configuration_invalid", str(exc)) from exc
         timeout_text = os.getenv("VLLM_TIMEOUT_SECONDS", "").strip()
         try:

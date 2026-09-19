@@ -1,3 +1,0 @@
-# Optional: W3 reads PCN PDFs with pypdf (imported lazily in bom_scaffold/lifecycle/pcn_documents.py).
-# Without it the lifecycle adapter adds a limitation and skips PCN documents; everything else is standard library.
-pypdf==6.19.0

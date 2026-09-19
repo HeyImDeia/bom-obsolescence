@@ -8,7 +8,7 @@ folder, so it stays easy to find after the branches merge.
 | `bom_scaffold/lifecycle/` | Code. Other workstreams import only from `bom_scaffold.lifecycle` (see `__init__.py`). |
 | `tests/lifecycle/` | Unit tests (offline). |
 | `tests/data/lifecycle/` | Test data: W2 identity sample, YAGEO reference records, recorded PCN notices (`pcn/`). |
-| `requirements-pcn.txt` | Pinned `pypdf`, the only non-standard-library dependency (PCN PDFs). |
+| `requirements.txt` (repository root) | Pins `pypdf`, W3's only non-standard-library dependency (PCN PDFs), next to the spreadsheet readers. |
 | `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint): `smoke_evidence_researcher.py`, `live_e2e.py` (the end-to-end driver behind [live runs](live-runs.md)) with its part lists `parts20.json` (run 1) and `parts20_b.json` (run 2), `digikey_login.py`. |
 | `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md), [live runs](live-runs.md), [open issues](open-issues.md). |
 
@@ -25,7 +25,7 @@ the assessed result's explanation ends with "change notices not checked".
 Run from the repository root:
 
 ```bash
-pip install -r requirements-pcn.txt   # pypdf, only for reading PCN PDFs
+pip install -r requirements.txt   # includes pypdf, only for reading PCN PDFs
 python -m unittest discover -s tests -v
 python -m mypy bom_scaffold scripts
 python -m scripts.lifecycle.smoke_evidence_researcher --base-url http://127.0.0.1:8000/v1 --repetitions 3

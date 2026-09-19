@@ -101,7 +101,7 @@ class ModelClientTests(unittest.TestCase):
             "VLLM_TIMEOUT_SECONDS": "9.5",
         }
         with mock.patch.dict(os.environ, configured, clear=True), mock.patch(
-            "bom_scaffold.model_client.load_w4_environment"
+            "bom_scaffold.model_client.load_environment"
         ):
             client = OpenAICompatibleClient.from_environment()
 
@@ -112,7 +112,7 @@ class ModelClientTests(unittest.TestCase):
 
     def test_defaults_are_shared_and_bad_timeout_has_a_stable_error(self):
         with mock.patch.dict(os.environ, {}, clear=True), mock.patch(
-            "bom_scaffold.model_client.load_w4_environment"
+            "bom_scaffold.model_client.load_environment"
         ):
             client = OpenAICompatibleClient.from_environment()
         self.assertEqual(
@@ -121,7 +121,7 @@ class ModelClientTests(unittest.TestCase):
         )
 
         with mock.patch.dict(os.environ, {"VLLM_TIMEOUT_SECONDS": "later"}, clear=True), mock.patch(
-            "bom_scaffold.model_client.load_w4_environment"
+            "bom_scaffold.model_client.load_environment"
         ):
             with self.assertRaises(ModelClientError) as caught:
                 OpenAICompatibleClient.from_environment()

@@ -20,14 +20,14 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-from bom_scaffold.digikey import _load_environment_file
 from bom_scaffold.digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
+from bom_scaffold.settings import load_environment
 
 BASE = "https://api.digikey.com/v1/oauth2"
 
 
 def credentials() -> tuple[str, str]:
-    _load_environment_file()
+    load_environment()
     client_id = os.getenv("DIGIKEY_CLIENT_ID", "").strip()
     client_secret = os.getenv("DIGIKEY_CLIENT_SECRET", "").strip()
     if not client_id or not client_secret:

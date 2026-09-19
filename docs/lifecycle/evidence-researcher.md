@@ -24,7 +24,8 @@ configure_evidence_researcher(EvidenceResearcher(
 result = invoke_evidence_researcher(request)
 ```
 
-Use an SSH-forwarded loopback address for Lightning; the model server need not be
+Use an SSH-forwarded loopback address for Lightning (`scripts/model_tunnel.ps1`,
+see [starting the model](../model-tunnel.md)); the model server need not be
 public. The shared client reads `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`,
 and `VLLM_TIMEOUT_SECONDS`, and the Alternative Finder uses the same client and
 settings. It uses the standard library, rejects redirects, limits response size,
@@ -33,8 +34,9 @@ Clearing configuration with `configure_evidence_researcher(None)` makes invocati
 fail explicitly. Invalid requests fail before any model or source call.
 
 The first production adapter supports exact MPN identities and DigiKey's US
-ProductDetails endpoint. It uses the existing private DigiKey configuration,
-including `~/.bom-obsolescence.env`; credentials never enter a model prompt.
+ProductDetails endpoint. It reads DigiKey settings from `~/.bom-obsolescence.env`
+through the shared loader (`bom_scaffold/settings.py`, real environment variables
+win); credentials never enter a model prompt.
 Product lookups always use the app login (`DIGIKEY_CLIENT_SECRET`,
 `DIGIKEY_ACCOUNT_ID`). PCN lookups use the stored user login in
 `~/.bom-obsolescence-digikey-tokens.json` (override with `DIGIKEY_TOKEN_FILE`;
@@ -62,7 +64,7 @@ records below are evaluation data, not additional production adapters.
   PDF is named in one limitation line and makes the outcome `partial`; the other
   notices still go through. At most 10 notices are fetched, newest DigiKey
   description date first; the rest are named as omitted.
-- **Text (R12):** `pypdf` (pinned in `requirements-pcn.txt`) is imported lazily in
+- **Text (R12):** `pypdf` (pinned in `requirements.txt`) is imported lazily in
   `pcn_documents.py` only. Without it the adapter adds a limitation and returns
   the DigiKey records.
 - **Layouts (R8):** TI PCN, TI PDN and Microchip (including older extractions

@@ -24,3 +24,15 @@ needed. Feature details remain in their linked GitHub issues and commits.
   interface/contract documentation. This does not alter a workstream's internal
   behaviour: it sequences the existing W2 identity, W3 lifecycle and W5 report
   interfaces and converts boundary failures into reportable issues.
+
+## Settings (#16)
+
+- Replaced DigiKey's private `_load_environment_file` and W4's `w4_env.py` with
+  one loader, `bom_scaffold/settings.py`, used by the DigiKey, Nexar and model
+  clients, the W4 cache path and the DigiKey login helper. Each client still
+  reports a failure to read the file under its own `*_configuration_invalid`
+  code. The loader only reads `~/.bom-obsolescence.env`; refreshed DigiKey user
+  tokens stay in their own machine-written file. `W4_LIVE_CALLS` stays a per-run
+  switch and is not read from the file.
+- Folded `requirements-pcn.txt` into `requirements.txt` and added
+  `scripts/model_tunnel.ps1` plus [starting the model](model-tunnel.md).

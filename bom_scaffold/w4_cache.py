@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .settings import load_environment
+
 
 DEFAULT_CACHE_FILENAME = "w4_cache.sqlite3"
 
@@ -136,6 +138,7 @@ def ttl_seconds(operation: str, status: str) -> int:
 
 def default_cache_path() -> Path:
     """``W4_CACHE_PATH`` when set, otherwise a file in the working directory."""
+    load_environment()
     configured = os.getenv("W4_CACHE_PATH", "").strip()
     return Path(configured) if configured else Path(DEFAULT_CACHE_FILENAME)
 

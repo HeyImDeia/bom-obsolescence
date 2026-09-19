@@ -26,21 +26,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from .digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
-
-
-_DEFAULT_ENV_FILE = Path.home() / ".bom-obsolescence.env"
-_DIGIKEY_ENV_KEYS = {
-    "DIGIKEY_ACCOUNT_ID",
-    "DIGIKEY_CLIENT_ID",
-    "DIGIKEY_CLIENT_SECRET",
-    "DIGIKEY_CURRENCY",
-    "DIGIKEY_LANGUAGE",
-    "DIGIKEY_SANDBOX",
-    "DIGIKEY_SITE",
-    "DIGIKEY_THREE_LEGGED_ACCESS_TOKEN",
-    "DIGIKEY_TIMEOUT_SECONDS",
-    "DIGIKEY_TOKEN_FILE",
-}
+from .settings import SettingsError, load_environment
 
 
 class DigiKeyError(Exception):
@@ -96,7 +82,10 @@ class DigiKeyClient:
 
     @classmethod
     def from_environment(cls) -> "DigiKeyClient":
-        _load_environment_file()
+        try:
+            load_environment()
+        except SettingsError as exc:
+            raise DigiKeyError("digikey_configuration_invalid", str(exc)) from exc
         client_id = os.getenv("DIGIKEY_CLIENT_ID", "").strip()
         client_secret = os.getenv("DIGIKEY_CLIENT_SECRET", "").strip() or None
         account_id = os.getenv("DIGIKEY_ACCOUNT_ID", "").strip() or None
@@ -517,33 +506,3 @@ def _error_message(error: HTTPError) -> str:
             return message
     return ""
 
-
-def _load_environment_file(path: Path | None = None) -> None:
-    """Load known DigiKey settings from the user's private local file.
-
-    Values already present in the process environment take precedence.
-    """
-    source = path or _DEFAULT_ENV_FILE
-    if not source.exists():
-        return
-    try:
-        lines = source.read_text(encoding="utf-8").splitlines()
-    except OSError as exc:
-        raise DigiKeyError(
-            "digikey_configuration_invalid",
-            f"DigiKey settings could not be read from {source}.",
-        ) from exc
-
-    for line in lines:
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#") or "=" not in stripped:
-            continue
-        name, value = stripped.split("=", 1)
-        name = name.strip()
-        value = value.strip()
-        if name not in _DIGIKEY_ENV_KEYS or not value or name in os.environ:
-            continue
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
-            value = value[1:-1]
-        if value:
-            os.environ[name] = value

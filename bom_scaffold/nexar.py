@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from .w4_env import W4EnvironmentError, load_w4_environment
+from .settings import SettingsError, load_environment
 
 
 IDENTITY_URL = "https://identity.nexar.com/connect/token"
@@ -162,8 +162,8 @@ class NexarClient:
     @classmethod
     def from_environment(cls) -> "NexarClient":
         try:
-            load_w4_environment()
-        except W4EnvironmentError as exc:
+            load_environment()
+        except SettingsError as exc:
             raise NexarError("nexar_configuration_invalid", str(exc)) from exc
 
         client_id = os.getenv("NEXAR_CLIENT_ID", "").strip()
