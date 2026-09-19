@@ -261,7 +261,16 @@
   }
 
   /* ---------- upload: state ---------- */
-  const SUGGESTIONS = ["Same package", "Same or wider voltage range", "Same temperature grade", "Lead-free (RoHS)", "Available from at least one distributor"];
+  // W5's requirement keys and labels (assessment.REQUIREMENTS). In live mode the server's list
+  // replaces this one. The run is sent the keys; any other text is carried but not checked automatically.
+  let REQUIREMENTS = [
+    { key: "supply_voltage_range", label: "Same or wider voltage range" },
+    { key: "temperature_range", label: "Same or wider temperature range" },
+    { key: "package", label: "Same package" }
+  ];
+  const NOT_CHECKED = "not checked automatically";
+  const reqKnown = (r) => REQUIREMENTS.find((q) => q.key === r);
+  const reqHtml = (r) => { const q = reqKnown(r); return q ? esc(q.label) : esc(r) + ' <span class="muted">(' + NOT_CHECKED + ")</span>"; };
   let STAGES = ["Reading the file", "Preparing part identities", "Looking up lifecycle status", "Researching gaps and conflicts", "Finding replacement candidates", "Running checks and building the report"];
   let MAX_BYTES = 10 * 1024 * 1024;
   // The types W2 reads (bom_reading.py). In live mode the server's list replaces this one.
@@ -349,14 +358,17 @@
     const list = $("#req-list");
     list.hidden = !U.reqs.length;
     list.innerHTML = U.reqs.map((r, i) =>
-      '<li><span>' + esc(r) + '</span><button type="button" class="icon-btn" data-remove="' + i + '" aria-label="Remove requirement: ' + esc(r) + '">' + icon("close") + "</button></li>"
+      "<li><span>" + reqHtml(r) + '</span><button type="button" class="icon-btn" data-remove="' + i + '" aria-label="Remove requirement: ' + esc(reqKnown(r) ? reqKnown(r).label : r) + '">' + icon("close") + "</button></li>"
     ).join("");
-    const left = SUGGESTIONS.filter((s) => U.reqs.indexOf(s) < 0);
-    $("#req-suggest").innerHTML = left.map((s) => '<button type="button" class="chip" data-suggest="' + esc(s) + '">' + icon("plus") + esc(s) + "</button>").join("");
+    const left = REQUIREMENTS.filter((q) => U.reqs.indexOf(q.key) < 0);
+    $("#req-suggest").innerHTML = left.map((q) => '<button type="button" class="chip" data-suggest="' + esc(q.key) + '">' + icon("plus") + esc(q.label) + "</button>").join("");
   }
 
+  // Typed text that names a requirement (its label or key) becomes that key.
   function addReq(text) {
-    const t = text.trim();
+    let t = text.trim();
+    const q = REQUIREMENTS.find((x) => x.key === t || x.label.toLowerCase() === t.toLowerCase());
+    if (q) t = q.key;
     if (!t || U.reqs.some((r) => r.toLowerCase() === t.toLowerCase())) return;
     U.reqs.push(t);
     renderReqs();
@@ -366,7 +378,7 @@
     const f = U.file;
     $("#summary").innerHTML =
       "<div><dt>BOM file</dt><dd>" + esc(f ? f.name : "None") + (f && f.rows ? '<span class="sub">' + (f.rows.length - 1) + " rows</span>" : "") + "</dd></div>" +
-      "<div><dt>Requirements</dt><dd>" + (U.reqs.length ? "<ul>" + U.reqs.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul>" : '<span class="muted">None added</span>') + "</dd></div>" +
+      "<div><dt>Requirements</dt><dd>" + (U.reqs.length ? "<ul>" + U.reqs.map((r) => "<li>" + reqHtml(r) + "</li>").join("") + "</ul>" : '<span class="muted">None added</span>') + "</dd></div>" +
       "<div><dt>Notes</dt><dd>" + (U.notes.trim() ? esc(U.notes.trim()) : '<span class="muted">None</span>') + "</dd></div>";
   }
 
@@ -770,7 +782,7 @@
     return '<div class="cand"><h4><span class="part">' + esc(cd.proposed.value) + '</span><span class="muted" style="font-weight:400;font-size:var(--t-sm)">' + esc(cd.reason) + "</span></h4>" +
       '<div class="row2"><span><span class="lbl">Technical fit</span>' + st(TECH[a.technical_status]) + '</span><span><span class="lbl">Availability</span>' + st(AVAIL[a.availability_status]) + "</span>" +
       (lcv ? '<span><span class="lbl">Lifecycle</span>' + st(lcv) + "</span>" : "") + "</div>" +
-      '<ul class="checks">' + checksList("ok", "check", a.checks_passed) + checksList("bad", "cross", a.checks_failed) + checksList("unk", "help", a.checks_unknown) + "</ul>" +
+      '<ul class="checks">' + checksList("ok", "check", a.checks_passed) + checksList("bad", "cross", a.checks_failed) + checksList("unk", "help", a.checks_unknown) + checksList("unk", "dash", a.checks_not_run || []) + "</ul>" +
       "<p>" + esc(a.explanation) + "</p>" +
       (a.checks_failed.length ? '<div class="callout">A failed check stands. An explanation cannot override it.</div>' : "") +
       (a.missing_information.length ? '<p class="subhead">Missing information</p><ul class="plain">' + a.missing_information.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") +
@@ -981,6 +993,7 @@
       EXTS = config.extensions;
       MAX_BYTES = config.max_bytes;
       STAGES = config.stages;
+      REQUIREMENTS = config.requirements;
       loadRun(null, null);
     } catch (e) { LIVE = false; }
   }
@@ -989,6 +1002,7 @@
     document.documentElement.dataset.mode = LIVE ? "live" : "mock";
     $("#file").setAttribute("accept", EXTS.map((e) => "." + e).join(","));
     $("#drop-limit").textContent = "Up to " + fmtSize(MAX_BYTES);
+    renderReqs();
   }
 
   renderDemo();

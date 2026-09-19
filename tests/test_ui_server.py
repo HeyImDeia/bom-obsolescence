@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from bom_scaffold import bom_reading
+from bom_scaffold.assessment import requirement_options
 from bom_scaffold.integration import assemble_run, coordinate_bom
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.ui_server import (
@@ -123,6 +124,15 @@ class FileTypeTests(unittest.TestCase):
         html = (UI / "index.html").read_text(encoding="utf-8")
         accept = re.search(r'id="file" accept="([^"]*)"', html).group(1)
         self.assertEqual(accept.split(","), ["." + ext for ext in W2_EXTENSIONS])
+
+    def test_ui_fallback_requirements_match_w5(self):
+        app = (UI / "app.js").read_text(encoding="utf-8")
+        found = re.search(r"let REQUIREMENTS = \[(.*?)\];", app, re.DOTALL)
+        self.assertIsNotNone(found, "app.js keeps a fallback REQUIREMENTS list for mock mode")
+        pairs = re.findall(r'\{ key: "([^"]*)", label: "([^"]*)" \}', found.group(1))
+        self.assertEqual([{"key": k, "label": l} for k, l in pairs], requirement_options())
+        self.assertNotIn("SUGGESTIONS", app)
+        self.assertNotIn("Available from at least one distributor", app)
 
     def test_ui_has_no_scope_selector(self):
         html = (UI / "index.html").read_text(encoding="utf-8")
@@ -267,6 +277,7 @@ class ServerTests(ServerCase):
         self.assertEqual(config["extensions"], W2_EXTENSIONS)
         self.assertEqual(config["max_bytes"], 1234)
         self.assertEqual(config["stages"], list(STAGES))
+        self.assertEqual(config["requirements"], requirement_options())
 
     def test_rejected_uploads(self):
         self.start(max_upload_bytes=100)

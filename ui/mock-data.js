@@ -6,7 +6,7 @@
   var HEAD = ["Ref", "Qty", "Part number", "Description", "Package"];
   var CONTEXT = {
     scope: "Direct replacement",
-    requirements: ["Same package", "Same or wider voltage range", "Same temperature grade"],
+    requirements: ["package", "supply_voltage_range", "temperature_range"],
     source_notes: "Sample BOM for the prototype."
   };
 

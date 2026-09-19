@@ -89,6 +89,31 @@ class RenderReportTests(unittest.TestCase):
         self.assertIn("package: no data", text)
         self.assertIn("https://example.test/ev-1", text)
 
+    def test_requirements_show_labels_and_unchecked_ones(self):
+        part = _part()
+        part["context"]["requirements"] = ["package", "Lead-free (RoHS)"]
+        text = render_report(_run([part]), "markdown")["value"]
+        self.assertIn("Requirements (op-amps): Same package, Lead-free (RoHS) (not checked automatically)", text)
+
+    def test_candidate_lists_requirements_not_checked_automatically(self):
+        part = _part()
+        assessment = part["assessments"]["cand-7"]["value"]
+        assert assessment is not None
+        assessment["checks_not_run"] = ["Lead-free (RoHS): not checked automatically"]
+        text = render_report(_run([part]), "markdown")["value"]
+        self.assertIn("  - Lead-free (RoHS): not checked automatically\n", text)
+        self.assertNotIn("Passed: Lead-free", text)
+        self.assertNotIn("Failed: Lead-free", text)
+
+    def test_assessment_saved_before_21_still_renders(self):
+        part = _part()
+        assessment = part["assessments"]["cand-7"]["value"]
+        assert assessment is not None
+        assessment.pop("checks_not_run", None)
+        outcome = render_report(_run([part]), "markdown")
+        self.assertEqual(outcome["status"], "complete")
+        self.assertNotIn("not checked automatically", outcome["value"])
+
     def test_html_escapes_and_wraps(self):
         outcome = render_report(_run([_part()]), "html")
         self.assertEqual(outcome["status"], "complete")

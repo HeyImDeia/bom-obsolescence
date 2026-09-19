@@ -377,7 +377,7 @@ class ReportTests(unittest.TestCase):
         for text in (
             "### Candidate cand_NEW1 — NEW1",
             "- Reason: NEW1 is a DigiKey cross.",
-            "Unknown: temperature_range",
+            "Unknown: Same or wider temperature range",
             "Candidate lifecycle (full check",
             "Candidate lifecycle (light check",
             "- Near miss: Near miss for cand_NEW2: no temperature data.",

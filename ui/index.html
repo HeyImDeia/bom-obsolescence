@@ -139,12 +139,12 @@
           <!-- step 2 -->
           <section class="step" data-step="2" aria-labelledby="h-step2" hidden>
             <h2 id="h-step2" tabindex="-1">What must a replacement satisfy?</h2>
-            <p class="help">The checks compare candidates against these. The final field list is set by the checks team, so treat these as placeholders.</p>
+            <p class="help">The checks compare candidates against the requirements suggested below. Anything else you type is kept in the report but not checked automatically. Availability from distributors is always checked and shown on its own.</p>
 
             <div class="field">
               <label for="req-input" class="label">Requirements</label>
               <div class="add-row">
-                <input id="req-input" type="text" autocomplete="off" placeholder="For example: same package">
+                <input id="req-input" type="text" autocomplete="off" placeholder="For example: lead-free (checked by hand)">
                 <button class="btn btn-secondary" type="button" id="req-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Add</button>
               </div>
               <div class="chips" id="req-suggest" aria-label="Suggested requirements"></div>
@@ -195,7 +195,8 @@
           </div>
           <div data-tip="2" hidden>
             <h3>How requirements are used</h3>
-            <p>Requirements feed exact comparisons. If a candidate's data is missing, the result says unknown. It is never reported as a mismatch.</p>
+            <p>Suggested requirements feed exact comparisons. If a candidate's data is missing, the result says unknown. It is never reported as a mismatch.</p>
+            <p>A requirement you type yourself is listed as not checked automatically. It never passes or fails a candidate.</p>
             <p>Explanations written by the researcher cannot overturn a failed check.</p>
           </div>
           <div data-tip="3" hidden>

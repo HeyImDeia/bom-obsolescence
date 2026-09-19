@@ -12,8 +12,11 @@ every 2 seconds. Each run gets its own folder under the runs directory (default
 are kept and listed.
 
 API (JSON unless noted):
-    GET  /api/config              accepted file types (from W2), size cap, stages
-    POST /api/runs                {filename, content (base64), requirements, notes}
+    GET  /api/config              accepted file types (from W2), size cap, stages,
+                                  requirements [{key, label}] (from W5)
+    POST /api/runs                {filename, content (base64), requirements, notes};
+                                  requirements are W5 keys or free text (not
+                                  checked automatically)
     GET  /api/runs                saved runs, newest first
     GET  /api/runs/<id>           state and progress of one run
     GET  /api/runs/<id>/result    {meta, run}: the saved RunResult
@@ -41,6 +44,7 @@ from typing import Any, Callable
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
+from .assessment import requirement_options
 from .bom_reading import SPREADSHEET_EXTENSIONS, TEXT_DELIMITERS
 from .contracts import AssessmentContext, RunResult
 from .integration import Progress, coordinate_bom
@@ -376,6 +380,7 @@ class _Handler(BaseHTTPRequestHandler):
                 "extensions": accepted_extensions(),
                 "max_bytes": self.app.max_upload_bytes,
                 "stages": list(STAGES),
+                "requirements": requirement_options(),
                 "poll_seconds": 2,
             })
             return
