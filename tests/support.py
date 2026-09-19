@@ -223,7 +223,7 @@ class FakeNexar(FakeClient):
 
 
 class FakeModel:
-    """Stands in for VLLMClient: canned answers, recorded requests.
+    """Stands in for the shared model client: canned answers, recorded requests.
 
     A queued item may be a decoded answer or an exception to raise, so a test
     can drive the endpoint-down path without a socket.

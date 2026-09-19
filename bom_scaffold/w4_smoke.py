@@ -18,8 +18,8 @@ from typing import Any
 
 from .alternatives import build_sources, invoke_alternative_finder
 from .contracts import AlternativeSearchRequest
+from .model_client import ModelClientError, OpenAICompatibleClient
 from .w4_cache import W4Cache, default_cache_path
-from .w4_model import VLLMClient, W4ModelError
 
 
 def build_request(
@@ -130,8 +130,8 @@ def _model(disabled: bool) -> tuple[Any | None, str]:
     if disabled:
         return None, "disabled by --no-model"
     try:
-        client = VLLMClient.from_environment()
-    except W4ModelError as exc:
+        client = OpenAICompatibleClient.from_environment()
+    except ModelClientError as exc:
         return None, f"not configured ({exc.code})"
     return client, f"{client.model} at {client.base_url}"
 

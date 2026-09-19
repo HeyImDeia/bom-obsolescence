@@ -32,11 +32,10 @@ from .contracts import (
     ReplacementCandidate,
 )
 from .digikey import DigiKeyClient, DigiKeyError
+from .model_client import ModelClientError, OpenAICompatibleClient
 from .nexar import NexarClient, NexarError
 from .w4_cache import W4Cache
 from .w4_model import (
-    VLLMClient,
-    W4ModelError,
     choose_parametric_filters,
     explain_candidates,
     explain_near_misses,
@@ -595,8 +594,8 @@ def _model_client() -> tuple[Any | None, list[Issue]]:
     evidence, with Python template reasons and an operational issue.
     """
     try:
-        return VLLMClient.from_environment(), []
-    except W4ModelError as exc:
+        return OpenAICompatibleClient.from_environment(), []
+    except ModelClientError as exc:
         return None, [_issue("operational", exc.code, str(exc), f"{SCOPE}:model")]
 
 

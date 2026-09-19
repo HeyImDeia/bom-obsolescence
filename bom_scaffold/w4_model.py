@@ -26,29 +26,25 @@ from __future__ import annotations
 import difflib
 import hashlib
 import json
-import os
 import re
-import urllib.error
-import urllib.request
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 from .contracts import Evidence, Issue
-from .w4_env import W4EnvironmentError, load_w4_environment
+from .model_client import (
+    DEFAULT_MODEL,
+    ModelClientError as W4ModelError,
+    OpenAICompatibleClient as VLLMClient,
+)
 
-
-DEFAULT_BASE_URL = "http://127.0.0.1:8000/v1"
-DEFAULT_MODEL = "Qwen/Qwen3-8B-AWQ"
-DEFAULT_TIMEOUT_SECONDS = 120.0
 
 # The server holds 8,192 tokens for prompt and completion together. These
 # budgets are characters, counted before sending: roughly four characters to a
 # token, leaving room for the completion and the schema itself.
 FILTER_OPTIONS_BUDGET = 4000
 EVIDENCE_BUDGET = 6000
-MAX_COMPLETION_TOKENS = 1800
 
 SCOPE = "invoke_alternative_finder:model"
 
@@ -233,14 +229,6 @@ def _format_number(number: float) -> str:
 # --------------------------------------------------------------------------
 
 
-class W4ModelError(Exception):
-    """A safe-to-report model failure with a stable issue code."""
-
-    def __init__(self, code: str, message: str) -> None:
-        super().__init__(message)
-        self.code = code
-
-
 @dataclass
 class ModelResult:
     """What a call produced, plus anything Python had to correct."""
@@ -248,120 +236,6 @@ class ModelResult:
     value: Any
     issues: list[Issue] = field(default_factory=list)
     used_template: bool = False
-
-
-class VLLMClient:
-    """Chat completions over the standard library, strict JSON schema only."""
-
-    def __init__(
-        self,
-        *,
-        base_url: str = DEFAULT_BASE_URL,
-        model: str = DEFAULT_MODEL,
-        api_key: str | None = None,
-        timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
-        temperature: float = 0.0,
-    ) -> None:
-        self.base_url = base_url.rstrip("/")
-        self.model = model
-        self._api_key = api_key
-        self.timeout_seconds = timeout_seconds
-        self.temperature = temperature
-
-    def __repr__(self) -> str:  # pragma: no cover - debugging aid
-        return f"<VLLMClient base_url={self.base_url!r} model={self.model!r}>"
-
-    @classmethod
-    def from_environment(cls) -> "VLLMClient":
-        try:
-            load_w4_environment()
-        except W4EnvironmentError as exc:
-            raise W4ModelError("model_configuration_invalid", str(exc)) from exc
-        timeout_text = os.getenv("VLLM_TIMEOUT_SECONDS", "").strip()
-        try:
-            timeout = float(timeout_text) if timeout_text else DEFAULT_TIMEOUT_SECONDS
-        except ValueError as exc:
-            raise W4ModelError(
-                "model_configuration_invalid", "VLLM_TIMEOUT_SECONDS must be a number."
-            ) from exc
-        return cls(
-            base_url=os.getenv("VLLM_BASE_URL", "").strip() or DEFAULT_BASE_URL,
-            model=os.getenv("VLLM_MODEL", "").strip() or DEFAULT_MODEL,
-            api_key=os.getenv("VLLM_API_KEY", "").strip() or None,
-            timeout_seconds=timeout,
-        )
-
-    def complete_json(
-        self,
-        messages: Sequence[Mapping[str, str]],
-        *,
-        schema: Mapping[str, Any],
-        schema_name: str,
-        max_tokens: int = MAX_COMPLETION_TOKENS,
-    ) -> Any:
-        """One structured call. Thinking off, strict schema, decoded JSON."""
-        body = json.dumps(
-            {
-                "model": self.model,
-                "messages": list(messages),
-                "temperature": self.temperature,
-                "top_p": 0.8,
-                "max_tokens": max_tokens,
-                "top_k": 20,
-                "chat_template_kwargs": {"enable_thinking": False},
-                "response_format": {
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": schema_name,
-                        "schema": dict(schema),
-                        "strict": True,
-                    },
-                },
-            }
-        ).encode("utf-8")
-
-        headers = {"Content-Type": "application/json", "Accept": "application/json"}
-        if self._api_key:
-            headers["Authorization"] = f"Bearer {self._api_key}"
-        request = urllib.request.Request(
-            f"{self.base_url}/chat/completions", data=body, headers=headers
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
-                payload = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            raise W4ModelError(
-                "model_request_failed",
-                f"The model endpoint rejected the request with HTTP {exc.code}.",
-            ) from exc
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            raise W4ModelError(
-                "model_unavailable", "The model endpoint could not be reached."
-            ) from exc
-        except json.JSONDecodeError as exc:
-            raise W4ModelError(
-                "model_response_invalid", "The model endpoint returned invalid JSON."
-            ) from exc
-
-        try:
-            choice = payload["choices"][0]
-            content = choice["message"]["content"] or ""
-        except (KeyError, IndexError, TypeError) as exc:
-            raise W4ModelError(
-                "model_response_invalid", "The model response had no completion."
-            ) from exc
-        if choice.get("finish_reason") == "length":
-            raise W4ModelError(
-                "model_output_truncated", "The model's answer was cut off at max_tokens."
-            )
-
-        text = re.sub(r"^<think>.*?</think>", "", content.strip(), flags=re.S).strip()
-        try:
-            return json.loads(text)
-        except json.JSONDecodeError as exc:
-            raise W4ModelError(
-                "model_response_invalid", "The model did not return valid JSON."
-            ) from exc
 
 
 # --------------------------------------------------------------------------

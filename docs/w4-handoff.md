@@ -81,7 +81,9 @@ cascade runs on Python templates.
   run costs real rate limit and returns real data. The task's "sandbox by
   default" is therefore not the default here; `--sandbox` and `--production`
   force either host and the smoke command always prints which one it used.
-- **The model endpoint is optional and billed by the hour.** With the Studio
+- **The shared model endpoint is optional and billed by the hour.** W3 and W4
+  use `bom_scaffold.model_client.OpenAICompatibleClient` and the same four
+  `VLLM_*` settings. With the Studio
   stopped the pipeline still returns candidates and evidence with template
   reasons and an `operational` issue, and the status is `partial`, not `failed`.
   Model answers are cached on an evidence digest plus `PROMPT_VERSION`, so
