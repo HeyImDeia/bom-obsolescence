@@ -114,6 +114,7 @@ class StatusLabelTests(unittest.TestCase):
             ("Last Time Buy", "EOL", "known", "High:"),
             ("Obsolete", "OBSOLETE", "known", "High:"),
             ("Discontinued at Digi-Key", "UNKNOWN", "unknown", "Unknown:"),
+            ("Discontinued at DigiKey", "UNKNOWN", "unknown", "Unknown:"),
         ]
         for status, label, state, risk in table:
             with self.subTest(status=status):

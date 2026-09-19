@@ -28,9 +28,14 @@ _DIGIKEY_LABELS = {
     "not for new designs": "NRND",
     "last time buy": "EOL",
     "obsolete": "OBSOLETE",
-    "discontinued at digi-key": "UNKNOWN",
+    "discontinued at digikey": "UNKNOWN",
 }
 _KNOWN_DIGIKEY_STATUSES = frozenset(_DIGIKEY_LABELS)
+
+
+def _status_key(status_name: str) -> str:
+    """Casefolded status; DigiKey sends both 'Digi-Key' and 'DigiKey' spellings."""
+    return status_name.casefold().replace("digi-key", "digikey")
 _RISK_LEVELS = {
     "ACTIVE": "Low", "NRND": "Medium", "EOL": "High", "OBSOLETE": "High",
     "UNKNOWN": "Unknown",
@@ -45,7 +50,7 @@ _NOTICE_WORDS = {
 }
 _STATUS_NOTES = {
     "preliminary": "The part is not yet in full production.",
-    "discontinued at digi-key": (
+    "discontinued at digikey": (
         "This means only DigiKey stopped selling it, not necessarily the manufacturer."
     ),
 }
@@ -183,7 +188,7 @@ def _lookup_digikey(
         limitations = [
             "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
         ]
-        if status_name.casefold() not in _KNOWN_DIGIKEY_STATUSES:
+        if _status_key(status_name) not in _KNOWN_DIGIKEY_STATUSES:
             limitations.append(
                 "DigiKey returned an unrecognized status; lifecycle interpretation must remain unknown."
             )
@@ -779,7 +784,7 @@ def assess_lifecycle(
         return {"status": status, "value": result, "issues": issues, "evidence": evidence}
 
     status_name = _status_from_claim(status_evidence["claim"]) or ""
-    key = status_name.casefold()
+    key = _status_key(status_name)
     cited = [status_evidence["evidence_id"]]
     explanation = (
         f"DigiKey lists this part as {status_name} "
@@ -804,7 +809,7 @@ def assess_lifecycle(
                 "evidence_ids": cited,
             }
         )
-    elif key == "discontinued at digi-key":
+    elif key == "discontinued at digikey":
         reason = "DigiKey stopped selling this part; the manufacturer may still make it."
     else:
         reason = f"DigiKey lists this part as {status_name}."

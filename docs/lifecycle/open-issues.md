@@ -18,19 +18,15 @@ Found in the live 20-part run of 2026-09-18 (`lookup_lifecycle` → `invoke_evid
 
 Related: the ChangeNotifications endpoint allows only 50 calls (ProductDetails allows 1000) and each part currently spends 2 PCN calls (`lookup_lifecycle` and again in the researcher's search). Reusing the lookup's DigiKey response in the researcher would halve that.
 
-## 2. `Discontinued at DigiKey` is not recognised
-
-DigiKey sends `Discontinued at DigiKey`; `_DIGIKEY_LABELS` in `service.py` has `discontinued at digi-key`. LTC1050CN8 came back UNKNOWN with `lifecycle_status_unrecognized`, and the explanatory note never fires.
-
-## 3. Qwen fails deterministically on an ambiguous part (AMS1117-3.3)
+## 2. Qwen fails deterministically on an ambiguous part (AMS1117-3.3)
 
 With no source records, Qwen copies the lookup issue code `digikey_product_ambiguous` into `identity_mismatches` (7 of 8 tries; the field must hold only supplied mismatch record IDs, here none). The one repair attempt repeats the mistake, so the researcher returns `evidence_researcher_output_invalid`. Prompt-sensitive: a different question list returned `[]` once.
 
-## 4. `assess_lifecycle` reports `complete` for partial inputs
+## 3. `assess_lifecycle` reports `complete` for partial inputs
 
 With lookup and research both `partial` (including a rejected-credentials error), the assessment status is `complete`. Follows the docstring (only failed inputs lower it) but hides degraded results.
 
-## 5. Noisy model output
+## 4. Noisy model output
 
 Raw keys in `missing_information` (`lifecycle_status`, `manufacturer_lifecycle_declaration`), the lookup's own message repeated as an unresolved question, and gap wording that varies between parts; 8–16 issues per part.
 
