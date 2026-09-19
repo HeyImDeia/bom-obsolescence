@@ -60,6 +60,8 @@ _LATEST_LIFECYCLE_DATE = date(2100, 12, 31)
 # Evidence field limits shared with the Evidence Researcher request validation.
 _MAX_CLAIM = 800
 _MAX_LOCATOR = 2048
+# A bare snake_case field name the model sometimes lists as a gap.
+_RAW_KEY = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)+")
 
 
 _evidence_researcher_runner: EvidenceResearcher | None = None
@@ -746,8 +748,10 @@ def assess_lifecycle(
 
     The label comes from the DigiKey status in the lookup (or in the research
     findings when the lookup has none); stock and other records stay in
-    ``Outcome.evidence`` but are never cited. One failed input makes the
-    outcome ``partial``, both failed ``failed``. Records the researcher lists
+    ``Outcome.evidence`` but are never cited. The outcome is ``complete`` only
+    when both inputs are complete, or the lookup is complete and research was
+    skipped on purpose (``not_attempted``); a failed or ``partial`` input makes
+    it ``partial``, both failed ``failed``. Records the researcher lists
     in ``identity_mismatches`` stay in ``Outcome.evidence`` for review but are
     never used or cited, and make the outcome ``partial``.
     ``today`` (default: the current UTC date) decides whether an EOL part's
@@ -767,10 +771,14 @@ def assess_lifecycle(
             "value": None, "issues": issues, "evidence": evidence,
         }
     # Research left out on purpose (see ``research_if_needed``) is not a gap when
-    # the lookup answered completely.
+    # the lookup answered completely. Any other input that is not ``complete``
+    # (partial included) leaves the assessment ``partial``.
     skipped = research["status"] == "not_attempted" and lookup["status"] == "complete"
     status: Literal["complete", "partial"] = (
-        "complete" if lookup_ok and (research_ok or skipped) and not mismatch_issues
+        "complete"
+        if lookup["status"] == "complete"
+        and (research["status"] == "complete" or skipped)
+        and not mismatch_issues
         else "partial"
     )
     status_evidence = next(iter(_status_sources(lookup, research, mismatched)), None)
@@ -920,12 +928,25 @@ def _input_issues(
     """Lookup and research issues, plus each research gap or conflict as an uncertainty."""
     issues = list(lookup["issues"]) + list(research["issues"])
     value = research["value"]
+    if not value:
+        return issues
+    # The lookup's own messages are already issues; the model echoes them as gaps.
+    echoed = {_normalized(issue["message"]).rstrip(".") for issue in lookup["issues"]}
+
+    def own(texts: list[str]) -> list[str]:
+        """Drop bare field names ("lifecycle_status") and echoed lookup messages."""
+        return [
+            text for text in texts
+            if not _RAW_KEY.fullmatch(text.strip().rstrip("."))
+            and _normalized(text).rstrip(".") not in echoed
+        ]
+
     gaps = [
         ("research_conflict", "Source conflict", value["conflicts"]),
-        ("research_unresolved_question", "Unresolved question", value["unresolved_questions"]),
-        ("research_missing_information", "Missing information", value["missing_information"]),
-        ("research_limitation", "Research limitation", value["limitations"]),
-    ] if value else []
+        ("research_unresolved_question", "Unresolved question", own(value["unresolved_questions"])),
+        ("research_missing_information", "Missing information", own(value["missing_information"])),
+        ("research_limitation", "Research limitation", own(value["limitations"])),
+    ]
     for code, prefix, texts in gaps:
         for text in texts:
             issues.append(

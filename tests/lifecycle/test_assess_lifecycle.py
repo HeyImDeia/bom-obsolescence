@@ -8,7 +8,7 @@ from bom_scaffold.contracts import (
 from bom_scaffold.lifecycle.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle.evidence_researcher import failed
 from bom_scaffold.lifecycle.service import (
-    _lookup_digikey, assess_lifecycle, lookup_lifecycle,
+    _lookup_digikey, assess_lifecycle, lookup_lifecycle, research_if_needed,
 )
 
 from .test_lifecycle import NOW, FakeClient, mpn, product
@@ -100,9 +100,9 @@ def mismatch_text(locator: str = WRONG_PART_URL) -> str:
 
 
 class StatusLabelTests(unittest.TestCase):
-    def assess(self, status, findings=None):
+    def assess(self, status, findings=None, expected="complete"):
         outcome = assess_lifecycle(mpn(), lookup(status), research(findings))
-        self.assertEqual(outcome["status"], "complete")
+        self.assertEqual(outcome["status"], expected)
         assert outcome["value"] is not None
         return outcome, outcome["value"]
 
@@ -144,7 +144,8 @@ class StatusLabelTests(unittest.TestCase):
         self.assertIn("only DigiKey stopped selling it", discontinued["explanation"])
 
     def test_unrecognized_status_is_unknown_with_issue_quoting_word(self):
-        outcome, result = self.assess("Teleported")
+        # The lookup flags the unknown word too, so its outcome (and this one) is partial.
+        outcome, result = self.assess("Teleported", expected="partial")
         self.assertEqual(result["lifecycle_label"], "UNKNOWN")
         self.assertEqual(result["state"], "unknown")
         self.assertTrue(result["risk_summary"].startswith("Unknown:"))
@@ -173,7 +174,7 @@ class StatusLabelTests(unittest.TestCase):
         self.assertIn("ev_lookup_1", [e["evidence_id"] for e in outcome["evidence"]])
 
     def test_status_with_quote_in_name_is_read_back(self):
-        _, result = self.assess("Maker's Choice")
+        _, result = self.assess("Maker's Choice", expected="partial")
         self.assertIn("Maker's Choice", result["risk_summary"])
 
 
@@ -290,8 +291,67 @@ class FailedAndMissingInputTests(unittest.TestCase):
             }
         ]
         outcome = assess_lifecycle(mpn(), lookup("Active"), partial)
-        self.assertEqual(outcome["status"], "complete")
+        self.assertEqual(outcome["status"], "partial")
         self.assertIn("evidence_researcher_tool_failed", self.codes(outcome))
+
+    def test_partial_lookup_with_complete_research_is_partial(self):
+        partial = lookup("Active", can_fetch_pcns=False)
+        self.assertEqual(partial["status"], "partial")
+        outcome = assess_lifecycle(mpn(), partial, research())
+        self.assertEqual(outcome["status"], "partial")
+        assert outcome["value"] is not None
+        self.assertEqual(outcome["value"]["lifecycle_label"], "ACTIVE")
+
+    def test_both_partial_is_partial(self):
+        partial_research = research()
+        partial_research["status"] = "partial"
+        outcome = assess_lifecycle(
+            mpn(), lookup("Active", can_fetch_pcns=False), partial_research
+        )
+        self.assertEqual(outcome["status"], "partial")
+
+    def test_research_skipped_on_purpose_after_complete_lookup_is_complete(self):
+        complete = lookup("Active")
+        skipped = research_if_needed(mpn(), complete)
+        self.assertEqual(skipped["status"], "not_attempted")
+        outcome = assess_lifecycle(mpn(), complete, skipped)
+        self.assertEqual(outcome["status"], "complete")
+
+    def test_research_not_attempted_after_partial_lookup_is_partial(self):
+        skipped = research_if_needed(mpn(), lookup("Active"))
+        outcome = assess_lifecycle(mpn(), lookup("Active", can_fetch_pcns=False), skipped)
+        self.assertEqual(outcome["status"], "partial")
+
+    def test_raw_field_names_are_not_reported_as_gaps(self):
+        gaps = research(
+            missing_information=[
+                "lifecycle_status", " manufacturer_lifecycle_declaration ",
+                "last_time_buy_date.", "No manufacturer lifecycle declaration.",
+            ],
+            unresolved_questions=["pcn_classifications"],
+            limitations=["digikey_pcn_list"],
+        )
+        outcome = assess_lifecycle(mpn(), lookup("Active"), gaps)
+        messages = [
+            issue["message"] for issue in outcome["issues"]
+            if issue["scope"] == "assess_lifecycle:ABC123"
+        ]
+        self.assertEqual(messages, ["Missing information: No manufacturer lifecycle declaration."])
+
+    def test_lookup_message_echoed_as_gap_is_dropped(self):
+        partial = lookup("Active", can_fetch_pcns=False)
+        echo = partial["issues"][0]["message"]
+        gaps = research(
+            unresolved_questions=[echo, f"  {echo.upper().rstrip('.')}  ", "Is a successor listed?"],
+            missing_information=[echo],
+            limitations=[echo],
+        )
+        outcome = assess_lifecycle(mpn(), partial, gaps)
+        self.assertEqual(sum(echo in issue["message"] for issue in outcome["issues"]), 1)
+        self.assertIn(
+            "Unresolved question: Is a successor listed?",
+            [issue["message"] for issue in outcome["issues"]],
+        )
 
 
 # Quotes and dates from the recorded notices in tests/data/lifecycle/pcn/.
