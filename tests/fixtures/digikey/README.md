@@ -16,3 +16,5 @@ HTTP 401 `"clientId invalid for requested resource"`.
 | `category_filter_options.json` | category 879, empty keywords | Parametric call 1: 21 filters over 5179 products, value lists up to 250 entries. Kept at full size because M5's pruning has to be tested at real scale |
 | `keyword_search_parametric.json` | category 879 + one filter | Parametric call 2: the filter cut 5179 products to 1, while `AppliedParametricFiltersDto` stayed empty |
 | `not_found.json` | `W4-NO-SUCH-PART-0000` | `DKProblemDetails` 404 body behind `DigiKeyNoRecord` |
+
+`AccountIdUsed` and `CustomerIdUsed` in `product_details.json` are zeroed: DigiKey echoes the caller's own account number back in the response, and that is not ours to publish. Nothing else is altered.
