@@ -1,0 +1,245 @@
+{
+ "AppliedParametricFiltersDto": [],
+ "FilterOptions": {
+  "Manufacturers": [
+   {
+    "Id": 1568,
+    "ProductCount": 1,
+    "Value": "SparkFun Electronics"
+   }
+  ]
+ },
+ "Products": [
+  {
+   "BackOrderNotAllowed": false,
+   "BaseProductNumber": {
+    "Id": 683627,
+    "Name": "COM-006"
+   },
+   "Category": {
+    "CategoryId": 37,
+    "ChildCategories": [
+     {
+      "CategoryId": 879,
+      "ChildCategories": [],
+      "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/965/598/497_32-QFN%20Pkg_tmb.jpg",
+      "Name": "RF Transceiver ICs",
+      "NewProductCount": 0,
+      "ParentId": 37,
+      "ProductCount": 0,
+      "SeoDescription": "RF Transceiver ICs are semiconductor devices that consist of a transmitter and a receiver in a single package. Transceivers are designed to function proficiently within an RF family or standard such as AISG, Bluetooth, ISM, VHF, Wi-Fi, cellular, RADAR, 802.15.4 and Z-Wave. They are further classified by the type of modulation and the specific protocol versions. Some ICs include a built-in microcontroller."
+     }
+    ],
+    "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/200/442/232/MFG_XR112_Front_tmb.jpg",
+    "Name": "RF and Wireless",
+    "NewProductCount": 0,
+    "ParentId": 0,
+    "ProductCount": 0,
+    "SeoDescription": "Radio Frequency and Intermediate Frequency (RF/IF) products are used for wireless transmission of information by means of electromagnetic radiation. Radio Frequency Identification (RFID) is a specific subset of general RF applications, characterized by use of small, inexpensive devices known as \"tags\" capable of containing a limited amount of information, that can be wirelessly retrieved (and in some cases modified) through the use of a specialized device known as a \"reader\" and which are commonly used for object or material tracking, inventory, and similar purposes. Products found within this category may range from finished products for end use, to component-level products and materials from which such finished goods are assembled."
+   },
+   "Classifications": {
+    "ExportControlClassNumber": "EAR99",
+    "HtsusCode": "8542.39.0010",
+    "MoistureSensitivityLevel": "1  (Unlimited)",
+    "ReachStatus": "REACH not applicable",
+    "RohsStatus": "ROHS3 Compliant"
+   },
+   "DatasheetUrl": "",
+   "Description": {
+    "DetailedDescription": "IC RF TxRx + MCU General ISM > 1GHz 2.4GHz ~ 2.525GHz 20-VFQFN Exposed Pad",
+    "ProductDescription": "IC RF TXRX+MCU ISM>1GHZ 20QFN"
+   },
+   "Discontinued": false,
+   "EndOfLife": false,
+   "Manufacturer": {
+    "Id": 1568,
+    "Name": "SparkFun Electronics"
+   },
+   "ManufacturerLeadWeeks": "12",
+   "ManufacturerProductNumber": "00690",
+   "ManufacturerPublicQuantity": 0,
+   "Ncnr": false,
+   "NormallyStocking": false,
+   "OtherNames": [
+    "1568-COM-00690-ND",
+    "COM-00690",
+    "1568-COM-00690",
+    "1568-00690"
+   ],
+   "Parameters": [
+    {
+     "ParameterId": 2697,
+     "ParameterText": "DigiKey Programmable",
+     "ParameterType": "String",
+     "ValueId": "750491",
+     "ValueText": "Not Verified"
+    },
+    {
+     "ParameterId": 183,
+     "ParameterText": "Type",
+     "ParameterType": "String",
+     "ValueId": "416849",
+     "ValueText": "TxRx + MCU"
+    },
+    {
+     "ParameterId": 1883,
+     "ParameterText": "RF Family/Standard",
+     "ParameterType": "String",
+     "ValueId": "350479",
+     "ValueText": "General ISM > 1GHz"
+    },
+    {
+     "ParameterId": 578,
+     "ParameterText": "Protocol",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1882,
+     "ParameterText": "Modulation",
+     "ParameterType": "String",
+     "ValueId": "350587",
+     "ValueText": "GFSK"
+    },
+    {
+     "ParameterId": 139,
+     "ParameterText": "Frequency",
+     "ParameterType": "String",
+     "ValueId": "129964",
+     "ValueText": "2.4GHz ~ 2.525GHz"
+    },
+    {
+     "ParameterId": 825,
+     "ParameterText": "Data Rate (Max)",
+     "ParameterType": "String",
+     "ValueId": "168308",
+     "ValueText": "2Mbps"
+    },
+    {
+     "ParameterId": 306,
+     "ParameterText": "Power - Output",
+     "ParameterType": "String",
+     "ValueId": "39456",
+     "ValueText": "0dBm"
+    },
+    {
+     "ParameterId": 54,
+     "ParameterText": "Sensitivity",
+     "ParameterType": "String",
+     "ValueId": "301874",
+     "ValueText": "-94dBm"
+    },
+    {
+     "ParameterId": 142,
+     "ParameterText": "Memory Size",
+     "ParameterType": "String",
+     "ValueId": "1",
+     "ValueText": "-"
+    },
+    {
+     "ParameterId": 1884,
+     "ParameterText": "Serial Interfaces",
+     "ParameterType": "String",
+     "ValueId": "406106",
+     "ValueText": "SPI"
+    },
+    {
+     "ParameterId": 276,
+     "ParameterText": "Voltage - Supply",
+     "ParameterType": "String",
+     "ValueId": "62974",
+     "ValueText": "1.9V ~ 3.6V"
+    },
+    {
+     "ParameterId": 824,
+     "ParameterText": "Current - Receiving",
+     "ParameterType": "String",
+     "ValueId": "735181",
+     "ValueText": "8.9mA ~ 13.5mA"
+    },
+    {
+     "ParameterId": 826,
+     "ParameterText": "Current - Transmitting",
+     "ParameterType": "String",
+     "ValueId": "735180",
+     "ValueText": "120\u00b5A ~ 11.3mA"
+    },
+    {
+     "ParameterId": 252,
+     "ParameterText": "Operating Temperature",
+     "ParameterType": "String",
+     "ValueId": "212617",
+     "ValueText": "-40\u00b0C ~ 85\u00b0C"
+    },
+    {
+     "ParameterId": 69,
+     "ParameterText": "Mounting Type",
+     "ParameterType": "String",
+     "ValueId": "409393",
+     "ValueText": "Surface Mount"
+    },
+    {
+     "ParameterId": 16,
+     "ParameterText": "Package / Case",
+     "ParameterType": "String",
+     "ValueId": "143890",
+     "ValueText": "20-VFQFN Exposed Pad"
+    },
+    {
+     "ParameterId": 1291,
+     "ParameterText": "Supplier Device Package",
+     "ParameterType": "String",
+     "ValueId": "143663",
+     "ValueText": "20-QFN (4x4)"
+    }
+   ],
+   "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6701/MFG_COM-00690.jpg",
+   "PrimaryVideoUrl": "",
+   "ProductStatus": {
+    "Id": 0,
+    "Status": "Active"
+   },
+   "ProductUrl": "https://www.digikey.com/en/products/detail/sparkfun-electronics/00690/17829468",
+   "ProductVariations": [
+    {
+     "DigiKeyProductNumber": "1568-00690-ND",
+     "DigiReelFee": 0.0,
+     "MarketPlace": false,
+     "MaxQuantityForDistribution": 999999999,
+     "MinimumOrderQuantity": 549,
+     "MyPricing": [],
+     "PackageType": {
+      "Id": 3,
+      "Name": "Bulk"
+     },
+     "QuantityAvailableforPackageType": 0,
+     "StandardPackage": 1,
+     "StandardPricing": [
+      {
+       "BreakQuantity": 549,
+       "TotalPrice": 2502.5616,
+       "UnitPrice": 4.5584
+      }
+     ],
+     "Supplier": {
+      "Id": 1568,
+      "Name": "SparkFun Electronics"
+     },
+     "TariffActive": false
+    }
+   ],
+   "Series": {
+    "Id": 818,
+    "Name": "-"
+   },
+   "UnitPrice": 4.5584
+  }
+ ],
+ "ProductsCount": 1,
+ "SearchLocaleUsed": {
+  "Currency": "USD",
+  "Language": "en",
+  "Site": "US"
+ }
+}

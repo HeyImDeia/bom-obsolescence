@@ -1,12 +1,68 @@
-"""Workstream 2: original BOM lines and their identities. Stubs only."""
-from .contracts import BomLine, Evidence, IdentityResult, Outcome
+"""Workstream 2: original BOM lines and their identities.
+
+Reading lives in bom_reading.py, column roles in column_mapping.py and identity
+rules in identity_rules.py. Inputs, outputs and hand-offs are described in
+docs/bom-ingestion-io-contract.md; rules and limits in docs/bom-ingestion-notes.md.
+"""
+from .bom_reading import declared_fields as _declared_fields
+from .bom_reading import read_bom_file
+from .contracts import BomLine, Evidence, IdentityResult, Outcome, PartIdentity
+from .identity_rules import apply_mismatches, confirm_with_lookup, identify_line, lookup_subject_for
 
 
 def ingest_bom(source_locator: str) -> Outcome[list[BomLine]]:
-    """Read a submitted file while keeping original cells and locations."""
-    raise NotImplementedError("The team will implement BOM ingestion")
+    """Read a submitted file while keeping original cells and locations.
+
+    Reads .csv, .tsv, .xlsx, .xlsm, .xls, .xlsb and .ods (every worksheet). Each BomLine carries
+    its raw cells, original headers and column_roles; skipped rows, weak column
+    mappings and unreadable input are reported as issues.
+    """
+    return read_bom_file(source_locator)
 
 
 def prepare_identity(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityResult]:
-    """Explain possible matches and select an identity only when justified."""
-    raise NotImplementedError("The team will implement identity preparation")
+    """Explain possible matches and select an identity only when justified.
+
+    Only accepted column roles are used. A manufacturer part number is resolved
+    only with an observed manufacturer; derived manufacturers, distributor-only
+    lines, values, descriptions and non-parts stay visible with their reasons.
+    """
+    return identify_line(line, evidence)
+
+
+def apply_identity_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
+                              reported_by: str) -> Outcome[IdentityResult]:
+    """Record identity mismatches reported for an original part (Student 3's EvidenceResearchResult).
+
+    Returns a new outcome and never edits the one passed in. A resolved identity
+    becomes ambiguous with its candidate kept; every mismatch becomes an issue.
+    """
+    return apply_mismatches(identity, mismatches, reported_by)
+
+
+def declared_fields(line: BomLine) -> dict[str, str | None]:
+    """The line's own declared values by accepted column role, as raw text.
+
+    For Students 1 and 5 building AssessmentContext from the original line (package, value,
+    description...). Absent key: no accepted column; None: empty cell.
+    """
+    return _declared_fields(line)
+
+
+def lookup_subject(identity: Outcome[IdentityResult]) -> PartIdentity | None:
+    """What Student 3 may look up for this line, or None.
+
+    Resolved lines give their selected MPN. Ambiguous lines whose only doubt is
+    the missing manufacturer give the MPN with namespace None (lookup by MPN alone).
+    """
+    return lookup_subject_for(identity)
+
+
+def confirm_manufacturer(identity: Outcome[IdentityResult],
+                         lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+    """Use the manufacturer named in Student 3's lookup evidence for an MPN-only lookup.
+
+    Returns a new outcome. Exactly one manufacturer for the exact same MPN resolves
+    the line; several keep it ambiguous; none (or a failed lookup) leaves it ambiguous.
+    """
+    return confirm_with_lookup(identity, lookup)

@@ -1,0 +1,8 @@
+"Designator";"Qty";"Value";"Package"
+"C1,C2,C3";"3";"100nF";"C_0402_5MIL_DWS"
+"U1";"1";"MT3608(SOT23-6)";"SOT23-6"
+"R5";"1";"NA(10k)";"R_0402"
+"JP1";"1";"Opened(2-3);Closed(1-2)";"SJ_3"
+"FID1,FID2";"2";"Fiducial";"FIDUCIAL_1MM"
+"LOGO1";"1";"Val**";"LOGO_ROHS_1"
+"U2";"1";"AXP803(QFN68_8x8mm)";"QFN68"

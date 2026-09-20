@@ -1,0 +1,162 @@
+[
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM358P",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TL072CP",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM324N",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NE5532P",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74HC595N",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "L7805CV",
+   "namespace": "STMicroelectronics"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM2596S-5.0/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATTINY85-20PU",
+   "namespace": "Microchip"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PIC16F877A-I/P",
+   "namespace": "Microchip"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MAX232CPE",
+   "namespace": "Analog Devices"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ULN2003AN",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "IRF9540NPBF",
+   "namespace": "Infineon"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TL431ACLP",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AD620ANZ",
+   "namespace": "Analog Devices"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "OP07CP",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD4017BE",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ADC0804LCN/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AT89S52-24PU",
+   "namespace": "Microchip"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74LS00N",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM386N-1/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "expect": null
+ }
+]

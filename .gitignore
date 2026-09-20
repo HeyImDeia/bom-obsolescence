@@ -1,0 +1,33 @@
+# Python bytecode caches (regenerated automatically)
+__pycache__/
+*.py[cod]
+
+# Local virtual environment
+.venv/
+
+# Local settings and credentials (never commit)
+.env
+.env.*
+*.env
+.bom-obsolescence.env
+!.env.example
+!.bom-obsolescence.env.example
+
+# Response caches
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# Generated run outputs (regenerate with scripts/run_student2.py)
+output/
+
+# Saved UI runs: uploaded BOMs, run JSON and reports (python -m bom_scaffold.ui_server)
+/runs/
+
+# AI working files, kept local and out of the product
+Claude outputs/
+HANDOFF_*.md
+REPO_WALKTHROUGH.md
+
+# Agent worktrees and local tooling state
+.claude/

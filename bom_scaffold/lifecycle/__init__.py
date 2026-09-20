@@ -1,0 +1,32 @@
+"""Workstream 3: normal lookups, Evidence Researcher and lifecycle interpretation.
+
+Other workstreams import only from here. The shared DigiKey client and token
+store live one level up in ``bom_scaffold`` because W3 and W4 both use them.
+Every module in this package is a W3 internal:
+
+- service.py              public functions (lookup, research gate, researcher runner, assessment)
+- sources.py              approved source adapter for the Evidence Researcher (DigiKey + PCNs)
+- pcn_documents.py        PCN PDF download, text and layout table (pypdf, lazy)
+- evidence_records.py     bounded source records and request/record validation
+- evidence_researcher.py  Qwen boundary: one tool call, one analysis, one repair
+- pcn_classifier.py       PCN classification call, quote check, end-of-life guard, reporting
+"""
+from .service import (
+    assess_lifecycle,
+    configure_evidence_researcher,
+    invoke_evidence_researcher,
+    lookup_lifecycle,
+    lookup_manufacturers,
+    needs_research,
+    research_if_needed,
+)
+
+__all__ = [
+    "assess_lifecycle",
+    "configure_evidence_researcher",
+    "invoke_evidence_researcher",
+    "lookup_lifecycle",
+    "lookup_manufacturers",
+    "needs_research",
+    "research_if_needed",
+]

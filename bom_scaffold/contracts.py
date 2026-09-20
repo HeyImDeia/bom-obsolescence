@@ -1,7 +1,16 @@
-"""Student-friendly shared data shapes, revision v1. No validation code.
+"""Student-friendly shared data shapes, revision v1 plus agreed
+BomLine.column_roles (Student 2, agreed on the integration branch). No validation code.
 Python 3.11+ standard library only. See docs/contracts.md.
 """
 from typing import Generic, Literal, NotRequired, TypeVar, TypedDict
+
+
+class ColumnRole(TypedDict):
+    field: str
+    confidence: float
+    status: Literal["accepted", "maybe"]
+    method: str
+    reason: str
 
 
 class BomLine(TypedDict):
@@ -10,6 +19,7 @@ class BomLine(TypedDict):
     source_location: str
     raw_cells: list[str | None]
     headers: NotRequired[list[str | None]]
+    column_roles: NotRequired[list[ColumnRole | None]]
 
 
 class PartIdentity(TypedDict):
@@ -63,13 +73,24 @@ class LifecycleResult(TypedDict):
     subject: PartIdentity
     state: Literal["known", "unknown", "conflicting", "unsupported"]
     lifecycle_label: str | None
+    # Decided by Python in assess_lifecycle from the evidence, never by an agent.
+    # risk_summary keeps the "<Level>: <sentence>" prefix for readability, but
+    # consumers read risk_level.
+    risk_level: Literal["Low", "Medium", "High", "Unknown"]
     risk_summary: str
     explanation: str
     evidence_ids: list[str]
+    # Optional (#22): which cited evidence_ids the Evidence Researcher (the AI)
+    # found, and the change-notice classifications that fed risk_level, so the
+    # report can mark what the AI contributed. Absent means none were recorded.
+    ai_evidence_ids: NotRequired[list[str]]
+    pcn_classifications: NotRequired[list["PcnClassification"]]
 
 
 class AssessmentContext(TypedDict):
     scope: str
+    # W5's requirement keys (assessment.REQUIREMENTS, e.g. "package"); any
+    # other text is carried and reported as not checked automatically (#21).
     requirements: list[str]
     source_notes: str
 
@@ -95,6 +116,10 @@ class CandidateAssessment(TypedDict):
     limitations: list[str]
     evidence_ids: list[str]
     lifecycle: Outcome[LifecycleResult]
+    # #21: one "<requirement>: not checked automatically" note per requirement
+    # that is not one of W5's keys (assessment.REQUIREMENTS). These are never
+    # passed or failed. Absent in runs saved before #21.
+    checks_not_run: NotRequired[list[str]]
 
 
 class EvidenceResearchRequest(TypedDict):
@@ -104,6 +129,15 @@ class EvidenceResearchRequest(TypedDict):
     questions: list[str]
 
 
+class PcnClassification(TypedDict):
+    evidence_id: str
+    category: Literal["end_of_life", "design_or_part_change", "unclear"]
+    quote: str | None
+    # Why an "unclear" notice is unclear; absent for the other categories.
+    # eol_signal wins over the other two: Python found an end-of-life word.
+    reason: NotRequired[Literal["eol_signal", "quote_unverified", "model_unclear"] | None]
+
+
 class EvidenceResearchResult(TypedDict):
     findings: list[Evidence]
     conflicts: list[str]
@@ -111,6 +145,8 @@ class EvidenceResearchResult(TypedDict):
     limitations: list[str]
     unresolved_questions: list[str]
     identity_mismatches: list[str]
+    # Agreed (W3, see docs/coordination.md): one entry per reported change notice.
+    pcn_classifications: NotRequired[list[PcnClassification]]
 
 
 class AlternativeSearchRequest(TypedDict):

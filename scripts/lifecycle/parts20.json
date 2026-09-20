@@ -1,0 +1,162 @@
+[
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CC0402ZRY5V7BB104",
+   "namespace": "Yageo"
+  },
+  "expect": "sample"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C1005C0G1H080C050BA",
+   "namespace": "TDK"
+  },
+  "expect": "sample"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C1005X6S1E224K050BC",
+   "namespace": "TDK"
+  },
+  "expect": "sample"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM3914N-1/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "GRM188R71H104KA93D",
+   "namespace": "Murata Electronics"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM1117T-3.3",
+   "namespace": "Texas Instruments"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "XC9572-10PC84C",
+   "namespace": "AMD"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MC7805CT",
+   "namespace": "onsemi"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LP2950ACZ-5.0",
+   "namespace": "onsemi"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC1050CN8",
+   "namespace": "Analog Devices"
+  },
+  "expect": "Discontinued at DigiKey"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NE555P",
+   "namespace": "Texas Instruments"
+  },
+  "expect": "Active+PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PIC16F84A-04/P",
+   "namespace": "Microchip Technology"
+  },
+  "expect": "Active+PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STM32F103C8T6",
+   "namespace": "STMicroelectronics"
+  },
+  "expect": "Active+PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATMEGA328P-PU",
+   "namespace": "Microchip Technology"
+  },
+  "expect": "Active+PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM317T",
+   "namespace": "STMicroelectronics"
+  },
+  "expect": "Active+PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATMEGA168-20PU",
+   "namespace": "Microchip Technology"
+  },
+  "expect": "Active+PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "RC0402FR-0710KL",
+   "namespace": "Yageo"
+  },
+  "expect": "Active no PCN"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "IRF540N",
+   "namespace": "Infineon Technologies"
+  },
+  "expect": "no record (edge)"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AMS1117-3.3",
+   "namespace": "Advanced Monolithic Systems"
+  },
+  "expect": "ambiguous (edge)"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ZZZ-NOSUCH-123",
+   "namespace": "Acme"
+  },
+  "expect": "bogus (edge)"
+ }
+]

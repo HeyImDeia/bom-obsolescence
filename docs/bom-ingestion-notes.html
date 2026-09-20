@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student 2 Notes and Rules | BOM obsolescence</title>
+<style>
+:root{--ink:#24333b;--muted:#5d6971;--accent:#185e73;--line:#d9e1e5;--soft:#f2f7f8;--code:#f4f6f7}
+*{box-sizing:border-box}
+html{background:#eef2f4;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+body{margin:0;font-size:15px;line-height:1.5}
+.sheet{max-width:980px;margin:24px auto;padding:34px 44px;background:#fff;border-top:6px solid var(--accent)}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:29px;line-height:1.15;margin:9px 0 10px;font-weight:650}
+h2{font-size:20px;line-height:1.25;color:var(--accent);margin:30px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+p{margin:6px 0 10px}
+ul{margin:6px 0 10px;padding-left:22px}
+li{margin:4px 0}
+a{color:var(--accent);text-underline-offset:2px;overflow-wrap:anywhere}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--accent);padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.45;margin:8px 0 14px}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre;font-size:inherit}
+.meta{font-size:13px;color:var(--muted)}
+.lead{border-left:4px solid var(--accent);background:var(--soft);padding:10px 16px;margin:14px 0}
+.lead p{margin:4px 0}
+.pending{border:1px solid #ecd39f;background:#fbf3e2;padding:6px 14px;margin:8px 0;font-weight:650}
+.toc{font-size:14px;margin:12px 0}
+.table-wrap{overflow-x:auto;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--accent);font-weight:650}
+td code,th code{overflow-wrap:break-word}
+td.num{text-align:right;white-space:nowrap}
+.badge{display:inline-block;padding:0 8px;border-radius:10px;font-size:12px;font-weight:650;border:1px solid;white-space:nowrap}
+.resolved{color:#1e6b3a;background:#e8f4ec;border-color:#b7dcc3}
+.ambiguous{color:#7a4f00;background:#fbf3e2;border-color:#ecd39f}
+.unresolved{color:#46525a;background:#eef1f3;border-color:#cfd7dc}
+.unsupported{color:#8f2a2a;background:#f8e9e9;border-color:#e3b9b9}
+nav{border-top:1px solid var(--line);margin-top:30px;padding-top:12px;font-size:13px;color:var(--muted)}
+@media(max-width:640px){.sheet{margin:0;padding:24px 16px}h1{font-size:25px}}
+@media print{html{background:#fff}.sheet{margin:0;padding:0;max-width:none;border-top:4px solid var(--accent)}h2{break-after:avoid}pre,table{break-inside:avoid}a{color:inherit}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<header>
+<div class="eyebrow">BOM obsolescence · Student 2 of 5</div>
+<h1>BOM input and identity: notes and rules</h1>
+<p class="meta"><strong>Branch:</strong> <code>bom-ingestion</code> · Updated 2026-09-18 · Same content as <a href="bom-ingestion-notes.md">bom-ingestion-notes.md</a> · <a href="bom-ingestion-io-contract.html">I/O contract</a> · <a href="../briefs/02-bom-ingestion.html">Student 2 brief</a></p>
+</header>
+
+<div class="lead"><p>This page explains the rules behind Student 2's code, the proposed contract change, results and limits. For inputs, outputs and hand-offs, see the <a href="bom-ingestion-io-contract.html">I/O contract</a>.</p></div>
+
+<p class="toc"><strong>On this page:</strong> <a href="#contract-change">1. Contract change</a> · <a href="#run">2. Run it</a> · <a href="#files">3. Files</a> · <a href="#column-roles">4. Column roles</a> · <a href="#identity-rules">5. Identity rules</a> · <a href="#resolution">6. When a part number resolves</a> · <a href="#results">7. Results</a> · <a href="#limits">8. Known limits</a></p>
+
+<section id="contract-change">
+<h2>1. Contract change proposal</h2>
+<p class="pending">Pending agreement; Student 1 coordinates.</p>
+<p><strong>Why:</strong> the column mapper decides which column is the part number by looking at the whole file, but <code>prepare_identity</code> only gets one line. Headers alone are unreliable: part numbers appear under <code>Designation</code>, <code>Value</code>, <code>Device</code>, <code>Comment</code>…</p>
+<p><strong>Change:</strong> one optional field on <code>BomLine</code>, already in <a href="../bom_scaffold/contracts.py">contracts.py</a>, <a href="contracts.md">contracts.md</a> and <a href="interfaces.md">interfaces.md</a>:</p>
+<pre><code>class ColumnRole(TypedDict):
+    field: str                            # e.g. "part_identifier"
+    confidence: float                     # 0-1
+    status: Literal["accepted", "maybe"]  # accepted &gt;= 0.80, maybe 0.60-0.79
+    method: str                           # synonym | synonym+content | content | fallback | content-override
+    reason: str
+
+class BomLine(TypedDict):
+    ...
+    column_roles: NotRequired[list[ColumnRole | None]]  # one per cell; None below 0.60</code></pre>
+<p>Only <code>accepted</code> roles are used; <code>maybe</code> roles are only explained. Only Student 2 (producer) and Student 1 (display) are affected. If the team says no, <code>prepare_identity</code> still works from header names, with status <code>partial</code>.</p>
+</section>
+
+<section id="run">
+<h2>2. Run it</h2>
+<p>Python 3.11+ is required. Spreadsheets need openpyxl (<code>.xlsx</code>, <code>.xlsm</code>) and python-calamine (<code>.xls</code>, <code>.xlsb</code>, <code>.ods</code>).</p>
+<pre><code>python -m pip install -r requirements.txt
+python -m unittest discover -s tests -t .</code></pre>
+<p>96 tests pass on Python 3.12.10 with openpyxl 3.1.5 and python-calamine 0.8.2.</p>
+</section>
+
+<section id="files">
+<h2>3. Files</h2>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><a href="../bom_scaffold/ingestion.py">ingestion.py</a></td><td>The six public functions.</td></tr>
+<tr><td><a href="../bom_scaffold/bom_reading.py">bom_reading.py</a></td><td>Reading CSV/TSV and spreadsheets (XLSX/XLSM, XLS/XLSB/ODS), header detection, skipped rows, line IDs, <code>declared_fields</code>.</td></tr>
+<tr><td><a href="../bom_scaffold/column_mapping.py">column_mapping.py</a></td><td>Header aliases, value checks, one column per field, confidence.</td></tr>
+<tr><td><a href="../bom_scaffold/identity_rules.py">identity_rules.py</a></td><td>Identity rules, manufacturers, distributor numbers, evidence, mismatches, MPN-only lookup and confirmation.</td></tr>
+<tr><td><a href="../bom_scaffold/data/mpn_prefix_rules.json">data/mpn_prefix_rules.json</a></td><td>Prefix → manufacturer hints (from the <code>more</code> folder).</td></tr>
+<tr><td><a href="../tests">tests/</a></td><td>Unit, fixture, full-corpus and hand-off tests; data described in <a href="../tests/data/README.md">tests/data/README.md</a>.</td></tr>
+<tr><td><a href="../scripts/run_student2.py">scripts/run_student2.py</a></td><td>Runs both steps on one BOM and writes the output files: <code>python scripts/run_student2.py tests/data/sami_bom.csv output</code>.</td></tr>
+<tr><td><a href="../output">output/</a></td><td>Outputs for <code>sami_bom.csv</code> (CSV summary, full and compact JSON) and the contract PDF with its HTML source.</td></tr>
+<tr><td><a href="../.gitignore">.gitignore</a></td><td>Keeps Python caches and the local <code>.venv/</code> out of git.</td></tr>
+</table></div>
+<p>The code ports parts of <code>more/bom_pipeline.py</code> and fixes bugs found there, e.g. Digi-Key numbers such as <code>445-7438-1-ND</code> being read as Mouser numbers.</p>
+</section>
+
+<section id="column-roles">
+<h2>4. Column roles</h2>
+<div class="table-wrap"><table>
+<tr><th>How the column was recognised</th><th>Confidence</th><th>Status</th></tr>
+<tr><td>Header alias, and the values agree</td><td>0.84–0.99</td><td>accepted</td></tr>
+<tr><td>Header alias only</td><td>0.82</td><td>accepted</td></tr>
+<tr><td>Unknown header, values look right</td><td>up to 0.78</td><td>maybe</td></tr>
+<tr><td>Header and values disagree</td><td>0.55</td><td>none, with a note</td></tr>
+</table></div>
+<p>One field gets one column. Values never override headers that are easily confused (manufacturer vs distributor, part number vs value vs package).</p>
+</section>
+
+<section id="identity-rules">
+<h2>5. Identity rules</h2>
+<p>Checked on the part-number cell in this order; the first match wins. If there is no part-number column, the value column is read, but its identifiers never resolve.</p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Rule</th><th>Result</th><th>Examples</th></tr>
+<tr><td>1</td><td>Not fitted: <code>DNP</code>, <code>NA</code>, <code>NA(10k)</code>, a DNP column, or DNP in quantity/value</td><td><span class="badge unsupported">unsupported</span> · <code>not_populated</code></td><td><code>NA(B4B-PH-K-S)</code></td></tr>
+<tr><td>2</td><td>Title block or footer text: wordy quantity and a label-like row</td><td><span class="badge unsupported">unsupported</span> · <code>document_row</code></td><td><code>BOM REVISION</code> / qty <code>Name</code></td></tr>
+<tr><td>3</td><td>Empty cell</td><td><span class="badge unresolved">unresolved</span> · <code>distributor_only</code> / <code>missing_identifier</code> / <code>no_identifier_column</code></td><td></td></tr>
+<tr><td>4</td><td>Same as the distributor number, no manufacturer</td><td><span class="badge unresolved">unresolved</span> · <code>distributor_only</code></td><td><code>81-GCM1555C1H180FA6J</code></td></tr>
+<tr><td>5</td><td>Placeholder</td><td><span class="badge unsupported">unsupported</span> · <code>placeholder_identifier</code></td><td><code>Val**</code>, <code>TBD</code></td></tr>
+<tr><td>6</td><td>Made in-house</td><td><span class="badge unsupported">unsupported</span> · <code>make_part</code></td><td><code>front-left-leg</code> (make)</td></tr>
+<tr><td>7</td><td>Board feature</td><td><span class="badge unsupported">unsupported</span> · <code>board_feature</code></td><td><code>TESTPAD</code>, <code>Fiducial</code>, <code>CE_Sign</code>, <code>Opened(2-3)</code></td></tr>
+<tr><td>8</td><td>Short number with no manufacturer</td><td><span class="badge unresolved">unresolved</span> · <code>value_only</code></td><td><code>60</code> (but <code>742792664</code> is a part number)</td></tr>
+<tr><td>9</td><td>Electrical value</td><td><span class="badge unresolved">unresolved</span> · <code>value_only</code></td><td><code>22R</code>, <code>4k7</code>, <code>100nF 50V X7R</code>, <code>12.1k/1%/R0603</code></td></tr>
+<tr><td>10</td><td>Description text</td><td><span class="badge unresolved">unresolved</span> · <code>description_only</code></td><td><code>Vertical jack connector</code></td></tr>
+<tr><td>11</td><td>Part-number shape</td><td><span class="badge resolved">resolved</span> or <span class="badge ambiguous">ambiguous</span> (<a href="#resolution">section 6</a>)</td><td><code>PMEG2005CT,215</code>, <code>MT3608(SOT23-6)</code></td></tr>
+<tr><td>12</td><td>Anything else</td><td><span class="badge unresolved">unresolved</span> · <code>unrecognized_identifier</code></td><td><code>C1</code></td></tr>
+</table></div>
+</section>
+
+<section id="resolution">
+<h2>6. When a part number resolves</h2>
+<p>It is <span class="badge resolved">resolved</span> only if none of these apply; otherwise it is <span class="badge ambiguous">ambiguous</span> with one issue per reason:</p>
+<ul>
+<li><code>manufacturer_not_observed</code>: no manufacturer, a generic one (<code>Generic</code>, <code>Multi-source</code>), or one tagged as derived in the file's provenance.</li>
+<li><code>multiple_manufacturers</code>: several names in the cell.</li>
+<li><code>identifier_whitespace_removed</code>: spaces inside (<code>MIC5332-SSYMT TR</code>).</li>
+<li><code>identifier_from_value_column</code>: taken from a value column.</li>
+<li><code>cells_without_header</code>: the row may be shifted.</li>
+<li><code>identifier_is_distributor_number</code>: same as the distributor number (<code>301-330-RC</code>).</li>
+<li><code>identity_mismatch_reported</code>: Student 3 reported a mismatch.</li>
+</ul>
+<p><strong>Manufacturer.</strong> A manufacturer from the PX4 parts database (<code>joined:px4_master</code>) counts as observed. That source was checked on 2026-09-16, and the line gets an <code>Evidence</code> record. Names are canonicalised for the namespace (<code>TDK Corporation</code> → <code>TDK</code>, <code>Micrel Inc</code> → <code>Microchip</code>); the raw name stays in <code>observed</code>. Prefix rules only add a hint to the explanation.</p>
+<p><strong>Distributor numbers.</strong> Listed as kind <code>distributor</code>, with the distributor from its column or header (<code>Ref Mouser</code>). If a Mouser number contains a different part number, the line gets <code>distributor_pn_mismatch</code>, and the MPN is kept.</p>
+<p><strong>Lookup by part number alone.</strong> If a line is ambiguous only because of <code>manufacturer_not_observed</code>, <code>lookup_subject</code> gives Student 3 the MPN with namespace <code>None</code>. <code>confirm_manufacturer</code> then reads the manufacturer from Student 3's lookup evidence (<code>subject.namespace</code>, exact same MPN only). One manufacturer resolves the line with issue <code>manufacturer_from_lookup</code>; several give <code>manufacturer_conflict</code>; none gives <code>manufacturer_not_confirmed</code>. This needs Student 3's agreement, because their contract expects resolved subjects.</p>
+</section>
+
+<section id="results">
+<h2>7. Results on <code>sami_bom.csv</code></h2>
+<p>All 2,511 rows are read exactly, and their line IDs are kept.</p>
+<div class="table-wrap"><table>
+<tr><th>State</th><th>Lines</th><th>Mostly</th></tr>
+<tr><td><span class="badge resolved">resolved</span></td><td class="num">168</td><td>observed manufacturer</td></tr>
+<tr><td><span class="badge ambiguous">ambiguous</span></td><td class="num">1,211</td><td>manufacturer only guessed from the prefix</td></tr>
+<tr><td><span class="badge unresolved">unresolved</span></td><td class="num">753</td><td>values, descriptions, distributor numbers only</td></tr>
+<tr><td><span class="badge unsupported">unsupported</span></td><td class="num">379</td><td>not fitted, board features, printed parts</td></tr>
+</table></div>
+<p>Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,201 of the ambiguous lines (501 distinct part numbers) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 501 by MPN alone.</p>
+</section>
+
+<section id="limits">
+<h2>8. Known limits</h2>
+<ul>
+<li>Raw formats are tested with synthetic files only; the 46 original BOMs were not available.</li>
+<li>PDF BOMs are not read. <code>.xls</code>, <code>.xlsb</code> and <code>.ods</code> are tested with one Excel-made workbook only. Arabic-header files are untested.</li>
+<li>Workbook formulas without saved values read as empty; merged cells keep only the top-left value.</li>
+<li>One column per field, so second-source columns (<code>Manufacturer 2</code>) are not offered as candidates.</li>
+<li>Multi-level BOMs are not interpreted.</li>
+<li>A single filled cell in a wide table is treated as a section title.</li>
+<li>Canonical manufacturer names may not match every lookup source; the raw name stays in <code>observed</code>.</li>
+<li><code>apply_identity_mismatches</code> cannot tell a real mismatch from a wrong report.</li>
+<li><code>declared_fields</code> returns raw text only (<code>0u1</code>, <code>0402-CAP</code> are not interpreted).</li>
+<li>A manufacturer confirmed by a lookup comes from distributor data, not from the BOM, and is only as good as that data.</li>
+</ul>
+</section>
+
+<nav aria-label="Related files"><strong>Related:</strong> <a href="bom-ingestion-notes.md">This page as .md</a> · <a href="bom-ingestion-io-contract.html">I/O contract</a> (<a href="bom-ingestion-io-contract.md">.md</a>) · <a href="../briefs/02-bom-ingestion.html">Student 2 brief</a> · <a href="contracts.md">Data contracts</a> · <a href="interfaces.md">Interfaces</a><br>If you edit this page, update the .md too.</nav>
+</main>
+</body>
+</html>

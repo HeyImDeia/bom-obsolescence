@@ -1,0 +1,9 @@
+{
+ "correlationId": "f42a7b1d-ed9c-4dd1-b0a8-17dc74e54d5e",
+ "detail": "Requested Product W4-NO-SUCH-PART-0000 Not Found",
+ "errors": {},
+ "instance": "",
+ "status": 404,
+ "title": "Not Found",
+ "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4"
+}

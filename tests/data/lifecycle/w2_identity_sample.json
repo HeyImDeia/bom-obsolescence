@@ -1,0 +1,139 @@
+[
+  {
+    "status": "complete",
+    "value": {
+      "line_id": "BOM00001",
+      "observed": [
+        {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "Yageo"},
+        {"kind": "distributor", "value": "810-C1005X7R1C104M", "namespace": null}
+      ],
+      "candidates": [
+        {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "Yageo"}
+      ],
+      "selected": {"kind": "mpn", "value": "CC0402ZRY5V7BB104", "namespace": "Yageo"},
+      "state": "resolved",
+      "explanation": "Resolved: manufacturer part number \"CC0402ZRY5V7BB104\" from Yageo.",
+      "evidence_ids": []
+    },
+    "issues": [
+      {
+        "kind": "uncertainty",
+        "code": "distributor_pn_mismatch",
+        "message": "The distributor number contains a different apparent part number; the manufacturer part number is kept.",
+        "scope": "prepare_identity:line BOM00001",
+        "source_location": "sami_bom.csv row 2"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "status": "complete",
+    "value": {
+      "line_id": "BOM00002",
+      "observed": [
+        {"kind": "mpn", "value": "C1005C0G1H080C050BA", "namespace": "TDK Corporation"}
+      ],
+      "candidates": [
+        {"kind": "mpn", "value": "C1005C0G1H080C050BA", "namespace": "TDK"}
+      ],
+      "selected": {"kind": "mpn", "value": "C1005C0G1H080C050BA", "namespace": "TDK"},
+      "state": "resolved",
+      "explanation": "Resolved: manufacturer part number \"C1005C0G1H080C050BA\" from TDK.",
+      "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+  },
+  {
+    "status": "complete",
+    "value": {
+      "line_id": "BOM00005",
+      "observed": [
+        {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK Corporation"}
+      ],
+      "candidates": [
+        {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"}
+      ],
+      "selected": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+      "state": "resolved",
+      "explanation": "Resolved: manufacturer part number \"C1005X6S1E224K050BC\" from TDK.",
+      "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+  },
+  {
+    "status": "complete",
+    "value": {
+      "line_id": "BOM00047",
+      "observed": [
+        {"kind": "mpn", "value": "MIC5332-SSYMT TR", "namespace": "Micrel Inc"}
+      ],
+      "candidates": [
+        {"kind": "mpn", "value": "MIC5332-SSYMTTR", "namespace": "Microchip"}
+      ],
+      "selected": null,
+      "state": "ambiguous",
+      "explanation": "Ambiguous: removing whitespace may not produce the real part number.",
+      "evidence_ids": []
+    },
+    "issues": [
+      {
+        "kind": "uncertainty",
+        "code": "identifier_whitespace_removed",
+        "message": "Identity not selected because joining whitespace may change the identifier.",
+        "scope": "prepare_identity:line BOM00047",
+        "source_location": "sami_bom.csv row 48"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "status": "complete",
+    "value": {
+      "line_id": "BOM00021",
+      "observed": [
+        {"kind": "other", "value": "MMBT 3906 LT1", "namespace": null}
+      ],
+      "candidates": [],
+      "selected": null,
+      "state": "unresolved",
+      "explanation": "Unresolved: the value reads as a description rather than a part number.",
+      "evidence_ids": []
+    },
+    "issues": [
+      {
+        "kind": "input",
+        "code": "description_only",
+        "message": "The value reads as a description rather than a part number.",
+        "scope": "prepare_identity:line BOM00021",
+        "source_location": "sami_bom.csv row 22"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "status": "complete",
+    "value": {
+      "line_id": "BOM00128",
+      "observed": [
+        {"kind": "other", "value": "BOM REVISION", "namespace": null}
+      ],
+      "candidates": [],
+      "selected": null,
+      "state": "unsupported",
+      "explanation": "Unsupported: this is title-block text rather than a purchased part.",
+      "evidence_ids": []
+    },
+    "issues": [
+      {
+        "kind": "unsupported",
+        "code": "document_row",
+        "message": "The row is title-block text rather than a purchased part.",
+        "scope": "prepare_identity:line BOM00128",
+        "source_location": "sami_bom.csv row 129"
+      }
+    ],
+    "evidence": []
+  }
+]

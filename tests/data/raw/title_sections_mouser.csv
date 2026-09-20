@@ -1,0 +1,9 @@
+"Blades, v4.0a",,,
+Designator,Qty,Description,Ref Mouser
+,,,
+SMT parts,,,
+R1,1,RES 1K 1% 0402,667-ERJ-2RKF1001X
+C1,1,CAP CER 100NF 50V X7R 0402,81-GRM155R71H104KA88D
+U1,1,Op amp dual,595-OPA1678IDR
+Through-hole parts,,,
+J1-J3,3,Vertical jack connector,
