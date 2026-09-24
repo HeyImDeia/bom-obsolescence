@@ -31,8 +31,8 @@ While a run is shown, `factory-scene.js` draws a small isometric parts factory w
 three.js (`vendor/three.min.js`, loaded only then; see `vendor/README.txt`). Its six
 floor areas are the run's six stages. The camera shows them in order, 1 to 6 and back
 to 1, holding each for 8 seconds; the text on top gives the run's real progress. The
-parts on the belts, the lines left in the hopper, the sorted trays and the
-replacements placed by the arm follow the counts the server reports (`done`, `total`,
+parts on the belts, the lines left in the hopper and the sorted trays follow the
+counts the server reports (`done`, `total`,
 `flagged` on `GET /api/runs/<id>`). Under reduced motion it shows a still picture of
 the step the run is on (`current_stage`) and cuts when that changes. Without WebGL
 the plain stage list is shown instead.

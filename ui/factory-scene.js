@@ -1010,7 +1010,8 @@
     return {
       group: g,
       update(t, dt, D) {
-        const n = D.known ? Math.min(5, D.flagged) : 4;
+        // Always four flagged parts on the tray, whatever the run has found, so the arm never stands idle.
+        const n = 4;
         if (n !== count) {
           count = n;
           tray.scale.z = Math.max(1, n) * 0.2 + 0.16;
@@ -1020,12 +1021,6 @@
             s.good.position.set(SLOT_X, 0.5 + CHIP_HALF, slotZ(i, n));
             s.bad.rotation.y = s.good.rotation.y = polar(SLOT_X, slotZ(i, n)).yaw;
           });
-        }
-        if (!n) {
-          reach(Math.sin(t * 0.6) * 0.4, 1.8, 1.7, 1);
-          carried.visible = scrapped.visible = false;
-          slots.forEach((s) => { s.bad.visible = s.good.visible = false; });
-          return;
         }
         const beat = t / period, k = Math.floor(beat), phi = frac(beat), slot = ((k % n) + n) % n;
         const prevSlot = (((k - 1) % n) + n) % n;
