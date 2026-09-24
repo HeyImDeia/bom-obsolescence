@@ -25,6 +25,21 @@ finished one. A run the server was stopped during is marked interrupted.
 DigiKey credentials come from `~/.bom-obsolescence.env` like every other
 client. Without them the run still finishes, with each lookup reported as failed.
 
+## Loading scene
+
+While a run is shown, `factory-scene.js` draws a small isometric parts factory with
+three.js (`vendor/three.min.js`, loaded only then; see `vendor/README.txt`). Its six
+floor areas are the run's six stages, and the camera moves to the step the run is on.
+The parts on the belts, the lines left in the hopper, the at-risk tray and the
+replacements placed by the arm follow the counts the server reports (`done`, `total`,
+`flagged`, `current_stage` on `GET /api/runs/<id>`). With no progress for a few
+seconds it tours the areas on its own. Under reduced motion it shows a still picture
+and cuts between areas. Without WebGL the plain stage list is shown instead.
+
+`FactoryScene.mount(host)` returns `{ update(state), destroy() }`, where `state` is
+`{ stage, partsDone, partsTotal, flaggedCount }` plus optional `label`, `status` and
+`fraction` for the text on top. `destroy()` frees the WebGL context.
+
 ## Mock mode
 
 Opened without the server (for example `ui/index.html` as a file), the page

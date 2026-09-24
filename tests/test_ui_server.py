@@ -234,6 +234,21 @@ class RunStoreTests(unittest.TestCase):
             store.progress(run_id, step, 1, 2)
         self.assertEqual(store.status(run_id)["stage"], 4)
 
+    def test_progress_reports_the_current_step_and_lines_at_risk(self):
+        store = RunStore(self.root)
+        run_id = store.create("bom.csv", BOM, [], "")
+        store.mark(run_id, "running")
+        for step, line in (("identity", 1), ("lifecycle", 1), ("candidates", 1), ("candidates", 1),
+                           ("identity", 2), ("lifecycle", 2), ("identity", 3), ("lifecycle", 3),
+                           ("candidates", 3), ("identity", 4)):
+            store.progress(run_id, step, line, 5)
+        status = store.status(run_id)
+        self.assertEqual(status["stage"], 4)
+        self.assertEqual(status["current_stage"], 1)
+        self.assertEqual((status["done"], status["total"], status["flagged"]), (4, 5, 2))
+        store.start_report(run_id)
+        self.assertEqual(store.status(run_id)["current_stage"], 5)
+
     def test_list_is_newest_first_and_skips_stray_folders(self):
         store = RunStore(self.root)
         first = store.create("a.csv", BOM, [], "")

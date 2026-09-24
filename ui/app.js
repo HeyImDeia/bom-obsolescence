@@ -236,6 +236,7 @@
       void view.offsetWidth;
       view.classList.add("is-entering");
     }
+    if (name !== "upload") stopScene(); else prefetchScene();
     if (name === "welcome") enterWelcome();
     if (name === "upload" && LIVE && q.get("watch")) watchRun(q.get("watch"));
     else if (name === "upload") setStep(q.get("step") || "1", !changed);
@@ -383,6 +384,7 @@
   }
 
   function setStep(step, sameView) {
+    stopScene();
     const n = step === "2" || step === "3" ? step : "1";
     const prev = U.step;
     U.step = n;
@@ -411,6 +413,33 @@
   let runToken = 0;
   function clearRun() { runToken += 1; if (runTimer) { window.clearTimeout(runTimer); runTimer = null; } }
 
+  /* ---------- running: the factory scene (factory-scene.js) ---------- */
+  // Drawn over the running step while a run is shown; without WebGL the stage list stays instead.
+  let scene = null, sceneWanted = false, sceneState = null;
+  function prefetchScene() { if (window.FactoryScene) window.FactoryScene.load().catch(() => {}); }
+  function startScene() {
+    sceneWanted = true;
+    if (scene || !window.FactoryScene) return;
+    window.FactoryScene.load().then(() => {
+      if (!sceneWanted || scene) return;
+      $("#factory").hidden = false;
+      scene = window.FactoryScene.mount($("#factory"));
+      if (!scene) { $("#factory").hidden = true; return; }
+      $(".upload-grid").classList.add("has-scene");
+      $('.step[data-step="run"]').classList.add("has-scene");
+      if (sceneState) scene.update(sceneState);
+    }).catch(() => {});
+  }
+  function stopScene() {
+    sceneWanted = false;
+    sceneState = null;
+    if (scene) { scene.destroy(); scene = null; }
+    $("#factory").hidden = true;
+    $(".upload-grid").classList.remove("has-scene");
+    $('.step[data-step="run"]').classList.remove("has-scene");
+  }
+  function sceneUpdate(state) { sceneState = state; if (scene) scene.update(state); }
+
   function showRunStep() {
     $$(".step", $("#steps")).forEach((s) => { s.hidden = s.dataset.step !== "run"; });
     $("#stepper").setAttribute("aria-hidden", "true");
@@ -419,6 +448,8 @@
     $("#steps").style.setProperty("--dir", 1);
     $("#run-cancel").textContent = LIVE ? "Stop watching" : "Cancel";
     $("#run-status").textContent = "Starting.";
+    sceneUpdate({ stage: null, label: "Starting", status: LIVE ? "Waiting for the local server" : "Simulated run", fraction: 0 });
+    startScene();
   }
 
   function startRun() {
@@ -427,11 +458,18 @@
     if (LIVE) { uploadRun(); return; }
     showRunStep();
     const lis = $$("#stages li");
-    const per = reduceMotion() ? 120 : 620;
+    const per = reduceMotion() ? 120 : window.FactoryScene ? 2200 : 620;
+    const total = MOCK_RUN.parts.length;
+    const atRisk = MOCK_RUN.parts.filter((p) => ["high", "medium"].includes(riskView(p).key)).length;
     let i = 0;
     const tick = () => {
       if (i > 0) { lis[i - 1].classList.remove("is-active"); lis[i - 1].classList.add("is-done"); }
       $("#bar-fill").style.transform = "scaleX(" + i / STAGES.length + ")";
+      const done = Math.round((total * Math.min(i, 4)) / 4);
+      sceneUpdate({
+        stage: Math.min(i, STAGES.length - 1), partsDone: done, partsTotal: total, flaggedCount: Math.round((atRisk * done) / total),
+        label: i === STAGES.length ? "Done" : STAGES[i], status: "Simulated run · " + done + " of " + total + " lines", fraction: i / STAGES.length
+      });
       if (i === STAGES.length) {
         $("#run-status").textContent = "Done. Opening the results.";
         runTimer = window.setTimeout(() => { $("#stepper").removeAttribute("aria-hidden"); location.hash = "#/results"; }, reduceMotion() ? 100 : 550);
@@ -472,6 +510,7 @@
   }
 
   function runFailed(message) {
+    stopScene();
     $("#run-status").textContent = message;
     $("#run-cancel").textContent = "Back";
   }
@@ -529,12 +568,32 @@
       $(".stage-note", lis[i]).textContent = mark === "skipped" ? "Not part of this run" : "";
     });
     $("#bar-fill").style.transform = "scaleX(" + (s.fraction || 0) + ")";
+    sceneUpdate(sceneProgress(s));
     const active = (s.stages || []).indexOf("active");
     $("#run-status").textContent =
       s.state === "queued" ? "Waiting to start. Runs go one at a time." :
       s.state === "complete" ? "Done. Opening the results." :
       s.state === "running" && active >= 0 ? "Step " + (s.stage + 1) + " of " + STAGES.length + ": " + STAGES[s.stage] + "." + (s.detail ? " " + s.detail + "." : "") :
       s.state === "running" ? "Starting." : $("#run-status").textContent;
+  }
+
+  // The server's status as the scene reads it. The camera follows the step the run is on now
+  // (current_stage), which can go back for the next part; the stage list above never does.
+  function sceneProgress(s) {
+    const total = s.total || 0;
+    const running = s.state === "running", complete = s.state === "complete";
+    const stage = complete ? STAGES.length - 1 : running ? (s.current_stage != null ? s.current_stage : s.stage) : null;
+    const done = complete ? total : Math.max(0, (s.done || 0) - 1);
+    const flagged = s.flagged || 0;
+    const status =
+      s.state === "queued" ? "Runs go one at a time" :
+      complete ? "Opening the results" :
+      running && total ? "Part " + Math.min(done + 1, total) + " of " + total + (flagged ? " · " + flagged + " at risk so far" : "") :
+      running && stage != null ? "Step " + (stage + 1) + " of " + STAGES.length : "Starting";
+    return {
+      stage: stage, partsDone: done, partsTotal: total, flaggedCount: flagged, fraction: s.fraction || 0, status: status,
+      label: s.state === "queued" ? "Waiting to start" : complete ? "Done" : stage != null ? STAGES[stage] : "Starting"
+    };
   }
 
   /* ---------- results ---------- */

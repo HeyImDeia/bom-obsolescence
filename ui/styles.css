@@ -296,6 +296,25 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .is-done .stage-mark::before { width: 5px; height: 9px; border-radius: 0; border: solid var(--ok); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Running: the factory scene (factory-scene.js). While it runs, the plain bar and stage list give way
+   to it; the status line stays for screen readers. */
+.upload-grid.has-scene { grid-template-columns: minmax(0, 1fr); }
+.upload-grid.has-scene .tips { display: none; }
+.has-scene #run-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.has-scene > .bar, .has-scene > .stages { display: none; }
+.factory { position: relative; margin-top: 24px; height: clamp(320px, 46vw, 520px); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #eef2f6; }
+:root[data-theme="dark"] .factory { background: #0d1117; }
+.factory-canvas { display: block; width: 100%; height: 100%; }
+.factory-hud { position: absolute; top: 12px; left: 12px; width: min(340px, calc(100% - 24px)); padding: 12px 14px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--ground); pointer-events: none; }
+.factory-label { font-weight: 700; font-size: var(--t-md); line-height: 1.3; }
+.factory-status { margin-top: 2px; color: var(--muted); font-size: var(--t-sm); }
+.factory-bar { margin-top: 10px; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.factory-bar span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 500ms var(--ease); }
+@media (max-width: 759px) {
+  .factory { height: 340px; margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; }
+  .factory-hud { top: 8px; left: 8px; width: calc(100% - 16px); padding: 10px 12px 12px; }
+}
+
 .tips { border-left: 1px solid var(--rule); padding-left: 28px; color: var(--muted); }
 .tips h3 { color: var(--ink); font-size: var(--t-base); font-weight: 700; margin-bottom: 8px; }
 .tips p + p { margin-top: 10px; }

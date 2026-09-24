@@ -291,7 +291,7 @@ A 440px bordered panel that opens beside the table, sticky beneath the header an
 Amber-tinted rows (Warn Tint, Warn Rule border, 6px corners) with a leading triangle glyph and optional small action button, used for run-level warnings above the table. The first notice summarises; further notices reveal beneath it. Callouts inside the drawer use Panel Grey with no border.
 
 ### Upload Surfaces
-The drop zone is a 1.5px dashed border with a 32px Action Blue upload glyph that lifts 3px on hover and turns the border blue. The loaded-file card shows a preview table in mono at 12px with unreadable rows highlighted in Warn Tint, and an amber caption. Running stages are a bordered ordered list with a spinner (2px border, blue top) that becomes a green check; a 4px progress bar fills in Action Blue.
+The drop zone is a 1.5px dashed border with a 32px Action Blue upload glyph that lifts 3px on hover and turns the border blue. The loaded-file card shows a preview table in mono at 12px with unreadable rows highlighted in Warn Tint, and an amber caption. Running stages are a bordered ordered list with a spinner (2px border, blue top) that becomes a green check; a 4px progress bar fills in Action Blue. Where WebGL is available, the running step shows the factory scene instead: an isometric, toon-shaded parts factory (orthographic camera, 2 to 3 flat tones, dark outlines, neutral objects, Action Blue as the one accent, amber only on at-risk parts), with the stage name, one status line and the same progress bar in a bordered card over its top-left corner.
 
 ## Do's and Don'ts
 

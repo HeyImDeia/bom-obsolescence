@@ -192,14 +192,16 @@ class RunStore:
             return
         with self._lock:
             live = self._live.setdefault(run_id, _progress_state())
-            live.update(stage=max(stage, live["stage"] or 0), done=done, total=total)
+            live.update(stage=max(stage, live["stage"] or 0), current=stage, done=done, total=total)
             live["seen"].add(stage)
+            if step == "candidates":  # only High and Medium risk parts get a replacement search
+                live["flagged"].add(done)
 
     def start_report(self, run_id: str) -> list[int]:
         """Move the live run to the report stage; return the stages it went through."""
         with self._lock:
             live = self._live.setdefault(run_id, _progress_state())
-            live["stage"] = _REPORT_STAGE
+            live["stage"] = live["current"] = _REPORT_STAGE
             return sorted(live["seen"])
 
     def status(self, run_id: str) -> dict[str, Any] | None:
@@ -208,7 +210,7 @@ class RunStore:
             return None
         with self._lock:
             live = self._live.get(run_id)
-            live = dict(live, seen=set(live["seen"])) if live else None
+            live = dict(live, seen=set(live["seen"]), flagged=set(live["flagged"])) if live else None
         saved = live or _read_json(self.root / run_id / "status.json") or {"state": "interrupted"}
         return _describe(request, saved)
 
@@ -233,7 +235,7 @@ class RunStore:
 
 
 def _progress_state() -> dict[str, Any]:
-    return {"stage": None, "done": 0, "total": 0, "seen": set()}
+    return {"stage": None, "current": None, "done": 0, "total": 0, "seen": set(), "flagged": set()}
 
 
 def _stage_marks(state: str, stage: int | None, seen: set[int]) -> list[str]:
@@ -280,6 +282,12 @@ def _describe(request: dict[str, Any], saved: dict[str, Any]) -> dict[str, Any]:
         "state": state,
         "stage": len(STAGES) if state == "complete" else stage,
         "stages": _stage_marks(state, stage, seen),
+        # For the loading scene: the step the run is on now (it can go back to an earlier
+        # stage for the next part), the line being checked, and how many lines were at risk.
+        "current_stage": saved.get("current") if state == "running" else None,
+        "done": done,
+        "total": total,
+        "flagged": len(saved.get("flagged", ())),
         "detail": detail,
         "fraction": round(fraction, 3),
         "error": saved.get("error"),
