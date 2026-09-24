@@ -21,9 +21,10 @@ from bom_scaffold import bom_reading
 from bom_scaffold.assessment import requirement_options
 from bom_scaffold.integration import assemble_run, coordinate_bom
 from bom_scaffold.lifecycle import configure_evidence_researcher
+from bom_scaffold.lifecycle.service import _default_digikey_client
 from bom_scaffold.alternatives import W4_LIVE_FLAG, live_calls_enabled
 from bom_scaffold.ui_server import (
-    STAGES, RunStore, UploadError, accepted_extensions, enable_live_sources,
+    STAGES, RunStore, UploadError, accepted_extensions, configure_research, enable_live_sources,
     safe_filename, start_server,
 )
 from tests.test_integration import _FakeDigiKey, _FakeModelRunner
@@ -163,6 +164,29 @@ class FileTypeTests(unittest.TestCase):
         self.assertNotIn("<legend>Scope</legend>", html)
         self.assertNotIn("SCOPES", app)
         self.assertNotIn('name="scope"', app)
+
+
+class ResearchSetupTests(unittest.TestCase):
+    def tearDown(self):
+        configure_evidence_researcher(None)
+        _default_digikey_client.cache_clear()
+
+    def test_research_stays_off_without_digikey_settings(self):
+        _default_digikey_client.cache_clear()
+        with mock.patch.dict("os.environ", {"DIGIKEY_CLIENT_ID": ""}), \
+                mock.patch("bom_scaffold.digikey.load_environment"):
+            self.assertIn("Evidence Researcher off", configure_research())
+
+    def test_research_is_switched_on_from_the_settings(self):
+        _default_digikey_client.cache_clear()
+        settings = {"DIGIKEY_CLIENT_ID": "id", "DIGIKEY_CLIENT_SECRET": "secret", "DIGIKEY_ACCOUNT_ID": "account",
+                    "VLLM_BASE_URL": "http://127.0.0.1:8000/v1", "VLLM_MODEL": "Qwen/Qwen3-8B-AWQ"}
+        with mock.patch.dict("os.environ", settings), \
+                mock.patch("bom_scaffold.digikey.load_environment"), \
+                mock.patch("bom_scaffold.model_client.load_environment"), \
+                mock.patch("bom_scaffold.ui_server.configure_evidence_researcher") as configure:
+            self.assertEqual(configure_research(), "Evidence Researcher on: Qwen/Qwen3-8B-AWQ at http://127.0.0.1:8000/v1")
+        self.assertEqual(configure.call_args.args[0].model, "Qwen/Qwen3-8B-AWQ")
 
 
 class SafeNameTests(unittest.TestCase):

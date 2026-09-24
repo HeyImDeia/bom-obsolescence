@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import functools
 import binascii
 import json
 import mimetypes
@@ -48,7 +49,13 @@ from .alternatives import W4_LIVE_FLAG
 from .assessment import requirement_options
 from .bom_reading import SPREADSHEET_EXTENSIONS, TEXT_DELIMITERS
 from .contracts import AssessmentContext, RunResult
+from .digikey import DigiKeyError
 from .integration import Progress, coordinate_bom
+from .lifecycle import configure_evidence_researcher
+from .lifecycle.evidence_researcher import EvidenceResearcher
+from .lifecycle.service import _default_digikey_client
+from .lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
+from .model_client import ModelClientError, OpenAICompatibleClient
 from .reporting import render_report
 from .settings import SettingsError, load_environment
 
@@ -546,19 +553,43 @@ def enable_live_sources() -> None:
     os.environ.setdefault(W4_LIVE_FLAG, "true")
 
 
+def configure_research() -> str:
+    """Switch on the Evidence Researcher (Qwen reading change notices) from the settings.
+
+    It shares the lookups' DigiKey client, so a part's lookup and its research
+    spend one change-notice call between them. Returns a line for the console.
+    """
+    try:
+        client = _default_digikey_client()
+        model = OpenAICompatibleClient.from_environment()
+    except (DigiKeyError, ModelClientError) as error:
+        return f"Evidence Researcher off: {error}"
+    configure_evidence_researcher(EvidenceResearcher(
+        model, DigiKeyLifecycleSources(client), DIGIKEY_SOURCE_HOSTS, model=model.model,
+    ))
+    return f"Evidence Researcher on: {model.model} at {model.base_url}"
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Serve the BOM obsolescence UI on this computer only.")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}")
     parser.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR,
                         help="folder for saved runs (default: runs/ in the repository)")
     parser.add_argument("--open", action="store_true", help="open the UI in the default browser")
+    parser.add_argument("--full-checks", action="store_true",
+                        help="read change notices for every BOM line, not only the top replacement "
+                             "(one DigiKey change-notice call per line; DigiKey allows 50 per window)")
     args = parser.parse_args(argv)
     try:
         load_environment()  # the same settings file every client reads
     except SettingsError as error:
         print(f"Warning: {error}", file=sys.stderr)
     enable_live_sources()
-    server = start_server(RunStore(args.runs_dir), port=args.port, log_requests=True)
+    print(configure_research())
+    coordinate = functools.partial(coordinate_bom, full_lines=True) if args.full_checks else coordinate_bom
+    print("Change notices: read for every BOM line." if args.full_checks
+          else "Change notices: read for the top replacement candidate only (--full-checks reads them for every line).")
+    server = start_server(RunStore(args.runs_dir), coordinate, port=args.port, log_requests=True)
     print(f"Serving the UI at {server.url} (runs saved in {args.runs_dir}). Press Ctrl+C to stop.")
     if args.open:
         webbrowser.open(server.url)

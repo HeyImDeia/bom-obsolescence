@@ -7,7 +7,7 @@ from unittest import mock
 from bom_scaffold.integration import (
     _needs_alternatives, _withdrawn_lifecycle, assemble_run, coordinate_bom,
 )
-from bom_scaffold.digikey import DigiKeyError
+from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.reporting import render_report
 
@@ -286,6 +286,33 @@ class CoordinateBomTests(unittest.TestCase):
                 self.assertEqual(report["status"], "complete")
                 self.assertIn("OPA2350UA", report["value"])
                 self.assertIn("NE555P", report["value"])
+
+    def test_full_lines_read_change_notices_for_every_line(self):
+        class NoticeDigiKey(_FakeDigiKey):
+            can_fetch_pcns = True
+
+            def product_change_notifications(self, product_number):
+                self.pcn_calls.append(product_number)
+                raise DigiKeyNoRecord("digikey_no_record", "No change notices.")
+
+        fake_digikey = NoticeDigiKey()
+        configure_evidence_researcher(_FakeModelRunner())
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "bom.csv"
+            path.write_text(
+                "Manufacturer,Part Number,Qty\n"
+                "Texas Instruments,OPA2350UA,1\n"
+                "Texas Instruments,NE555P,2\n",
+                encoding="utf-8",
+            )
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {"scope": "replacement", "requirements": [], "source_notes": ""}, full_lines=True)
+
+        self.assertEqual(fake_digikey.pcn_calls, ["OPA2350UA-ND", "NE555P-ND"], run)
+        self.assertEqual(len(run["parts"]), 2)
 
     def test_missing_manufacturer_is_confirmed_by_one_exact_keyword_search(self):
         fake_digikey = _FakeDigiKey(keyword_products=[{

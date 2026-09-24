@@ -196,8 +196,13 @@ def coordinate_bom(
     source_locator: str, context: AssessmentContext,
     *, alternative_finder: AlternativeFinder | None = None,
     progress: Progress | None = None,
+    full_lines: bool = False,
 ) -> RunResult:
     """Run each BOM line sequentially so one shared model stays safe.
+
+    BOM lines get the light lifecycle check unless ``full_lines`` is set: then
+    each line also reads its change notices (one call per line, 50 per DigiKey
+    window) and gets the Evidence Researcher when the lookup leaves questions.
 
     High and Medium risk parts then get replacement candidates found and
     checked (``_alternatives_for_part``). ``alternative_finder`` replaces the
@@ -240,7 +245,7 @@ def coordinate_bom(
             lifecycle = _blocked_lifecycle(line)
         else:
             lifecycle, research = _guarded_lifecycle(
-                subject, line, guard, full=False, step=step,
+                subject, line, guard, full=full_lines, step=step,
             )
             mismatches = (
                 research["value"]["identity_mismatches"]
