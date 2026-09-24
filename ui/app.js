@@ -458,7 +458,8 @@
     if (LIVE) { uploadRun(); return; }
     showRunStep();
     const lis = $$("#stages li");
-    const per = reduceMotion() ? 120 : window.FactoryScene ? 6500 : 620;
+    // With the scene, each stage lasts about as long as the camera holds an area, so they move together.
+    const per = reduceMotion() ? 120 : window.FactoryScene ? 9400 : 620;
     const total = MOCK_RUN.parts.length;
     const atRisk = MOCK_RUN.parts.filter((p) => ["high", "medium"].includes(riskView(p).key)).length;
     let i = 0;
@@ -467,8 +468,8 @@
       $("#bar-fill").style.transform = "scaleX(" + i / STAGES.length + ")";
       const done = Math.round((total * Math.min(i, 4)) / 4);
       sceneUpdate({
-        stage: Math.min(i, STAGES.length - 1), partsDone: done, partsTotal: total, flaggedCount: Math.round((atRisk * done) / total),
-        label: i === STAGES.length ? "Done" : STAGES[i], status: "Simulated run · " + done + " of " + total + " lines", fraction: i / STAGES.length
+        stage: i === STAGES.length ? null : i, stageNames: STAGES, partsDone: done, partsTotal: total, flaggedCount: Math.round((atRisk * done) / total),
+        label: "Done", status: "Simulated run · " + done + " of " + total + " lines", fraction: i / STAGES.length
       });
       if (i === STAGES.length) {
         $("#run-status").textContent = "Done. Opening the results.";
@@ -577,22 +578,22 @@
       s.state === "running" ? "Starting." : $("#run-status").textContent;
   }
 
-  // The server's status as the scene reads it. The camera follows the step the run is on now
-  // (current_stage), which can go back for the next part; the stage list above never does.
+  // The server's status as the scene reads it. The camera walks the areas in order on its own;
+  // with reduced motion it shows current_stage, the step the run is on now.
   function sceneProgress(s) {
     const total = s.total || 0;
     const running = s.state === "running", complete = s.state === "complete";
-    const stage = complete ? STAGES.length - 1 : running ? (s.current_stage != null ? s.current_stage : s.stage) : null;
+    const stage = running ? (s.current_stage != null ? s.current_stage : s.stage) : null;
     const done = complete ? total : Math.max(0, (s.done || 0) - 1);
     const flagged = s.flagged || 0;
     const status =
       s.state === "queued" ? "Runs go one at a time" :
       complete ? "Opening the results" :
       running && total ? "Part " + Math.min(done + 1, total) + " of " + total + (flagged ? " · " + flagged + " at risk so far" : "") :
-      running && stage != null ? "Step " + (stage + 1) + " of " + STAGES.length : "Starting";
+      running && stage != null ? "Now: " + STAGES[stage] : "Starting";
     return {
-      stage: stage, partsDone: done, partsTotal: total, flaggedCount: flagged, fraction: s.fraction || 0, status: status,
-      label: s.state === "queued" ? "Waiting to start" : complete ? "Done" : stage != null ? STAGES[stage] : "Starting"
+      stage: stage, stageNames: STAGES, partsDone: done, partsTotal: total, flaggedCount: flagged, fraction: s.fraction || 0, status: status,
+      label: s.state === "queued" ? "Waiting to start" : complete ? "Done" : "Starting"
     };
   }
 

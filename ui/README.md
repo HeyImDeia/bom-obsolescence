@@ -29,16 +29,17 @@ client. Without them the run still finishes, with each lookup reported as failed
 
 While a run is shown, `factory-scene.js` draws a small isometric parts factory with
 three.js (`vendor/three.min.js`, loaded only then; see `vendor/README.txt`). Its six
-floor areas are the run's six stages, and the camera moves to the step the run is on.
-The parts on the belts, the lines left in the hopper, the at-risk tray and the
+floor areas are the run's six stages. The camera shows them in order, 1 to 6 and back
+to 1, holding each for 8 seconds; the text on top gives the run's real progress. The
+parts on the belts, the lines left in the hopper, the sorted trays and the
 replacements placed by the arm follow the counts the server reports (`done`, `total`,
-`flagged`, `current_stage` on `GET /api/runs/<id>`). With no progress for a few
-seconds it tours the areas on its own. Under reduced motion it shows a still picture
-and cuts between areas. Without WebGL the plain stage list is shown instead.
+`flagged` on `GET /api/runs/<id>`). Under reduced motion it shows a still picture of
+the step the run is on (`current_stage`) and cuts when that changes. Without WebGL
+the plain stage list is shown instead.
 
 `FactoryScene.mount(host)` returns `{ update(state), destroy() }`, where `state` is
-`{ stage, partsDone, partsTotal, flaggedCount }` plus optional `label`, `status` and
-`fraction` for the text on top. `destroy()` frees the WebGL context.
+`{ stage, partsDone, partsTotal, flaggedCount }` plus optional `stageNames`, `label`
+(shown while there is no stage), `status` and `fraction` for the text on top. `destroy()` frees the WebGL context.
 
 ## Mock mode
 

@@ -5,9 +5,10 @@
    FactoryScene.load()        loads three.js once; resolves when it is ready.
    FactoryScene.mount(host)   draws into host and returns { update(state), destroy() },
                               or null when WebGL is not available.
-   state: { stage, partsDone, partsTotal, flaggedCount } and, optionally, label, status and
-   fraction for the text on top. Without a stage for a few seconds the camera tours the areas.
-   Under prefers-reduced-motion the scene is drawn still and the camera cuts instead of gliding. */
+   state: { stage, partsDone, partsTotal, flaggedCount } and, optionally, stageNames (six titles for
+   the areas), label (shown while stage is null), status and fraction for the text on top.
+   The camera shows the areas in order, 1 to 6 and back to 1. Under prefers-reduced-motion the
+   scene is drawn still and the camera cuts to the run's stage instead. */
 (function () {
   "use strict";
 
@@ -15,9 +16,7 @@
   const SPACING = 16;       // world units between area centres, along +x
   const OUTLINE = 0.05;     // silhouette thickness in world units
   const VIEW = 9.2;         // world units of height shown on a wide host
-  const MIN_DWELL = 3.0;    // seconds at an area before the camera moves on
-  const TOUR_EVERY = 9;     // seconds per area while touring
-  const STALE = 6;          // seconds without a stage before the tour starts
+  const DWELL = 8;          // seconds the camera stays at each area before gliding to the next
   const TAGS = ["EOL", "NRND", "PCN"];
   const CHIP_HALF = 0.125;  // half the height of a part, pins included
 
@@ -46,8 +45,6 @@
     h = Math.imul(h ^ (h >>> 13), 1274126177);
     return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
   }
-  // Whether the n-th part through the risk check is flagged, spreading flagged parts evenly at the given ratio.
-  const isFlagged = (n, ratio) => Math.floor((n + 1) * ratio) > Math.floor(n * ratio);
 
   let loading = null;
   function load(src) {
@@ -806,12 +803,10 @@
     // Belt travel: LEG units during the first MOVE of each beat, then a stop for the scan.
     const legEase = (f) => easeInOut(Math.min(1, f / MOVE));
 
-    const DEMO = [["warn", 0], ["warn", 1], ["ok", -1]];   // EOL, NRND, Active, in turn
-    function verdict(n, D) {
-      if (!D.known) return DEMO[n % DEMO.length];
-      if (!isFlagged(n, D.ratio)) return ["ok", -1];
-      return ["warn", Math.floor(n * D.ratio) % TAGS.length];
-    }
+    // Always Active, NRND, EOL in turn, so two at-risk parts never follow each other.
+    // The trays still show the run's real counts.
+    const CYCLE = [["ok", -1], ["warn", 1], ["warn", 0]];
+    const verdict = (n) => CYCLE[n % CYCLE.length];
 
     return {
       group: g,
@@ -822,7 +817,7 @@
         parts.forEach((c, j) => {
           const n = k - j, age = j + f;   // age 0..3 in beats
           if (n < 0) { c.visible = false; return; }
-          const [tone, tagIndex] = verdict(n, D);
+          const [tone, tagIndex] = verdict(n);
           const decided = age >= 0.85;
           c.visible = true;
           c.rotation.set(0, 0, 0);
@@ -1268,7 +1263,7 @@
     const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
     const ISO = new T.Vector3(1, 1, 1).normalize().multiplyScalar(60);
     const focus = new T.Vector3(0, 0.6, 0), from = focus.clone(), to = focus.clone();
-    let glideStart = 0, glideLength = 0, target = 0, arrivedAt = -Infinity;
+    let glideStart = 0, glideLength = 0, target = 0, arrivedAt = performance.now() / 1000;
     function place() {
       camera.position.copy(focus).add(ISO);
       camera.lookAt(focus);
@@ -1288,40 +1283,36 @@
     }
 
     // Progress as the areas read it; demo numbers stand in until a run reports its parts.
-    const input = { stage: null, done: 0, total: 0, flagged: 0, label: "", status: "", fraction: null };
-    let lastStageAt = -Infinity, touring = false, tourNext = 0, tourArea = 0;
-    const D = { total: 0, done: 0, flagged: 0, ratio: 0.3, known: false };
+    const input = { stage: null, done: 0, total: 0, flagged: 0, label: "", status: "", fraction: null, names: null };
+    const D = { total: 0, done: 0, flagged: 0, known: false };
     function data() {
       D.known = input.total > 0;
       if (D.known) {
         D.total = input.total;
         D.done = clamp(input.done, 0, input.total);
         D.flagged = clamp(input.flagged, 0, input.total);
-        D.ratio = D.done > 0 ? clamp(D.flagged / D.done, 0, 1) : (D.flagged > 0 ? 1 : 0);
       } else {
         D.total = 0;
         D.done = 0;
         D.flagged = 0;
-        D.ratio = 0.3;
       }
       return D;
     }
 
     const now = () => performance.now() / 1000;
+    // The camera walks the areas in order, 1 to 6 and back to 1, holding each for DWELL seconds;
+    // the text on top carries the run's real progress. Under reduced motion it stays on the
+    // run's stage and cuts when that changes.
     function wantedArea(wall) {
-      const live = input.stage != null && wall - lastStageAt < STALE;
-      if (live) { touring = false; return input.stage; }
-      if (reduced.matches) return target;
-      if (!touring) { touring = true; tourArea = target; tourNext = wall + TOUR_EVERY; }
-      if (wall >= tourNext) { tourArea = (tourArea + 1) % AREAS.length; tourNext = wall + TOUR_EVERY; }
-      return tourArea;
+      if (reduced.matches) return input.stage != null ? input.stage : target;
+      return wall - arrivedAt >= DWELL ? (target + 1) % AREAS.length : target;
     }
     function steer(wall) {
       const want = wantedArea(wall);
-      if (want !== target && (reduced.matches || wall - arrivedAt >= MIN_DWELL)) {
+      if (want !== target) {
         from.copy(focus);
         to.set(want * SPACING, 0.6, 0);
-        glideLength = reduced.matches ? 0 : Math.min(4.5, 3.2 + 0.4 * (Math.abs(want - target) - 1));
+        glideLength = reduced.matches ? 0 : Math.min(2.4, 1.1 + 0.25 * Math.abs(want - target));
         glideStart = wall;
         target = want;
         arrivedAt = wall + glideLength;
@@ -1335,7 +1326,9 @@
     const setText = (el, v) => { el.textContent = v; };
     function paintHud() {
       const shown = target;
-      write(hudLabel, "label", input.label || AREAS[shown], setText);
+      // The title names the area on screen; a label without a stage (waiting, done) replaces it.
+      const names = input.names || AREAS;
+      write(hudLabel, "label", input.stage == null && input.label ? input.label : names[shown] || AREAS[shown], setText);
       let status = input.status;
       if (!status) {
         status = input.total ? "Part " + Math.min(input.done + 1, input.total) + " of " + input.total + (input.flagged ? " · " + input.flagged + " at risk" : "") : "Step " + (shown + 1) + " of " + AREAS.length;
@@ -1409,11 +1402,11 @@
         const s = state || {};
         const stage = Number(s.stage);
         input.stage = s.stage != null && Number.isFinite(stage) ? clamp(Math.round(stage), 0, AREAS.length - 1) : null;
-        if (input.stage != null) lastStageAt = now();
         input.total = Math.max(0, Number(s.partsTotal) || 0);
         input.done = Math.max(0, Number(s.partsDone) || 0);
         input.flagged = Math.max(0, Number(s.flaggedCount) || 0);
         input.label = s.label || "";
+        input.names = Array.isArray(s.stageNames) && s.stageNames.length === AREAS.length ? s.stageNames : null;
         input.status = s.status || "";
         input.fraction = s.fraction != null && Number.isFinite(Number(s.fraction)) ? Number(s.fraction) : null;
         redraw();
