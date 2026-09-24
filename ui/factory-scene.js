@@ -15,8 +15,8 @@
   const SPACING = 16;       // world units between area centres, along +x
   const OUTLINE = 0.05;     // silhouette thickness in world units
   const VIEW = 9.2;         // world units of height shown on a wide host
-  const MIN_DWELL = 1.0;    // seconds at an area before the camera moves on
-  const TOUR_EVERY = 4.5;   // seconds per area while touring
+  const MIN_DWELL = 3.0;    // seconds at an area before the camera moves on
+  const TOUR_EVERY = 9;     // seconds per area while touring
   const STALE = 6;          // seconds without a stage before the tour starts
   const TAGS = ["EOL", "NRND", "PCN"];
   const CHIP_HALF = 0.125;  // half the height of a part, pins included
@@ -25,12 +25,12 @@
     light: {
       bg: "#eef2f6", pad: "#f8fafc", padLine: "#b8c3cf", grid: "#dbe2ea", decal: "#9aa8b7",
       light: "#fcfdfe", mid: "#c3cdd8", dark: "#6f7e8f", ink: "#18232e",
-      accent: "#0b6bcb", warn: "#f29d1b", shadow: "#1d2a37", shadowAlpha: 0.2,
+      accent: "#0b6bcb", warn: "#f29d1b", ok: "#38a868", shadow: "#1d2a37", shadowAlpha: 0.2,
     },
     dark: {
       bg: "#0d1117", pad: "#141a22", padLine: "#2e3843", grid: "#1b222b", decal: "#3b4754",
       light: "#d5dce4", mid: "#8a96a3", dark: "#4b5664", ink: "#030507",
-      accent: "#4493f8", warn: "#f0a020", shadow: "#000000", shadowAlpha: 0.5,
+      accent: "#4493f8", warn: "#f0a020", ok: "#3fb950", shadow: "#000000", shadowAlpha: 0.5,
     },
   };
 
@@ -117,6 +117,7 @@
     const chipMat = {
       plain: toon("light", { vertexColors: true }),
       warn: toon("warn", { vertexColors: true }),
+      ok: toon("ok", { vertexColors: true }),
     };
 
     const geos = new Map();
@@ -194,22 +195,25 @@
       mesh.renderOrder = 1;
       return mesh;
     }
-    const tagMats = TAGS.map((text) => keep(new T.SpriteMaterial({
-      map: canvasTexture(192, 88, (ctx, p, w, h) => {
-        ctx.fillStyle = p.warn;
+    // Verdict tags over parts: amber for the at-risk states, green for Active.
+    const tagMaterial = (text, key) => keep(new T.SpriteMaterial({
+      map: canvasTexture(240, 88, (ctx, p, w, h) => {
+        ctx.fillStyle = p[key];
         ctx.strokeStyle = p.ink;
         ctx.lineWidth = 6;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(4, 4, w - 8, h - 8, 14); else ctx.rect(4, 4, w - 8, h - 8);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = "#1a1206";
+        ctx.fillStyle = key === "ok" ? "#06200f" : "#1a1206";
         ctx.font = "800 46px 'JetBrains Mono', ui-monospace, monospace";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(text, w / 2, h / 2 + 3);
       }),
-    })));
+    }));
+    const tagMats = TAGS.map((text) => tagMaterial(text, "warn"));
+    const okTag = tagMaterial("Active", "ok");
 
     // A part: an IC body with pins (one merged mesh, pins darker through vertex colours) and an
     // accent label plate that appears once the part is normalised.
@@ -240,12 +244,13 @@
     const tagMat = (n) => tagMats[n % TAGS.length];
     function tag(n) {
       const s = new T.Sprite(tagMats[n % TAGS.length]);
-      s.scale.set(0.82, 0.38, 1);
+      s.scale.set(1.0, 0.37, 1);
       s.position.y = 0.62;
       s.visible = false;
       return s;
     }
-    function setFlag(c, on) { c.material = on ? chipMat.warn : chipMat.plain; }
+    // tone: "plain", "warn" (at risk) or "ok" (active).
+    function setTone(c, tone) { c.material = chipMat[tone] || chipMat.plain; }
 
     function applyPalette(p) {
       roles.forEach(([m, key]) => m.color.set(p[key]));
@@ -255,7 +260,7 @@
     applyPalette(pal);
 
     return {
-      T, mat, geo, box, rbox, cyl, sphere, capsule, torus, solid, shadow, decal, chip, tag, tagMat, setFlag, applyPalette,
+      T, mat, geo, box, rbox, cyl, sphere, capsule, torus, solid, shadow, decal, chip, tag, tagMat, okTag, setTone, applyPalette,
       dispose() { disposables.forEach((d) => d.dispose()); },
     };
   }
@@ -714,13 +719,15 @@
     };
   }
 
-  /* ---------- 4. Risk check: flagged parts light up and go to their own tray ---------- */
+  /* ---------- 4. Risk check: one part at a time gets a verdict, then goes to its tray ---------- */
+  // Each part stops under the scanner and gets a tag: EOL, NRND or PCN in amber, or Active in green.
+  // Active parts roll off the end into the active tray; at-risk parts are pushed sideways into theirs.
   function areaRisk(K) {
-    const T = K.T, g = new T.Group();
-    const belt = makeBelt(K, 7.2, 1.1);
-    belt.group.position.x = -2.2;
+    const T = K.T, g = new T.Group(), period = 3.6, LEG = 3.0, MOVE = 0.6;
+    const startX = -5.0, scanX = -2.0, pushX = 1.0, endX = 2.2;
+    const belt = makeBelt(K, 7.8, 1.1);
+    belt.group.position.x = -1.7;
     g.add(belt.group);
-    const startX = -5.4, endX = 1.3, scanX = -1.9;
 
     const arch = new T.Group();
     arch.position.x = scanX;
@@ -742,96 +749,137 @@
     arch.add(beam);
     const sweep = new T.Mesh(K.box(0.06, 0.04, 1.44), K.mat.glow);
     arch.add(sweep);
-    const eye = K.solid(K.box(0.3, 0.16, 0.3), K.mat.dark);
-    eye.position.y = 1.75;
-    arch.add(eye);
+    const lamp = K.solid(K.sphere(0.13), K.mat.accent, { edges: false });
+    lamp.position.y = 2.33;
+    arch.add(lamp);
 
-    // Diverter paddle at the end of the belt, and the two trays.
-    const paddle = new T.Group();
-    paddle.position.set(endX + 0.1, belt.top + 0.15, 0);
-    g.add(paddle);
-    const blade = K.solid(K.box(0.9, 0.3, 0.1), K.mat.dark);
-    blade.position.x = 0.45;
-    paddle.add(blade);
-    const trays = { ok: { x: 3.6, z: -1.6 }, flag: { x: 3.6, z: 1.9 } };
+    // Pusher on the far rail at pushX: its ram sweeps at-risk parts off the belt towards the camera.
+    const pusher = new T.Group();
+    pusher.position.set(pushX, belt.top + 0.16, -1.1);
+    g.add(pusher);
+    const housing = K.solid(K.box(0.7, 0.44, 0.5), K.mat.dark);
+    pusher.add(housing);
+    const ram = new T.Group();
+    pusher.add(ram);
+    const rod = K.solid(K.cyl(0.06, 0.6, 10), K.mat.mid, { outline: false });
+    rod.rotation.x = Math.PI / 2;
+    rod.position.z = 0.3;
+    ram.add(rod);
+    const plate = K.solid(K.box(0.66, 0.3, 0.08), K.mat.light);
+    plate.position.z = 0.62;
+    ram.add(plate);
+    const pusherLeg = K.solid(K.box(0.16, belt.top + 0.1, 0.16), K.mat.mid);
+    pusherLeg.position.set(pushX, (belt.top + 0.1) / 2, -1.1);
+    g.add(pusherLeg);
+
+    // Trays, with the parts already sorted stacked 2 x 2 per layer.
+    const trays = { ok: { x: 3.7, z: 0 }, warn: { x: pushX, z: 2.6 } };
+    const TRAY_TOP = 0.36, SCALE = 0.85, LAYER = 0.22;
     const stacks = {};
-    for (const key of ["ok", "flag"]) {
+    for (const key of ["ok", "warn"]) {
       const p = trays[key];
-      const tray = K.solid(K.box(1.7, 0.36, 1.4), K.mat.mid);
-      tray.position.set(p.x, 0.18, p.z);
+      const tray = K.solid(K.box(2.0, TRAY_TOP, 1.9), K.mat.mid);
+      tray.position.set(p.x, TRAY_TOP / 2, p.z);
       g.add(tray);
-      g.add(at(K.shadow(2.1, 1.8), p.x, 0.012, p.z));
+      g.add(at(K.shadow(2.4, 2.3), p.x, 0.012, p.z));
       stacks[key] = [];
       for (let i = 0; i < 8; i++) {
         const c = K.chip(true);
-        c.position.set(p.x + (i % 2 ? 0.38 : -0.38), 0.36 + CHIP_HALF + Math.floor(i / 2) * 0.26, p.z);
-        c.rotation.y = Math.PI / 2;
-        if (key === "flag") K.setFlag(c, true);
+        c.scale.setScalar(SCALE);
+        c.position.set(p.x + (i % 2 ? 0.42 : -0.42), TRAY_TOP + CHIP_HALF * SCALE + Math.floor(i / 4) * LAYER, p.z + (i % 4 < 2 ? -0.4 : 0.4));
+        K.setTone(c, key);
         g.add(c);
         stacks[key].push(c);
       }
     }
-    g.add(floorLabel(K, "active", 3.6, -2.75, 2.4));
-    g.add(floorLabel(K, "at risk", 3.6, 3.05, 2.4));
+    g.add(floorLabel(K, "active", trays.ok.x, 1.5, 2.4));
+    g.add(floorLabel(K, "at risk", trays.warn.x, 4.05, 2.4));
 
-    const parts = [];
-    for (let i = 0; i < 6; i++) {
+    // Three parts are on screen at once: one arriving, one at the pusher, one leaving.
+    const parts = [0, 1, 2].map((i) => {
       const c = K.chip(true), s = K.tag(i);
       c.add(s);
       c.userData.tag = s;
       g.add(c);
-      parts.push(c);
+      return c;
+    });
+    // Belt travel: LEG units during the first MOVE of each beat, then a stop for the scan.
+    const legEase = (f) => easeInOut(Math.min(1, f / MOVE));
+
+    const DEMO = [["warn", 0], ["warn", 1], ["ok", -1]];   // EOL, NRND, Active, in turn
+    function verdict(n, D) {
+      if (!D.known) return DEMO[n % DEMO.length];
+      if (!isFlagged(n, D.ratio)) return ["ok", -1];
+      return ["warn", Math.floor(n * D.ratio) % TAGS.length];
     }
 
     return {
       group: g,
       update(t, dt, D) {
-        const speed = 1.0, beltLen = endX - startX, path = beltLen + 3.2;
-        belt.update(t, speed);
-        const n = D.known ? clamp(D.total, 2, 6) : 6;
-        let inBeam = false, next = null, nextX = -Infinity;
-        parts.forEach((c, i) => {
-          c.visible = i < n;
-          if (!c.visible) return;
-          const run = (t * speed) / path + i / n;
-          const cycle = Math.floor(run), s = frac(run) * path;
-          const serial = cycle * n + i, flagged = isFlagged(serial, D.ratio);
-          const x = startX + Math.min(s, beltLen);
-          const lit = flagged && x > scanX + 0.1;
-          K.setFlag(c, lit);
-          c.userData.tag.visible = lit;
-          if (lit) c.userData.tag.material = K.tagMat(Math.floor(hash(serial, 7) * TAGS.length));
-          if (s <= beltLen) {
-            c.position.set(x, belt.top + CHIP_HALF, 0);
-            c.rotation.set(0, 0, 0);
-            c.scale.setScalar(Math.max(0.001, smooth(0, 0.4, s)));
-            if (Math.abs(x - scanX) < 0.45) inBeam = true;
-            if (x > nextX) { nextX = x; next = flagged; }
+        const beat = t / period, k = Math.floor(beat), f = frac(beat);
+        belt.update(LEG * (k + legEase(f)), 1);
+        let scanning = false, pushing = 0;
+        parts.forEach((c, j) => {
+          const n = k - j, age = j + f;   // age 0..3 in beats
+          if (n < 0) { c.visible = false; return; }
+          const [tone, tagIndex] = verdict(n, D);
+          const decided = age >= 0.85;
+          c.visible = true;
+          c.rotation.set(0, 0, 0);
+          c.scale.setScalar(1);
+          K.setTone(c, decided ? tone : "plain");
+          c.userData.tag.visible = decided;
+          c.userData.tag.material = tone === "ok" ? K.okTag : K.tagMat(Math.max(0, tagIndex));
+          let x = startX, y = belt.top + CHIP_HALF, z = 0;
+          if (age < 1) {
+            x = lerp(startX, scanX, legEase(age));
+            c.scale.setScalar(Math.max(0.001, smooth(0, 0.12, age)));
+            if (age >= MOVE) scanning = true;
+          } else if (age < 2) {
+            x = lerp(scanX, pushX, legEase(age - 1));
+            if (tone === "warn" && age >= 1.62) {
+              // Pushed off the side into the at-risk tray while the belt is stopped.
+              const w = smooth(1.66, 1.9, age);
+              pushing = Math.max(pushing, smooth(1.6, 1.75, age) * (1 - smooth(1.85, 1.98, age)));
+              z = lerp(0, trays.warn.z, w);
+              y = lerp(belt.top, TRAY_TOP + LAYER * 2, w) + CHIP_HALF + Math.sin(Math.PI * w) * 0.25;
+              c.scale.setScalar(Math.max(0.001, 1 - smooth(1.9, 2.0, age)));
+              c.userData.tag.visible = age < 1.9;
+            }
+          } else if (tone === "ok") {
+            // Carried on to the end of the belt, then dropped into the active tray.
+            const w = legEase(age - 2), travel = pushX + (trays.ok.x - pushX) * w;
+            x = travel;
+            if (travel > endX) {
+              const d = (travel - endX) / (trays.ok.x - endX);
+              y = lerp(belt.top, TRAY_TOP + LAYER * 2, d * d) + CHIP_HALF;
+            }
+            c.scale.setScalar(Math.max(0.001, 1 - smooth(2.7, 2.85, age)));
+            c.userData.tag.visible = age < 2.7;
           } else {
-            // Off the belt: slide into the matching tray, then join its stack.
-            const p = trays[flagged ? "flag" : "ok"], w = easeInOut(clamp((s - beltLen) / 3.0, 0, 1));
-            c.position.set(lerp(endX + 0.2, p.x, w), lerp(belt.top, 0.5, w) + CHIP_HALF + Math.sin(Math.PI * w) * 0.35, lerp(0, p.z, w));
-            c.rotation.set(0, w * Math.PI / 2, 0);
-            c.scale.setScalar(Math.max(0.001, 1 - smooth(0.85, 1, w)));
+            c.visible = false;
           }
+          c.position.set(x, y, z);
         });
-        paddle.rotation.y = angleLerp(paddle.rotation.y, next ? -0.95 : 0.75, Math.min(1, dt * 6));
-        K.mat.beam.opacity = inBeam ? 0.34 : 0.14;
-        sweep.position.y = 0.75 + (Math.sin(t * 3.4) * 0.5 + 0.5) * 1.0;
-        const demo = frac(t / 36);
-        const flaggedShown = D.known ? Math.min(8, D.flagged) : Math.floor(demo * 4);
-        const okShown = D.known ? Math.min(8, Math.max(0, D.done - D.flagged)) : Math.floor(demo * 9);
-        stacks.flag.forEach((c, i) => { c.visible = i < flaggedShown; });
+        ram.position.z = pushing * 0.75;
+        K.mat.beam.opacity = scanning ? 0.34 : 0.12;
+        blink(K, lamp, scanning);
+        sweep.visible = scanning;
+        sweep.position.y = 0.75 + (Math.sin(t * 5) * 0.5 + 0.5) * 1.0;
+        const demo = frac(t / 40);
+        const warnShown = D.known ? Math.min(8, D.flagged) : Math.floor(demo * 6);
+        const okShown = D.known ? Math.min(8, Math.max(0, D.done - D.flagged)) : Math.floor(demo * 4);
+        stacks.warn.forEach((c, i) => { c.visible = i < warnShown; });
         stacks.ok.forEach((c, i) => { c.visible = i < okShown; });
       },
     };
   }
 
-  /* ---------- 5. Alternatives: an arm places a matching replacement beside each flagged part ---------- */
+  /* ---------- 5. Alternatives: the arm scraps each flagged part and puts a replacement in its place ---------- */
   function areaAlternatives(K) {
-    const T = K.T, g = new T.Group(), period = 3.4;
+    const T = K.T, g = new T.Group(), period = 7;
     const L1 = 1.85, L2 = 1.65, SHOULDER = 1.0, GRIP = 0.42;
-    const baseX = -0.5;
+    const baseX = 0.2, SLOT_X = 2.7, SUPPLY = { x: -2.4, z: 0 }, BIN = { x: -0.7, z: 2.45 };
 
     const arm = new T.Group();
     arm.position.x = baseX;
@@ -877,36 +925,58 @@
     grip.position.y = GRIP;
     wrist.add(grip);
 
-    // Supply of replacements behind the arm, and the tray of flagged parts in front of it.
+    // Supply of replacements (green: known to be active) behind the arm.
     const supply = K.solid(K.box(1.1, 0.8, 1.5), K.mat.mid);
-    supply.position.set(-3.1, 0.4, 0);
+    supply.position.set(SUPPLY.x, 0.4, SUPPLY.z);
     g.add(supply);
-    g.add(at(K.shadow(1.6, 2.0), -3.1, 0.012, 0));
-    [-0.45, 0.45].forEach((z) => { const c = K.chip(true); c.position.set(-3.1, 0.8 + CHIP_HALF, z); g.add(c); });
+    g.add(at(K.shadow(1.6, 2.0), SUPPLY.x, 0.012, SUPPLY.z));
+    [-0.45, 0.45].forEach((z) => { const c = K.chip(true); K.setTone(c, "ok"); c.position.set(SUPPLY.x, 0.8 + CHIP_HALF, z); g.add(c); });
     const next = K.chip(true);
-    next.position.set(-3.1, 0.8 + CHIP_HALF + 0.26, 0);
+    K.setTone(next, "ok");
+    next.position.set(SUPPLY.x, 0.8 + CHIP_HALF + 0.26, SUPPLY.z);
     g.add(next);
-    g.add(floorLabel(K, "replacements", -3.1, 1.6, 2.4));
+    g.add(floorLabel(K, "replacements", SUPPLY.x, -1.4, 2.4));
 
-    const tray = K.solid(K.box(2.1, 0.5, 5.2), K.mat.light);
-    tray.position.set(2.75, 0.25, 0);
+    // Scrap bin in front of the arm.
+    const bin = new T.Group();
+    bin.position.set(BIN.x, 0, BIN.z);
+    g.add(bin);
+    bin.add(K.shadow(1.4, 1.4));
+    const can = K.solid(K.cyl(0.55, 0.9, 20, 0.46), K.mat.mid);
+    can.position.y = 0.45;
+    bin.add(can);
+    const rim = K.solid(K.cyl(0.6, 0.08, 20), K.mat.dark);
+    rim.position.y = 0.9;
+    bin.add(rim);
+    const hole = new T.Mesh(K.cyl(0.47, 0.02, 20), K.mat.dark);
+    hole.position.y = 0.945;
+    bin.add(hole);
+    g.add(floorLabel(K, "scrap", BIN.x, BIN.z + 1.1, 1.6));
+
+    const tray = K.solid(K.box(1.3, 0.5, 5.2), K.mat.light);
+    tray.position.set(SLOT_X, 0.25, 0);
     g.add(tray);
-    const trayShadow = at(K.shadow(2.5, 5.6), 2.75, 0.012, 0);
+    const trayShadow = at(K.shadow(1.7, 5.6), SLOT_X, 0.012, 0);
     g.add(trayShadow);
     const slots = [];
     for (let i = 0; i < 5; i++) {
       const bad = K.chip(true), s = K.tag(i);
-      K.setFlag(bad, true);
+      K.setTone(bad, "warn");
       bad.add(s);
       s.visible = true;
       g.add(bad);
       const good = K.chip(true);
+      K.setTone(good, "ok");
       g.add(good);
-      const link = new T.Mesh(K.box(0.34, 0.02, 0.08), K.mat.glow);
-      g.add(link);
-      slots.push({ bad, good, link });
+      slots.push({ bad, good, tag: i % TAGS.length });
     }
+    const scrapped = K.chip(true), scrappedTag = K.tag(0);
+    K.setTone(scrapped, "warn");
+    scrapped.add(scrappedTag);
+    scrappedTag.visible = true;
+    g.add(scrapped);
     const carried = K.chip(true);
+    K.setTone(carried, "ok");
     g.add(carried);
 
     // Two-link inverse kinematics in the arm's vertical plane; the gripper always points down.
@@ -925,9 +995,22 @@
       fingers[1].position.x = 0.14 + open * 0.1;
     }
     const polar = (x, z) => ({ yaw: Math.atan2(-z, x - baseX), r: Math.hypot(x - baseX, z) });
+    const pose = (p, y, open) => ({ yaw: p.yaw, r: p.r, y, open });
     const lerpPose = (a, b, w) => ({ yaw: angleLerp(a.yaw, b.yaw, w), r: lerp(a.r, b.r, w), y: lerp(a.y, b.y, w), open: lerp(a.open, b.open, w) });
+    const slotZ = (i, n) => (i - (n - 1) / 2) * 1.0;
+    const LOW_SLOT = 0.5 + CHIP_HALF * 2, LOW_PICK = 0.8 + 0.26 + CHIP_HALF * 2, HIGH = 1.75;
+    // [phase, pose]: to the flagged part, grip, over the bin, let go, to the supply, grip, back to the slot, let go.
+    const KEYS = [[0, "rest"], [0.1, "overSlot"], [0.15, "atSlot"], [0.19, "gripSlot"], [0.26, "liftSlot"], [0.4, "overBin"], [0.44, "dropBin"],
+      [0.48, "upBin"], [0.62, "overPick"], [0.67, "atPick"], [0.71, "gripPick"], [0.77, "liftPick"], [0.9, "overSlot2"], [0.94, "atSlot2"], [0.97, "let"], [1, "up"]];
 
     const gripWorld = new T.Vector3();
+    const toGrip = (c, yawAngle) => {
+      grip.updateWorldMatrix(true, false);
+      gripWorld.setFromMatrixPosition(grip.matrixWorld);
+      g.worldToLocal(gripWorld);
+      c.position.set(gripWorld.x, gripWorld.y - CHIP_HALF - 0.02, gripWorld.z);
+      c.rotation.set(0, yawAngle, 0);
+    };
     let count = -1;
     return {
       group: g,
@@ -938,60 +1021,62 @@
           tray.scale.z = Math.max(1, n) * 0.2 + 0.16;
           trayShadow.scale.y = tray.scale.z * 5.2 + 0.5;
           slots.forEach((s, i) => {
-            const on = i < n, z = (i - (n - 1) / 2) * 1.0;
-            s.bad.visible = on;
-            s.bad.position.set(3.2, 0.5 + CHIP_HALF, z);
-            s.good.position.set(2.2, 0.5 + CHIP_HALF, z);
-            s.link.position.set(2.7, 0.51, z);
-            s.good.rotation.y = polar(2.2, z).yaw;
+            s.bad.position.set(SLOT_X, 0.5 + CHIP_HALF, slotZ(i, n));
+            s.good.position.set(SLOT_X, 0.5 + CHIP_HALF, slotZ(i, n));
+            s.bad.rotation.y = s.good.rotation.y = polar(SLOT_X, slotZ(i, n)).yaw;
           });
         }
         if (!n) {
           reach(Math.sin(t * 0.6) * 0.4, 1.8, 1.7, 1);
-          carried.visible = false;
-          slots.forEach((s) => { s.good.visible = s.link.visible = false; });
+          carried.visible = scrapped.visible = false;
+          slots.forEach((s) => { s.bad.visible = s.good.visible = false; });
           return;
         }
         const beat = t / period, k = Math.floor(beat), phi = frac(beat), slot = ((k % n) + n) % n;
-        const pick = polar(-3.1, 0), place = polar(2.2, (slot - (n - 1) / 2) * 1.0);
-        const prevSlot = (((k - 1) % n) + n) % n, prev = polar(2.2, (prevSlot - (n - 1) / 2) * 1.0);
-        const lowPick = 0.8 + 0.26 + CHIP_HALF * 2, lowPlace = 0.5 + CHIP_HALF * 2;
+        const prevSlot = (((k - 1) % n) + n) % n;
+        const here = polar(SLOT_X, slotZ(slot, n)), pick = polar(SUPPLY.x, SUPPLY.z), binAt = polar(BIN.x, BIN.z);
         const P = {
-          rest: Object.assign({}, prev, { y: 1.7, open: 1 }),
-          overPick: Object.assign({}, pick, { y: 1.8, open: 1 }),
-          atPick: Object.assign({}, pick, { y: lowPick, open: 1 }),
-          held: Object.assign({}, pick, { y: lowPick, open: 0 }),
-          lifted: Object.assign({}, pick, { y: 1.8, open: 0 }),
-          overPlace: Object.assign({}, place, { y: 1.7, open: 0 }),
-          atPlace: Object.assign({}, place, { y: lowPlace, open: 0 }),
-          let: Object.assign({}, place, { y: lowPlace, open: 1 }),
-          up: Object.assign({}, place, { y: 1.7, open: 1 }),
+          rest: pose(polar(SLOT_X, slotZ(prevSlot, n)), HIGH, 1),
+          overSlot: pose(here, HIGH, 1), atSlot: pose(here, LOW_SLOT, 1), gripSlot: pose(here, LOW_SLOT, 0), liftSlot: pose(here, HIGH, 0),
+          overBin: pose(binAt, 1.6, 0), dropBin: pose(binAt, 1.4, 1), upBin: pose(binAt, 1.7, 1),
+          overPick: pose(pick, HIGH, 1), atPick: pose(pick, LOW_PICK, 1), gripPick: pose(pick, LOW_PICK, 0), liftPick: pose(pick, HIGH, 0),
+          overSlot2: pose(here, HIGH, 0), atSlot2: pose(here, LOW_SLOT, 0), let: pose(here, LOW_SLOT, 1), up: pose(here, HIGH, 1),
         };
-        const keys = [[0, "rest"], [0.22, "overPick"], [0.3, "atPick"], [0.34, "held"], [0.42, "lifted"], [0.66, "overPlace"], [0.74, "atPlace"], [0.78, "let"], [0.86, "up"], [1, "up"]];
         let j = 0;
-        while (j < keys.length - 2 && phi >= keys[j + 1][0]) j++;
-        const w = easeInOut(clamp((phi - keys[j][0]) / (keys[j + 1][0] - keys[j][0]), 0, 1));
-        const pose = lerpPose(P[keys[j][1]], P[keys[j + 1][1]], w);
-        reach(pose.yaw, pose.r, pose.y, pose.open);
+        while (j < KEYS.length - 2 && phi >= KEYS[j + 1][0]) j++;
+        const w = easeInOut(clamp((phi - KEYS[j][0]) / (KEYS[j + 1][0] - KEYS[j][0]), 0, 1));
+        const now = lerpPose(P[KEYS[j][1]], P[KEYS[j + 1][1]], w);
+        reach(now.yaw, now.r, now.y, now.open);
 
-        const holding = phi >= 0.33 && phi < 0.77;
-        next.visible = phi < 0.33 || phi > 0.9;
-        carried.visible = holding;
-        if (holding) {
-          grip.updateWorldMatrix(true, false);
-          gripWorld.setFromMatrixPosition(grip.matrixWorld);
-          g.worldToLocal(gripWorld);
-          carried.position.set(gripWorld.x, gripWorld.y - CHIP_HALF - 0.02, gripWorld.z);
-          carried.rotation.set(0, pose.yaw, 0);
+        // The flagged part rides the gripper to the bin, then drops in.
+        scrapped.visible = phi >= 0.18 && phi < 0.5;
+        scrappedTag.material = K.tagMat(slots[slot].tag);
+        scrapped.scale.setScalar(1);
+        if (phi >= 0.18 && phi < 0.43) toGrip(scrapped, now.yaw);
+        else if (scrapped.visible) {
+          const fall = smooth(0.43, 0.5, phi);
+          scrapped.position.set(BIN.x, lerp(1.38 - CHIP_HALF, 0.8, fall * fall), BIN.z);
+          scrapped.scale.setScalar(Math.max(0.001, 1 - smooth(0.46, 0.5, phi)));
         }
-        const fade = slot === 0 && phi < 0.15 ? 1 - smooth(0, 0.15, phi) : 1;
+        // The replacement rides from the supply to the empty slot.
+        carried.visible = phi >= 0.7 && phi < 0.965;
+        if (carried.visible) toGrip(carried, now.yaw);
+        next.visible = phi < 0.705 || phi > 0.82;
+
+        const restart = slot === 0 && k > 0 && phi < 0.08;
         slots.forEach((s, i) => {
-          if (i >= n) { s.good.visible = s.link.visible = false; return; }
-          const placed = slot === 0 && phi < 0.15 && k > 0 ? true : i < slot || (i === slot && phi >= 0.77);
-          s.good.visible = s.link.visible = placed;
-          const sc = slot === 0 && phi < 0.15 ? fade : 1;
-          s.good.scale.setScalar(Math.max(0.001, sc));
-          s.link.scale.set(sc, 1, 1);
+          const on = i < n;
+          let bad = false, good = false;
+          if (on) {
+            if (restart) { good = phi < 0.04; bad = phi >= 0.04; }
+            else if (i < slot) good = true;
+            else if (i > slot) bad = true;
+            else { bad = phi < 0.18; good = phi >= 0.965; }
+          }
+          s.bad.visible = bad;
+          s.good.visible = good;
+          s.good.scale.setScalar(restart ? Math.max(0.001, 1 - smooth(0, 0.04, phi)) : 1);
+          s.bad.scale.setScalar(restart ? Math.max(0.001, smooth(0.04, 0.08, phi)) : 1);
         });
       },
     };
@@ -1000,15 +1085,16 @@
   /* ---------- 6. Write-back: finished parts are packed into a crate and sent to the ERP dock ---------- */
   function areaWriteBack(K) {
     const T = K.T, g = new T.Group(), period = 8, CAP = 6;
-    const belt = makeBelt(K, 5.4, 1.1);
-    belt.group.position.x = -2.9;
+    // The belt ends just short of the crate, which sits in line with it on a cart that runs back to the dock.
+    const belt = makeBelt(K, 5.2, 1.1);
+    belt.group.position.x = -2.8;
     g.add(belt.group);
-    const beltStart = -5.4, beltEnd = -0.3, crateX = 1.0, crateZ = 1.0, dockZ = -3.2;
+    const beltStart = -5.4, beltEnd = -0.2, crateX = 1.05, crateZ = 0, dockZ = -3.2;
 
     // Track from the loading spot to the dock.
     for (const s of [-1, 1]) {
-      const rail = K.solid(K.box(0.1, 0.06, 4.6), K.mat.dark, { outline: false });
-      rail.position.set(crateX + s * 0.55, 0.03, (crateZ + dockZ) / 2 + 0.2);
+      const rail = K.solid(K.box(0.1, 0.06, 4.0), K.mat.dark, { outline: false });
+      rail.position.set(crateX + s * 0.55, 0.03, (crateZ + 0.8 + dockZ) / 2);
       g.add(rail);
     }
     const cart = new T.Group();
@@ -1088,22 +1174,22 @@
         belt.update(t, 1.1);
         const phi = frac(t / period);
         for (let j = 0; j < CAP; j++) {
-          const arrive = 0.05 + j * 0.08, s = frac(phi - arrive + 0.3);   // 0..0.3 on the belt, 0.3..0.34 dropping in
+          const arrive = 0.05 + j * 0.08, s = frac(phi - arrive + 0.3);   // 0..0.3 on the belt, 0.3..0.36 dropping in
           const c = moving[j];
-          c.visible = s < 0.34;
+          c.visible = s < 0.36;
           if (c.visible) {
             if (s < 0.3) {
               const x = lerp(beltStart + 0.3, beltEnd, s / 0.3);
               c.position.set(x, belt.top + CHIP_HALF, 0);
               c.scale.setScalar(Math.max(0.001, smooth(0, 0.03, s)));
             } else {
-              const w = (s - 0.3) / 0.04;
-              c.position.set(lerp(beltEnd, crateX + slot(j).x, w), lerp(belt.top + CHIP_HALF, 0.28 + slot(j).y, w) + Math.sin(Math.PI * w) * 0.3, lerp(0, crateZ, w));
+              const w = (s - 0.3) / 0.06;
+              c.position.set(lerp(beltEnd, crateX + slot(j).x, w), lerp(belt.top + CHIP_HALF, 0.28 + slot(j).y, w) + Math.sin(Math.PI * w) * 0.6, lerp(0, crateZ, w));
               c.scale.setScalar(lerp(1, 0.7, w));
             }
             c.rotation.set(0, 0, 0);
           }
-          packed[j].visible = phi >= arrive + 0.04 && phi < 0.84;
+          packed[j].visible = phi >= arrive + 0.06 && phi < 0.84;
         }
         hinge.rotation.x = -1.85 * (1 - smooth(0.55, 0.62, phi));
         const go = easeInOut(smooth(0.62, 0.82, phi));
@@ -1235,7 +1321,7 @@
       if (want !== target && (reduced.matches || wall - arrivedAt >= MIN_DWELL)) {
         from.copy(focus);
         to.set(want * SPACING, 0.6, 0);
-        glideLength = reduced.matches ? 0 : Math.min(2.4, 1.1 + 0.25 * Math.abs(want - target));
+        glideLength = reduced.matches ? 0 : Math.min(4.5, 3.2 + 0.4 * (Math.abs(want - target) - 1));
         glideStart = wall;
         target = want;
         arrivedAt = wall + glideLength;

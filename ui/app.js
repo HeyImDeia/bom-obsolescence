@@ -458,7 +458,7 @@
     if (LIVE) { uploadRun(); return; }
     showRunStep();
     const lis = $$("#stages li");
-    const per = reduceMotion() ? 120 : window.FactoryScene ? 2200 : 620;
+    const per = reduceMotion() ? 120 : window.FactoryScene ? 6500 : 620;
     const total = MOCK_RUN.parts.length;
     const atRisk = MOCK_RUN.parts.filter((p) => ["high", "medium"].includes(riskView(p).key)).length;
     let i = 0;
