@@ -1,43 +1,10 @@
-# Working together
+# Decisions
 
-**Every student writes code, tests and integrates it.** Start coding on Day 1. AI development help is allowed; students must understand and check its output.
+Agreed and open conventions between the parts of the pipeline: what was found,
+who it affects, and what was decided. Contract changes also update
+[contracts](contracts.md) and [interfaces](interfaces.md).
 
-## Who builds what?
-
-| Owner | Builds | Branch |
-|---|---|---|
-| W1 Application and integration | Submission/results UI, Python coordinator, shared integration | `core-integration` |
-| W2 BOM input and identity | File reading, original rows, part identities and ambiguity | `bom-ingestion` |
-| W3 Lifecycle investigation | Normal lookups, Evidence Researcher, lifecycle findings for original parts and candidates | `lifecycle-evidence` |
-| W4 Replacement research | Alternative Finder; candidate identities, specifications, sources and availability | `alternative-assessment` |
-| W5 Replacement checks and reporting | Exact/numeric checks, assessments, explanations and reports | `user-workflow-reporting` |
-
-Branch names stay. W5 defines application requirements; W1 collects them. W4 supplies candidates to W5. W1 coordinates integration and changes, without choosing everyone's implementation.
-
-Python coordinates exactly two runtime roles: **Evidence Researcher** (W3) and **Alternative Finder** (W4). Development AI adds no runtime roles. Agents cannot override failed Python checks; assessments are not engineering approval.
-
-## Start and integrate
-
-No baseline commit existed when inspected. Commit this scaffold before branching. From the agreed baseline, run `git switch -c <their-branch>`. Preserve local changes; agree reviews with W1.
-
-- **Day 1:** compare options, narrow scope, confirm contracts, begin coding.
-- **Day 2:** implement, test and connect components.
-- **Day 3:** demonstrate the runnable prototype and document limitations.
-- **Next twenty days:** improve coverage and quality. D10–D11 remain deferred.
-
-## Revise a contract
-
-1. Explain the research finding.
-2. Identify affected producers and consumers.
-3. Propose the smallest change with an illustrative example.
-4. Agree with affected owners; W1 coordinates.
-5. Update [contracts](contracts.md), [interfaces](interfaces.md) and affected branches together.
-
-Handoff: branch, supported scope, checked outcomes, sources, uncertainty and remaining limitations.
-
-## Open conventions
-
-### Manufacturer names (W2 → W3; W1 to settle)
+## Manufacturer names (W2 → W3; W1 to settle)
 
 - **Finding (W3, 2026-09-18):** DigiKey answers some common MPNs (LM358DR,
   ATMEGA328P-PU) with 404 "Duplicate Products found … provide manufacturerId".
@@ -68,7 +35,7 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   `lifecycle_manufacturer_required`; a duplicate MPN would stay ambiguous.
   Needs W2/W3 agreement.
 
-### PCN classifications in `EvidenceResearchResult` (W3 → W1, W5)
+## PCN classifications in `EvidenceResearchResult` (W3 → W1, W5)
 
 - **Finding (W3, 2026-09-18):** manufacturer change notices (PCNs) are read by a
   separate Qwen call. Each reported notice has a category and a verified quote
@@ -91,7 +58,7 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   is a classification of one notice, not a lifecycle verdict for the part.
 - **Status:** agreed and merged into the shared contracts.
 
-### Why a PCN notice is `unclear` (W3 → W1)
+## Why a PCN notice is `unclear` (W3 → W1)
 
 - **Finding (W3, 2026-09-18):** `PcnClassification.category == "unclear"` has
   two very different causes. Either the model's quote could not be checked
@@ -123,7 +90,7 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   `assess_lifecycle` to keep Medium for `eol_signal` only is a behaviour change
   and is not done yet; every `unclear` notice still counts as at least Medium.
 
-### `risk_level` in `LifecycleResult` (W3 → W1, W5)
+## `risk_level` in `LifecycleResult` (W3 → W1, W5)
 
 - **Finding (W3, 2026-09-18):** the risk level (Low, Medium, High, Unknown) is
   only inside the text of `risk_summary`, so W5 has to parse a string to sort
@@ -145,7 +112,7 @@ Handoff: branch, supported scope, checked outcomes, sources, uncertainty and rem
   failure paths return no `LifecycleResult` at all. The `"<Level>: <sentence>"`
   prefix in `risk_summary` stays, and `RiskLevelTests` checks the two agree.
 
-### What the AI contributed to `risk_level` (W3 → W1, W5)
+## What the AI contributed to `risk_level` (W3 → W1, W5)
 
 - **Finding (#22, 2026-09-19):** the report must mark AI-sourced evidence, but
   `PartResult` does not say which records the Evidence Researcher found, and

@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from bom_scaffold.lifecycle.evidence_records import object_schema, parse_json, string_schema, list_schema, validate_shape
-from bom_scaffold.model_client import OpenAICompatibleClient
+from bom_scaffold.clients.model_client import OpenAICompatibleClient
 
 DIR = Path(__file__).resolve().parents[2] / "tests/data/lifecycle/pcn"
 MPN = os.environ.get("SPIKE_MPN", "NE555P")

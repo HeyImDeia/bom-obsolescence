@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from ..contracts import (Evidence, EvidenceResearchRequest, EvidenceResearchResult, Issue, Outcome,
                          PartIdentity, PcnClassification)
-from ..model_client import DEFAULT_MODEL, ModelClientError
+from ..clients.model_client import DEFAULT_MODEL, ModelClientError
 from .evidence_records import (
     IDENTITY_SCHEMA, MAX_QUESTIONS, MAX_RECORDS, TOOL_NAME, SourceBatch, SourceRecord,
     list_schema, object_schema, parse_json, string_schema, validate_records,

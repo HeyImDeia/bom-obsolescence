@@ -49,7 +49,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 1, application and integration.
 - **Next component:** steps below, then reporting and the application interface.
 
-## ingest_bom — [ingestion.py](../bom_scaffold/ingestion.py)
+## ingest_bom — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** read a supported BOM.
 - **Receives:** file reference.
 - **Returns:** Outcome[list[BomLine]].
@@ -58,7 +58,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 2.
 - **Next component:** identity preparation; Student 1 displays input issues.
 
-## prepare_identity — [ingestion.py](../bom_scaffold/ingestion.py)
+## prepare_identity — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** identify an original line's part.
 - **Receives:** BomLine (with column_roles when available) and known evidence.
 - **Returns:** Outcome[IdentityResult].
@@ -67,7 +67,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 2; candidate identities belong to 4.
 - **Next component:** lifecycle lookup for resolved parts; explain blocked work otherwise.
 
-## apply_identity_mismatches — [ingestion.py](../bom_scaffold/ingestion.py)
+## apply_identity_mismatches — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** record identity mismatches the Evidence Researcher reports for an original part.
 - **Receives:** Outcome[IdentityResult], mismatches (list of text) and a reporter label.
 - **Returns:** a new Outcome[IdentityResult]; a resolved identity becomes ambiguous with its candidate kept.
@@ -76,20 +76,20 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 2; Student 1 calls it after Student 3. Candidate mismatches go to 4.
 - **Next component:** assembly; no lifecycle lookup without a selection.
 
-## lookup_subject — [ingestion.py](../bom_scaffold/ingestion.py)
+## lookup_subject — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** say what Student 3 may look up for a line.
 - **Receives:** Outcome[IdentityResult].
 - **Returns:** PartIdentity or None: the selected MPN for resolved lines; the MPN with namespace None for lines ambiguous only because the manufacturer is not observed.
 - **Owner:** 2; used by 1. MPN-only lookup is proposed by Student 2, pending Student 3's agreement.
 
-## confirm_manufacturer — [ingestion.py](../bom_scaffold/ingestion.py)
+## confirm_manufacturer — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** use the manufacturer named in Student 3's lookup evidence after an MPN-only lookup.
 - **Receives:** Outcome[IdentityResult] and Student 3's Outcome[list[Evidence]] (manufacturer in subject.namespace).
 - **Returns:** a new Outcome[IdentityResult]: resolved for exactly one manufacturer of the exact MPN; ambiguous for several or none.
 - **Must preserve:** the input outcome unchanged; the source evidence of the manufacturer.
 - **Owner:** 2; Student 1 calls it after Student 3's lookup.
 
-## declared_fields — [ingestion.py](../bom_scaffold/ingestion.py)
+## declared_fields — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** give the original line's declared values (package, value, description…) by accepted column role.
 - **Receives:** BomLine.
 - **Returns:** dict of field → raw cell text (None for an empty cell; absent when no accepted column).
@@ -97,13 +97,13 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 2; used by 1/5 for AssessmentContext.
 - **Details:** [BOM ingestion I/O contract](bom-ingestion-io-contract.md).
 
-## DigiKeyClient — [digikey.py](../bom_scaffold/digikey.py)
+## DigiKeyClient — [digikey.py](../bom_scaffold/clients/digikey.py)
 
 - **Purpose:** one provider client shared by lifecycle lookup and alternative discovery.
 - **Owns:** product details, duplicate-product handling, substitutions, keyword search and filter options; change notices use the adjacent stored-login support in `digikey_tokens.py`.
 - **Must preserve:** simple keyword search is the default call shape, and provider errors keep their stable issue codes.
 
-## OpenAICompatibleClient — [model_client.py](../bom_scaffold/model_client.py)
+## OpenAICompatibleClient — [model_client.py](../bom_scaffold/clients/model_client.py)
 
 - **Purpose:** one Qwen/vLLM HTTP client shared by the Evidence Researcher and Alternative Finder.
 - **Configuration:** `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`, and `VLLM_TIMEOUT_SECONDS`; `from_environment()` reads this set once for either role. Like the DigiKey and Nexar clients and the W4 cache path, it gets them from `~/.bom-obsolescence.env` through the one loader in [settings.py](../bom_scaffold/settings.py); real environment variables win.
@@ -147,7 +147,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Owner:** 3, for originals and candidates.
 - **Next component:** replacement research when needed, or assembly; candidate findings go to 5.
 
-## invoke_alternative_finder — [alternatives.py](../bom_scaffold/alternatives.py)
+## invoke_alternative_finder — [alternatives.py](../bom_scaffold/alternatives/finder.py)
 - **Purpose:** research candidates, specifications, availability and explanations.
 - **Receives:** AlternativeSearchRequest; optional existing candidates/checks for later explanation.
 - **Returns:** Outcome[AlternativeSearchResult].

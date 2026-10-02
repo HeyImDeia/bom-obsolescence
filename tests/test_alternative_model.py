@@ -10,10 +10,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from bom_scaffold import w4_model
-from bom_scaffold.w4_cache import W4Cache
-from bom_scaffold.w4_discovery import filter_options_for_model
-from bom_scaffold.w4_model import (
+from bom_scaffold.alternatives import model as alternative_model
+from bom_scaffold.alternatives.cache import W4Cache
+from bom_scaffold.alternatives.discovery import filter_options_for_model
+from bom_scaffold.alternatives.model import (
     FILTER_OPTIONS_BUDGET,
     W4ModelError,
     approval_hits,
@@ -787,7 +787,7 @@ class ExplainTests(unittest.TestCase):
         self.addCleanup(cache.close)
         self.explained(cache)
 
-        with mock.patch.object(w4_model, "PROMPT_VERSION", "2026-09-19.0"):
+        with mock.patch.object(alternative_model, "PROMPT_VERSION", "2026-09-19.0"):
             model, _ = self.explained(cache)
 
         self.assertEqual(len(model.requests), 1, "a new prompt version re-asks")

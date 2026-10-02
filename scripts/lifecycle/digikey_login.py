@@ -20,7 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-from bom_scaffold.digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
+from bom_scaffold.clients.digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
 from bom_scaffold.settings import load_environment
 
 BASE = "https://api.digikey.com/v1/oauth2"

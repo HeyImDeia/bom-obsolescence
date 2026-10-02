@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from bom_scaffold import contracts
-from bom_scaffold.ingestion import apply_identity_mismatches, declared_fields, ingest_bom, prepare_identity
+from bom_scaffold.bom.ingestion import apply_identity_mismatches, declared_fields, ingest_bom, prepare_identity
 from tests.support import CORPUS, RAW, accepted, build_workbook, by_line_id, issue_codes, make_line, maybe
 
 try:

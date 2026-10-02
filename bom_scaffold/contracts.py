@@ -145,7 +145,7 @@ class EvidenceResearchResult(TypedDict):
     limitations: list[str]
     unresolved_questions: list[str]
     identity_mismatches: list[str]
-    # Agreed (W3, see docs/coordination.md): one entry per reported change notice.
+    # Agreed (W3, see docs/decisions.md): one entry per reported change notice.
     pcn_classifications: NotRequired[list[PcnClassification]]
 
 

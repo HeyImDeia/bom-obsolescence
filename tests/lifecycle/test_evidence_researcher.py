@@ -7,7 +7,7 @@ from urllib.error import URLError
 from bom_scaffold.lifecycle.evidence_records import SourceBatch, TOOL_NAME, validate_request
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, ResearchFailure
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
-from bom_scaffold.model_client import ModelClientError, OpenAICompatibleClient
+from bom_scaffold.clients.model_client import ModelClientError, OpenAICompatibleClient
 
 
 NOW = "2026-09-18T08:00:00+00:00"
@@ -361,7 +361,7 @@ class TransportTests(unittest.TestCase):
     def test_http_failure_does_not_expose_credentials(self):
         client = OpenAICompatibleClient(api_key="PRIVATE")
         self.assertNotIn("PRIVATE", repr(client))
-        with patch("bom_scaffold.model_client.build_opener") as opener:
+        with patch("bom_scaffold.clients.model_client.build_opener") as opener:
             opener.return_value.open.side_effect = URLError("secret PRIVATE")
             with self.assertRaises(ModelClientError) as caught:
                 client({})

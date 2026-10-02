@@ -1,6 +1,6 @@
 # W4 Alternative Finder: Architecture
 
-**Owner:** Student 4 · **Branch:** `alternative-assessment` · **Implements:** `invoke_alternative_finder` in `bom_scaffold/alternatives.py`
+**Owner:** Student 4 · **Branch:** `alternative-assessment` · **Implements:** `invoke_alternative_finder` in `bom_scaffold/alternatives/finder.py`
 
 Follows the D8 mitigation cascade. W4 owns discovery (D8 steps 1, 3, 4) and explanations (D8 step 6). The comparator (D8 step 5) belongs to W5. Internal ERP approved parts (D8 step 2) is out of prototype scope.
 

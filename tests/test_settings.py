@@ -91,14 +91,15 @@ class LoadEnvironmentTests(unittest.TestCase):
 
 class OneLoaderTests(unittest.TestCase):
     def test_every_service_adapter_uses_the_shared_loader(self) -> None:
-        from bom_scaffold import digikey, model_client, nexar, w4_cache
+        from bom_scaffold.alternatives import cache
+        from bom_scaffold.clients import digikey, model_client, nexar
 
-        for module in (digikey, model_client, nexar, w4_cache):
+        for module in (digikey, model_client, nexar, cache):
             with self.subTest(module=module.__name__):
                 self.assertIs(module.load_environment, load_environment)
 
     def test_refreshed_tokens_live_in_their_own_file(self) -> None:
-        from bom_scaffold.digikey_tokens import DEFAULT_TOKEN_FILE
+        from bom_scaffold.clients.digikey_tokens import DEFAULT_TOKEN_FILE
         from bom_scaffold.settings import DEFAULT_ENV_FILE
 
         self.assertNotEqual(DEFAULT_TOKEN_FILE, DEFAULT_ENV_FILE)

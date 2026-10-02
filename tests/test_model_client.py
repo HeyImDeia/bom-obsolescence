@@ -4,14 +4,14 @@ import os
 import unittest
 from unittest import mock
 
-from bom_scaffold.model_client import (
+from bom_scaffold.clients.model_client import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT_SECONDS,
     ModelClientError,
     OpenAICompatibleClient,
 )
-from bom_scaffold.w4_model import VLLMClient
+from bom_scaffold.alternatives.model import VLLMClient
 
 
 class _Response:
@@ -53,7 +53,7 @@ class ModelClientTests(unittest.TestCase):
             timeout_seconds=12,
         )
 
-        with mock.patch("bom_scaffold.model_client.build_opener", return_value=opener):
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
             result = client({
                 "messages": [{"role": "user", "content": "hello"}],
                 "extra_body": {"top_k": 20},
@@ -79,7 +79,7 @@ class ModelClientTests(unittest.TestCase):
         })
         client = OpenAICompatibleClient(model="qwen-test")
 
-        with mock.patch("bom_scaffold.model_client.build_opener", return_value=opener):
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
             result = client.complete_json(
                 [{"role": "user", "content": "answer"}],
                 schema={"type": "object"},
@@ -101,7 +101,7 @@ class ModelClientTests(unittest.TestCase):
             "VLLM_TIMEOUT_SECONDS": "9.5",
         }
         with mock.patch.dict(os.environ, configured, clear=True), mock.patch(
-            "bom_scaffold.model_client.load_environment"
+            "bom_scaffold.clients.model_client.load_environment"
         ):
             client = OpenAICompatibleClient.from_environment()
 
@@ -112,7 +112,7 @@ class ModelClientTests(unittest.TestCase):
 
     def test_defaults_are_shared_and_bad_timeout_has_a_stable_error(self):
         with mock.patch.dict(os.environ, {}, clear=True), mock.patch(
-            "bom_scaffold.model_client.load_environment"
+            "bom_scaffold.clients.model_client.load_environment"
         ):
             client = OpenAICompatibleClient.from_environment()
         self.assertEqual(
@@ -121,7 +121,7 @@ class ModelClientTests(unittest.TestCase):
         )
 
         with mock.patch.dict(os.environ, {"VLLM_TIMEOUT_SECONDS": "later"}, clear=True), mock.patch(
-            "bom_scaffold.model_client.load_environment"
+            "bom_scaffold.clients.model_client.load_environment"
         ):
             with self.assertRaises(ModelClientError) as caught:
                 OpenAICompatibleClient.from_environment()

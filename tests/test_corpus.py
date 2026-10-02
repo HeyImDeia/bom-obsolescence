@@ -2,7 +2,7 @@
 import csv
 import unittest
 
-from bom_scaffold.ingestion import ingest_bom, prepare_identity
+from bom_scaffold.bom.ingestion import ingest_bom, prepare_identity
 from tests.support import CORPUS, by_line_id, issue_codes
 
 STATES = {"resolved", "ambiguous", "unresolved", "unsupported"}

@@ -10,17 +10,17 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from bom_scaffold import w4_smoke
-from bom_scaffold.alternatives import (
+from bom_scaffold.alternatives import smoke
+from bom_scaffold.alternatives.finder import (
     Sources,
     invoke_alternative_finder,
     near_miss_pass,
     rank_near_misses,
 )
 from bom_scaffold.contracts import AlternativeSearchResult, Evidence, ReplacementCandidate
-from bom_scaffold.w4_cache import W4Cache
-from bom_scaffold.w4_discovery import candidate_id
-from bom_scaffold.w4_model import W4ModelError
+from bom_scaffold.alternatives.cache import W4Cache
+from bom_scaffold.alternatives.discovery import candidate_id
+from bom_scaffold.alternatives.model import W4ModelError
 from tests.support import FakeDigiKey, FakeModel, FakeNexar
 
 
@@ -391,7 +391,7 @@ class SmokeCommandTests(unittest.TestCase):
         with mock.patch.dict(
             "os.environ", {"W4_CACHE_PATH": ":memory:"}, clear=False
         ), redirect_stdout(buffer):
-            code = w4_smoke.main([
+            code = smoke.main([
                 "--mpn", "CC2400-RTB1",
                 "--manufacturer", "Texas Instruments",
                 "--no-model",
@@ -405,7 +405,7 @@ class SmokeCommandTests(unittest.TestCase):
         self.assertIn("w4_live_calls_disabled", output)
 
     def test_the_request_it_builds_matches_the_contract(self) -> None:
-        request = w4_smoke.build_request(
+        request = smoke.build_request(
             "CC2400-RTB1", "Texas Instruments", ["2.4 GHz"], ["footprint?"]
         )
 

@@ -21,10 +21,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from .contracts import Evidence, PartIdentity, ReplacementCandidate
-from .digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
-from .nexar import NexarClient, NexarError, NexarNoRecord
-from .w4_cache import W4Cache
+from ..contracts import Evidence, PartIdentity, ReplacementCandidate
+from ..clients.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from ..clients.nexar import NexarClient, NexarError, NexarNoRecord
+from .cache import W4Cache
 
 
 SOURCE_DIGIKEY = "digikey"

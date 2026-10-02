@@ -1,6 +1,6 @@
 # Student 2 — BOM input and identity: notes and rules
 
-**Branch:** `bom-ingestion` · Updated 2026-09-18 · **Easier to read:** [HTML version](bom-ingestion-notes.html) (same content; open it from your local clone) · [I/O contract](bom-ingestion-io-contract.md) · [Student 2 brief](../briefs/02-bom-ingestion.html)
+**Branch:** `bom-ingestion` · Updated 2026-09-18 · [I/O contract](bom-ingestion-io-contract.md)
 
 This page explains the rules behind Student 2's code, the proposed contract change, results and limits. For inputs, outputs and hand-offs, see the [I/O contract](bom-ingestion-io-contract.md).
 
@@ -42,11 +42,11 @@ python -m unittest discover -s tests -t .
 
 | File | Purpose |
 |---|---|
-| [ingestion.py](../bom_scaffold/ingestion.py) | The six public functions. |
-| [bom_reading.py](../bom_scaffold/bom_reading.py) | Reading CSV/TSV and spreadsheets (XLSX/XLSM, XLS/XLSB/ODS), header detection, skipped rows, line IDs, `declared_fields`. |
-| [column_mapping.py](../bom_scaffold/column_mapping.py) | Header aliases, value checks, one column per field, confidence. |
-| [identity_rules.py](../bom_scaffold/identity_rules.py) | Identity rules, manufacturers, distributor numbers, evidence, mismatches, MPN-only lookup and confirmation. |
-| [data/mpn_prefix_rules.json](../bom_scaffold/data/mpn_prefix_rules.json) | Prefix → manufacturer hints (from the `more` folder). |
+| [ingestion.py](../bom_scaffold/bom/ingestion.py) | The six public functions. |
+| [bom/reading.py](../bom_scaffold/bom/reading.py) | Reading CSV/TSV and spreadsheets (XLSX/XLSM, XLS/XLSB/ODS), header detection, skipped rows, line IDs, `declared_fields`. |
+| [column_mapping.py](../bom_scaffold/bom/column_mapping.py) | Header aliases, value checks, one column per field, confidence. |
+| [identity_rules.py](../bom_scaffold/bom/identity_rules.py) | Identity rules, manufacturers, distributor numbers, evidence, mismatches, MPN-only lookup and confirmation. |
+| [data/mpn_prefix_rules.json](../bom_scaffold/bom/data/mpn_prefix_rules.json) | Prefix → manufacturer hints (from the `more` folder). |
 | [tests/](../tests) | Unit, fixture, full-corpus and hand-off tests; data described in [tests/data/README.md](../tests/data/README.md). |
 | [scripts/run_student2.py](../scripts/run_student2.py) | Runs both steps on one BOM and writes the output files: `python scripts/run_student2.py tests/data/sami_bom.csv output`. |
 | [output/](../output) | Outputs for `sami_bom.csv` (CSV summary, full and compact JSON) and the contract PDF with its HTML source. |

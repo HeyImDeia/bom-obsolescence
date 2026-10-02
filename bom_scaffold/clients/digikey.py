@@ -26,7 +26,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from .digikey_tokens import DEFAULT_TOKEN_FILE, DigiKeyTokenStore, TokenStoreError
-from .settings import SettingsError, load_environment
+from ..settings import SettingsError, load_environment
 
 
 class DigiKeyError(Exception):

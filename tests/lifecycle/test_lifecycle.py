@@ -1,7 +1,7 @@
 import unittest
 
 from bom_scaffold.contracts import PartIdentity
-from bom_scaffold.digikey import (
+from bom_scaffold.clients.digikey import (
     DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord,
 )
 from bom_scaffold.lifecycle.evidence_records import validate_request

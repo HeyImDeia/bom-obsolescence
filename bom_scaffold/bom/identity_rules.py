@@ -16,9 +16,9 @@ from functools import cache
 from pathlib import Path
 from typing import Sequence
 
-from .bom_reading import make_issue
+from .reading import make_issue
 from .column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, normalize_header
-from .contracts import (
+from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
 )
 

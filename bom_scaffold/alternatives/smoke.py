@@ -1,6 +1,6 @@
 """Run the Alternative Finder against one part and print a readable trace.
 
-    python -m bom_scaffold.w4_smoke --mpn CC2400-RTB1 --manufacturer "Texas Instruments"
+    python -m bom_scaffold.alternatives.smoke --mpn CC2400-RTB1 --manufacturer "Texas Instruments"
 
 Nothing reaches the network unless ``--live`` is given (or ``W4_LIVE_CALLS`` is
 already set), and the model is optional: with ``--no-model``, or with the
@@ -16,10 +16,10 @@ import os
 import sys
 from typing import Any
 
-from .alternatives import build_sources, invoke_alternative_finder
-from .contracts import AlternativeSearchRequest
-from .model_client import ModelClientError, OpenAICompatibleClient
-from .w4_cache import W4Cache, default_cache_path
+from .finder import build_sources, invoke_alternative_finder
+from ..contracts import AlternativeSearchRequest
+from ..clients.model_client import ModelClientError, OpenAICompatibleClient
+from .cache import W4Cache, default_cache_path
 
 
 def build_request(
@@ -47,7 +47,7 @@ def build_request(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="python -m bom_scaffold.w4_smoke",
+        prog="python -m bom_scaffold.alternatives.smoke",
         description="Run W4's Alternative Finder for one part and show the trace.",
     )
     parser.add_argument("--mpn", required=True, help="exact manufacturer part number")

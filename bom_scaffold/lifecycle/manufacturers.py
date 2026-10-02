@@ -1,11 +1,11 @@
 """Manufacturer name matching for DigiKey duplicate-product resolution.
 
-Vendored copy of ``canonical_manufacturer`` from ``bom_scaffold/identity_rules.py``
+Vendored copy of ``canonical_manufacturer`` from ``bom_scaffold/bom/identity_rules.py``
 on ``bom-ingestion`` (commit a8478c6). W2 sends its canonical name as the
 namespace ("Microchip"), while DigiKey spells names its own way ("Microchip
 Technology"), so both sides are canonicalized before comparing. Keep this in
 step with W2's table, and replace it with an import once ``bom-ingestion`` is
-merged; see "Manufacturer names" in docs/coordination.md.
+merged; see "Manufacturer names" in docs/decisions.md.
 """
 from __future__ import annotations
 

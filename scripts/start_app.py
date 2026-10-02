@@ -122,7 +122,7 @@ def check_settings() -> Path:
 # ---------- 4. DigiKey ----------
 def check_digikey(env_file: Path):
     heading("DigiKey")
-    from bom_scaffold.digikey import DigiKeyClient, DigiKeyError
+    from bom_scaffold.clients.digikey import DigiKeyClient, DigiKeyError
 
     try:
         client = DigiKeyClient.from_environment()
@@ -154,7 +154,7 @@ def check_digikey(env_file: Path):
 # ---------- 5. DigiKey user login (change notices) ----------
 def sign_in(client) -> bool:
     """The one-time DigiKey user login, done in the browser; saves the tokens like digikey_login does."""
-    from bom_scaffold.digikey_tokens import TokenStoreError
+    from bom_scaffold.clients.digikey_tokens import TokenStoreError
     from scripts.lifecycle.digikey_login import authorize_url, code_from, exchange
 
     url = authorize_url(client.client_id, CALLBACK)
@@ -182,7 +182,7 @@ def sign_in(client) -> bool:
 
 def check_pcn_login(client, full_checks: bool) -> bool:
     heading("Change notices (PCNs)")
-    from bom_scaffold.digikey import DigiKeyError
+    from bom_scaffold.clients.digikey import DigiKeyError
 
     if client is None:
         say("--", "DigiKey user login", "skipped until the DigiKey sign-in works")
@@ -232,7 +232,7 @@ def model_status(model) -> tuple[bool, str]:
 
 def check_model() -> None:
     heading("Model (Qwen on the T4)")
-    from bom_scaffold.model_client import ModelClientError, OpenAICompatibleClient
+    from bom_scaffold.clients.model_client import ModelClientError, OpenAICompatibleClient
 
     try:
         model = OpenAICompatibleClient.from_environment()

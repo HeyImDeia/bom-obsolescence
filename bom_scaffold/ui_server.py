@@ -45,17 +45,17 @@ from typing import Any, Callable
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
-from .alternatives import W4_LIVE_FLAG
+from .alternatives.finder import W4_LIVE_FLAG
 from .assessment import requirement_options
-from .bom_reading import SPREADSHEET_EXTENSIONS, TEXT_DELIMITERS
+from .bom.reading import SPREADSHEET_EXTENSIONS, TEXT_DELIMITERS
 from .contracts import AssessmentContext, RunResult
-from .digikey import DigiKeyError
+from .clients.digikey import DigiKeyError
 from .integration import Progress, coordinate_bom
 from .lifecycle import configure_evidence_researcher
 from .lifecycle.evidence_researcher import EvidenceResearcher
 from .lifecycle.service import _default_digikey_client
 from .lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
-from .model_client import ModelClientError, OpenAICompatibleClient
+from .clients.model_client import ModelClientError, OpenAICompatibleClient
 from .reporting import render_report
 from .settings import SettingsError, load_environment
 
@@ -548,7 +548,7 @@ def enable_live_sources() -> None:
     """Let W4 reach DigiKey and Nexar, unless the operator set the flag already.
 
     ``W4_LIVE_CALLS`` keeps tests and development offline; starting the server
-    is the opt-in, as ``w4_smoke --live`` is. ``W4_LIVE_CALLS=0`` still opts out.
+    is the opt-in, as ``alternatives.smoke --live`` is. ``W4_LIVE_CALLS=0`` still opts out.
     """
     os.environ.setdefault(W4_LIVE_FLAG, "true")
 

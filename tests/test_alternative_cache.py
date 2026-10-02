@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from bom_scaffold.w4_cache import (
+from bom_scaffold.alternatives.cache import (
     CACHE_TTL_SECONDS,
     FAILURE_TTL_SECONDS,
     CachedResponse,
@@ -308,12 +308,12 @@ class PersistenceTests(unittest.TestCase):
 
     def test_default_path_follows_the_environment(self) -> None:
         with mock.patch.dict(os.environ, {"W4_CACHE_PATH": str(self.path)}), mock.patch(
-            "bom_scaffold.w4_cache.load_environment"
+            "bom_scaffold.alternatives.cache.load_environment"
         ) as loader:
             self.assertEqual(default_cache_path(), self.path)
             loader.assert_called_once_with()
         with mock.patch.dict(os.environ, {}, clear=True), mock.patch(
-            "bom_scaffold.w4_cache.load_environment"
+            "bom_scaffold.alternatives.cache.load_environment"
         ):
             self.assertEqual(default_cache_path().name, "w4_cache.sqlite3")
 

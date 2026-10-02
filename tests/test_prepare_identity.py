@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bom_scaffold.ingestion import ingest_bom, prepare_identity
-from bom_scaffold.identity_rules import VERIFIED_JOIN_SOURCES
+from bom_scaffold.bom.ingestion import ingest_bom, prepare_identity
+from bom_scaffold.bom.identity_rules import VERIFIED_JOIN_SOURCES
 from tests.support import RAW, accepted, build_workbook, by_line_id, evidence_record, issue_codes, make_line, maybe
 
 try:

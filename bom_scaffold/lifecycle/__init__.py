@@ -1,7 +1,7 @@
 """Workstream 3: normal lookups, Evidence Researcher and lifecycle interpretation.
 
 Other workstreams import only from here. The shared DigiKey client and token
-store live one level up in ``bom_scaffold`` because W3 and W4 both use them.
+store live in ``bom_scaffold.clients`` because W3 and W4 both use them.
 Every module in this package is a W3 internal:
 
 - service.py              public functions (lookup, research gate, researcher runner, assessment)

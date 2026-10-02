@@ -24,7 +24,7 @@ from bom_scaffold.lifecycle import (
 )
 from bom_scaffold.lifecycle import digikey
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
-from bom_scaffold.model_client import OpenAICompatibleClient
+from bom_scaffold.clients.model_client import OpenAICompatibleClient
 # The lookup's client, so lookup and research share one change-notice call per part.
 from bom_scaffold.lifecycle.service import _RESEARCH_QUESTIONS, _default_digikey_client, research_if_needed
 from bom_scaffold.lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources

@@ -17,7 +17,7 @@ from bom_scaffold.contracts import EvidenceResearchRequest
 from bom_scaffold.lifecycle.evidence_records import SourceBatch
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
-from bom_scaffold.model_client import OpenAICompatibleClient
+from bom_scaffold.clients.model_client import OpenAICompatibleClient
 # The lookup's client, so lookup and research share one change-notice call per part.
 from bom_scaffold.lifecycle.service import _default_digikey_client
 from bom_scaffold.lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources

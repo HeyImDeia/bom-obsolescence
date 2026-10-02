@@ -7,7 +7,7 @@ from unittest import mock
 from bom_scaffold.integration import (
     _needs_alternatives, _withdrawn_lifecycle, assemble_run, coordinate_bom,
 )
-from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.reporting import render_report
 

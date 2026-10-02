@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from bom_scaffold.ingestion import ingest_bom
+from bom_scaffold.bom.ingestion import ingest_bom
 from tests.support import RAW, build_workbook, by_line_id, issue_codes
 
 try:

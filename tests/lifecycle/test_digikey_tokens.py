@@ -8,8 +8,8 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.parse import parse_qs
 
-from bom_scaffold.digikey import DigiKeyClient, DigiKeyError
-from bom_scaffold.digikey_tokens import DigiKeyTokenStore, TokenStoreError
+from bom_scaffold.clients.digikey import DigiKeyClient, DigiKeyError
+from bom_scaffold.clients.digikey_tokens import DigiKeyTokenStore, TokenStoreError
 
 NOW = datetime(2026, 9, 18, 12, 0, tzinfo=timezone.utc)
 
@@ -60,7 +60,7 @@ class TokenRefreshTests(unittest.TestCase):
                 return FakeResponse(token_response)
             return FakeResponse({"ProductChangeNotifications": []})
 
-        with patch("bom_scaffold.digikey.urlopen", side_effect=fake_urlopen):
+        with patch("bom_scaffold.clients.digikey.urlopen", side_effect=fake_urlopen):
             return self.api.product_change_notifications(number)
 
     def bearer(self, request):
@@ -118,7 +118,7 @@ class TokenRefreshTests(unittest.TestCase):
 
     def test_failed_save_reports_login_needed_and_leaves_no_temporary_file(self):
         self.write(stored(45))
-        with patch("bom_scaffold.digikey_tokens.os.replace", side_effect=OSError("disk")):
+        with patch("bom_scaffold.clients.digikey_tokens.os.replace", side_effect=OSError("disk")):
             with self.assertRaises(DigiKeyError) as caught:
                 self.fetch_pcns({"access_token": "new-access", "refresh_token": "new-refresh",
                                  "expires_in": 1800, "refresh_token_expires_in": 7776000})
@@ -142,6 +142,11 @@ class TokenRefreshTests(unittest.TestCase):
     def test_token_file_inside_repository_is_refused(self):
         with self.assertRaises(TokenStoreError):
             DigiKeyTokenStore(Path(__file__).resolve().parent / "tokens.json")
+
+    def test_token_file_beside_repository_is_allowed(self):
+        repository = Path(__file__).resolve().parents[2]
+        store = DigiKeyTokenStore(repository.parent / "tokens.json")
+        self.assertEqual(store.path, repository.parent / "tokens.json")
 
 
 if __name__ == "__main__":

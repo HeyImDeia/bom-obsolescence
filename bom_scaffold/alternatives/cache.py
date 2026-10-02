@@ -6,7 +6,7 @@ has a lifetime allowance of 10 parts and DigiKey production has a daily rate
 limit, so this is a correctness requirement rather than an optimisation.
 
 What is stored is what arrived: the raw payload, the status, any error code and
-the retrieval time. Interpretation belongs to ``bom_scaffold.alternatives``.
+the retrieval time. Interpretation belongs to ``bom_scaffold.alternatives.finder``.
 
 **The query key must describe the whole request, not just the part.** A cached
 answer is replayed to any caller whose key matches, so every argument that
@@ -38,7 +38,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .settings import load_environment
+from ..settings import load_environment
 
 
 DEFAULT_CACHE_FILENAME = "w4_cache.sqlite3"

@@ -10,8 +10,8 @@ from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError, URLError
 
-from bom_scaffold import nexar
-from bom_scaffold.nexar import NexarClient, NexarError, NexarNoRecord
+from bom_scaffold.clients import nexar
+from bom_scaffold.clients.nexar import NexarClient, NexarError, NexarNoRecord
 
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"

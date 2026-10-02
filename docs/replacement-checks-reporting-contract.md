@@ -180,4 +180,4 @@ Outcome(
 
 ---
 
-Related: [Student 5 brief](../briefs/05-user-workflow-reporting.html) · [Data contracts](contracts.md) · [Types](../bom_scaffold/contracts.py) · [Interfaces](interfaces.md) · [assessment.py](../bom_scaffold/assessment.py) · [reporting.py](../bom_scaffold/reporting.py)
+Related: [Data contracts](contracts.md) · [Types](../bom_scaffold/contracts.py) · [Interfaces](interfaces.md) · [assessment.py](../bom_scaffold/assessment.py) · [reporting.py](../bom_scaffold/reporting.py)

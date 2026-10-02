@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .settings import SettingsError, load_environment
+from ..settings import SettingsError, load_environment
 
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8000/v1"

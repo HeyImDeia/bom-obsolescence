@@ -11,7 +11,7 @@ import re
 from typing import Any, Callable
 
 from ..contracts import PartIdentity
-from ..digikey import DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord
+from ..clients.digikey import DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord
 from .evidence_records import MAX_RECORDS, SourceBatch, SourceRecord
 from .pcn_classifier import MAX_NOTICES, PcnNotice, eol_signal
 from .manufacturers import same_manufacturer

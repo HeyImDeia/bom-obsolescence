@@ -3,7 +3,7 @@
 Status: decisions agreed, 2026-09-18 (design review + live spike). Owner: W3.
 Progress: implemented. Adapter in `sources.py`/`pcn_documents.py`, classification
 in `pcn_classifier.py`. Live smoke 3/3 on 2026-09-18. The contract field awaits
-W1/W5 agreement ([coordination](../coordination.md)).
+W1/W5 agreement ([decisions](../decisions.md)).
 
 ## Problem
 
@@ -145,7 +145,7 @@ also Python-written for human readers, for example
 `TI PCN 20260326003.1 (PCN date 2026-03-27): design_or_part_change. Quote: "…"`.
 Verified quotes count as source text. They are exempt from the analysis
 date/URL ban, but only inside this field. Propose this through
-[coordination](../coordination.md) before merging.
+[decisions](../decisions.md) before merging.
 
 ## Prerequisites (separate commits, before PCN code)
 

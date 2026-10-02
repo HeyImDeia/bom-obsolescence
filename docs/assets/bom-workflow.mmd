@@ -1,0 +1,10 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#f5f7fa', 'primaryTextColor': '#253141', 'primaryBorderColor': '#9aa8b6', 'lineColor': '#758392', 'fontFamily': 'Arial', 'fontSize': '15px'}, 'flowchart': {'nodeSpacing': 28, 'rankSpacing': 36, 'curve': 'basis'}}}%%
+flowchart TD
+    U["Upload BOM"] --> R["Read and identify parts"]
+    R -->|Resolved identities| L["Assess lifecycle risk"]
+    R -->|Unresolved identities<br/>with issues| S["Save results and report"]
+    L -->|High or Medium risk| F["Find replacements"]
+    L -->|Low or Unknown risk<br/>skip discovery| S
+    F --> C["Check candidates"]
+    C --> S
+    style S fill:#edf3f7,stroke:#9aa8b6

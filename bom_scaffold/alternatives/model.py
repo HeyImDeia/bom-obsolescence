@@ -32,8 +32,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from .contracts import Evidence, Issue
-from .model_client import (
+from ..contracts import Evidence, Issue
+from ..clients.model_client import (
     DEFAULT_MODEL,
     ModelClientError as W4ModelError,
     OpenAICompatibleClient as VLLMClient,

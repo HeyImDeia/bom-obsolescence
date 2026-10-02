@@ -7,7 +7,7 @@ The loader only reads; refreshed DigiKey user tokens belong to
 ``digikey_tokens.py`` and its separate machine-written JSON file.
 
 ``W4_LIVE_CALLS`` is deliberately absent: it is a per-run network opt-in, set
-in the shell or by ``w4_smoke --live``, never left switched on in a file.
+in the shell or by ``alternatives.smoke --live``, never left switched on in a file.
 """
 from __future__ import annotations
 

@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from bom_scaffold.ingestion import (
+from bom_scaffold.bom.ingestion import (
     apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity,
 )
 from tests.support import CORPUS, accepted, evidence_record, issue_codes, make_line

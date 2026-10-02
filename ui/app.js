@@ -111,7 +111,7 @@
     return all;
   }
 
-  // The line's own cells by accepted column role, like declared_fields in bom_reading.py.
+  // The line's own cells by accepted column role, like declared_fields in bom/reading.py.
   function declared(line) {
     const out = {};
     (line.column_roles || []).forEach((role, i) => {
@@ -274,7 +274,7 @@
   const reqHtml = (r) => { const q = reqKnown(r); return q ? esc(q.label) : esc(r) + ' <span class="muted">(' + NOT_CHECKED + ")</span>"; };
   let STAGES = ["Reading the file", "Preparing part identities", "Looking up lifecycle status", "Researching gaps and conflicts", "Finding replacement candidates", "Running checks and building the report"];
   let MAX_BYTES = 10 * 1024 * 1024;
-  // The types W2 reads (bom_reading.py). In live mode the server's list replaces this one.
+  // The types W2 reads (bom/reading.py). In live mode the server's list replaces this one.
   let EXTS = ["csv", "tsv", "xlsx", "xlsm", "xls", "xlsb", "ods"];
   const POLL_MS = 2000;
 

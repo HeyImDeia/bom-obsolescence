@@ -1,8 +1,8 @@
 # Student 2 — BOM Input and Identity: Input / Output Contract
 
-**Branch:** `bom-ingestion` · **Easier to read:** [HTML version](bom-ingestion-io-contract.html) (same content; open it from your local clone, since GitHub shows HTML as source) · [Notes and rules](bom-ingestion-notes.md) · [Student 2 brief](../briefs/02-bom-ingestion.html)
+**Branch:** `bom-ingestion` · [Notes and rules](bom-ingestion-notes.md)
 
-Student 2 turns a BOM file into traceable lines and decides what part each line is. The six functions live in [ingestion.py](../bom_scaffold/ingestion.py). They are plain, deterministic Python: no model calls, no network. Examples are real outputs from this branch, shortened where marked `...`.
+Student 2 turns a BOM file into traceable lines and decides what part each line is. The six functions live in [ingestion.py](../bom_scaffold/bom/ingestion.py). They are plain, deterministic Python: no model calls, no network. Examples are real outputs from this branch, shortened where marked `...`.
 
 ## 1. Workflow
 

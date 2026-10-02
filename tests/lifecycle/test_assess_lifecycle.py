@@ -5,7 +5,7 @@ import unittest
 from bom_scaffold.contracts import (
     Evidence, EvidenceResearchResult, Outcome, PartIdentity, PcnClassification,
 )
-from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.lifecycle.evidence_researcher import failed
 from bom_scaffold.lifecycle.service import (
     _lookup_digikey, assess_lifecycle, lookup_lifecycle, research_if_needed,

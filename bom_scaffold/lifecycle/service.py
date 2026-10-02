@@ -14,7 +14,7 @@ from ..contracts import (
     Evidence, EvidenceResearchRequest, EvidenceResearchResult,
     Issue, LifecycleResult, Outcome, PartIdentity, PcnClassification,
 )
-from ..digikey import (
+from ..clients.digikey import (
     DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord,
 )
 from .evidence_records import validate_request

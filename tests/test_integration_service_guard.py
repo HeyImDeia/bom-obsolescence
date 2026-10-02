@@ -9,12 +9,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import mock
 
-from bom_scaffold.alternatives import Sources
-from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.alternatives.finder import Sources
+from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
 from bom_scaffold.integration import assemble_run, coordinate_bom
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.reporting import render_report
-from bom_scaffold.w4_cache import W4Cache
+from bom_scaffold.alternatives.cache import W4Cache
 
 MAKER = "Texas Instruments"
 # Four BOM part numbers W2 resolves; candidates are named NEW1, NEW2, ...

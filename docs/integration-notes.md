@@ -45,7 +45,7 @@ needed. Feature details remain in their linked GitHub issues and commits.
 - `bom_scaffold/ui_server.py` serves `ui/` on 127.0.0.1, runs each upload
   through `coordinate_bom` on one background thread and saves every run under
   `runs/` (git-ignored). The accepted file types come from W2's
-  `bom_reading.py`; the UI's scope selector is gone, since the coordinator sets
+  `bom/reading.py`; the UI's scope selector is gone, since the coordinator sets
   the replacement scope itself.
 
 ## Follow-on workstream merges

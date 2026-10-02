@@ -2,7 +2,7 @@
 
 Nexar is the second cross-reference source alongside W3's DigiKey client. This
 module owns authentication and transport only: it returns raw payloads and
-leaves every interpretation to ``bom_scaffold.alternatives``. Standard library
+leaves every interpretation to ``bom_scaffold.alternatives.finder``. Standard library
 only, and credentials never appear in raised error messages.
 
 The client-credentials access token is held in memory for the lifetime of the
@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from .settings import SettingsError, load_environment
+from ..settings import SettingsError, load_environment
 
 
 IDENTITY_URL = "https://identity.nexar.com/connect/token"

@@ -9,13 +9,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import mock
 
-from bom_scaffold.alternatives import Sources, invoke_alternative_finder
+from bom_scaffold.alternatives.finder import Sources, invoke_alternative_finder
 from bom_scaffold.integration import coordinate_bom
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.reporting import render_report
-from bom_scaffold.w4_cache import W4Cache
-from bom_scaffold.w4_discovery import candidate_id
-from bom_scaffold.w4_model import W4ModelError
+from bom_scaffold.alternatives.cache import W4Cache
+from bom_scaffold.alternatives.discovery import candidate_id
+from bom_scaffold.alternatives.model import W4ModelError
 from tests.support import FakeDigiKey, FakeModel
 
 MAKER = "Texas Instruments"

@@ -1,6 +1,6 @@
 import unittest
 
-from bom_scaffold.column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, map_columns, normalize_header
+from bom_scaffold.bom.column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, map_columns, normalize_header
 
 
 class NormalizeHeaderTests(unittest.TestCase):

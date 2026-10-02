@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bom_scaffold.ingestion import ingest_bom, prepare_identity  # noqa: E402
+from bom_scaffold.bom.ingestion import ingest_bom, prepare_identity  # noqa: E402
 
 SUMMARY_COLUMNS = ["line_id", "source_location", "state", "selected_mpn", "manufacturer", "issue_codes"]
 

@@ -15,7 +15,7 @@ and BaseFilterV4. Every test runs offline.
 
 Neither workstream owns this client, so the last group pins the behaviour the
 additions must not disturb. Both workstreams import the shared client from
-``bom_scaffold.digikey``; ``SharedClientTests`` pins that.
+``bom_scaffold.clients.digikey``; ``SharedClientTests`` pins that.
 """
 import json
 import unittest
@@ -23,8 +23,8 @@ from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError, URLError
 
-from bom_scaffold import digikey
-from bom_scaffold.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.clients import digikey
+from bom_scaffold.clients.digikey import DigiKeyClient, DigiKeyError, DigiKeyNoRecord
 from tests.support import RecordingTransport
 
 
@@ -498,10 +498,10 @@ class SharedClientTests(unittest.TestCase):
     """One client, imported by both workstreams from the same module."""
 
     def test_both_call_sites_hold_the_same_class(self) -> None:
-        from bom_scaffold import alternatives, w4_discovery
+        from bom_scaffold.alternatives import discovery, finder
         from bom_scaffold.lifecycle import service, sources
 
-        for module in (alternatives, w4_discovery, service, sources):
+        for module in (finder, discovery, service, sources):
             with self.subTest(module=module.__name__):
                 self.assertIs(module.DigiKeyClient, DigiKeyClient)
 

@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from .contracts import ColumnRole
+from ..contracts import ColumnRole
 
 ACCEPT_AT = 0.80
 MAYBE_AT = 0.60

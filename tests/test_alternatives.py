@@ -7,7 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
-from bom_scaffold.alternatives import (
+from bom_scaffold.alternatives.finder import (
     Sources,
     build_sources,
     live_calls_enabled,
@@ -16,10 +16,10 @@ from bom_scaffold.alternatives import (
     verify_successors,
 )
 from bom_scaffold.contracts import AlternativeSearchResult, Evidence, Outcome, ReplacementCandidate
-from bom_scaffold.digikey import DigiKeyError, DigiKeyNoRecord
-from bom_scaffold.nexar import NexarError
-from bom_scaffold.w4_cache import W4Cache
-from bom_scaffold.w4_discovery import SOURCE_DIGIKEY, SOURCE_NEXAR, SOURCE_PARAMETRIC
+from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
+from bom_scaffold.clients.nexar import NexarError
+from bom_scaffold.alternatives.cache import W4Cache
+from bom_scaffold.alternatives.discovery import SOURCE_DIGIKEY, SOURCE_NEXAR, SOURCE_PARAMETRIC
 from tests.support import FakeDigiKey, FakeNexar
 
 

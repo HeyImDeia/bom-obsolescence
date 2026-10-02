@@ -1,12 +1,12 @@
 """Workstream 2: original BOM lines and their identities.
 
-Reading lives in bom_reading.py, column roles in column_mapping.py and identity
+Reading lives in reading.py, column roles in column_mapping.py and identity
 rules in identity_rules.py. Inputs, outputs and hand-offs are described in
 docs/bom-ingestion-io-contract.md; rules and limits in docs/bom-ingestion-notes.md.
 """
-from .bom_reading import declared_fields as _declared_fields
-from .bom_reading import read_bom_file
-from .contracts import BomLine, Evidence, IdentityResult, Outcome, PartIdentity
+from .reading import declared_fields as _declared_fields
+from .reading import read_bom_file
+from ..contracts import BomLine, Evidence, IdentityResult, Outcome, PartIdentity
 from .identity_rules import apply_mismatches, confirm_with_lookup, identify_line, lookup_subject_for
 
 

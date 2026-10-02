@@ -22,7 +22,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from .contracts import (
+from ..contracts import (
     AlternativeSearchRequest,
     AlternativeSearchResult,
     Evidence,
@@ -31,17 +31,17 @@ from .contracts import (
     PartIdentity,
     ReplacementCandidate,
 )
-from .digikey import DigiKeyClient, DigiKeyError
-from .model_client import ModelClientError, OpenAICompatibleClient
-from .nexar import NexarClient, NexarError
-from .w4_cache import W4Cache
-from .w4_model import (
+from ..clients.digikey import DigiKeyClient, DigiKeyError
+from ..clients.model_client import ModelClientError, OpenAICompatibleClient
+from ..clients.nexar import NexarClient, NexarError
+from .cache import W4Cache
+from .model import (
     choose_parametric_filters,
     explain_candidates,
     explain_near_misses,
     extract_successors,
 )
-from .w4_discovery import (
+from .discovery import (
     SOURCE_DIGIKEY,
     SOURCE_NEXAR,
     SOURCE_PARAMETRIC,

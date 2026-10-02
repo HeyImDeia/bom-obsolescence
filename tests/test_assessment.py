@@ -134,7 +134,7 @@ class CheckCandidateTests(unittest.TestCase):
 
 def _listed(evidence_id: str, subject: PartIdentity, name: str, value: str,
             publisher: str = "DigiKey") -> Evidence:
-    """A specification record in the shape W4 builds (w4_discovery.build_evidence)."""
+    """A specification record in the shape W4 builds (alternatives.discovery.build_evidence)."""
     record = _evidence(evidence_id, subject, f'{publisher} lists {name} = "{value}"')
     record["publisher"] = publisher
     return record

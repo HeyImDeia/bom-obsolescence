@@ -2,17 +2,17 @@
 
 `lifecycle.invoke_evidence_researcher(request)` keeps the public
 `Outcome[EvidenceResearchResult]` contract. `contracts.py` only gains the proposed
-`pcn_classifications` field (see [coordination](../coordination.md)) and
+`pcn_classifications` field (see [decisions](../decisions.md)) and
 `assess_lifecycle` remains a separate, unimplemented step.
 
 ## Configure once in the Python application
 
 ```python
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
-from bom_scaffold.digikey import DigiKeyClient
+from bom_scaffold.clients.digikey import DigiKeyClient
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
 from bom_scaffold.lifecycle.sources import DigiKeyLifecycleSources, DIGIKEY_SOURCE_HOSTS
-from bom_scaffold.model_client import OpenAICompatibleClient
+from bom_scaffold.clients.model_client import OpenAICompatibleClient
 
 model = OpenAICompatibleClient.from_environment()
 configure_evidence_researcher(EvidenceResearcher(

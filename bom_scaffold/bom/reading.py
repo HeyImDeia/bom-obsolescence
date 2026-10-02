@@ -17,7 +17,7 @@ from datetime import date, datetime, time, timedelta
 from typing import Sequence
 
 from .column_mapping import SYNONYM_INDEX, map_columns, normalize_header
-from .contracts import BomLine, ColumnRole, Issue, Outcome
+from ..contracts import BomLine, ColumnRole, Issue, Outcome
 
 TEXT_DELIMITERS: dict[str, str | None] = {".csv": None, ".tsv": "\t"}
 WORKBOOK_EXTENSIONS = (".xlsx", ".xlsm")           # read with openpyxl

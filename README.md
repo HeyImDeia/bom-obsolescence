@@ -1,49 +1,277 @@
-This is a shared scaffold. The team will implement the runnable prototype over three days.
+# BOM obsolescence
 
-# BOM obsolescence project
+A local web application that reads an electronics bill of materials, checks each part's lifecycle risk, researches possible replacements, and reports the evidence.
 
-We are building a tool that reads a bill of materials (BOM), investigates part lifecycle risks, finds possible replacements and explains the evidence.
+A bill of materials, or BOM, lists the parts used in a product. This tool helps the team find parts that may become hard to obtain and decide which alternatives need engineering review. **It does not approve replacements for use in a design.**
 
-**Every student delivers working code, tests it and connects it to the team’s prototype.** Research helps you choose an approach. The files here are only starting contracts and empty functions.
+This README covers setup, the full workflow, and where each piece of code lives. The easiest way to understand the code is to follow one BOM row from upload to report, which is what [How a BOM moves through the application](#how-a-bom-moves-through-the-application) does.
 
-## Five pieces to build
+## Run the application
 
-| Student | Build | Day 3 contribution |
+Use Python 3.11 or newer. Run commands from this directory in an activated virtual environment. Substitute `python3` if your machine does not provide `python`.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Copy [`.bom-obsolescence.env.example`](.bom-obsolescence.env.example) to `~/.bom-obsolescence.env` and fill in the settings. Environment variables that are already set take precedence over the file.
+
+What you need for a live run:
+
+| Service | Needed for | Required? |
 |---|---|---|
-| [1. Application and integration](briefs/01-core-integration.html) | Submission/results interface and Python coordinator | A user can run the connected workflow and see the report. |
-| [2. BOM input and identity](briefs/02-bom-ingestion.html) | File reader and identity preparation | Original rows stay traceable; ambiguous identities stay visible. |
-| [3. Lifecycle investigation](briefs/03-lifecycle-evidence.html) | Normal lookups, Evidence Researcher and lifecycle interpretation | Findings include sources, conflicts and unknowns. |
-| [4. Replacement research](briefs/04-alternative-assessment.html) | Alternative Finder and candidate/specification research | Candidates arrive with reasons, specifications, sources and availability evidence. |
-| [5. Replacement checks and reporting](briefs/05-user-workflow-reporting.html) | Python comparisons and report generation | Checks explain matches, mismatches and missing data in a readable report. |
+| DigiKey application credentials | Lifecycle lookups, manufacturer checks, cross-references, parametric search | Yes, for live results |
+| DigiKey user login | Reading change notices | Only for `--full-checks` and full candidate checks |
+| Model endpoint | Evidence Researcher and Alternative Finder | Yes, for research and explanations |
+| Nexar | Extra cross-references | Optional, with its own live-call setting |
 
-Student 5 defines the requirements Student 1’s interface collects. Students 4 and 5 agree the candidate handoff. Everyone tests their component; Student 1 coordinates integration.
+The model defaults to Qwen3-8B-AWQ through an OpenAI-compatible endpoint. Follow [the model setup guide](docs/model-tunnel.md) to reach it.
 
-## How the application works
+The setup helper checks dependencies, credentials, and model access. It can install missing packages, create the settings file, and offer the DigiKey user login before it launches the app:
 
-**BOM → Python input/identity → normal lifecycle lookup → Evidence Researcher when needed → Python lifecycle result → Alternative Finder when replacements are needed → Python checks → candidate explanations → report.**
+```bash
+python -m scripts.start_app
+# Only check the setup; do not start the app:
+python -m scripts.start_app --check
+```
 
-Python controls calls, validates results and keeps sources, errors and uncertainty. Exactly two runtime AI roles exist: Evidence Researcher investigates lifecycle gaps/conflicts; Alternative Finder discovers and explains candidates. They may share a model. AI explanations cannot override failed Python checks. Missing specifications are not confirmed mismatches; stock is not compatibility; an assessment is not engineering approval.
+After setup, you can launch the server directly:
 
-Students may use ChatGPT/Codex to learn, research, draft code, debug, review and test. Check their output and own your code. This development help is separate from the two runtime agents.
+```bash
+python -m bom_scaffold.ui_server
+# Read change notices for the original BOM parts too:
+python -m bom_scaffold.ui_server --full-checks
+```
 
-## Three days, then twenty
+Open <http://127.0.0.1:8765/>. Upload a CSV, TSV, XLSX, XLSM, XLS, XLSB, or ODS file of up to 10 MB.
 
-- **Day 1:** inspect examples, compare options, agree a narrow scope and start coding.
-- **Day 2:** build, test and connect real handoffs.
-- **Day 3:** demonstrate the complete prototype, including failures, and document limits.
-- **Following twenty days:** improve coverage, evidence quality, reliability and usability.
+The server enables live replacement-source calls unless the operator opts out. A missing service shows up as an issue in the results rather than stopping the run. Opening `ui/index.html` without a working backend shows mock data, not a real investigation of your file.
 
-D10 ERP and D11 formal approval/audit workflows remain deferred.
+## How a BOM moves through the application
 
-## Start here
+<img src="docs/assets/bom-workflow.png" alt="An uploaded BOM is read and its parts identified. Unresolved identities skip investigation. Resolved parts get a lifecycle risk. High and Medium risk trigger replacement discovery and candidate checks. Every path keeps its findings and issues in the saved results and report." width="480">
 
-Setup: `pip install -r requirements.txt`, then copy [`.bom-obsolescence.env.example`](.bom-obsolescence.env.example) to `~/.bom-obsolescence.env` and fill it in (real environment variables still win). To use the model, see [starting the model](docs/model-tunnel.md).
+Paths below are relative to `bom_scaffold/` unless they start with `ui/`, `scripts/`, `tests/`, or `docs/`.
 
-To check that everything is ready and start the full application in one step: `python -m scripts.start_app` (add `--full-checks` to read change notices for every BOM line, `--check` to only check). It installs missing packages, creates the settings file, tests the DigiKey login, offers the one-time DigiKey user login that change notices need, and checks the model on the T4.
+### 1. The user uploads a file
 
-To run a BOM in the browser: `python -m bom_scaffold.ui_server`, then open <http://127.0.0.1:8765/>. Runs are saved under `runs/`; see [the UI README](ui/README.md).
+The browser interface is `ui/index.html`, `ui/app.js`, and `ui/styles.css`. The user uploads a BOM, picks the replacement requirements to check, and can add notes.
 
-Read your brief, then use the short [interfaces](docs/interfaces.md), [contracts](docs/contracts.md) and [coordination guide](docs/coordination.md). Code stubs are in **bom_scaffold/**; **assessment.py** belongs to Student 5. On the `bom-ingestion` branch, Student 2's functions are implemented ([notes](docs/bom-ingestion-notes.md), [I/O contract](docs/bom-ingestion-io-contract.md)); the other students' functions still raise NotImplementedError.
+The browser sends the submission to `ui_server.py`. The server validates the upload, saves it, and queues a background job. The browser polls for progress every two seconds.
 
+The server runs one BOM job at a time and listens on `127.0.0.1`, so it runs on the user's own computer, not as a shared web service.
 
-Day 1 choices include models/providers, tools/prompts, formats/categories, comparison rules, UI/report format and any needed supporting storage/retry design. D1–D2 remains open. The missing parser and unverified source claims are recorded in [references](docs/reference-review.md). [Preparation checks](docs/preparation-checks.md) cover these documents and stubs only.
+For each job, the server calls `coordinate_bom()` in `integration.py`. This is the coordinator. It decides which steps run for each row and in what order. Every later step is called from here.
+
+### 2. Python reads the file
+
+The input code lives in `bom/`:
+
+| File | Job |
+|---|---|
+| `bom/ingestion.py` | Public entry points: `ingest_bom()`, `prepare_identity()`, and the identity helpers the coordinator calls |
+| `bom/reading.py` | Opens each file format, reads every worksheet, detects the table structure, and reports every skipped row |
+| `bom/column_mapping.py` | Works out which column holds which field, with a confidence level for each |
+
+BOM exports differ. They use different column names, delimiters, worksheets, and title rows. This code turns all of those layouts into one row structure called `BomLine`.
+
+Each `BomLine` keeps the original cells, the headers, the interpreted column roles, and the source location. That way any finding can be traced back to a cell in the submitted file.
+
+Column roles come from header aliases and from patterns in the cell contents. The code assigns confidence levels and settles competing interpretations. No language model is involved in this step.
+
+### 3. Python identifies the part
+
+The identity rules live in `bom/identity_rules.py`, and `bom/ingestion.py` exposes them through `prepare_identity()`.
+
+A string in a part-number column does not always identify a manufacturer part. It might be a distributor code, a placeholder, a description, or an incomplete identifier. The code returns one of four identity states:
+
+| State | Meaning |
+|---|---|
+| Resolved | The code has selected one part identity |
+| Ambiguous | More than one interpretation remains, or a needed fact is uncertain |
+| Unresolved | The code cannot establish a usable identity |
+| Unsupported | The row falls outside the supported identity rules |
+
+If the manufacturer is the only missing fact, the coordinator asks DigiKey which manufacturers match that exact manufacturer part number. One confirmed manufacturer resolves the identity. Several matches leave it ambiguous.
+
+The prefix rules in `bom/data/mpn_prefix_rules.json` give hints about the manufacturer. A prefix hint on its own never establishes it.
+
+Lifecycle lookup needs a resolved identity. If the application can't tell which part a row refers to, it records the problem and skips the lookup. Otherwise a result about one component could end up describing another.
+
+### 4. Python checks lifecycle information
+
+The lifecycle functions live in `lifecycle/service.py`. They call DigiKey through the shared client in `clients/digikey.py`. `lifecycle/manufacturers.py` matches manufacturer names when DigiKey returns more than one product for a part number, since DigiKey spells names its own way ("Microchip Technology" rather than "Microchip").
+
+The lookup gathers source information. Python then turns it into a lifecycle label and a risk level:
+
+| Lifecycle label | Base risk |
+|---|---|
+| Active | Low |
+| Not recommended for new designs | Medium |
+| End of life | High |
+| Obsolete | High |
+| Unknown | Unknown |
+
+Change notices and relevant dates, such as a last-buy date, can change the result.
+
+There are two investigation depths, and the difference matters:
+
+| Mode | Original BOM parts | Replacement candidates |
+|---|---|---|
+| Default | Light lookup, without change notices or the Evidence Researcher | Full check for the top-ranked candidate, light checks for the others |
+| `--full-checks` | Full lookup, with research when needed | The same candidate-check policy |
+
+A light lookup records that it did not read change notices. It can still produce a useful lifecycle finding, but the investigation is marked partial. **A default run does not search for manufacturer change or discontinuance notices on your BOM parts.** Change-notice access needs a DigiKey user login and uses a separate API quota.
+
+### 5. The Evidence Researcher reviews open questions
+
+The research code lives in `lifecycle/`:
+
+| File | Job |
+|---|---|
+| `evidence_researcher.py` | Runs the review and validates the model's answers |
+| `sources.py` | The source adapter that fetches records for the researcher |
+| `evidence_records.py` | Internal source records and the JSON shape checks for model output |
+| `pcn_documents.py` | Downloads change-notice PDFs from DigiKey's document host and extracts header fields and a details excerpt |
+| `pcn_classifier.py` | Sorts each change notice into a category, then verifies the model's quote |
+
+After a full lookup, the Evidence Researcher reviews gaps, conflicts, and change notices. The current source adapter uses DigiKey product information and the change notices DigiKey lists. The model has no open web access.
+
+Python controls which sources are read and validates every record and model response. The model reviews the evidence and helps classify notices. Python computes the final lifecycle result.
+
+Research can also find that a source describes the wrong part. When that happens, the coordinator marks the original identity as uncertain, keeps the gathered evidence for review, and blocks the replacement search. Without that check, the application could recommend a replacement for a component that was never in the BOM.
+
+### 6. The application searches for replacements
+
+Replacement research lives in `alternatives/`:
+
+| File | Job |
+|---|---|
+| `alternatives/finder.py` | Entry point: validates the request, verifies successors, runs discovery, and assembles the result |
+| `alternatives/discovery.py` | Calls the sources, merges duplicates, ranks candidates, and builds evidence records. No model calls |
+| `alternatives/model.py` | The only place the model is used in this step: successor names, filter choice, and explanations |
+| `alternatives/cache.py` | SQLite cache of raw DigiKey and Nexar responses, so a repeated part costs no API call |
+| `alternatives/smoke.py` | Command-line diagnostics for one part |
+
+The coordinator starts a replacement search for High and Medium risk parts. It does not search for Low risk parts. It flags Unknown risk parts for manual lifecycle review instead. It also skips parts whose identity is unresolved or has been withdrawn by research.
+
+For an eligible part, the finder:
+
+1. Tries to verify a successor named in the lifecycle evidence.
+2. If there is no verified successor, gets cross-references from DigiKey and, if enabled, Nexar.
+3. Adds a DigiKey parametric search when suitable filters are available.
+4. Merges the results, removes duplicates, and ranks them.
+5. Attaches specification and availability evidence.
+6. Writes an explanation for each candidate.
+
+The model helps pull out successor names, choose search filters, and write explanations. Python runs the searches and the validation. The coordinator keeps at most three candidates per original part.
+
+### 7. Python checks each candidate
+
+`assessment.py` compares each candidate against the selected requirements. It has automated rules for three things:
+
+- The same or a wider supply-voltage range.
+- The same or a wider temperature range.
+- The same package.
+
+Each check passes, fails, or stays unknown. A failed check means comparable evidence shows a mismatch. An unknown check means the information is missing or can't be compared reliably. Any other requirement text the user selected stays in the result as "not checked automatically". The application does not invent a rule for it.
+
+Availability and lifecycle are reported separately from technical compatibility. Being in stock says nothing about whether a part fits the design.
+
+If no candidate passes the coordinator's acceptance test, the finder can explain why the candidates fell short. It cannot overturn a failed Python check.
+
+A candidate marked "compatible" has passed the selected automated checks. That is all. It does not establish function, pinout, timing, or any requirement that was not checked.
+
+### 8. The application saves the results and report
+
+`integration.py` collects everything into a `RunResult`: each original row, its identity, lifecycle findings, replacement candidates, assessments, evidence, and issues.
+
+`reporting.py` renders the result as Markdown or HTML. The server writes the HTML report and saves the run in a folder under `runs/`:
+
+| File | Contents |
+|---|---|
+| Uploaded BOM | The submitted file |
+| `request.json` | Requirements, notes, and submission details |
+| `status.json` | The background job's state |
+| `run.json` | The structured investigation result |
+| `report.html` | The readable report, if rendering succeeded |
+
+The browser shows the findings and lets users reopen saved runs.
+
+## Where the model is used
+
+There are two runtime AI roles, the Evidence Researcher (step 5) and the Alternative Finder (step 6). They share one model transport in `clients/model_client.py`.
+
+In both roles the model reads evidence that Python has already fetched. Python decides which sources are read, checks the shape of every model answer, and computes the risk and check results. A model explanation cannot override a failed check.
+
+## Repository layout
+
+```text
+bom_scaffold/
+  ui_server.py          Local web server, job queue, saved runs
+  integration.py        coordinate_bom(): runs every step for every row
+  contracts.py          Shared data shapes (BomLine, Outcome, Evidence, RunResult, ...)
+  settings.py           Reads ~/.bom-obsolescence.env and environment variables
+  bom/                  File reading, column mapping, part identity (steps 2-3)
+  lifecycle/            Lifecycle lookup, Evidence Researcher, change notices (steps 4-5)
+  alternatives/         Replacement discovery, ranking, explanations (step 6)
+  assessment.py         Requirement checks on candidates (step 7)
+  reporting.py          Markdown and HTML reports (step 8)
+  clients/              DigiKey, DigiKey login tokens, Nexar, model transport
+ui/                     Browser interface, fonts, vendored three.js for the progress scene
+scripts/                Setup helper, model tunnel, diagnostics
+tests/                  Regression suite, sample BOMs, recorded source responses
+docs/                   Design notes and contracts for each step
+```
+
+The lifecycle and replacement code use the same DigiKey client and the same model transport from `clients/`.
+
+`contracts.py` defines the data that passes between steps. Read [interfaces](docs/interfaces.md), [contracts](docs/contracts.md), and [decisions](docs/decisions.md) before you change what one step hands to the next. The requirement keys offered in the browser come from `assessment.py`, and the candidate format is shared between `alternatives/` and `assessment.py`, so changes there touch both sides.
+
+## Reading the results
+
+Most operations return an `Outcome` with `status`, `value`, `issues`, and `evidence`. An operation can be partial and still carry useful findings.
+
+Keep these distinctions in mind when you read a report or change the code:
+
+- A completed background job can hold a partial or failed investigation.
+- Overall run status mainly reflects reading the file and the original parts' identity and lifecycle. A complete run does not mean every replacement search succeeded.
+- Missing specification data gives an unknown check, not a confirmed mismatch.
+- Stock availability does not prove technical compatibility.
+- The `TypedDict` definitions in `contracts.py` describe expected fields. They do not validate anything at runtime.
+
+If a service fails twice in a recognized way during one run, the coordinator stops calling it for the rest of that run. It records the limitation and carries on with the work that doesn't depend on it.
+
+## Tests and diagnostic tools
+
+Run the regression suite after installing the requirements:
+
+```bash
+python -m unittest discover -s tests -t .
+```
+
+The tests use stand-ins for DigiKey, Nexar, and the model, not the live services. Passing them does not prove your credentials, connectivity, or a fully live run work. `tests/data/`, `tests/fixtures/`, and `tests/support.py` hold the sample BOMs, recorded responses, and helpers the tests depend on.
+
+For narrower investigations:
+
+- `python scripts/run_student2.py <bom-file> <output-folder>` runs only file reading and identity (steps 2 and 3) and saves the results as JSON and a CSV summary.
+- `python -m bom_scaffold.alternatives.smoke --help` lists replacement diagnostics for a single part.
+- `scripts/lifecycle/` has the DigiKey user login helper and lifecycle diagnostics.
+
+## Further reading
+
+| Topic | Document |
+|---|---|
+| File reading and identity | [Input notes](docs/bom-ingestion-notes.md), [input/output contract](docs/bom-ingestion-io-contract.md) |
+| Lifecycle and research | [Lifecycle guide](docs/lifecycle/README.md), [Evidence Researcher](docs/lifecycle/evidence-researcher.md), [open issues](docs/lifecycle/open-issues.md) |
+| Replacements | [Alternative Finder architecture](docs/alternative-finder-architecture.md) |
+| Checks and reports | [Checks and reporting contract](docs/replacement-checks-reporting-contract.md) |
+| Browser interface | [UI guide](ui/README.md) |
+| Model access | [Model setup](docs/model-tunnel.md) |
+| Past integration checks | [Integration notes](docs/integration-notes.md), with their limitations |
+
+## Saved data and private files
+
+Deleting a folder under `runs/` deletes that investigation's history. Runs, generated `output/` files, and SQLite caches are Git-ignored. Deleting a cache can trigger fresh API calls and use up quota. Keep your settings file and login tokens out of Git.
+
+The workflow diagram's editable source is [bom-workflow.mmd](docs/assets/bom-workflow.mmd).

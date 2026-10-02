@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Delegated: the user left the choice to me. Plain static HTML/CSS/JS in `ui/`, with no build step, so it opens directly in a browser, matches the existing `briefs/*.html` pages, and can be wired to the Python coordinator later. The UI is front-end only for now and is not connected to `bom_scaffold/`.
+Delegated: the user left the choice to me. Plain static HTML/CSS/JS in `ui/`, with no build step, so it opens directly in a browser, and can be wired to the Python coordinator later. The UI is front-end only for now and is not connected to `bom_scaffold/`.
 
 ## Users
 

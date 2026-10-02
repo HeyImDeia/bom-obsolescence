@@ -4,14 +4,14 @@ from copy import deepcopy
 from typing import Any, Literal
 from uuid import uuid4
 
-from .alternatives import build_sources, invoke_alternative_finder
+from .alternatives.finder import build_sources, invoke_alternative_finder
 from .assessment import check_candidate
 from .contracts import (
     AlternativeSearchRequest, AlternativeSearchResult, AssessmentContext, BomLine,
     CandidateAssessment, Evidence, EvidenceResearchResult, IdentityResult, Issue,
     LifecycleResult, Outcome, PartIdentity, PartResult, ReplacementCandidate, RunResult,
 )
-from .ingestion import (
+from .bom.ingestion import (
     apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_subject,
     prepare_identity,
 )
@@ -19,7 +19,7 @@ from .lifecycle import (
     assess_lifecycle, lookup_lifecycle, lookup_manufacturers, needs_research,
     research_if_needed,
 )
-from .w4_cache import W4Cache
+from .alternatives.cache import W4Cache
 
 AlternativeFinder = Callable[
     [AlternativeSearchRequest], Outcome[AlternativeSearchResult]

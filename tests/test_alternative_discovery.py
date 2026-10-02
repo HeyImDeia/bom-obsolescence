@@ -8,8 +8,8 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bom_scaffold.w4_cache import W4Cache
-from bom_scaffold.w4_discovery import (
+from bom_scaffold.alternatives.cache import W4Cache
+from bom_scaffold.alternatives.discovery import (
     PARAMETRIC_RANK,
     SOURCE_DIGIKEY,
     SOURCE_NEXAR,
