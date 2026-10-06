@@ -466,13 +466,21 @@ def run_crosses(
     nexar_client: NexarClient | None,
     nexar_limit: int = 1,
 ) -> list[SourceResult]:
-    """Ask both cross sources at once. One failing never stops the other."""
-    jobs = (
+    """Ask the cross sources that have a client. One failing never stops the other.
+
+    A missing Nexar client means Nexar was not asked, so it is left out of the
+    results rather than reported as a failed source; DigiKey is required, so a
+    missing DigiKey client still returns a source that did not run.
+    """
+    jobs = [
         lambda: fetch_digikey_crosses(digikey_client, cache, mpn, manufacturer),
-        lambda: fetch_nexar_crosses(
-            nexar_client, cache, mpn, manufacturer, limit=nexar_limit
-        ),
-    )
+    ]
+    if nexar_client is not None:
+        jobs.append(
+            lambda: fetch_nexar_crosses(
+                nexar_client, cache, mpn, manufacturer, limit=nexar_limit
+            )
+        )
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
         return [future.result() for future in [pool.submit(job) for job in jobs]]
 
