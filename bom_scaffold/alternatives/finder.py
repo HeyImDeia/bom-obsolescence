@@ -13,6 +13,10 @@ Live calls are opt-in twice over: ``W4_LIVE_CALLS`` must be set for this module
 to build any client at all, and Nexar additionally honours its own
 ``NEXAR_LIVE_CALLS`` gate. Without them the sources are absent rather than
 silent, and each reports itself as a source that did not run.
+
+TEMPORARY: the Nexar cross-reference source is switched off (``NEXAR_ENABLED``
+below), so replacement discovery runs on DigiKey alone. Flip that constant back
+to ``True`` to restore Nexar; nothing else needs to change.
 """
 from __future__ import annotations
 
@@ -74,6 +78,12 @@ UNSET: Any = object()
 W4_LIVE_FLAG = "W4_LIVE_CALLS"
 _ENABLED_VALUES = {"1", "true", "yes", "on"}
 
+# TEMPORARY. Replacement discovery is DigiKey-only while this is False: the
+# Nexar client is never built, so no Nexar request is made and its
+# cross-references are left out of the search. Set it back to True to restore
+# Nexar as a second source (its own NEXAR_LIVE_CALLS gate still applies).
+NEXAR_ENABLED = False
+
 # A successor that is itself finished is no successor. DigiKey's wording, not
 # the manufacturer's, so the match is deliberately loose.
 _OBSOLETE_MARKERS = ("obsolete", "discontinued")
@@ -109,10 +119,11 @@ def build_sources(
         digikey = DigiKeyClient.from_environment()
     except DigiKeyError as exc:
         issues.append(_issue("operational", exc.code, str(exc), f"{SCOPE}:sources:digikey"))
-    try:
-        nexar = NexarClient.from_environment()
-    except NexarError as exc:
-        issues.append(_issue("operational", exc.code, str(exc), f"{SCOPE}:sources:nexar"))
+    if NEXAR_ENABLED:
+        try:
+            nexar = NexarClient.from_environment()
+        except NexarError as exc:
+            issues.append(_issue("operational", exc.code, str(exc), f"{SCOPE}:sources:nexar"))
     return Sources(cache=cache, digikey=digikey, nexar=nexar), issues
 
 
