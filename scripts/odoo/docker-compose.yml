@@ -1,0 +1,39 @@
+# A throwaway Odoo 18 Community for developing the Odoo sync. Not for real data.
+#
+#   docker compose -f scripts/odoo/docker-compose.yml up -d
+#   (wait about a minute for the first start to install the apps)
+#   python -m scripts.odoo.seed
+#
+# Odoo is then at http://localhost:8069, database "bomdev", login admin / admin.
+# Settings for ~/.bom-obsolescence.env:
+#   ODOO_URL=http://localhost:8069
+#   ODOO_DB=bomdev
+#   ODOO_USER=admin
+#   ODOO_API_KEY=admin   (the password works as a key on this dev database)
+#
+# PLM (engineering change orders) is an Enterprise app and is not available here.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - odoo-db:/var/lib/postgresql/data
+  odoo:
+    image: odoo:18
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    command: ["odoo", "-d", "bomdev", "-i", "mrp,purchase", "--without-demo=all", "--db-filter=^bomdev$$"]
+    volumes:
+      - odoo-data:/var/lib/odoo
+volumes:
+  odoo-db:
+  odoo-data:

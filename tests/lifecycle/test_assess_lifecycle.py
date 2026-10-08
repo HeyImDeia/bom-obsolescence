@@ -729,6 +729,16 @@ class DateTests(unittest.TestCase):
             "High: DigiKey lists this part as Last Time Buy; last buy date 2026-12-31 (in 3 months).",
         )
 
+    def test_last_buy_date_is_kept_as_a_field_only_when_known(self):
+        self.assertEqual(
+            self.assess(last_time_buy("2026-12-31T00:00:00Z"))["last_buy_date"], "2026-12-31"
+        )
+        self.assertEqual(
+            self.assess(last_time_buy("2026-01-31T00:00:00Z"))["last_buy_date"], "2026-01-31"
+        )
+        self.assertNotIn("last_buy_date", self.assess(lookup("Active"), eol_notice("2018-06-30")))
+        self.assertNotIn("last_buy_date", self.assess(last_time_buy("9999-12-31")))
+
     def test_past_notice_last_ship_date_makes_eol_obsolete(self):
         result = self.assess(lookup("Active"), eol_notice("2018-06-30"))
         self.assertEqual(result["lifecycle_label"], "OBSOLETE")

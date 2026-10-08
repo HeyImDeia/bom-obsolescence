@@ -1306,12 +1306,16 @@ def _with_dates(
         return result
     if label != result["lifecycle_label"]:
         explanation += " The part is therefore treated as obsolete."
-    return {
+    dated: LifecycleResult = {
         **result,
         "lifecycle_label": label,
         "risk_summary": result["risk_summary"].rstrip(".") + "; " + "; ".join(clauses) + ".",
         "explanation": explanation,
     }
+    last_buy = dates[0][1]
+    if last_buy is not None:
+        dated["last_buy_date"] = last_buy.isoformat()
+    return dated
 
 
 def _time_until(day: date, today: date) -> str:

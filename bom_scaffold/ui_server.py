@@ -319,6 +319,10 @@ class JobRunner:
     def close(self) -> None:
         self._pool.shutdown(wait=False, cancel_futures=True)
 
+    def run_now(self, run_id: str) -> None:
+        """Run a queued job on the calling thread, for command-line callers."""
+        self._run(run_id)
+
     def _run(self, run_id: str) -> None:
         store = self.store
         request = store.request(run_id) or {}

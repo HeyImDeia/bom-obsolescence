@@ -204,6 +204,39 @@ There are two runtime AI roles, the Evidence Researcher (step 5) and the Alterna
 
 In both roles the model reads evidence that Python has already fetched. Python decides which sources are read, checks the shape of every model answer, and computes the risk and check results. A model explanation cannot override a failed check.
 
+## Check BOMs from Odoo
+
+The Odoo sync reads a bill of materials from Odoo Manufacturing, runs the same investigation as an upload, and writes the findings back. It talks to Odoo's external JSON-RPC API, so it works with Odoo Online, Odoo.sh, and self-hosted Odoo without installing an Odoo module.
+
+Add `ODOO_URL`, `ODOO_DB`, `ODOO_USER`, and `ODOO_API_KEY` to `~/.bom-obsolescence.env`. Create the API key in Odoo under Preferences > Account Security. Then:
+
+```bash
+python -m scripts.odoo_sync --setup     # adds the custom fields and screens (needs Settings rights)
+python -m scripts.odoo_sync --list      # BOM ids
+python -m scripts.odoo_sync --bom 7     # check BOM 7 and write back
+python -m scripts.odoo_sync --flagged   # check every BOM someone requested from inside Odoo
+```
+
+Setup adds these to Odoo's screens. Run it again after pulling changes; it updates them in place.
+
+- **Product form**: an **Obsolescence** tab with the manufacturer part number, manufacturer, risk badge, lifecycle status, last buy date, and summary.
+- **Product list and search**: part number and risk columns, plus **At obsolescence risk**, **Obsolescence unknown**, and group-by-risk filters.
+- **BOM form**: when the BOM was last checked, and a risk badge on every component line.
+- **Manufacturing > Obsolescence**: every component at High or Medium risk.
+- **BOM Action menu > Request obsolescence check**: marks the BOM for the next `--flagged` run.
+
+The sync reads each component's manufacturer part number from the new **Manufacturer Part Number** field (`x_mpn`) on the product. It never uses the internal reference, because that is often a company code. A component without `x_mpn` is written back as `Unknown`.
+
+After a check:
+
+- Each component's product shows its lifecycle status, obsolescence risk, summary, last buy date, and when it was checked.
+- The BOM has the HTML report and `run.json` attached, plus a note in its chatter.
+- The run is saved under `runs/` like an upload, so it also appears in the web UI.
+
+Checking the same run twice creates nothing new. The sync never confirms a purchase or applies a change; replacements still need engineering review.
+
+For development, `scripts/odoo/docker-compose.yml` starts a local Odoo 18 Community, and `python -m scripts.odoo.seed` loads a demo BOM into it.
+
 ## Repository layout
 
 ```text
@@ -218,6 +251,7 @@ bom_scaffold/
   assessment.py         Requirement checks on candidates (step 7)
   reporting.py          Markdown and HTML reports (step 8)
   clients/              DigiKey, DigiKey login tokens, Nexar, model transport
+  odoo/                 Odoo client, custom fields and screens, BOM export, write-back
 ui/                     Browser interface, fonts, vendored three.js for the progress scene
 scripts/                Setup helper, model tunnel, diagnostics
 tests/                  Regression suite, sample BOMs, recorded source responses
