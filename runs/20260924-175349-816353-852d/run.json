@@ -1,0 +1,1195 @@
+{
+ "run_id": "run_20e679e3a4fb46f8816c0c187ec7a7eb",
+ "input_source": "C:\\projects\\bom-obsolescence\\runs\\20260924-175349-816353-852d\\sample-bom.csv",
+ "ingestion": {
+  "status": "complete",
+  "value": [
+   {
+    "line_id": "sample-bom.csv#2",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 2",
+    "raw_cells": [
+     "U1",
+     "Texas Instruments",
+     "NE555P",
+     "Timer IC",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "sample-bom.csv#3",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 3",
+    "raw_cells": [
+     "U2",
+     "Texas Instruments",
+     "OPA2350UA",
+     "Dual operational amplifier",
+     "2"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "sample-bom.csv#4",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 4",
+    "raw_cells": [
+     "U3",
+     "Texas Instruments",
+     "TL072CDR",
+     "Dual JFET operational amplifier",
+     "2"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "sample-bom.csv#5",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 5",
+    "raw_cells": [
+     "U4",
+     "Texas Instruments",
+     "LM358DR",
+     "Dual operational amplifier",
+     "3"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "sample-bom.csv#6",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 6",
+    "raw_cells": [
+     "U5",
+     "Texas Instruments",
+     "SN74HC595N",
+     "8-bit shift register",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   }
+  ],
+  "issues": [],
+  "evidence": []
+ },
+ "parts": [
+  {
+   "line": {
+    "line_id": "sample-bom.csv#2",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 2",
+    "raw_cells": [
+     "U1",
+     "Texas Instruments",
+     "NE555P",
+     "Timer IC",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "sample-bom.csv#2",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "NE555P",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "NE555P",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "NE555P",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"NE555P\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "NE555P",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_e8f58ead15b9401a90edc4b9e701bd84"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:NE555P"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:NE555P"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_e8f58ead15b9401a90edc4b9e701bd84",
+      "subject": {
+       "kind": "mpn",
+       "value": "NE555P",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/NE555P/277057",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:53:49.835876+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:sample-bom.csv#2",
+      "source_location": "sample-bom.csv row 2"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_e8f58ead15b9401a90edc4b9e701bd84",
+     "subject": {
+      "kind": "mpn",
+      "value": "NE555P",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/NE555P/277057",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:53:49.835876+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "sample-bom.csv#3",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 3",
+    "raw_cells": [
+     "U2",
+     "Texas Instruments",
+     "OPA2350UA",
+     "Dual operational amplifier",
+     "2"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "sample-bom.csv#3",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "OPA2350UA",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "OPA2350UA",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "OPA2350UA",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"OPA2350UA\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "OPA2350UA",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_9def06c61d354f51998ca3aecaf5c694"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:OPA2350UA"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:OPA2350UA"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_9def06c61d354f51998ca3aecaf5c694",
+      "subject": {
+       "kind": "mpn",
+       "value": "OPA2350UA",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/OPA2350UA/275846",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:53:52.644850+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:sample-bom.csv#3",
+      "source_location": "sample-bom.csv row 3"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_9def06c61d354f51998ca3aecaf5c694",
+     "subject": {
+      "kind": "mpn",
+      "value": "OPA2350UA",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/OPA2350UA/275846",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:53:52.644850+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "sample-bom.csv#4",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 4",
+    "raw_cells": [
+     "U3",
+     "Texas Instruments",
+     "TL072CDR",
+     "Dual JFET operational amplifier",
+     "2"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "sample-bom.csv#4",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "TL072CDR",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "TL072CDR",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "TL072CDR",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"TL072CDR\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "TL072CDR",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_2186d4988b43461ba7b72216e9bee925"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:TL072CDR"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:TL072CDR"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_2186d4988b43461ba7b72216e9bee925",
+      "subject": {
+       "kind": "mpn",
+       "value": "TL072CDR",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/TL072CDR/276925",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:53:54.376807+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:sample-bom.csv#4",
+      "source_location": "sample-bom.csv row 4"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_2186d4988b43461ba7b72216e9bee925",
+     "subject": {
+      "kind": "mpn",
+      "value": "TL072CDR",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/TL072CDR/276925",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:53:54.376807+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "sample-bom.csv#5",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 5",
+    "raw_cells": [
+     "U4",
+     "Texas Instruments",
+     "LM358DR",
+     "Dual operational amplifier",
+     "3"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "sample-bom.csv#5",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "LM358DR",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "LM358DR",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "LM358DR",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"LM358DR\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "LM358DR",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_430d47354fbf4e318bba501aaa87f866"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:LM358DR"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:LM358DR"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_430d47354fbf4e318bba501aaa87f866",
+      "subject": {
+       "kind": "mpn",
+       "value": "LM358DR",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/276658",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:00.530253+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:sample-bom.csv#5",
+      "source_location": "sample-bom.csv row 5"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_430d47354fbf4e318bba501aaa87f866",
+     "subject": {
+      "kind": "mpn",
+      "value": "LM358DR",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/276658",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:00.530253+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "sample-bom.csv#6",
+    "source_file": "sample-bom.csv",
+    "source_location": "sample-bom.csv row 6",
+    "raw_cells": [
+     "U5",
+     "Texas Instruments",
+     "SN74HC595N",
+     "8-bit shift register",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.92,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 68% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "sample-bom.csv#6",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "SN74HC595N",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "SN74HC595N",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "SN74HC595N",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"SN74HC595N\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "SN74HC595N",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_b07cd6f6ab564b398bda75abb026a8d7"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:SN74HC595N"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:SN74HC595N"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_b07cd6f6ab564b398bda75abb026a8d7",
+      "subject": {
+       "kind": "mpn",
+       "value": "SN74HC595N",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/SN74HC595N/277246",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:05.893901+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:sample-bom.csv#6",
+      "source_location": "sample-bom.csv row 6"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_b07cd6f6ab564b398bda75abb026a8d7",
+     "subject": {
+      "kind": "mpn",
+      "value": "SN74HC595N",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/SN74HC595N/277246",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:05.893901+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  }
+ ],
+ "status": "partial",
+ "issues": []
+}

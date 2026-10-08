@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BOM report</title><style>
+.risk { border-left: 6px solid; padding: 2px 8px; color: #1f2328; }
+.risk-high { border-color: #b42318; background: #fde8e7; }
+.risk-unknown, .risk-none { border-color: #b54708; background: #fdf0e1; }
+.risk-medium { border-color: #a58a00; background: #fdf7d8; }
+.risk-low { border-color: #1a7f37; background: #e6f4ea; }
+.ai { font-weight: bold; }
+</style></head><body><h1>Report for run run_f08bf140a66d42699b86746278e2a730</h1>
+<p>Input: C:\projects\bom-obsolescence\runs\20260924-173101-817994-47f0\edge-case-bom.csv — status: partial</p>
+<p>Parts are sorted by risk level (High, Unknown, not assessed, Medium, Low). Python sets each level from the evidence listed under it. Evidence marked <span class="ai">AI-sourced</span> was found or classified by the Evidence Researcher (a language model).</p>
+<h2>Run-level issues</h2>
+<p>- uncertainty/cells_beyond_header at ingest_bom:file [edge-case-bom.csv row 6]: edge-case-bom.csv row 6 has values in columns with no header; a delimiter inside an unquoted value may have split a cell and shifted the cells after it.</p>
+<h2>Part 1: edge-case-bom.csv — edge-case-bom.csv row 3 (line edge-case-bom.csv#3)</h2>
+<p>- Identity: ambiguous</p>
+<p>- Identity choices: 2N7002 (onsemi); 2N7002 (Shenzhen Slkormicro Semicon); 2N7002 (EVVO); 2N7002 (Diotec); 2N7002 (Analog Power); 2N7002 (STMicroelectronics); 2N7002 (UMW)</p>
+<p>  - uncertainty/manufacturer_not_observed at prepare_identity:line edge-case-bom.csv#3 [edge-case-bom.csv row 3]: Identity not selected: the manufacturer cell is empty.</p>
+<p>  - uncertainty/manufacturer_conflict at confirm_manufacturer:line edge-case-bom.csv#3 [edge-case-bom.csv row 3]: The lookup names several manufacturers for 2N7002: onsemi, Shenzhen Slkormicro Semicon, EVVO, Diotec, Analog Power, STMicroelectronics, UMW (evidence ev_f92c2f88570a4a98ae7cd76d695939b0, ev_ea9422a14a9b4b7bbea7281f15bbf462, ev_abfa4ba2e88444d894c062f62826273a, ev_33882546e9e94780aecd00e9c6c99121, ev_8b108657ba3b4274842bebb9c110083a, ev_e2ba9c03662f4d29b064aefeaecfe745, ev_438ae172795c4205bdfd5b75b90bc1d8).</p>
+<p>- Original part lifecycle: not_attempted</p>
+<p class="risk risk-none">- Risk level: not assessed (lifecycle not_attempted)</p>
+<p>  - uncertainty/lifecycle_blocked_by_identity at line:edge-case-bom.csv#3 [edge-case-bom.csv row 3]: Lifecycle lookup needs one resolved manufacturer part number.</p>
+<p>- Requirements (replacement): none declared</p>
+<p>- Candidates: not_attempted, none proposed.</p>
+<p>  - operational/alternatives_not_attempted at line:edge-case-bom.csv#3 [edge-case-bom.csv row 3]: No alternatives were searched: replacement search needs one resolved manufacturer part number.</p>
+<h2>Part 2: edge-case-bom.csv — edge-case-bom.csv row 4 (line edge-case-bom.csv#4)</h2>
+<p>- Identity: unresolved</p>
+<p>  - input/missing_identifier at prepare_identity:line edge-case-bom.csv#4 [edge-case-bom.csv row 4]: The part-number cell is empty and no distributor number is given.</p>
+<p>- Original part lifecycle: not_attempted</p>
+<p class="risk risk-none">- Risk level: not assessed (lifecycle not_attempted)</p>
+<p>  - uncertainty/lifecycle_blocked_by_identity at line:edge-case-bom.csv#4 [edge-case-bom.csv row 4]: Lifecycle lookup needs one resolved manufacturer part number.</p>
+<p>- Requirements (replacement): none declared</p>
+<p>- Candidates: not_attempted, none proposed.</p>
+<p>  - operational/alternatives_not_attempted at line:edge-case-bom.csv#4 [edge-case-bom.csv row 4]: No alternatives were searched: replacement search needs one resolved manufacturer part number.</p>
+<h2>Part 3: edge-case-bom.csv — edge-case-bom.csv row 6 (line edge-case-bom.csv#6)</h2>
+<p>- Identity: ambiguous</p>
+<p>  - uncertainty/cells_without_header at prepare_identity:line edge-case-bom.csv#6 [edge-case-bom.csv row 6]: Identity not selected: the row has values under no header, so its columns may be shifted.</p>
+<p>- Original part lifecycle: not_attempted</p>
+<p class="risk risk-none">- Risk level: not assessed (lifecycle not_attempted)</p>
+<p>  - uncertainty/lifecycle_blocked_by_identity at line:edge-case-bom.csv#6 [edge-case-bom.csv row 6]: Lifecycle lookup needs one resolved manufacturer part number.</p>
+<p>- Requirements (replacement): none declared</p>
+<p>- Candidates: not_attempted, none proposed.</p>
+<p>  - operational/alternatives_not_attempted at line:edge-case-bom.csv#6 [edge-case-bom.csv row 6]: No alternatives were searched: replacement search needs one resolved manufacturer part number.</p>
+<h2>Part 4: edge-case-bom.csv — edge-case-bom.csv row 2 (line edge-case-bom.csv#2)</h2>
+<p>- Identity: resolved — selected NE555P (Texas Instruments)</p>
+<p>- Original part lifecycle (partial): known — ACTIVE</p>
+<p class="risk risk-low">- Risk level: Low — Low: DigiKey lists this part as Active.</p>
+<p>  - Why this level: DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.</p>
+<p>  - Evidence that set it:</p>
+<p>    - <a href="https://www.digikey.com/en/products/detail/texas-instruments/NE555P/277057">ev_547f2633a8284c4b87ef86c65db714dd</a> — DigiKey reports ProductStatus=&#x27;Active&#x27;, EndOfLife=False, Discontinued=False. (DigiKey, 2026-09-24T17:31:01.846530+00:00) Limitations: DigiKey is a distributor; its status may differ from the manufacturer&#x27;s lifecycle status.</p>
+<p>  - operational/digikey_pcn_skipped at lookup_lifecycle:NE555P: This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.</p>
+<p>  - operational/research_light_check at research_if_needed:NE555P: This was a light check: change notices not checked, so the Evidence Researcher was not run either.</p>
+<p>- Requirements (replacement): none declared</p>
+<p>- Candidates: not_attempted, none proposed.</p>
+<p>  - operational/alternatives_not_attempted at line:edge-case-bom.csv#2 [edge-case-bom.csv row 2]: No alternatives were searched: the risk level is Low.</p>
+<h2>Part 5: edge-case-bom.csv — edge-case-bom.csv row 5 (line edge-case-bom.csv#5)</h2>
+<p>- Identity: resolved — selected LM358DR (Texas Instruments)</p>
+<p>- Original part lifecycle (partial): known — ACTIVE</p>
+<p class="risk risk-low">- Risk level: Low — Low: DigiKey lists this part as Active.</p>
+<p>  - Why this level: DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.</p>
+<p>  - Evidence that set it:</p>
+<p>    - <a href="https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/276658">ev_ccbf441fcb7e47218d0cbd8992fc1ccd</a> — DigiKey reports ProductStatus=&#x27;Active&#x27;, EndOfLife=False, Discontinued=False. (DigiKey, 2026-09-24T17:31:10.607239+00:00) Limitations: DigiKey is a distributor; its status may differ from the manufacturer&#x27;s lifecycle status.</p>
+<p>  - operational/digikey_pcn_skipped at lookup_lifecycle:LM358DR: This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.</p>
+<p>  - operational/research_light_check at research_if_needed:LM358DR: This was a light check: change notices not checked, so the Evidence Researcher was not run either.</p>
+<p>- Requirements (replacement): none declared</p>
+<p>- Candidates: not_attempted, none proposed.</p>
+<p>  - operational/alternatives_not_attempted at line:edge-case-bom.csv#5 [edge-case-bom.csv row 5]: No alternatives were searched: the risk level is Low.</p></body></html>

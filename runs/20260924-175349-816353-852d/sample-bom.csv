@@ -1,0 +1,6 @@
+Reference,Manufacturer,Manufacturer Part Number,Description,Qty
+U1,Texas Instruments,NE555P,Timer IC,1
+U2,Texas Instruments,OPA2350UA,Dual operational amplifier,2
+U3,Texas Instruments,TL072CDR,Dual JFET operational amplifier,2
+U4,Texas Instruments,LM358DR,Dual operational amplifier,3
+U5,Texas Instruments,SN74HC595N,8-bit shift register,1

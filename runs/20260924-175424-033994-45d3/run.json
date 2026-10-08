@@ -1,0 +1,2018 @@
+{
+ "run_id": "run_30aaae5d15694f0fa19f1e526f647065",
+ "input_source": "C:\\projects\\bom-obsolescence\\runs\\20260924-175424-033994-45d3\\pcn-candidate-bom.csv",
+ "ingestion": {
+  "status": "complete",
+  "value": [
+   {
+    "line_id": "pcn-candidate-bom.csv#2",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 2",
+    "raw_cells": [
+     "U1",
+     "Texas Instruments",
+     "LM3914N-1/NOPB",
+     "Obsolete dot bar display driver",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "pcn-candidate-bom.csv#3",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 3",
+    "raw_cells": [
+     "U2",
+     "onsemi",
+     "MC7805CT",
+     "Legacy 5V linear regulator",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "pcn-candidate-bom.csv#4",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 4",
+    "raw_cells": [
+     "U3",
+     "Texas Instruments",
+     "LM386N-1/NOPB",
+     "Legacy audio amplifier",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "pcn-candidate-bom.csv#5",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 5",
+    "raw_cells": [
+     "U4",
+     "Texas Instruments",
+     "NE555P",
+     "Timer IC control line",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   {
+    "line_id": "pcn-candidate-bom.csv#6",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 6",
+    "raw_cells": [
+     "U5",
+     "Texas Instruments",
+     "TL072CDR",
+     "Active control line",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   }
+  ],
+  "issues": [],
+  "evidence": []
+ },
+ "parts": [
+  {
+   "line": {
+    "line_id": "pcn-candidate-bom.csv#2",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 2",
+    "raw_cells": [
+     "U1",
+     "Texas Instruments",
+     "LM3914N-1/NOPB",
+     "Obsolete dot bar display driver",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "pcn-candidate-bom.csv#2",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "LM3914N-1/NOPB",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "LM3914N-1/NOPB",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "LM3914N-1/NOPB",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"LM3914N-1/NOPB\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "LM3914N-1/NOPB",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "OBSOLETE",
+     "risk_level": "High",
+     "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2018-12-19.",
+     "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-09-24). The last buy date 2018-12-19 has passed. Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_a15736f0683649f7bb58a3c8dfa2c7b0"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:LM3914N-1/NOPB"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:LM3914N-1/NOPB"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_a15736f0683649f7bb58a3c8dfa2c7b0",
+      "subject": {
+       "kind": "mpn",
+       "value": "LM3914N-1/NOPB",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2018-12-19T06:00:00+00:00'.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1-NOPB/334820",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:24.050508+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "partial",
+    "value": [],
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "nexar_configuration_missing",
+      "message": "NEXAR_CLIENT_ID and NEXAR_CLIENT_SECRET are not configured.",
+      "scope": "invoke_alternative_finder:sources:nexar"
+     },
+     {
+      "kind": "operational",
+      "code": "w4_live_calls_disabled",
+      "message": "The nexar search could not be completed.",
+      "scope": "invoke_alternative_finder:crosses:nexar"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "No replacement candidates were established: digikey answered but listed no alternatives; nexar could not be reached.",
+      "scope": "line:pcn-candidate-bom.csv#2",
+      "source_location": "pcn-candidate-bom.csv row 2"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_a15736f0683649f7bb58a3c8dfa2c7b0",
+     "subject": {
+      "kind": "mpn",
+      "value": "LM3914N-1/NOPB",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2018-12-19T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1-NOPB/334820",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:24.050508+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "pcn-candidate-bom.csv#3",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 3",
+    "raw_cells": [
+     "U2",
+     "onsemi",
+     "MC7805CT",
+     "Legacy 5V linear regulator",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "pcn-candidate-bom.csv#3",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "MC7805CT",
+       "namespace": "onsemi"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "MC7805CT",
+       "namespace": "onsemi"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "MC7805CT",
+      "namespace": "onsemi"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"MC7805CT\" from onsemi (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CT",
+      "namespace": "onsemi"
+     },
+     "state": "known",
+     "lifecycle_label": "OBSOLETE",
+     "risk_level": "High",
+     "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2009-02-11.",
+     "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-09-24). The last buy date 2009-02-11 has passed. Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_2509045b4ab44ae29733040f37388125"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:MC7805CT"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:MC7805CT"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_2509045b4ab44ae29733040f37388125",
+      "subject": {
+       "kind": "mpn",
+       "value": "MC7805CT",
+       "namespace": "onsemi"
+      },
+      "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2009-02-11T06:00:00+00:00'.",
+      "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CT/592242",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:39.593175+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "partial",
+    "value": [
+     {
+      "candidate_id": "cand_4dd5316f42",
+      "original": {
+       "kind": "mpn",
+       "value": "MC7805CT",
+       "namespace": "onsemi"
+      },
+      "proposed": {
+       "kind": "mpn",
+       "value": "MC7805CTG",
+       "namespace": "onsemi"
+      },
+      "reason": "DigiKey reports 42548 units available and lists this part as a 'Direct' substitute.",
+      "specifications": [
+       {
+        "evidence_id": "ev_0e11480173",
+        "subject": {
+         "kind": "mpn",
+         "value": "MC7805CTG",
+         "namespace": "onsemi"
+        },
+        "claim": "DigiKey reported 42548 units available",
+        "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+        "publisher": "DigiKey",
+        "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+        "published_on": null,
+        "effective_on": null,
+        "limitations": [
+         "Snapshot of distributor stock; stock is not compatibility."
+        ]
+       },
+       {
+        "evidence_id": "ev_9736474712",
+        "subject": {
+         "kind": "mpn",
+         "value": "MC7805CTG",
+         "namespace": "onsemi"
+        },
+        "claim": "DigiKey lists this part as a \"Direct\" substitute",
+        "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+        "publisher": "DigiKey",
+        "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+        "published_on": null,
+        "effective_on": null,
+        "limitations": [
+         "A distributor's equivalence claim, not an approval."
+        ]
+       }
+      ],
+      "evidence_ids": [
+       "ev_0e11480173",
+       "ev_9736474712"
+      ]
+     },
+     {
+      "candidate_id": "cand_a9a4f74725",
+      "original": {
+       "kind": "mpn",
+       "value": "MC7805CT",
+       "namespace": "onsemi"
+      },
+      "proposed": {
+       "kind": "mpn",
+       "value": "UA7805CKCS",
+       "namespace": "Texas Instruments"
+      },
+      "reason": "DigiKey reports 2480 units available and lists this part as a 'Direct' substitute.",
+      "specifications": [
+       {
+        "evidence_id": "ev_0763dfa619",
+        "subject": {
+         "kind": "mpn",
+         "value": "UA7805CKCS",
+         "namespace": "Texas Instruments"
+        },
+        "claim": "DigiKey reported 2480 units available",
+        "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+        "publisher": "DigiKey",
+        "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+        "published_on": null,
+        "effective_on": null,
+        "limitations": [
+         "Snapshot of distributor stock; stock is not compatibility."
+        ]
+       },
+       {
+        "evidence_id": "ev_85e12560d1",
+        "subject": {
+         "kind": "mpn",
+         "value": "UA7805CKCS",
+         "namespace": "Texas Instruments"
+        },
+        "claim": "DigiKey lists this part as a \"Direct\" substitute",
+        "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+        "publisher": "DigiKey",
+        "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+        "published_on": null,
+        "effective_on": null,
+        "limitations": [
+         "A distributor's equivalence claim, not an approval."
+        ]
+       }
+      ],
+      "evidence_ids": [
+       "ev_0763dfa619",
+       "ev_85e12560d1"
+      ]
+     },
+     {
+      "candidate_id": "cand_9a5cb4cd1d",
+      "original": {
+       "kind": "mpn",
+       "value": "MC7805CT",
+       "namespace": "onsemi"
+      },
+      "proposed": {
+       "kind": "mpn",
+       "value": "L7805ABV",
+       "namespace": "STMicroelectronics"
+      },
+      "reason": "DigiKey reports 5137 units available and lists this part as a 'Similar' substitute.",
+      "specifications": [
+       {
+        "evidence_id": "ev_81ef614f0f",
+        "subject": {
+         "kind": "mpn",
+         "value": "L7805ABV",
+         "namespace": "STMicroelectronics"
+        },
+        "claim": "DigiKey reported 5137 units available",
+        "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+        "publisher": "DigiKey",
+        "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+        "published_on": null,
+        "effective_on": null,
+        "limitations": [
+         "Snapshot of distributor stock; stock is not compatibility."
+        ]
+       },
+       {
+        "evidence_id": "ev_f91f71585b",
+        "subject": {
+         "kind": "mpn",
+         "value": "L7805ABV",
+         "namespace": "STMicroelectronics"
+        },
+        "claim": "DigiKey lists this part as a \"Similar\" substitute",
+        "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+        "publisher": "DigiKey",
+        "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+        "published_on": null,
+        "effective_on": null,
+        "limitations": [
+         "A distributor's equivalence claim, not an approval."
+        ]
+       }
+      ],
+      "evidence_ids": [
+       "ev_81ef614f0f",
+       "ev_f91f71585b"
+      ]
+     }
+    ],
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "nexar_configuration_missing",
+      "message": "NEXAR_CLIENT_ID and NEXAR_CLIENT_SECRET are not configured.",
+      "scope": "invoke_alternative_finder:sources:nexar"
+     },
+     {
+      "kind": "operational",
+      "code": "w4_live_calls_disabled",
+      "message": "The nexar search could not be completed.",
+      "scope": "invoke_alternative_finder:crosses:nexar"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "w4_candidates_truncated",
+      "message": "23 candidates were found; the 8 ranked highest by substitute type were kept and 15 lower-ranked ones were not carried forward.",
+      "scope": "invoke_alternative_finder:merge"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_capped",
+      "message": "8 candidates were found; the 3 ranked highest were checked and the rest were not carried forward.",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_missing_information",
+      "message": "Not established by the sources: lifecycle status.",
+      "scope": "candidate:cand_4dd5316f42"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_missing_information",
+      "message": "Not established by the sources: lifecycle status.",
+      "scope": "candidate:cand_a9a4f74725"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_missing_information",
+      "message": "Not established by the sources: lifecycle status.",
+      "scope": "candidate:cand_9a5cb4cd1d"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "What is the lifecycle status of each candidate?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "Are there any other specifications that differ between the original part and the candidates?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "Are there any package or unit differences that may affect compatibility?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "Is there any additional information required to determine suitability beyond what is provided by DigiKey?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_none_passed",
+      "message": "None of the 3 candidates passed its checks; the Alternative Finder explains each near miss.",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "operational",
+      "code": "nexar_configuration_missing",
+      "message": "NEXAR_CLIENT_ID and NEXAR_CLIENT_SECRET are not configured.",
+      "scope": "invoke_alternative_finder:sources:nexar"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_near_miss",
+      "message": "No checks were performed or passed for this candidate. The tool did not identify any valid checks that were completed, despite DigiKey reporting availability and listing it as a 'Direct' substitute.",
+      "scope": "candidate:cand_4dd5316f42"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_near_miss",
+      "message": "No checks were performed or passed for this candidate. The tool did not identify any valid checks that were completed, despite DigiKey reporting availability and listing it as a 'Direct' substitute.",
+      "scope": "candidate:cand_a9a4f74725"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_near_miss",
+      "message": "No checks were performed or passed for this candidate. The tool did not identify any valid checks that were completed, despite DigiKey reporting availability and listing it as a 'Similar' substitute.",
+      "scope": "candidate:cand_9a5cb4cd1d"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "Why were no checks performed or passed for any of the candidates?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "What criteria were used to determine that no checks were applicable or completed?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     },
+     {
+      "kind": "uncertainty",
+      "code": "alternatives_question",
+      "message": "Is there a need to manually review the DigiKey substitutes for compatibility with the original part?",
+      "scope": "line:pcn-candidate-bom.csv#3",
+      "source_location": "pcn-candidate-bom.csv row 3"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_0e11480173",
+      "subject": {
+       "kind": "mpn",
+       "value": "MC7805CTG",
+       "namespace": "onsemi"
+      },
+      "claim": "DigiKey reported 42548 units available",
+      "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "Snapshot of distributor stock; stock is not compatibility."
+      ]
+     },
+     {
+      "evidence_id": "ev_9736474712",
+      "subject": {
+       "kind": "mpn",
+       "value": "MC7805CTG",
+       "namespace": "onsemi"
+      },
+      "claim": "DigiKey lists this part as a \"Direct\" substitute",
+      "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "A distributor's equivalence claim, not an approval."
+      ]
+     },
+     {
+      "evidence_id": "ev_0763dfa619",
+      "subject": {
+       "kind": "mpn",
+       "value": "UA7805CKCS",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reported 2480 units available",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "Snapshot of distributor stock; stock is not compatibility."
+      ]
+     },
+     {
+      "evidence_id": "ev_85e12560d1",
+      "subject": {
+       "kind": "mpn",
+       "value": "UA7805CKCS",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey lists this part as a \"Direct\" substitute",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "A distributor's equivalence claim, not an approval."
+      ]
+     },
+     {
+      "evidence_id": "ev_81ef614f0f",
+      "subject": {
+       "kind": "mpn",
+       "value": "L7805ABV",
+       "namespace": "STMicroelectronics"
+      },
+      "claim": "DigiKey reported 5137 units available",
+      "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "Snapshot of distributor stock; stock is not compatibility."
+      ]
+     },
+     {
+      "evidence_id": "ev_f91f71585b",
+      "subject": {
+       "kind": "mpn",
+       "value": "L7805ABV",
+       "namespace": "STMicroelectronics"
+      },
+      "claim": "DigiKey lists this part as a \"Similar\" substitute",
+      "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "A distributor's equivalence claim, not an approval."
+      ]
+     }
+    ]
+   },
+   "assessments": {
+    "cand_4dd5316f42": {
+     "status": "complete",
+     "value": {
+      "candidate_id": "cand_4dd5316f42",
+      "technical_status": "undetermined",
+      "availability_status": "unknown",
+      "checks_passed": [],
+      "checks_failed": [],
+      "checks_unknown": [],
+      "explanation": "No requirements declared for scope 'replacement'; nothing was checked.",
+      "missing_information": [],
+      "limitations": [],
+      "evidence_ids": [],
+      "lifecycle": {
+       "status": "partial",
+       "value": {
+        "subject": {
+         "kind": "mpn",
+         "value": "MC7805CTG",
+         "namespace": "onsemi"
+        },
+        "state": "known",
+        "lifecycle_label": "ACTIVE",
+        "risk_level": "Low",
+        "risk_summary": "Low: DigiKey lists this part as Active.",
+        "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24).",
+        "evidence_ids": [
+         "ev_f3a6cecca4d84a3396ea637317bbd467"
+        ],
+        "ai_evidence_ids": [],
+        "pcn_classifications": []
+       },
+       "issues": [
+        {
+         "kind": "operational",
+         "code": "evidence_researcher_transport_failed",
+         "message": "The model endpoint did not return a usable response.",
+         "scope": "invoke_evidence_researcher"
+        }
+       ],
+       "evidence": [
+        {
+         "evidence_id": "ev_f3a6cecca4d84a3396ea637317bbd467",
+         "subject": {
+          "kind": "mpn",
+          "value": "MC7805CTG",
+          "namespace": "onsemi"
+         },
+         "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+         "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+         "publisher": "DigiKey",
+         "retrieved_at": "2026-09-24T17:55:23.865316+00:00",
+         "published_on": null,
+         "effective_on": null,
+         "limitations": [
+          "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+         ]
+        },
+        {
+         "evidence_id": "ev_4998d682161d48b69f037f1e8f1ba755",
+         "subject": {
+          "kind": "mpn",
+          "value": "MC7805CTG",
+          "namespace": "onsemi"
+         },
+         "claim": "DigiKey published a product change notification: PCN Assembly/Origin - MC78xxSH 09/Sep/2021.",
+         "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4217/FPCN23597XB.pdf",
+         "publisher": "DigiKey",
+         "retrieved_at": "2026-09-24T17:55:23.865316+00:00",
+         "published_on": "2026-08-25T17:52:00Z",
+         "effective_on": null,
+         "limitations": [
+          "The PCN release date is not necessarily the change's effective date."
+         ]
+        },
+        {
+         "evidence_id": "ev_3cb7310f403246289c10ed88d09ee252",
+         "subject": {
+          "kind": "mpn",
+          "value": "MC7805CTG",
+          "namespace": "onsemi"
+         },
+         "claim": "DigiKey published a product change notification: PCN Packaging - Tube Shipping Chgs 26/Nov/2020.",
+         "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4239/FPCN23499X.pdf",
+         "publisher": "DigiKey",
+         "retrieved_at": "2026-09-24T17:55:23.865316+00:00",
+         "published_on": "2026-09-21T15:07:00Z",
+         "effective_on": null,
+         "limitations": [
+          "The PCN release date is not necessarily the change's effective date."
+         ]
+        }
+       ]
+      },
+      "checks_not_run": []
+     },
+     "issues": [],
+     "evidence": []
+    },
+    "cand_a9a4f74725": {
+     "status": "complete",
+     "value": {
+      "candidate_id": "cand_a9a4f74725",
+      "technical_status": "undetermined",
+      "availability_status": "unknown",
+      "checks_passed": [],
+      "checks_failed": [],
+      "checks_unknown": [],
+      "explanation": "No requirements declared for scope 'replacement'; nothing was checked.",
+      "missing_information": [],
+      "limitations": [],
+      "evidence_ids": [],
+      "lifecycle": {
+       "status": "partial",
+       "value": {
+        "subject": {
+         "kind": "mpn",
+         "value": "UA7805CKCS",
+         "namespace": "Texas Instruments"
+        },
+        "state": "known",
+        "lifecycle_label": "ACTIVE",
+        "risk_level": "Low",
+        "risk_summary": "Low: DigiKey lists this part as Active.",
+        "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+        "evidence_ids": [
+         "ev_5d6b26c3943d47489da09ca777a996b7"
+        ],
+        "ai_evidence_ids": [],
+        "pcn_classifications": []
+       },
+       "issues": [
+        {
+         "kind": "operational",
+         "code": "digikey_pcn_skipped",
+         "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+         "scope": "lookup_lifecycle:UA7805CKCS"
+        },
+        {
+         "kind": "operational",
+         "code": "research_light_check",
+         "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+         "scope": "research_if_needed:UA7805CKCS"
+        }
+       ],
+       "evidence": [
+        {
+         "evidence_id": "ev_5d6b26c3943d47489da09ca777a996b7",
+         "subject": {
+          "kind": "mpn",
+          "value": "UA7805CKCS",
+          "namespace": "Texas Instruments"
+         },
+         "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+         "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+         "publisher": "DigiKey",
+         "retrieved_at": "2026-09-24T17:55:32.130061+00:00",
+         "published_on": null,
+         "effective_on": null,
+         "limitations": [
+          "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+         ]
+        }
+       ]
+      },
+      "checks_not_run": []
+     },
+     "issues": [],
+     "evidence": []
+    },
+    "cand_9a5cb4cd1d": {
+     "status": "complete",
+     "value": {
+      "candidate_id": "cand_9a5cb4cd1d",
+      "technical_status": "undetermined",
+      "availability_status": "unknown",
+      "checks_passed": [],
+      "checks_failed": [],
+      "checks_unknown": [],
+      "explanation": "No requirements declared for scope 'replacement'; nothing was checked.",
+      "missing_information": [],
+      "limitations": [],
+      "evidence_ids": [],
+      "lifecycle": {
+       "status": "partial",
+       "value": {
+        "subject": {
+         "kind": "mpn",
+         "value": "L7805ABV",
+         "namespace": "STMicroelectronics"
+        },
+        "state": "known",
+        "lifecycle_label": "ACTIVE",
+        "risk_level": "Low",
+        "risk_summary": "Low: DigiKey lists this part as Active.",
+        "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+        "evidence_ids": [
+         "ev_cee6b606f3694ff8bb986c4315bbcd28"
+        ],
+        "ai_evidence_ids": [],
+        "pcn_classifications": []
+       },
+       "issues": [
+        {
+         "kind": "operational",
+         "code": "digikey_pcn_skipped",
+         "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+         "scope": "lookup_lifecycle:L7805ABV"
+        },
+        {
+         "kind": "operational",
+         "code": "research_light_check",
+         "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+         "scope": "research_if_needed:L7805ABV"
+        }
+       ],
+       "evidence": [
+        {
+         "evidence_id": "ev_cee6b606f3694ff8bb986c4315bbcd28",
+         "subject": {
+          "kind": "mpn",
+          "value": "L7805ABV",
+          "namespace": "STMicroelectronics"
+         },
+         "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+         "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+         "publisher": "DigiKey",
+         "retrieved_at": "2026-09-24T17:55:33.904535+00:00",
+         "published_on": null,
+         "effective_on": null,
+         "limitations": [
+          "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+         ]
+        }
+       ]
+      },
+      "checks_not_run": []
+     },
+     "issues": [],
+     "evidence": []
+    }
+   },
+   "evidence": [
+    {
+     "evidence_id": "ev_2509045b4ab44ae29733040f37388125",
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CT",
+      "namespace": "onsemi"
+     },
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2009-02-11T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CT/592242",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:39.593175+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    },
+    {
+     "evidence_id": "ev_0e11480173",
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CTG",
+      "namespace": "onsemi"
+     },
+     "claim": "DigiKey reported 42548 units available",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "Snapshot of distributor stock; stock is not compatibility."
+     ]
+    },
+    {
+     "evidence_id": "ev_9736474712",
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CTG",
+      "namespace": "onsemi"
+     },
+     "claim": "DigiKey lists this part as a \"Direct\" substitute",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "A distributor's equivalence claim, not an approval."
+     ]
+    },
+    {
+     "evidence_id": "ev_0763dfa619",
+     "subject": {
+      "kind": "mpn",
+      "value": "UA7805CKCS",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reported 2480 units available",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "Snapshot of distributor stock; stock is not compatibility."
+     ]
+    },
+    {
+     "evidence_id": "ev_85e12560d1",
+     "subject": {
+      "kind": "mpn",
+      "value": "UA7805CKCS",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey lists this part as a \"Direct\" substitute",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "A distributor's equivalence claim, not an approval."
+     ]
+    },
+    {
+     "evidence_id": "ev_81ef614f0f",
+     "subject": {
+      "kind": "mpn",
+      "value": "L7805ABV",
+      "namespace": "STMicroelectronics"
+     },
+     "claim": "DigiKey reported 5137 units available",
+     "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "Snapshot of distributor stock; stock is not compatibility."
+     ]
+    },
+    {
+     "evidence_id": "ev_f91f71585b",
+     "subject": {
+      "kind": "mpn",
+      "value": "L7805ABV",
+      "namespace": "STMicroelectronics"
+     },
+     "claim": "DigiKey lists this part as a \"Similar\" substitute",
+     "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:54:56.260614+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "A distributor's equivalence claim, not an approval."
+     ]
+    },
+    {
+     "evidence_id": "ev_f3a6cecca4d84a3396ea637317bbd467",
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CTG",
+      "namespace": "onsemi"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC7805CTG/919333",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:23.865316+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    },
+    {
+     "evidence_id": "ev_4998d682161d48b69f037f1e8f1ba755",
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CTG",
+      "namespace": "onsemi"
+     },
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - MC78xxSH 09/Sep/2021.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4217/FPCN23597XB.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:23.865316+00:00",
+     "published_on": "2026-08-25T17:52:00Z",
+     "effective_on": null,
+     "limitations": [
+      "The PCN release date is not necessarily the change's effective date."
+     ]
+    },
+    {
+     "evidence_id": "ev_3cb7310f403246289c10ed88d09ee252",
+     "subject": {
+      "kind": "mpn",
+      "value": "MC7805CTG",
+      "namespace": "onsemi"
+     },
+     "claim": "DigiKey published a product change notification: PCN Packaging - Tube Shipping Chgs 26/Nov/2020.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4239/FPCN23499X.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:23.865316+00:00",
+     "published_on": "2026-09-21T15:07:00Z",
+     "effective_on": null,
+     "limitations": [
+      "The PCN release date is not necessarily the change's effective date."
+     ]
+    },
+    {
+     "evidence_id": "ev_5d6b26c3943d47489da09ca777a996b7",
+     "subject": {
+      "kind": "mpn",
+      "value": "UA7805CKCS",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:32.130061+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    },
+    {
+     "evidence_id": "ev_cee6b606f3694ff8bb986c4315bbcd28",
+     "subject": {
+      "kind": "mpn",
+      "value": "L7805ABV",
+      "namespace": "STMicroelectronics"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805ABV/634711",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:33.904535+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "pcn-candidate-bom.csv#4",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 4",
+    "raw_cells": [
+     "U3",
+     "Texas Instruments",
+     "LM386N-1/NOPB",
+     "Legacy audio amplifier",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "pcn-candidate-bom.csv#4",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "LM386N-1/NOPB",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "LM386N-1/NOPB",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "LM386N-1/NOPB",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"LM386N-1/NOPB\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "LM386N-1/NOPB",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_a27a124555684067906d729df439f187"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:LM386N-1/NOPB"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:LM386N-1/NOPB"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_a27a124555684067906d729df439f187",
+      "subject": {
+       "kind": "mpn",
+       "value": "LM386N-1/NOPB",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM386N-1-NOPB/6284",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:55:43.442701+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:pcn-candidate-bom.csv#4",
+      "source_location": "pcn-candidate-bom.csv row 4"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_a27a124555684067906d729df439f187",
+     "subject": {
+      "kind": "mpn",
+      "value": "LM386N-1/NOPB",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM386N-1-NOPB/6284",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:43.442701+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "pcn-candidate-bom.csv#5",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 5",
+    "raw_cells": [
+     "U4",
+     "Texas Instruments",
+     "NE555P",
+     "Timer IC control line",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "pcn-candidate-bom.csv#5",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "NE555P",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "NE555P",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "NE555P",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"NE555P\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "NE555P",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_db77e71851454e80aca0f4c1c7c89fc2"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:NE555P"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:NE555P"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_db77e71851454e80aca0f4c1c7c89fc2",
+      "subject": {
+       "kind": "mpn",
+       "value": "NE555P",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/NE555P/277057",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:55:45.193243+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:pcn-candidate-bom.csv#5",
+      "source_location": "pcn-candidate-bom.csv row 5"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_db77e71851454e80aca0f4c1c7c89fc2",
+     "subject": {
+      "kind": "mpn",
+      "value": "NE555P",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/NE555P/277057",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:45.193243+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  },
+  {
+   "line": {
+    "line_id": "pcn-candidate-bom.csv#6",
+    "source_file": "pcn-candidate-bom.csv",
+    "source_location": "pcn-candidate-bom.csv row 6",
+    "raw_cells": [
+     "U5",
+     "Texas Instruments",
+     "TL072CDR",
+     "Active control line",
+     "1"
+    ],
+    "headers": [
+     "Reference",
+     "Manufacturer",
+     "Manufacturer Part Number",
+     "Description",
+     "Qty"
+    ],
+    "column_roles": [
+     {
+      "field": "reference_designators",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for reference_designators; 100% of sampled values agree"
+     },
+     {
+      "field": "manufacturer",
+      "confidence": 0.95,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for manufacturer; 80% of sampled values agree"
+     },
+     {
+      "field": "part_identifier",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for part_identifier; 100% of sampled values agree"
+     },
+     {
+      "field": "description",
+      "confidence": 0.96,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for description; 85% of sampled values agree"
+     },
+     {
+      "field": "quantity",
+      "confidence": 0.99,
+      "status": "accepted",
+      "method": "synonym+content",
+      "reason": "header is an alias for quantity; 100% of sampled values agree"
+     }
+    ]
+   },
+   "identity": {
+    "status": "complete",
+    "value": {
+     "line_id": "pcn-candidate-bom.csv#6",
+     "observed": [
+      {
+       "kind": "mpn",
+       "value": "TL072CDR",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "candidates": [
+      {
+       "kind": "mpn",
+       "value": "TL072CDR",
+       "namespace": "Texas Instruments"
+      }
+     ],
+     "selected": {
+      "kind": "mpn",
+      "value": "TL072CDR",
+      "namespace": "Texas Instruments"
+     },
+     "state": "resolved",
+     "explanation": "Resolved: manufacturer part number \"TL072CDR\" from Texas Instruments (manufacturer column \"Manufacturer\").",
+     "evidence_ids": []
+    },
+    "issues": [],
+    "evidence": []
+   },
+   "lifecycle": {
+    "status": "partial",
+    "value": {
+     "subject": {
+      "kind": "mpn",
+      "value": "TL072CDR",
+      "namespace": "Texas Instruments"
+     },
+     "state": "known",
+     "lifecycle_label": "ACTIVE",
+     "risk_level": "Low",
+     "risk_summary": "Low: DigiKey lists this part as Active.",
+     "explanation": "DigiKey lists this part as Active (retrieved 2026-09-24). Limitation: change notices not checked, so a manufacturer change or discontinuance announcement would not appear here.",
+     "evidence_ids": [
+      "ev_1fbd130cc63d4eaca6d46121e3457535"
+     ],
+     "ai_evidence_ids": [],
+     "pcn_classifications": []
+    },
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "digikey_pcn_skipped",
+      "message": "This was a light check: change notices not checked, so no manufacturer change or discontinuance announcement was looked for.",
+      "scope": "lookup_lifecycle:TL072CDR"
+     },
+     {
+      "kind": "operational",
+      "code": "research_light_check",
+      "message": "This was a light check: change notices not checked, so the Evidence Researcher was not run either.",
+      "scope": "research_if_needed:TL072CDR"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "ev_1fbd130cc63d4eaca6d46121e3457535",
+      "subject": {
+       "kind": "mpn",
+       "value": "TL072CDR",
+       "namespace": "Texas Instruments"
+      },
+      "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+      "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/TL072CDR/276925",
+      "publisher": "DigiKey",
+      "retrieved_at": "2026-09-24T17:55:47.523038+00:00",
+      "published_on": null,
+      "effective_on": null,
+      "limitations": [
+       "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+      ]
+     }
+    ]
+   },
+   "context": {
+    "scope": "replacement",
+    "requirements": [],
+    "source_notes": ""
+   },
+   "candidates": {
+    "status": "not_attempted",
+    "value": null,
+    "issues": [
+     {
+      "kind": "operational",
+      "code": "alternatives_not_attempted",
+      "message": "No alternatives were searched: the risk level is Low.",
+      "scope": "line:pcn-candidate-bom.csv#6",
+      "source_location": "pcn-candidate-bom.csv row 6"
+     }
+    ],
+    "evidence": []
+   },
+   "assessments": {},
+   "evidence": [
+    {
+     "evidence_id": "ev_1fbd130cc63d4eaca6d46121e3457535",
+     "subject": {
+      "kind": "mpn",
+      "value": "TL072CDR",
+      "namespace": "Texas Instruments"
+     },
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/TL072CDR/276925",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-09-24T17:55:47.523038+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": [
+      "DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."
+     ]
+    }
+   ]
+  }
+ ],
+ "status": "partial",
+ "issues": []
+}
