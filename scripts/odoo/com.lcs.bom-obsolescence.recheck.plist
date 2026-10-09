@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Weekly Odoo re-check: every Monday at 07:00, run
+  scripts.odoo_sync with the all-active option from the repository.
+  Replace the three REPLACE_ME paths, then see SCHEDULE.md to install it.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.lcs.bom-obsolescence.recheck</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>REPLACE_ME/path/to/venv/bin/python</string>
+		<string>-m</string>
+		<string>scripts.odoo_sync</string>
+		<string>--all-active</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>REPLACE_ME/path/to/bom-obsolescence</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>1</integer>
+		<key>Hour</key>
+		<integer>7</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>REPLACE_ME/Library/Logs/bom-obsolescence-recheck.log</string>
+	<key>StandardErrorPath</key>
+	<string>REPLACE_ME/Library/Logs/bom-obsolescence-recheck.log</string>
+</dict>
+</plist>

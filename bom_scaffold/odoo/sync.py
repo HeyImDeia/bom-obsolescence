@@ -3,6 +3,7 @@
 The run goes through the same ``RunStore`` and ``JobRunner`` as an upload in
 the web UI, so it is saved under ``runs/`` and shows up in the UI's history.
 ``odoo.json`` next to it records which Odoo BOM and lines the rows came from.
+``recheck_all`` does the same for every active BOM, for a scheduled re-check.
 """
 from __future__ import annotations
 
@@ -13,6 +14,17 @@ from ..ui_server import Coordinate, JobRunner, RunStore
 from .bom_source import export_bom
 from .client import OdooClient, OdooError
 from .writeback import PushSummary, push_run
+
+
+class BomFailure(TypedDict):
+    bom_id: int
+    bom_name: str
+    error: OdooError
+
+
+class Recheck(TypedDict):
+    checked: list["BomCheck"]
+    failed: list[BomFailure]
 
 
 class BomCheck(TypedDict):
@@ -46,3 +58,20 @@ def check_bom(
     pushed = push_run(client, run_id, run, exported["links"], bom_id, store.report(run_id))
     return BomCheck(bom_id=bom_id, bom_name=exported["bom_name"], run_id=run_id,
                     run_status=run.get("status"), pushed=pushed)
+
+
+def recheck_all(client: OdooClient, store: RunStore, coordinate: Coordinate) -> Recheck:
+    """Check every active BOM that has lines; one failing BOM does not stop the rest.
+
+    Odoo leaves archived BOMs out of searches by default.
+    """
+    boms = client.search_read("mrp.bom", [["bom_line_ids", "!=", False]],
+                              ["display_name"], order="id")
+    checked: list[BomCheck] = []
+    failed: list[BomFailure] = []
+    for bom in boms:
+        try:
+            checked.append(check_bom(client, bom["id"], store, coordinate))
+        except OdooError as error:
+            failed.append(BomFailure(bom_id=bom["id"], bom_name=bom["display_name"], error=error))
+    return Recheck(checked=checked, failed=failed)

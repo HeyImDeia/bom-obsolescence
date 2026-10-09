@@ -35,6 +35,7 @@ ENV_KEYS = frozenset(
         "NEXAR_TIMEOUT_SECONDS",
         "ODOO_API_KEY",
         "ODOO_DB",
+        "ODOO_SCHEDULED_RECHECK",
         "ODOO_TIMEOUT_SECONDS",
         "ODOO_URL",
         "ODOO_USER",

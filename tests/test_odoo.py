@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import tempfile
 import unittest
 import xml.etree.ElementTree as ElementTree
@@ -16,9 +17,10 @@ from bom_scaffold.integration import assemble_run
 from bom_scaffold.odoo.bom_source import export_bom
 from bom_scaffold.odoo.client import OdooClient, OdooError
 from bom_scaffold.odoo.schema import FIELDS, ensure_fields
-from bom_scaffold.odoo.sync import check_bom
+from bom_scaffold.odoo.sync import check_bom, recheck_all
 from bom_scaffold.odoo.views import PREFIX, REQUEST_CHECK_CODE, VIEWS, ensure_views
 from bom_scaffold.odoo.writeback import finding, got_worse, push_run
+from bom_scaffold.settings import load_environment
 from bom_scaffold.ui_server import RunStore
 
 from .support import FakeResponse
@@ -71,6 +73,8 @@ class FakeOdoo:
 def _matches(record, record_id, clause):
     field, op, value = clause
     actual = record_id if field == "id" else record.get(field, False)
+    if op == "!=":
+        return (actual or False) != value  # Odoo: an empty x2many is False
     return actual == value if op == "=" else actual in value
 
 
@@ -364,6 +368,56 @@ class CheckBomTests(unittest.TestCase):
                 check_bom(odoo, 7, RunStore(Path(folder)), broken)
         self.assertEqual(caught.exception.code, "odoo_run_failed")
         self.assertNotIn("x_obsolescence_run_id", odoo.records["product.template"][201])
+
+
+class RecheckAllTests(unittest.TestCase):
+    def odoo(self):
+        odoo = odoo_with_bom()
+        odoo.records["mrp.bom"][8] = {"display_name": "Empty board", "bom_line_ids": []}
+        odoo.records["mrp.bom"][9] = {"display_name": "Broken board", "bom_line_ids": [99]}
+        return odoo
+
+    def test_every_bom_with_lines_is_checked_and_a_failure_does_not_stop_the_rest(self):
+        odoo = self.odoo()
+        with tempfile.TemporaryDirectory() as folder:
+            recheck = recheck_all(odoo, RunStore(Path(folder)), fake_coordinate)
+        self.assertEqual([check["bom_id"] for check in recheck["checked"]], [7])
+        self.assertEqual([(f["bom_id"], f["bom_name"]) for f in recheck["failed"]],
+                         [(9, "Broken board")])
+        self.assertEqual(odoo.records["mrp.bom"][7]["x_obsolescence_run_id"],
+                         recheck["checked"][0]["run_id"])
+        self.assertNotIn("x_obsolescence_run_id", odoo.records["mrp.bom"][8])
+
+    def test_a_second_pass_reports_no_changes_and_attaches_only_its_own_run(self):
+        odoo = odoo_with_bom()
+        with tempfile.TemporaryDirectory() as folder:
+            store = RunStore(Path(folder))
+            first = recheck_all(odoo, store, fake_coordinate)
+            attachments = len(odoo.records["ir.attachment"])
+            second = recheck_all(odoo, store, fake_coordinate)
+        self.assertTrue(any(got_worse(c) for c in first["checked"][0]["pushed"]["changes"]))
+        self.assertEqual(second["checked"][0]["pushed"]["changes"], [])
+        self.assertEqual(len(odoo.records["ir.attachment"]), attachments + 2)
+
+
+class ScheduleSwitchTests(unittest.TestCase):
+    def test_the_scheduled_recheck_is_off_unless_switched_on(self):
+        from scripts.odoo_sync import main
+        with patch.dict("os.environ", {"ODOO_SCHEDULED_RECHECK": "false"}), \
+                patch("scripts.odoo_sync.load_environment"), \
+                patch("scripts.odoo_sync.OdooClient.from_environment", return_value=odoo_with_bom()), \
+                patch("scripts.odoo_sync.recheck_all") as recheck, patch("sys.stdout"):
+            self.assertEqual(main(["--all-active"]), 0)
+        recheck.assert_not_called()
+
+    def test_the_switch_is_off_without_a_settings_file(self):
+        from scripts.odoo_sync import scheduled_recheck_on
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", clear=True), \
+                patch("bom_scaffold.settings.DEFAULT_ENV_FILE", Path(folder) / "missing.env"):
+            load_environment()
+            self.assertFalse(scheduled_recheck_on())
+            os.environ["ODOO_SCHEDULED_RECHECK"] = "true"
+            self.assertTrue(scheduled_recheck_on())
 
 
 class ClientTests(unittest.TestCase):
