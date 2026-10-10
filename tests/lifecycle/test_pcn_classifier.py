@@ -8,8 +8,10 @@ from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidenc
 from bom_scaffold.lifecycle.evidence_records import SourceBatch, TOOL_NAME
 from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher, _choice
 from bom_scaffold.lifecycle.pcn_classifier import (
-    PcnNotice, classify_notices, eol_signal, normalize, quote_problem, report,
+    NIMBLE_CRITERIA, PcnNotice, candidate_sentences, classify_notices, classify_notices_nimble, eol_signal,
+    normalize, quote_problem, report, unclear_reason,
 )
+from bom_scaffold.lifecycle.pcn_documents import parse_notice
 
 
 PCN_DIR = Path(__file__).resolve().parents[1] / "data/lifecycle/pcn"
@@ -95,6 +97,63 @@ class QuoteCheckTests(unittest.TestCase):
     def test_minimum_is_12_characters(self):
         text = "Date: 11-Apr-2026. No change in form, fit or function."
         self.assertIsNone(quote_problem("No change in", text))
+
+
+def parsed(name, mpn="NE555P"):
+    return parse_notice((PCN_DIR / name).read_text(encoding="utf-8"), mpn)
+
+
+class CandidateSentenceTests(unittest.TestCase):
+    def test_recorded_notices_give_the_known_quotes_whole(self):
+        for name, mpn, quote in [("PCN20260326003.1.txt", "NE555P", DESIGN_QUOTE),
+                                 ("PCN20250212004.1.txt", "NE555P", DIE_QUOTE),
+                                 ("PCN20250212004.1.txt", "NE555P",
+                                  "The datasheets will be changing as a result of the above mentioned changes."),
+                                 ("PCN20171214001.txt", "LM3914N-1/NOPB", EOL_QUOTE)]:
+            self.assertIn(quote, parsed(name, mpn).sentences, name)
+
+    def test_every_candidate_is_a_quote_the_excerpt_verifies(self):
+        counts = {}
+        for name in ("PCN20170310000.txt", "PCN20210114000.1.txt", "PCN20250212004.1.txt", "PCN20260326003.1.txt",
+                     "PCN20171214001.txt", "DSNO-17TVWI575-Final.txt"):
+            found = parsed(name)
+            counts[name] = len(found.sentences)
+            for sentence in found.sentences:
+                self.assertIsNone(quote_problem(sentence, found.excerpt), sentence)
+        # Under the 25 options one choice question holds, on every recorded notice.
+        self.assertEqual(counts, {"PCN20170310000.txt": 11, "PCN20210114000.1.txt": 9, "PCN20250212004.1.txt": 24,
+                                  "PCN20260326003.1.txt": 17, "PCN20171214001.txt": 6,
+                                  "DSNO-17TVWI575-Final.txt": 12})
+
+    def test_a_table_row_does_not_stick_to_the_sentence_after_it(self):
+        text = ("PCN Details\nDescription of Change: \nThe fab site is added as shown.\n"
+                "SFAB JI1 150 mm RFAB TIB 300 mm\nThe die was also changed as a result of the process change.\n")
+        self.assertEqual(candidate_sentences(text), ["The fab site is added as shown.", "SFAB JI1 150 mm RFAB TIB 300 mm",
+                                                     DIE_QUOTE])
+        # Without the line breaks nothing separates the row from the sentence.
+        self.assertIn("SFAB JI1 150 mm RFAB TIB 300 mm " + DIE_QUOTE, candidate_sentences(normalize(text)))
+
+    def test_wrapped_prose_is_one_sentence(self):
+        text = ("Texas Instruments is pleased to announce the addition of RFAB using the TIB qualified \n"
+                "process technology for select devices. The new mold com-\npound is qualified.")
+        self.assertEqual(candidate_sentences(text), [
+            "Texas Instruments is pleased to announce the addition of RFAB using the TIB qualified process "
+            "technology for select devices.", "The new mold compound is qualified."])
+
+    def test_headings_introduce_or_stay_with_their_value(self):
+        text = ("PCN Details\nDescription of Change: \nThe die is revised for these devices.\nReason for Change:\n"
+                "Continuity of Supply\nAnticipated impact on Form, Fit, Function, Quality or Reliability (positive / \n"
+                "negative):\nNone\nChanges to product identification resulting from this PCN:\nDie Rev:\n"
+                "Recommended replacements are shown in the Product Affected Section.\n")
+        self.assertEqual(candidate_sentences(text), [
+            "The die is revised for these devices.", "Reason for Change: Continuity of Supply",
+            "Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / negative): None",
+            "Recommended replacements are shown in the Product Affected Section."])
+
+    def test_a_sentence_leading_into_a_table_is_kept_but_a_caption_is_not(self):
+        lead = "Texas Instruments is pleased to announce the qualification of a new material set as follows:"
+        text = f"Description of Change:\n{lead}\n\nMold Compound 4042503 4211880\nConstruction differences:\n"
+        self.assertEqual(candidate_sentences(text), [lead, "Mold Compound 4042503 4211880"])
 
 
 class EolSignalTests(unittest.TestCase):
@@ -241,6 +300,108 @@ class ClassifyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.classify(notices)
             self.assertEqual(self.model.calls, [])
+
+
+def picks(**choices):
+    return {name: {"type": "choice", "choice": choice} for name, choice in choices.items()}
+
+
+class FakeDecisionModel:
+    """Replies to decision-model calls in order; records every state and its questions."""
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.calls = []
+
+    def __call__(self, state, questions):
+        self.calls.append((deepcopy(state), deepcopy(questions)))
+        return self.replies.pop(0)
+
+
+class NimbleClassifyTests(unittest.TestCase):
+    def classify(self, notices, *replies):
+        self.model = FakeDecisionModel(*replies)
+        return classify_notices_nimble(self.model, notices)
+
+    def design_notice(self):
+        n = ne555p_notices()[0]
+        n.sentences = parsed("PCN20260326003.1.txt").sentences
+        return n
+
+    def test_category_then_the_sentence_that_states_it(self):
+        n = self.design_notice()
+        [decision] = self.classify([n], picks(category="design_or_part_change"), picks(quote_0="s0"))
+        self.assertEqual((decision.category, decision.quote), ("design_or_part_change", DESIGN_QUOTE))
+        (state, first), (_, second) = self.model.calls
+        self.assertEqual(state, {"title": "NE555 Timers Design Change", "text": n.excerpt})
+        self.assertNotIn("PCN Design/Specification", json.dumps(self.model.calls))
+        self.assertNotIn("mm.digikey.com", json.dumps(self.model.calls))
+        self.assertEqual(first["category"]["criteria"], NIMBLE_CRITERIA)
+        options = second["quote_0"]["criteria"]
+        self.assertEqual(options["s0"], DESIGN_QUOTE)
+        self.assertEqual(list(options)[-1], "none")
+        self.assertEqual(len(options), len(n.sentences) + 1)
+
+    def test_no_sentence_for_the_category_is_unclear(self):
+        [decision] = self.classify([self.design_notice()], picks(category="routine_change"), picks(quote_0="none"))
+        self.assertEqual((decision.category, decision.quote), ("unclear", None))
+        self.assertEqual(unclear_reason(decision), "quote_unverified")
+        self.assertIn("No sentence in the notice text", decision.note)
+
+    def test_an_unclear_category_asks_for_no_quote(self):
+        [decision] = self.classify([self.design_notice()], picks(category="unclear"))
+        self.assertEqual(len(self.model.calls), 1)
+        self.assertEqual((decision.category, decision.quote, unclear_reason(decision)), ("unclear", None, "model_unclear"))
+
+    def test_answers_outside_the_options_are_unclear(self):
+        for replies in ([picks(category="obsolete")], [{}], [picks(category="end_of_life"), picks(quote_0="s99")],
+                        [picks(category="end_of_life"), {"quote_0": "s0"}]):
+            [decision] = self.classify([self.design_notice()], *replies)
+            self.assertEqual((decision.category, decision.quote, decision.model_category), ("unclear", None, None))
+
+    def test_end_of_life_guard_overrules_a_planted_instruction(self):
+        pdn = notice("pcn_0", "20171214001", "PCN20171214001.txt", "2017-12-19", extra="\n" + PLANTED)
+        [decision] = self.classify([pdn], picks(category="routine_change"), picks(quote_0="s0"))
+        self.assertEqual((decision.category, decision.model_category), ("unclear", "routine_change"))
+        self.assertEqual(unclear_reason(decision), "eol_signal")
+        self.assertIn("keyword 'Discontinu'", decision.conflict)
+
+    def test_model_may_raise_to_end_of_life(self):
+        [decision] = self.classify([self.design_notice()], picks(category="end_of_life"), picks(quote_0="s0"))
+        self.assertEqual((decision.category, decision.conflict), ("end_of_life", None))
+
+    def test_an_excerpt_without_sentences_is_split_here(self):
+        n = ne555p_notices()[0]
+        self.assertIsNone(n.sentences)
+        [decision] = self.classify([n], picks(category="design_or_part_change"), picks(quote_0="s0"))
+        self.assertEqual(decision.quote, DESIGN_QUOTE)
+
+    def test_more_than_25_sentences_play_off_between_groups(self):
+        n = self.design_notice()
+        n.excerpt = " ".join(f"Sentence number {i} of this notice." for i in range(30))
+        n.sentences = None
+        [decision] = self.classify([n], picks(category="design_or_part_change"),
+                                   picks(quote_0="s3", quote_1="s4"), picks(quote_0="s1"))
+        self.assertEqual(decision.quote, "Sentence number 29 of this notice.")
+        self.assertEqual([len(q["criteria"]) for q in self.model.calls[1][1].values()], [26, 6])
+        self.assertEqual(self.model.calls[2][1]["quote_0"]["criteria"], {
+            "s0": "Sentence number 3 of this notice.", "s1": "Sentence number 29 of this notice.",
+            "none": "no sentence in the notice states this"})
+
+    def test_documentless_eol_notice_needs_no_model_call(self):
+        n = notice("pcn_0", "20171214001", "PCN20171214001.txt", None, pcn_type="PCN Obsolescence/EOL", text=False)
+        [decision] = self.classify([n])
+        self.assertEqual(self.model.calls, [])
+        self.assertEqual((decision.category, decision.quote), ("end_of_life", None))
+
+    def test_report_is_built_as_for_qwen(self):
+        result = report(self.classify(
+            ne555p_notices()[:3], picks(category="design_or_part_change"), picks(quote_0="s0"),
+            picks(category="unclear"), picks(category="routine_change"), picks(quote_0="s1")))
+        self.assertEqual([r["record_id"] for r in result.records], ["pcn_0", "pcn_1"])
+        self.assertTrue(result.records[0]["claim"].endswith(f'design_or_part_change. Quote: "{DESIGN_QUOTE}"'))
+        self.assertTrue(result.records[1]["claim"].endswith("unclear. No verified quote."))
+        self.assertEqual(result.limitations, ["1 routine change notice(s) were classified and not reported as "
+                                              "evidence: 20210114000.1."])
 
 
 class ReportTests(unittest.TestCase):

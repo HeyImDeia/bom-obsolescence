@@ -111,48 +111,7 @@ class OpenAICompatibleClient:
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        request = Request(
-            f"{self.base_url}/chat/completions",
-            data=json.dumps(body).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with build_opener(_NoRedirect()).open(
-                request, timeout=self.timeout_seconds
-            ) as response:
-                raw = response.read(MAX_RESPONSE_BYTES + 1)
-            if len(raw) > MAX_RESPONSE_BYTES:
-                raise ValueError("Model response exceeds the size limit")
-            result = _parse_json(raw.decode("utf-8"))
-            if not isinstance(result, dict):
-                raise ValueError("Invalid model response envelope")
-            return result
-        except HTTPError as exc:
-            raise ModelClientError(
-                "model_request_failed",
-                f"The model endpoint rejected the request with HTTP {exc.code}.",
-            ) from exc
-        except TimeoutError as exc:
-            raise ModelClientError(
-                "model_timeout", "The model request timed out."
-            ) from exc
-        except URLError as exc:
-            if isinstance(exc.reason, TimeoutError):
-                raise ModelClientError(
-                    "model_timeout", "The model request timed out."
-                ) from exc
-            raise ModelClientError(
-                "model_unavailable", "The model endpoint could not be reached."
-            ) from exc
-        except (UnicodeDecodeError, ValueError) as exc:
-            raise ModelClientError(
-                "model_response_invalid", "The model endpoint returned invalid JSON."
-            ) from exc
-        except OSError as exc:
-            raise ModelClientError(
-                "model_unavailable", "The model endpoint could not be reached."
-            ) from exc
+        return _post_json(f"{self.base_url}/chat/completions", body, headers, self.timeout_seconds)
 
     def complete_json(
         self,
@@ -208,6 +167,77 @@ class OpenAICompatibleClient:
             raise ModelClientError(
                 "model_response_invalid", "The model did not return valid JSON."
             ) from exc
+
+
+def _loopback_or_https(base_url: str) -> bool:
+    url = urlsplit(base_url)
+    return bool(url.hostname) and not (url.username or url.password or url.query or url.fragment) and (
+        url.scheme == "https" or (url.scheme == "http" and url.hostname in ("127.0.0.1", "localhost", "::1")))
+
+
+def _post_json(url: str, body: dict[str, Any], headers: dict[str, str], timeout_seconds: float) -> dict[str, Any]:
+    """POST one JSON body; every failure becomes a `ModelClientError` with a stable code."""
+    request = Request(url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
+    try:
+        with build_opener(_NoRedirect()).open(request, timeout=timeout_seconds) as response:
+            raw = response.read(MAX_RESPONSE_BYTES + 1)
+        if len(raw) > MAX_RESPONSE_BYTES:
+            raise ValueError("Model response exceeds the size limit")
+        result = _parse_json(raw.decode("utf-8"))
+        if not isinstance(result, dict):
+            raise ValueError("Invalid model response envelope")
+        return result
+    except HTTPError as exc:
+        raise ModelClientError(
+            "model_request_failed",
+            f"The model endpoint rejected the request with HTTP {exc.code}.",
+        ) from exc
+    except TimeoutError as exc:
+        raise ModelClientError("model_timeout", "The model request timed out.") from exc
+    except URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            raise ModelClientError("model_timeout", "The model request timed out.") from exc
+        raise ModelClientError("model_unavailable", "The model endpoint could not be reached.") from exc
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise ModelClientError("model_response_invalid", "The model endpoint returned invalid JSON.") from exc
+    except OSError as exc:
+        raise ModelClientError("model_unavailable", "The model endpoint could not be reached.") from exc
+
+
+DECISION_BASE_URL = "http://127.0.0.1:11434"
+DECISION_MODEL = "nimble"
+
+
+@dataclass
+class DecisionModelClient:
+    """Call a decision model (Nimble on Ollama 0.35+) at `/v1/systemone`.
+
+    It answers named questions about a state with a choice and its probabilities; it
+    writes no text. Reached, like Qwen, only through a loopback forward.
+    """
+
+    base_url: str = DECISION_BASE_URL
+    model: str = DECISION_MODEL
+    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
+    # Ollama unloads an idle model after about five minutes; loading Nimble again takes
+    # 30 s to 4 min on the T4.
+    keep_alive: str = "30m"
+
+    def __post_init__(self) -> None:
+        self.base_url = self.base_url.rstrip("/")
+        if not _loopback_or_https(self.base_url) or not 0 < self.timeout_seconds <= 600:
+            raise ValueError("Invalid model endpoint or timeout")
+
+    def __call__(self, state: Any, questions: dict[str, Any]) -> dict[str, Any]:
+        """One request; returns the answers by question name."""
+        result = _post_json(f"{self.base_url}/v1/systemone",
+                            {"model": self.model, "state": state, "questions": questions,
+                             "keep_alive": self.keep_alive},
+                            {"Content-Type": "application/json", "Accept": "application/json"}, self.timeout_seconds)
+        answers = result.get("answers")
+        if not isinstance(answers, dict) or set(answers) != set(questions):
+            raise ModelClientError("model_response_invalid", "The model endpoint returned invalid JSON.")
+        return answers
 
 
 def _parse_json(raw: str) -> Any:

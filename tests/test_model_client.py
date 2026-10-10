@@ -8,6 +8,7 @@ from bom_scaffold.clients.model_client import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT_SECONDS,
+    DecisionModelClient,
     ModelClientError,
     OpenAICompatibleClient,
 )
@@ -126,6 +127,39 @@ class ModelClientTests(unittest.TestCase):
             with self.assertRaises(ModelClientError) as caught:
                 OpenAICompatibleClient.from_environment()
         self.assertEqual(caught.exception.code, "model_configuration_invalid")
+
+
+class DecisionModelClientTests(unittest.TestCase):
+    QUESTIONS = {"category": {"type": "choice", "instructions": "Which?", "criteria": {"a": None, "b": None}}}
+
+    def call(self, payload):
+        opener = _Opener(payload)
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
+            try:
+                return DecisionModelClient()({"text": "notice"}, self.QUESTIONS), opener
+            except ModelClientError as error:
+                return error.code, opener
+
+    def test_one_request_returns_the_answers_by_question_name(self):
+        answer = {"type": "choice", "choice": "a", "probabilities": {"a": 0.9, "b": 0.1}, "confidence": 0.5}
+        answers, opener = self.call({"model": "nimble", "answers": {"category": answer}, "usage": {}})
+        self.assertEqual(answers, {"category": answer})
+        request, timeout = opener.calls[0]
+        self.assertEqual(request.full_url, "http://127.0.0.1:11434/v1/systemone")
+        self.assertEqual(json.loads(request.data), {"model": "nimble", "state": {"text": "notice"},
+                                                    "questions": self.QUESTIONS, "keep_alive": "30m"})
+        self.assertEqual(timeout, DEFAULT_TIMEOUT_SECONDS)
+
+    def test_missing_or_extra_answers_are_an_invalid_response(self):
+        for payload in ({"answers": {}}, {"answers": {"category": {}, "other": {}}}, {"answers": []}, {}):
+            self.assertEqual(self.call(payload)[0], "model_response_invalid", payload)
+        self.assertEqual(self.call(TimeoutError())[0], "model_timeout")
+
+    def test_only_loopback_or_https_endpoints(self):
+        DecisionModelClient("https://decisions.example")
+        for url in ("http://10.0.0.5:11434", "http://user@127.0.0.1:11434", "ftp://127.0.0.1"):
+            with self.assertRaises(ValueError):
+                DecisionModelClient(url)
 
 
 if __name__ == "__main__":
