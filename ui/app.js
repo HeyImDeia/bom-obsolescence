@@ -861,6 +861,8 @@
       identity += "<p>" + esc(idv.explanation) + "</p>";
       if (idv.selected) identity += '<dl class="kv" style="margin-top:10px"><dt>Selected</dt><dd class="mono">' + esc(idv.selected.value) + "</dd></dl>";
       if (idv.candidates.length) identity += '<dl class="kv" style="margin-top:10px"><dt>Candidates</dt><dd>' + idv.candidates.map((c) => '<span class="mono">' + esc(c.value) + "</span>").join("<br>") + "</dd></dl>";
+      // Approved alternates are listed by the BOM and never assessed, so no verdict is shown.
+      if (idv.approved_alternates && idv.approved_alternates.length) identity += '<dl class="kv" style="margin-top:10px"><dt>Approved alternates in BOM</dt><dd>' + idv.approved_alternates.map((a) => '<span class="mono">' + esc(a.value) + "</span>" + (a.namespace ? " (" + esc(a.namespace) + ")" : "")).join("<br>") + '<br><span class="muted">Listed by the BOM, not assessed</span></dd></dl>';
     }
 
     const c = p.candidates;

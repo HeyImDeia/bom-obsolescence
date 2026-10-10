@@ -55,6 +55,11 @@ class IdentityResult(TypedDict):
     state: Literal["resolved", "ambiguous", "unresolved", "unsupported"]
     explanation: str
     evidence_ids: list[str]
+    # Proposed (W2 → W1, see docs/decisions.md): part numbers the BOM itself
+    # lists as accepted substitutes for this line, kind "mpn", namespace the
+    # canonical paired manufacturer or None. They never change state or
+    # selected and are never looked up. Absent means none were listed.
+    approved_alternates: NotRequired[list[PartIdentity]]
 
 
 class Evidence(TypedDict):

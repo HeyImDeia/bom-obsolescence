@@ -109,6 +109,7 @@ Every skipped row or weak column is an issue with `source_location`, e.g. `Issue
 - **`observed`:** the cell text as written (kind `mpn`, `other` or `distributor`).
 - **`candidates` / `selected`:** normalised MPN (upper case, spaces removed, suffixes and brackets kept) with a canonical manufacturer name, e.g. `Micrel Inc` → `Microchip`.
 - **`explanation`:** the reason in words; `maybe` column roles are listed at the end.
+- **`approved_alternates`** (optional, proposed): part numbers the BOM lists as accepted substitutes, from extra columns (`MPN 2` / `Manufacturer 2`, `Alt MPN`) or a cell holding several part numbers. Each is `{"kind": "mpn", "value": <normalised MPN>, "namespace": <canonical paired manufacturer or None>}`. They never change `state` or `selected`, are never returned by `lookup_subject`, and the key is absent when the BOM lists none.
 - **`evidence`:** new `Evidence` only when a checked source (the PX4 parts database) supplied the manufacturer.
 
 Example of an ambiguous line:

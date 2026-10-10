@@ -132,5 +132,51 @@ class ContentVerifiedColumnTests(BomFileTests):
         self.assertNotEqual(fields["Second Maker"], "manufacturer")
 
 
+def mpn(value, namespace):
+    return {"kind": "mpn", "value": value, "namespace": namespace}
+
+
+class ApprovedAlternateColumnTests(BomFileTests):
+    def test_second_numbered_pair_becomes_an_approved_alternate(self):
+        [identity] = self.identities([
+            ["MPN 1", "Mfr 1", "MPN 2", "Mfr 2", "Qty"],
+            ["LM358DR", "Texas Instruments", "LM358DT", "STMicroelectronics", "2"],
+        ])
+        result = identity["value"]
+        self.assertEqual((result["state"], result["selected"]), ("resolved", mpn("LM358DR", "Texas Instruments")))
+        self.assertEqual(result["approved_alternates"], [mpn("LM358DT", "STMicroelectronics")])
+
+    def test_alternate_pairs_with_the_manufacturer_of_the_same_number(self):
+        [identity] = self.identities([
+            ["MPN 1", "MPN 2", "Manufacturer 1", "Manufacturer 2"],
+            ["LM358DR", "LM358DT", "Texas Instruments", "STMicroelectronics"],
+        ])
+        self.assertEqual(identity["value"]["selected"], mpn("LM358DR", "Texas Instruments"))
+        self.assertEqual(identity["value"]["approved_alternates"], [mpn("LM358DT", "STMicroelectronics")])
+
+    def test_unnumbered_alternate_pairs_with_the_nearest_manufacturer_before_it(self):
+        [identity] = self.identities([
+            ["Manufacturer", "MPN", "Manufacturer", "MPN", "Qty"],
+            ["Texas Instruments", "LM358DR", "STMicroelectronics", "LM358DT", "2"],
+        ])
+        self.assertEqual(identity["value"]["selected"], mpn("LM358DR", "Texas Instruments"))
+        self.assertEqual(identity["value"]["approved_alternates"], [mpn("LM358DT", "STMicroelectronics")])
+
+    def test_alternates_change_neither_state_selection_nor_lookup_subject(self):
+        from bom_scaffold.bom.ingestion import lookup_subject
+        rows = [["MPN", "Manufacturer", "Alt MPN", "Alt Manufacturer"],
+                ["LM358DR", "Texas Instruments", "LM358DT", "STMicroelectronics"],
+                ["STM32F103C8T6", "", "GD32F103C8T6", "GigaDevice"],
+                ["10k", "", "RC0402FR-0710KL", "Yageo"]]
+        with_alternates = self.identities(rows)
+        without = self.identities([row[:2] for row in rows])
+        for a, b in zip(with_alternates, without):
+            self.assertEqual((a["value"]["state"], a["value"]["selected"]), (b["value"]["state"], b["value"]["selected"]))
+            self.assertEqual(lookup_subject(a), lookup_subject(b))
+        self.assertEqual(lookup_subject(with_alternates[1]), mpn("STM32F103C8T6", None))
+        self.assertEqual([len(i["value"].get("approved_alternates", [])) for i in with_alternates], [1, 1, 1])
+        self.assertNotIn("approved_alternates", without[0]["value"])
+
+
 if __name__ == "__main__":
     unittest.main()

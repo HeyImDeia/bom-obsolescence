@@ -123,7 +123,7 @@ Only 177 corpus rows have an observed or checked manufacturer, so most lines are
 - Raw formats are tested with synthetic files only; the 46 original BOMs were not available.
 - PDF BOMs are not read. `.xls`, `.xlsb` and `.ods` are tested with one Excel-made workbook only. Arabic-header files are untested.
 - Workbook formulas without saved values read as empty; merged cells keep only the top-left value.
-- One column per field, so second-source columns (`Manufacturer 2`) are not offered as candidates.
+- One column per field: extra part-number and manufacturer columns (`MPN 2`, `Manufacturer 2`, `Alt MPN`, or a repeated header) become `alternate_part_identifier` / `alternate_manufacturer`. They are paired by the header digit, or else with the nearest manufacturer column before them, and reported in `approved_alternates`, never as candidates.
 - Multi-level BOMs are not interpreted.
 - A single filled cell in a wide table is treated as a section title.
 - Canonical manufacturer names may not match every lookup source; the raw name stays in `observed`.

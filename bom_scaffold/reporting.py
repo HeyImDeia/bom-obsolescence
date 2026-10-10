@@ -152,6 +152,12 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
     if len(choices) > 1:
         lines.append("- Identity choices: " + "; ".join(
             c["value"] + (f" ({c['namespace']})" if c["namespace"] else "") for c in choices))
+    # Substitutes the BOM itself approves; shown without a verdict because none was assessed.
+    alternates = identity["value"].get("approved_alternates", []) if identity["value"] else []
+    if alternates:
+        lines.append("- Approved alternates in BOM: " + ", ".join(
+            a["value"] + (f" ({a['namespace']})" if a["namespace"] else "") for a in alternates)
+            + " — listed by the BOM, not assessed")
     if any(issue.get("code") == "manufacturer_from_lookup" for issue in identity["issues"]):
         lines.append("- Identity source: manufacturer taken from DigiKey, not from your BOM")
     for issue in identity["issues"]:

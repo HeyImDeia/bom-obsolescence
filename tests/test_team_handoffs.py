@@ -37,7 +37,8 @@ def outcome_problems(outcome, value_check, path):
 
 def identity_value_problems(value):
     problems = shape_problems(value, contracts.IdentityResult, "IdentityResult")
-    for identity in value["observed"] + value["candidates"] + ([value["selected"]] if value["selected"] else []):
+    for identity in (value["observed"] + value["candidates"] + ([value["selected"]] if value["selected"] else [])
+                     + value.get("approved_alternates", [])):
         problems += shape_problems(identity, contracts.PartIdentity, "PartIdentity")
     return problems
 

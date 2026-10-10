@@ -62,7 +62,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 - **Purpose:** identify an original line's part.
 - **Receives:** BomLine (with column_roles when available) and known evidence.
 - **Returns:** Outcome[IdentityResult].
-- **Must preserve:** observed values, alternatives and reasons; select only justified identities; use only accepted column roles and explain maybe roles.
+- **Must preserve:** observed values, alternatives and reasons; select only justified identities; use only accepted column roles and explain maybe roles. Part numbers the BOM lists as approved alternates go in the optional approved_alternates, never in selected.
 - **Can fail when:** identifiers are ambiguous, missing or unsupported.
 - **Owner:** 2; candidate identities belong to 4.
 - **Next component:** lifecycle lookup for resolved parts; explain blocked work otherwise.

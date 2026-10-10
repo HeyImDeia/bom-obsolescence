@@ -290,6 +290,59 @@ def verified_by_tables(header: object, values: Sequence[object]) -> tuple[str, s
     return None
 
 
+# -- approved alternate columns ---------------------------------------------------
+# A BOM may list a second part number and manufacturer for the same line
+# ('MPN 2' / 'Manufacturer 2', 'Alt MPN'). The unnumbered or '1' column stays
+# the primary field; the others become alternate fields, which never change
+# the Part Identity.
+ALTERNATE_FIELDS = {"part_identifier": "alternate_part_identifier",
+                    "manufacturer": "alternate_manufacturer"}
+ALTERNATE_WORDS = {"alt", "alternate", "alternative"}
+
+
+def header_number(header: object) -> int | None:
+    """The group digit standing alone in a header ('MPN 2' -> 2), if exactly one."""
+    digits = [w for w in normalize_header(header).split() if re.fullmatch(r"\d", w)]
+    return int(digits[0]) if len(digits) == 1 else None
+
+
+def _is_primary_header(header: object) -> bool:
+    words = set(normalize_header(header).split())
+    return header_number(header) in (None, 1) and not words & ALTERNATE_WORDS
+
+
+def _numbered_alias(normalized: str) -> str | None:
+    """'mpn 2', 'alt manufacturer' -> the part-number or manufacturer field of the bare header."""
+    words = [w for w in normalized.split() if not re.fullmatch(r"\d", w) and w not in ALTERNATE_WORDS]
+    if len(words) == len(normalized.split()):
+        return None
+    base = " ".join(words)
+    fld = SYNONYM_INDEX.get(base) or (header_word_role(base) or (None, ""))[0]
+    return fld if fld in ALTERNATE_FIELDS else None
+
+
+def alternate_pairs(headers: Sequence[object], roles: Sequence[ColumnRole | None]) -> list[tuple[int, int | None]]:
+    """(alternate part-number column, its manufacturer column or None) for every alternate.
+
+    A numbered column pairs with the manufacturer column of the same number
+    ('MPN 2' with 'Manufacturer 2', never 'Manufacturer 1'); an unnumbered one
+    with the nearest manufacturer column before it.
+    """
+    def columns(*fields: str) -> list[int]:
+        return [i for i, r in enumerate(roles) if r and r["status"] == "accepted" and r["field"] in fields]
+
+    makers = columns("manufacturer", "alternate_manufacturer")
+    pairs: list[tuple[int, int | None]] = []
+    for column in columns("alternate_part_identifier"):
+        number = header_number(headers[column])
+        if number is not None:
+            maker = next((m for m in makers if header_number(headers[m]) == number), None)
+        else:
+            maker = max((m for m in makers if m < column), default=None)
+        pairs.append((column, maker))
+    return pairs
+
+
 # -- the mapper ---------------------------------------------------------------
 
 @dataclass
@@ -305,6 +358,20 @@ class _Claim:
 class ColumnMapping:
     roles: list[ColumnRole | None]
     notes: list[str] = field(default_factory=list)
+
+
+def _is_alternate(headers: Sequence[object], loser: _Claim, winner: _Claim) -> bool:
+    """A losing accepted column is an alternate when its header says so or its values back it.
+
+    'MPN 2', 'Alt MPN', a repeated 'Manufacturer', or values that agree with the
+    field; a bare alias such as 'Item' beside an 'MPN' column is not.
+    """
+    if loser.confidence < ACCEPT_AT:
+        return False
+    header = headers[loser.column]
+    return (not _is_primary_header(header)
+            or normalize_header(header) == normalize_header(headers[winner.column])
+            or "content" in loser.method)
 
 
 def _label(headers: Sequence[object], column: int) -> str:
@@ -331,6 +398,9 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
             synonym, words = word_role
             header_method, below_alias = "header-words", 0.02
             header_reason = f"header words ({words}) name {synonym}"
+        numbered = None if synonym else _numbered_alias(normalized)
+        if numbered:
+            synonym, header_reason = numbered, f"header names {numbered}, numbered or marked as an alternate"
         profile = profile_column(values)
         top_field, top_score = profile[0] if profile else (None, 0.0)
         verified = None if synonym else verified_by_tables(header, values)
@@ -371,11 +441,18 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
         candidates = [c for c in candidates if c.column not in chosen]
         if not candidates or fld in taken:
             continue
-        candidates.sort(key=lambda c: c.confidence, reverse=True)
+        # For fields with alternates, an accepted unnumbered (or '1') column is the primary.
+        candidates.sort(key=lambda c: (fld in ALTERNATE_FIELDS and c.confidence >= ACCEPT_AT
+                                       and _is_primary_header(headers[c.column]), c.confidence), reverse=True)
         winner = candidates[0]
         chosen[winner.column] = (fld, winner)
         taken.add(fld)
         for loser in candidates[1:]:
+            if fld in ALTERNATE_FIELDS and _is_alternate(headers, loser, winner):
+                chosen[loser.column] = (ALTERNATE_FIELDS[fld], _Claim(
+                    loser.column, loser.confidence, loser.method,
+                    f"{loser.reason}; an approved alternate beside column {winner.column + 1}", []))
+                continue
             retry = next((a for a in loser.alternatives if a not in taken), None)
             if retry:
                 pending.append((retry, [_Claim(

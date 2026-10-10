@@ -136,3 +136,24 @@ who it affects, and what was decided. Contract changes also update
   Absent means none were recorded, so older results still read correctly.
 - **Status:** added on `feat/22-report-risk-level`; W1 to confirm on merge.
   `render_report` and the UI read both fields.
+
+## `approved_alternates` in `IdentityResult` (W2 → W1, W5)
+
+- **Finding (W2, 2026-10-10):** many BOMs list a second manufacturer part
+  number for the same line (`MPN 2` / `Manufacturer 2`, or `LM358DR / LM358DT`
+  in one cell). Ingestion drops them today, although an alternate the BOM
+  already approves lowers the obsolescence risk of that line.
+- **Affected:** W2 produces `IdentityResult`; W1 owns the contract; W5 and the
+  UI show it.
+- **Proposal:** one optional field:
+
+  ```python
+  approved_alternates: NotRequired[list[PartIdentity]]   # kind "mpn"; namespace = paired manufacturer or None
+  ```
+
+  Alternates never change `state` or `selected`, and are never looked up. The
+  report shows them as one line under the part. See
+  `.scratch/flexible-ingestion/spec.md` (D6–D8, D11).
+- **Status:** added on `main` (flexible-ingestion ticket 04); W1 to confirm.
+  `prepare_identity` fills it from alternate columns; `render_report` and the
+  UI show it.

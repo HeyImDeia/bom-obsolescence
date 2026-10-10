@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Sequence
 
 from .reading import make_issue
-from .column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, normalize_header
+from .column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, alternate_pairs, normalize_header
 from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, norm_text, prefix_hint
 from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
@@ -610,6 +610,31 @@ def _link_evidence(evidence: object, identities: list[PartIdentity], scope: str,
     return linked, issues
 
 
+def _alternate_identity(identifier: str, manufacturer: str | None) -> PartIdentity | None:
+    """An approved alternate from a part-number cell and its paired manufacturer cell, if it is an MPN."""
+    text = norm_text(identifier)
+    if (not text or not mpn_shaped(text) or not_populated_marker(text) or is_placeholder(text)
+            or is_value_only(text)):
+        return None
+    maker = norm_text(manufacturer)
+    namespace = canonical_manufacturer(maker) if maker and not GENERIC_MANUFACTURER.match(maker) else None
+    return {"kind": "mpn", "value": norm_mpn(text), "namespace": namespace}
+
+
+def _approved_alternates(line: BomLine, candidates: list[PartIdentity]) -> list[PartIdentity]:
+    """Alternate part-number columns, each with its paired manufacturer; the candidate itself is left out."""
+    roles = line.get("column_roles")
+    if not roles:
+        return []
+    cells = line["raw_cells"]
+    found: list[PartIdentity] = []
+    for column, maker in alternate_pairs(line.get("headers") or [None] * len(cells), roles):
+        alternate = _alternate_identity(cells[column] or "", cells[maker] if maker is not None else None)
+        if alternate and not any(_same_part(alternate["value"], c["value"]) for c in [*candidates, *found]):
+            found.append(alternate)
+    return found
+
+
 def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityResult]:
     line_id = line.get("line_id") if isinstance(line, dict) else None
     scope = f"prepare_identity:line {line_id}" if isinstance(line_id, str) and line_id else "prepare_identity:line (unknown)"
@@ -710,6 +735,12 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     if linked:
         notes.append(f"Known evidence {', '.join(linked)} refers to this line's identifiers; it is linked but does not change the identity state.")
 
+    alternates = _approved_alternates(line, candidates) if state != "unsupported" else []
+    if alternates:
+        listed = ", ".join(a["value"] + (f' ({a["namespace"]})' if a["namespace"] else "") for a in alternates)
+        notes.append(f"The BOM lists approved alternates: {listed}. They are recorded beside the identity, "
+                     "never selected, and not looked up.")
+
     explanation = " ".join([head, *notes])
     if view.maybe:
         explanation += f"\nMaybe column roles ({MAYBE_AT:.2f}-{ACCEPT_AT - 0.01:.2f}), not used for this identity:"
@@ -726,6 +757,8 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
         "explanation": explanation,
         "evidence_ids": evidence_ids,
     }
+    if alternates:
+        result["approved_alternates"] = alternates
     return {"status": status, "value": result, "issues": issues, "evidence": new_evidence}
 
 
