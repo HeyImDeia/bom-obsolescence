@@ -100,12 +100,13 @@ It is **resolved** only if none of these apply; otherwise it is **ambiguous** wi
 - `cells_without_header`: the row may be shifted.
 - `identifier_is_distributor_number`: same as the distributor number (`301-330-RC`).
 - `identity_mismatch_reported`: Student 3 reported a mismatch.
+- `identifier_from_description`: the part-number cell is missing, empty or only a value, and exactly one part number was found in the description or value cell (`IC MCU STM32F103C8T6 LQFP48`). Values, packages (`SOD-123FL`), pin counts (`12-Pin`), dimensions, designators and EDA symbol names are skipped; notes are never read. Several part numbers give no candidate, and the explanation names them.
 
 **Manufacturer.** A manufacturer from the PX4 parts database (`joined:px4_master`) counts as observed. That source was checked on 2026-09-16, and the line gets an `Evidence` record. Names are canonicalised for the namespace (`TDK Corporation` → `TDK`, `Micrel Inc` → `Microchip`); the raw name stays in `observed`. Prefix rules only add a hint to the explanation.
 
 **Distributor numbers.** Listed as kind `distributor`, with the distributor from its column or header (`Ref Mouser`). If a Mouser number contains a different part number, the line gets `distributor_pn_mismatch`, and the MPN is kept.
 
-**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`; several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
+**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed` and/or `identifier_from_description`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`; several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
 
 ## 7. Results on `sami_bom.csv`
 
@@ -114,11 +115,11 @@ All 2,511 rows are read exactly, and their line IDs are kept.
 | State | Lines | Mostly |
 |---|---|---|
 | resolved | 168 | observed manufacturer |
-| ambiguous | 1,211 | manufacturer only guessed from the prefix |
-| unresolved | 753 | values, descriptions, distributor numbers only |
+| ambiguous | 1,232 | manufacturer only guessed from the prefix |
+| unresolved | 732 | values, descriptions, distributor numbers only |
 | unsupported | 379 | not fitted, board features, printed parts |
 
-Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,201 of the ambiguous lines (501 distinct part numbers) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 501 by MPN alone.
+Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,222 of the ambiguous lines (512 distinct part numbers, 21 of the lines read from their description) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 512 by MPN alone.
 
 ## 8. Known limits
 

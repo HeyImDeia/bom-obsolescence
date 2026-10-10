@@ -51,7 +51,7 @@ Student 1's coordinator calls these functions. Student 2 decides nothing about l
  "evidence": [...]}
 ```
 
-**Key field: `selected`.** When `state` is `"resolved"`, Student 3 receives it as `lookup_lifecycle(subject=selected)`. Otherwise it is `None`, and `issues` explains why. Ambiguous lines whose only doubt is the missing manufacturer can still be looked up by part number alone ([section 5](#5-helpers)).
+**Key field: `selected`.** When `state` is `"resolved"`, Student 3 receives it as `lookup_lifecycle(subject=selected)`. Otherwise it is `None`, and `issues` explains why. Ambiguous lines whose only doubts are the missing manufacturer and/or a part number found in the description can still be looked up by part number alone ([section 5](#5-helpers)).
 
 Student 1 stores Output 1 as `RunResult.ingestion`, and each line with its Output 2 as `PartResult.line` and `PartResult.identity`. A 2,511-row BOM gives one list of 2,511 lines and 2,511 identity outcomes; on the corpus, 168 are resolved and 1,201 more can be looked up by part number alone.
 
@@ -102,7 +102,7 @@ Every skipped row or weak column is an issue with `source_location`, e.g. `Issue
 | State | `selected` | Meaning | Typical issue codes |
 |---|---|---|---|
 | `resolved` | the MPN | MPN with an observed manufacturer (or one confirmed by a lookup). Goes to Student 3. | none (maybe `distributor_pn_mismatch`, or `manufacturer_from_lookup` after confirmation) |
-| `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If the only reason is `manufacturer_not_observed`, Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
+| `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If the only reasons are `manufacturer_not_observed` and/or `identifier_from_description`, Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_from_description`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
 | `unresolved` | `None` | No manufacturer part number can be read. | `value_only`, `description_only`, `distributor_only`, `missing_identifier` |
 | `unsupported` | `None` | Not a purchased part. | `not_populated`, `board_feature`, `make_part`, `document_row` |
 

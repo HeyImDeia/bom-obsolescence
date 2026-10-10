@@ -43,9 +43,10 @@ class LookupSubjectTests(unittest.TestCase):
         identities = [prepare_identity(line, []) for line in ingest_bom(str(CORPUS))["value"]]
         subjects = [lookup_subject(o) for o in identities]
         by_mpn_alone = [s for s in subjects if s and s["namespace"] is None]
-        self.assertEqual(sum(1 for s in subjects if s), 168 + 1201)
-        self.assertEqual(len(by_mpn_alone), 1201)
-        self.assertEqual(len({s["value"] for s in by_mpn_alone}), 501)
+        # 21 of the MPN-alone lines have a part number found in their description (V2164, TL074...).
+        self.assertEqual(sum(1 for s in subjects if s), 168 + 1222)
+        self.assertEqual(len(by_mpn_alone), 1222)
+        self.assertEqual(len({s["value"] for s in by_mpn_alone}), 512)
 
 
 class ConfirmManufacturerTests(unittest.TestCase):

@@ -225,5 +225,56 @@ class SeveralPartNumbersInOneCellTests(BomFileTests):
         self.assertEqual(identity["value"]["approved_alternates"], [mpn("LM358DT", "Texas Instruments")])
 
 
+class PartNumberFromDescriptionTests(BomFileTests):
+    def assertExtracted(self, identity, value):
+        from bom_scaffold.bom.ingestion import lookup_subject
+        result = identity["value"]
+        self.assertEqual((result["state"], result["selected"]), ("ambiguous", None), result["explanation"])
+        self.assertEqual([c["value"] for c in result["candidates"]], [value])
+        self.assertIn("identifier_from_description", issue_codes(identity))
+        self.assertEqual(lookup_subject(identity), mpn(value, None))
+
+    def test_part_number_in_the_description_of_a_file_without_a_part_number_column(self):
+        [identity] = self.identities([["Description", "Qty"], ["IC MCU STM32F103C8T6 LQFP48", "1"]])
+        self.assertExtracted(identity, "STM32F103C8T6")
+
+    def test_part_number_column_with_an_empty_or_value_only_cell(self):
+        identities = self.identities([
+            ["MPN", "Description", "Value", "Qty"],
+            ["", "IC MCU STM32F103C8T6 LQFP48", "", "1"],
+            ["10k", "IC MCU STM32F103C8T6 LQFP48", "", "1"],
+            ["", "Microcontroller", "STM32F103C8T6", "1"],
+            ["LM358DR", "Op amp", "", "1"],
+        ])
+        for identity in identities[:3]:
+            self.assertExtracted(identity, "STM32F103C8T6")
+        self.assertNotIn("identifier_from_description", issue_codes(identities[3]))
+
+    def test_values_packages_and_designators_are_not_part_numbers(self):
+        for description in ("RES 10K 1% 0402", "CAP CER 100NF 50V X7R 0603 C12", "Header 2.54mm 1x6 SOT-23",
+                            # Real descriptions from the public corpus:
+                            "Micro-JST 7PIN 2mm", "Header, 12-Pin", "MICRO USB B, RECEPTACLE, SMT, RA, 5WAY",
+                            'CONN HEADER .05" 10POS DUAL T/H', "RES,1M,+/-1%,1/16W,SMD0402",
+                            "24MHz crystal, SMD, 5x3.2mm", "DRIVER, MOSFET, HALF BRIDGE, WSON-8, 1A",
+                            "Rectifier Diode, Single, 40 V, 1 A, SOD-123FL, 2, 550 mV", "MOSFET N-CH 30V 13A SO8FL",
+                            "MOTOR DRIVER, 3PH, 56HTSSOP", "Crystal 8MHz Surface Mount 4-SMD", "CONN_01X02",
+                            "160k+560k in parallel"):
+            with self.subTest(description=description):
+                [identity] = self.identities([["MPN", "Description"], ["", description]])
+                self.assertEqual((identity["value"]["state"], identity["value"]["candidates"]), ("unresolved", []))
+                self.assertNotIn("identifier_from_description", issue_codes(identity))
+
+    def test_two_part_number_tokens_give_no_candidate_and_say_why(self):
+        [identity] = self.identities([["MPN", "Description"], ["", "Op amp LM358DR or TLV9002IDR"]])
+        result = identity["value"]
+        self.assertEqual((result["state"], result["candidates"]), ("unresolved", []))
+        self.assertIn("LM358DR", result["explanation"])
+        self.assertIn("TLV9002IDR", result["explanation"])
+
+    def test_notes_are_never_read(self):
+        [identity] = self.identities([["MPN", "Notes", "Qty"], ["", "replaces STM32F103C8T6", "1"]])
+        self.assertEqual((identity["value"]["state"], identity["value"]["candidates"]), ("unresolved", []))
+
+
 if __name__ == "__main__":
     unittest.main()

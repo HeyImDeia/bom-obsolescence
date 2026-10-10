@@ -52,8 +52,9 @@ def declared_fields(line: BomLine) -> dict[str, str | None]:
 def lookup_subject(identity: Outcome[IdentityResult]) -> PartIdentity | None:
     """What Student 3 may look up for this line, or None.
 
-    Resolved lines give their selected MPN. Ambiguous lines whose only doubt is
-    the missing manufacturer give the MPN with namespace None (lookup by MPN alone).
+    Resolved lines give their selected MPN. Ambiguous lines whose only doubts are
+    the missing manufacturer and/or a part number found in the description give
+    the MPN with namespace None (lookup by MPN alone). Approved alternates are never given.
     """
     return lookup_subject_for(identity)
 

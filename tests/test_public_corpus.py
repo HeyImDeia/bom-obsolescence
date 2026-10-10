@@ -15,7 +15,7 @@ except ImportError:
 
 # Recorded with scripts/corpus_measures.py; update both when a change raises them.
 FILES_WITH_COLUMNS = 10   # of 19 files
-LOOKUP_LINES = 838        # of 1327 BOM Lines
+LOOKUP_LINES = 855        # of 1327 BOM Lines
 
 
 @unittest.skipIf(openpyxl is None or python_calamine is None,

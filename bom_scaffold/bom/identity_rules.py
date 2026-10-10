@@ -149,6 +149,7 @@ _RATING_TOKEN = re.compile(
     r"^(\d+(?:[.,]\d+)?(?:V|W|A|%|PPM)|1/\d+W|X[5-8][RSTP]|C0G|COG|NP0|NPO|Y5V|Z5U|"
     r"[A-Z]{0,2}(?:01005|0201|0402|0603|0805|1206|1210|1812|2010|2512))$", re.I)
 _MPN_CHARS = re.compile(r"^[A-Z0-9][A-Z0-9\-_/.,+#:]*$")   # ':' for Micron die revisions (MT41K256M16HA-125:E)
+_REFDES_TOKEN = re.compile(r"^[A-Z]{1,3}\d{1,3}[A-Z]?$")   # C12, U3, SW1
 _BRACKETED = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
 
 
@@ -257,6 +258,41 @@ def is_description(identifier: str) -> bool:
     words = text.split(" ")
     return len(words) > 1 and any(
         not re.search(r"\d", w) and len(re.sub(r"[\W\d_]", "", w)) >= 3 for w in words)
+
+
+# Tokens in description and value cells that are part-number-shaped but name
+# something else: packages ('SOD-123FL', '56HTSSOP', '4-SMD'), pin counts
+# ('12-Pin', '5WAY'), dimensions ('5x3.2mm'), temperatures, standards, screw
+# sizes and EDA symbol names ('CONN_01X02').
+_PACKAGE_TOKEN = re.compile(
+    r"^(\d+-?)?[HVWUXT]?(SOT|SOD|SOIC|SOP|SSOP|TSSOP|MSOP|SON|QFN|DFN|[TLM]?QFP|BGA|LGA|DIP|PDIP|TO|"
+    r"SMA|SMB|SMC|SC|PLCC|WLCSP|DPAK|D2PAK|SO|SMD)-?\d*([-_X]\d+)*[A-Z]{0,3}$")
+_NOT_A_PART_TOKEN = re.compile(
+    r"^(\d+(\.\d+)?(X\d+(\.\d+)?)*(MM|CM|M|IN|MILS?)|\d+X\d+|\d+-?(PINS?|POS|WAYS?|P)|[-+]?\d+°?C|"
+    r"AEC-Q\d+|USB\d.*|RS-?\d{3}|IEEE.*|802\.\d.*|(LP)?DDR\d.*|PCIE.*|UL\d+|CAT\d.*|M\d+(\.\d+)?X\d+.*|"
+    r"(CONN?|HDR|HEADER|PIN|JUMPER|TP)_.*)$")
+_TEXT_TOKEN_SPLIT = re.compile(r"[\s,;]+")
+
+
+def _part_number_token(token: str) -> bool:
+    upper = token.upper()
+    return (mpn_shaped(token) and not is_value_only(token) and not _RATING_TOKEN.match(upper)
+            and not _PACKAGE_TOKEN.match(upper) and not _NOT_A_PART_TOKEN.match(upper)
+            and not (len(upper) <= 4 and _REFDES_TOKEN.match(upper))
+            and not ("+" in upper and all(is_value_only(piece) for piece in upper.split("+"))))
+
+
+def part_numbers_in_text(view: _View) -> list[tuple[str, str, str]]:
+    """(field, cell text, token) for each distinct part-number-shaped token in the
+    description and value cells. Notes are never read."""
+    found: dict[str, tuple[str, str, str]] = {}
+    for name in ("description", "value"):
+        text = norm_text(view.cell(name))
+        for token in _TEXT_TOKEN_SPLIT.split(text):
+            token = token.strip("()[]{}\"'.:")
+            if token and _part_number_token(token):
+                found.setdefault(norm_mpn(token), (name, text, token))
+    return list(found.values())
 
 
 def split_part_numbers(text: str) -> list[str]:
@@ -703,13 +739,31 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     if distributor:
         observed.append(distributor)
 
+    # A part-number cell that is missing, empty or only a value: look for exactly
+    # one part number in the description and value cells, kept ambiguous until a lookup confirms it.
+    from_text: tuple[str, str, str] | None = None
+    if kind.category == "unresolved" and (not identifier or kind.code in ("value_only", "description_only")):
+        found = part_numbers_in_text(view)
+        if len(found) == 1:
+            from_text = found[0]
+            notes.append(f"{kind.reason[0].upper()}{kind.reason[1:]}, so the description and value cells were read.")
+            raw_identifier = identifier = from_text[2]
+            kind = _Class("mpn")
+        elif found:
+            notes.append(f"The description and value cells name several part numbers "
+                         f"({', '.join(token for _, _, token in found)}), so none is taken as the candidate.")
+
     if kind.category == "mpn":
         value = norm_mpn(identifier)
         candidate: PartIdentity = {"kind": "mpn", "value": value,
                                    "namespace": manufacturer.canonical if manufacturer.observed else None}
         candidates.append(candidate)
         reasons: list[tuple[str, str]] = []
-        if identifier_field == "value":
+        if from_text:
+            reasons.append(("identifier_from_description",
+                            f'"{value}" was found in the {from_text[0]} cell "{from_text[1]}", not in a part-number column, '
+                            "so only a lookup can confirm it"))
+        elif identifier_field == "value":
             reasons.append(("identifier_from_value_column", "the identifier comes from a value column, which mixes values and part numbers"))
         if re.search(r"\s", raw_identifier):
             reasons.append(("identifier_whitespace_removed",
@@ -853,14 +907,16 @@ def apply_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
     return result
 
 
-# -- MPN-only lookup for lines whose only doubt is the missing manufacturer --------------
+# -- MPN-only lookup for lines whose only doubts a lookup can settle ---------------------
 
 # Issue codes that explain why a part number was not selected.
 AMBIGUITY_CODES = {
     "manufacturer_not_observed", "multiple_manufacturers", "identifier_whitespace_removed",
     "identifier_from_value_column", "cells_without_header", "identifier_is_distributor_number",
-    "identity_mismatch_reported", "manufacturer_conflict",
+    "identity_mismatch_reported", "manufacturer_conflict", "identifier_from_description",
 }
+# Doubts a lookup by part number alone can settle.
+LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description"}
 
 
 def _is_outcome(identity: object) -> bool:
@@ -872,7 +928,8 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
     """The identity Student 3 may look up for this line, or None.
 
     Resolved lines give their selected MPN. Ambiguous lines give the MPN with
-    namespace None only when the single reason is manufacturer_not_observed.
+    namespace None only when every reason is in LOOKUP_SETTLES
+    (manufacturer_not_observed, identifier_from_description).
     """
     if not _is_outcome(identity) or identity["status"] not in ("complete", "partial"):
         return None
@@ -886,7 +943,7 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
         return None
     reasons = {i.get("code") for i in identity["issues"] if isinstance(i, dict)} & AMBIGUITY_CODES
     candidates = [c for c in value.get("candidates") or [] if isinstance(c, dict) and c.get("kind") == "mpn"]
-    if reasons != {"manufacturer_not_observed"} or len(candidates) != 1:
+    if not reasons or not reasons <= LOOKUP_SETTLES or len(candidates) != 1:
         return None
     return {"kind": "mpn", "value": candidates[0]["value"], "namespace": None}
 
