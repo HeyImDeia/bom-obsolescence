@@ -625,7 +625,7 @@ def _confirmed_manufacturer(
         return skipped
     found = lookup_manufacturers(subject)
     guard.record(found, lookup=True)
-    return confirm_manufacturer(identity, found, line)
+    return confirm_manufacturer(identity, found)
 
 
 def _guarded_lifecycle(
