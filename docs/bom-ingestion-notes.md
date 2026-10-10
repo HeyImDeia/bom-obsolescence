@@ -17,7 +17,7 @@ class ColumnRole(TypedDict):
     field: str                            # e.g. "part_identifier"
     confidence: float                     # 0-1
     status: Literal["accepted", "maybe"]  # accepted >= 0.80, maybe 0.60-0.79
-    method: str                           # synonym | synonym+content | content | fallback | content-override
+    method: str                           # synonym | header-words | (either)+content | content | content-verified | fallback | content-override
     reason: str
 
 class BomLine(TypedDict):
@@ -60,10 +60,11 @@ The code ports parts of `more/bom_pipeline.py` and fixes bugs found there, e.g. 
 |---|---|---|
 | Header alias, and the values agree | 0.84–0.99 | accepted |
 | Header alias only | 0.82 | accepted |
+| Header words: a maker word (`mfr`, `mfg`, `manuf`, `manufacturer`, `maker`) or a distributor word (`supplier`, `vendor`, `distributor`, `mouser`, `digikey`, `lcsc`, `farnell`) plus a number word (`part`, `pn`, `p/n`, `no`, `number`, `code`, `#`); `Mfr. P/N`, `LCSC P/N` | 0.81–0.97, one step below an alias | accepted |
 | Unknown header, values look right | up to 0.78 | maybe |
 | Header and values disagree | 0.55 | none, with a note |
 
-One field gets one column. Values never override headers that are easily confused (manufacturer vs distributor, part number vs value vs package).
+One field gets one column. A header that also names other information (`Mfr Part Description`, `Supplier Part Price`) gets no word rule, nor does one with both a maker and a distributor word. Values never override headers that are easily confused (manufacturer vs distributor, part number vs value vs package).
 
 ## 5. Identity rules
 

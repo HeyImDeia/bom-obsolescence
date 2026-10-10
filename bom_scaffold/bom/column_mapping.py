@@ -128,6 +128,41 @@ def _build_index() -> dict[str, str]:
 
 SYNONYM_INDEX = _build_index()
 
+# -- header word rules ----------------------------------------------------------
+# For headers that are not exact aliases but carry clear words ('Mfr. P/N',
+# 'Manuf. Part Code', 'LCSC P/N'). A maker word or a distributor word plus a
+# number word names the kind of part number. Whole words only, no fuzzy
+# matching; exact aliases are checked first and score slightly higher.
+MAKER_WORDS = {"mfr", "mfg", "manuf", "manufacturer", "maker"}
+DISTRIBUTOR_WORDS = {"supplier", "vendor", "distributor", "mouser", "digikey", "lcsc", "farnell"}
+NUMBER_WORDS = {"part", "pn", "no", "number", "code"}
+# A header naming another kind of information about the part ('Mfr Part
+# Description', 'Supplier Part Price') is not a part-number column.
+OTHER_INFORMATION_WORDS = {
+    "description", "desc", "name", "price", "cost", "qty", "quantity", "url", "link",
+    "datasheet", "stock", "status", "lifecycle", "note", "notes", "comment", "image",
+}
+
+
+def header_word_role(header: object) -> tuple[str, str] | None:
+    """(field, the words that gave it) for a part-number header, or None."""
+    raw = "" if header is None else str(header)
+    words = normalize_header(raw).replace("digi key", "digikey").split()
+    found = set(words)
+    number = sorted(found & NUMBER_WORDS)
+    if "p n" in " ".join(words):
+        number.append("p/n")
+    if "#" in raw:
+        number.append("#")
+    if not number or found & OTHER_INFORMATION_WORDS:
+        return None
+    maker, distributor = sorted(found & MAKER_WORDS), sorted(found & DISTRIBUTOR_WORDS)
+    if maker and not distributor:
+        return "part_identifier", f"{maker[0]} + {number[0]}"
+    if distributor and not maker:
+        return "distributor_pn", f"{distributor[0]} + {number[0]}"
+    return None
+
 # Values that are statistically indistinguishable. Content profiling never
 # overrides a header inside one of these groups: 'Supplier' and 'Manufacturer'
 # both hold short repeated words, so an override there is a coin flip.
@@ -258,12 +293,20 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
         if not normalized:
             continue
         synonym = SYNONYM_INDEX.get(normalized)
+        # Header words score 0.01-0.02 below an exact alias, so an alias wins a tie for the field.
+        header_method, header_reason, below_alias = "synonym", f"header is an alias for {synonym}", 0.0
+        word_role = None if synonym else header_word_role(header)
+        if word_role:
+            synonym, words = word_role
+            header_method, below_alias = "header-words", 0.02
+            header_reason = f"header words ({words}) name {synonym}"
         profile = profile_column([row[column] if column < len(row) else None for row in sample])
         top_field, top_score = profile[0] if profile else (None, 0.0)
 
         if synonym and top_field == synonym:
-            fld, confidence, method = synonym, min(0.99, 0.75 + 0.25 * top_score), "synonym+content"
-            reason = f"header is an alias for {synonym}; {top_score:.0%} of sampled values agree"
+            fld, method = synonym, f"{header_method}+content"
+            confidence = min(0.99 - below_alias, 0.75 - below_alias + 0.25 * top_score)
+            reason = f"{header_reason}; {top_score:.0%} of sampled values agree"
         elif (synonym and synonym not in HEADER_ONLY and top_field and top_score >= 0.75
               and not confusable(synonym, top_field)):
             # Header and values disagree and the fields are distinguishable:
@@ -271,8 +314,8 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
             fld, confidence, method = top_field, 0.55, "content-override"
             reason = f"header suggests {synonym}, but {top_score:.0%} of sampled values look like {top_field}"
         elif synonym:
-            fld, confidence, method = synonym, 0.82, "synonym"
-            reason = f"header is an alias for {synonym}"
+            fld, confidence, method = synonym, 0.82 - below_alias / 2, header_method
+            reason = header_reason
         elif top_field and top_score >= 0.6:
             fld, confidence, method = top_field, min(0.78, 0.45 + 0.4 * top_score), "content"
             reason = f"header not recognised; {top_score:.0%} of sampled values look like {top_field}"

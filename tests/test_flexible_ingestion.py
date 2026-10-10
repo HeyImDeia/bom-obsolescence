@@ -1,0 +1,90 @@
+"""Flexible BOM ingestion (.scratch/flexible-ingestion/spec.md), through the public functions.
+
+A small BOM file goes in; the tests read only public outputs: accepted column
+fields, identity state and selection, approved alternates, issue codes and
+lookup subjects.
+"""
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from bom_scaffold.bom.ingestion import ingest_bom, prepare_identity
+from tests.support import issue_codes
+
+
+class BomFileTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+
+    def ingest(self, rows, name="bom.csv"):
+        path = self.folder / name
+        with open(path, "w", encoding="utf-8", newline="") as handle:
+            csv.writer(handle).writerows(rows)
+        outcome = ingest_bom(str(path))
+        self.assertIsNotNone(outcome["value"], issue_codes(outcome))
+        return outcome["value"]
+
+    def identities(self, rows):
+        return [prepare_identity(line, []) for line in self.ingest(rows)]
+
+    def accepted_fields(self, rows):
+        """Header -> accepted field for the file's columns (None when not accepted)."""
+        line = self.ingest(rows)[0]
+        return {header: role["field"] if role and role["status"] == "accepted" else None
+                for header, role in zip(line["headers"], line["column_roles"])}
+
+
+class HeaderWordRuleTests(BomFileTests):
+    def test_mfr_p_n_header_is_read_as_the_part_number(self):
+        identities = self.identities([
+            ["Mfr. P/N", "Manufacturer", "Qty"],
+            ["LM358DR", "Texas Instruments", "2"],
+            ["STM32F103C8T6", "STMicroelectronics", "1"],
+            ["GRM155R71C104KA88D", "Murata", "10"],
+        ])
+        self.assertEqual([i["value"]["state"] for i in identities], ["resolved"] * 3)
+        self.assertEqual(identities[0]["value"]["selected"],
+                         {"kind": "mpn", "value": "LM358DR", "namespace": "Texas Instruments"})
+
+    def test_maker_and_number_words_give_a_part_number_column(self):
+        for header in ("Manuf. Part Code", "Mfg Part #", "Part # (Mfg)"):
+            with self.subTest(header=header):
+                fields = self.accepted_fields([
+                    [header, "Qty"], ["LM358DR", "2"], ["STM32F103C8T6", "1"], ["RC0402FR-0710KL", "4"]])
+                self.assertEqual(fields[header], "part_identifier")
+
+    def test_distributor_and_number_words_give_a_distributor_number_column(self):
+        for header in ("Vendor P/N", "Supplier Part #", "LCSC P/N"):
+            with self.subTest(header=header):
+                fields = self.accepted_fields([
+                    ["MPN", header, "Qty"],
+                    ["LM358DR", "595-LM358DR", "2"], ["STM32F103C8T6", "C8734", "1"],
+                    ["RC0402FR-0710KL", "311-10.0KLRCT-ND", "4"]])
+                self.assertEqual(fields[header], "distributor_pn")
+                self.assertEqual(fields["MPN"], "part_identifier")
+
+    def test_supplier_alone_stays_a_distributor_and_manufacturer_alone_is_never_a_part_number(self):
+        fields = self.accepted_fields([
+            ["Part Code", "Manufacturer", "Supplier", "Qty"],
+            ["LM358DR", "Texas Instruments", "Mouser", "2"],
+            ["STM32F103C8T6", "STMicroelectronics", "Digi-Key", "1"],
+            ["RC0402FR-0710KL", "Yageo", "Mouser", "4"]])
+        self.assertEqual(fields["Supplier"], "distributor")
+        self.assertEqual(fields["Manufacturer"], "manufacturer")
+        self.assertNotEqual(fields["Part Code"], "distributor_pn")
+
+    def test_an_exact_alias_wins_over_header_words(self):
+        fields = self.accepted_fields([
+            ["Mfr P/N", "Manufacturer Part Number", "Manufacturer"],
+            ["LM358DT", "LM358DR", "Texas Instruments"],
+            ["STM32F103CBT6", "STM32F103C8T6", "STMicroelectronics"],
+            ["RC0402FR-071KL", "RC0402FR-0710KL", "Yageo"]])
+        self.assertEqual(fields["Manufacturer Part Number"], "part_identifier")
+        self.assertNotEqual(fields["Mfr P/N"], "part_identifier")
+
+
+if __name__ == "__main__":
+    unittest.main()
