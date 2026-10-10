@@ -84,8 +84,8 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 
 ## confirm_manufacturer — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** use the manufacturer named in Student 3's lookup evidence after an MPN-only lookup.
-- **Receives:** Outcome[IdentityResult] and Student 3's Outcome[list[Evidence]] (manufacturer in subject.namespace).
-- **Returns:** a new Outcome[IdentityResult]: resolved for exactly one manufacturer of the exact MPN; ambiguous for several or none.
+- **Receives:** Outcome[IdentityResult], Student 3's Outcome[list[Evidence]] (manufacturer in subject.namespace) and, optionally, the BomLine.
+- **Returns:** a new Outcome[IdentityResult]: resolved for exactly one manufacturer of the exact MPN, or for several when exactly one matches a manufacturer named in the line or hinted by an MPN prefix rule; otherwise ambiguous.
 - **Must preserve:** the input outcome unchanged; the source evidence of the manufacturer.
 - **Owner:** 2; Student 1 calls it after Student 3's lookup.
 

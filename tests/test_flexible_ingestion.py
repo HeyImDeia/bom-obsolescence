@@ -276,5 +276,50 @@ class PartNumberFromDescriptionTests(BomFileTests):
         self.assertEqual((identity["value"]["state"], identity["value"]["candidates"]), ("unresolved", []))
 
 
+def lookup_naming(mpn_value, *manufacturers):
+    from tests.support import evidence_record
+    records = [evidence_record(f"ev-{i}", "mpn", mpn_value, name) for i, name in enumerate(manufacturers, 1)]
+    return {"status": "complete", "value": records, "issues": [], "evidence": []}
+
+
+class ManufacturerHintTieBreakTests(BomFileTests):
+    def confirm(self, rows, *manufacturers, with_line=True):
+        from bom_scaffold.bom.ingestion import confirm_manufacturer, lookup_subject
+        [line] = self.ingest(rows)
+        identity = prepare_identity(line, [])
+        subject = lookup_subject(identity)
+        self.assertEqual(subject["namespace"], None)
+        found = lookup_naming(subject["value"], *manufacturers)
+        return confirm_manufacturer(identity, found, line) if with_line else confirm_manufacturer(identity, found)
+
+    def test_manufacturer_named_in_the_description_breaks_the_tie(self):
+        confirmed = self.confirm([["Description", "Qty"], ["MCU STM32F103C8T6 STMicroelectronics", "1"]],
+                                 "STMicroelectronics International NV", "Generic Clone Co")
+        result = confirmed["value"]
+        self.assertEqual((result["state"], result["selected"]), ("resolved", mpn("STM32F103C8T6", "STMicroelectronics")))
+        self.assertIn("manufacturer_from_lookup", issue_codes(confirmed))
+        self.assertNotIn("manufacturer_conflict", issue_codes(confirmed))
+
+    def test_prefix_rule_hint_breaks_the_tie(self):
+        confirmed = self.confirm([["MPN", "Qty"], ["STM32F103C8T6", "1"]],
+                                 "Generic Clone Co", "STMicroelectronics", with_line=False)
+        result = confirmed["value"]
+        self.assertEqual((result["state"], result["selected"]), ("resolved", mpn("STM32F103C8T6", "STMicroelectronics")))
+        self.assertIn("manufacturer_from_lookup", issue_codes(confirmed))
+
+    def test_hint_matching_two_or_no_reported_manufacturers_keeps_the_conflict(self):
+        cases = [
+            ([["MPN", "Description"], ["LM358DR", "Op amp, Texas Instruments or STMicroelectronics"]],
+             ("Texas Instruments", "STMicroelectronics", "onsemi")),
+            # NE555DR has no prefix rule, and Murata is not among the reported manufacturers.
+            ([["MPN", "Description"], ["NE555DR", "Timer by Murata"]], ("Texas Instruments", "onsemi")),
+        ]
+        for rows, manufacturers in cases:
+            with self.subTest(manufacturers=manufacturers):
+                confirmed = self.confirm(rows, *manufacturers)
+                self.assertEqual((confirmed["value"]["state"], confirmed["value"]["selected"]), ("ambiguous", None))
+                self.assertIn("manufacturer_conflict", issue_codes(confirmed))
+
+
 if __name__ == "__main__":
     unittest.main()

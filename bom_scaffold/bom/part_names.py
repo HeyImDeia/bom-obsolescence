@@ -109,6 +109,15 @@ def _known_manufacturers() -> frozenset[str]:
     return frozenset(name.casefold() for name in names)
 
 
+def manufacturers_named_in(text: object) -> set[str]:
+    """Canonical names of the known manufacturers a free text mentions ('MCU, STMicro' -> {'STMicroelectronics'})."""
+    clean = norm_text(text)
+    names = {name for pattern, name in _MANUFACTURER_NAMES if re.search(pattern, clean, re.I)}
+    names |= {name for name in _OTHER_KNOWN_MANUFACTURERS
+              if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", clean, re.I)}
+    return names
+
+
 def known_manufacturer(value: object) -> bool:
     """True when the text names a manufacturer in the name table or the prefix rules."""
     canonical = canonical_manufacturer(value)

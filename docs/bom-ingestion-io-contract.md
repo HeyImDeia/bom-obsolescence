@@ -167,7 +167,8 @@ On the corpus this gives 168 + 1,201 lookups (1,201 lines by MPN alone, 501 dist
 | Lookup result | New identity |
 |---|---|
 | Exactly one manufacturer named | `resolved` with that manufacturer; issue `manufacturer_from_lookup` (the BOM itself does not state it); the records are added to `evidence` and `evidence_ids` |
-| Several manufacturers | still `ambiguous`, one candidate per manufacturer; issue `manufacturer_conflict` |
+| Several manufacturers, exactly one matching a hint | `resolved` with that manufacturer; issue `manufacturer_from_lookup`, naming the hint. A hint is a manufacturer named in the line's manufacturer, description or value cell (when the `BomLine` is passed as the third argument), or the one an MPN prefix rule gives |
+| Several manufacturers, otherwise | still `ambiguous`, one candidate per manufacturer; issue `manufacturer_conflict` |
 | No usable record, or the lookup `failed` / `unsupported` / `not_attempted` | still `ambiguous`; issue `manufacturer_not_confirmed` |
 | Line not eligible (already resolved, or other doubts) | returned unchanged |
 

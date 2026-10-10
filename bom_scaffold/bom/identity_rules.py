@@ -14,11 +14,11 @@ import re
 from dataclasses import dataclass
 from typing import Sequence
 
-from .reading import make_issue
+from .reading import declared_fields, make_issue
 from .column_mapping import (
     ACCEPT_AT, MAYBE_AT, PART_NUMBER_SEPARATOR, SYNONYM_INDEX, alternate_pairs, normalize_header,
 )
-from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, norm_text, prefix_hint
+from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, manufacturers_named_in, norm_text, prefix_hint
 from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
 )
@@ -964,13 +964,30 @@ def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:
     return records, None
 
 
-def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+def _manufacturer_hints(mpn: str, line: BomLine | None) -> dict[str, str]:
+    """Canonical manufacturer -> where it was hinted: the MPN prefix rules, and the
+    manufacturer, description and value cells of the line (never notes)."""
+    hints: dict[str, str] = {}
+    hint = prefix_hint(mpn)
+    if hint and not GENERIC_MANUFACTURER.match(hint[1]):
+        hints[hint[1]] = f'the prefix rule "{hint[0]}"'
+    fields = declared_fields(line) if isinstance(line, dict) else {}
+    for name in ("manufacturer", "description", "value"):
+        for maker in sorted(manufacturers_named_in(fields.get(name))):
+            hints.setdefault(maker, f"the {name} cell")
+    return hints
+
+
+def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]],
+                        line: BomLine | None = None) -> Outcome[IdentityResult]:
     """Return a new identity outcome using the manufacturer named in Student 3's lookup.
 
     Only lines that lookup_subject_for() gives with namespace None are changed.
     Records count only when their subject is the exact same MPN (after norm_mpn)
     and names a manufacturer in subject.namespace. One manufacturer resolves the
-    line; several keep it ambiguous with one candidate each; none leaves it as is.
+    line. Several are a tie, broken when exactly one of them matches a hint (a
+    manufacturer named in the line's cells, when the line is given, or an MPN
+    prefix rule); otherwise one candidate is kept for each. None leaves it as is.
     """
     if not _is_outcome(identity):
         return {"status": "failed", "value": None, "evidence": [], "issues": [make_issue(
@@ -1019,6 +1036,20 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
     carried = {r.get("evidence_id") for r in result["evidence"] if isinstance(r, dict)}
     result["evidence"] += [copy.deepcopy(r) for r, _ in named if r["evidence_id"] not in carried]
 
+    tie_break = ""
+    if len(names) > 1:
+        hints = _manufacturer_hints(mpn, line)
+        matching = [name for name in names if name.casefold() in {h.casefold() for h in hints}]
+        hinted = {h.casefold(): source for h, source in hints.items()}
+        if len(matching) == 1:
+            tie_break = (f" The lookup names several manufacturers ({', '.join(names)}); {matching[0]} is the only one "
+                         f"that matches {hinted[matching[0].casefold()]}.")
+            names = matching
+            ids = list(dict.fromkeys(r["evidence_id"] for r, name in named if name == matching[0]))
+        elif hints:
+            tie_break = (f" Hints ({', '.join(f'{h} from {s}' for h, s in hints.items())}) match "
+                         f"{len(matching) or 'none'} of the reported manufacturers, so they do not decide.")
+
     if len(names) == 1:
         candidate: PartIdentity = {"kind": "mpn", "value": mpn, "namespace": names[0]}
         value.update(state="resolved", selected=candidate, candidates=[candidate])
@@ -1027,14 +1058,14 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
                             if not (isinstance(i, dict) and i.get("code") == "manufacturer_not_observed")]
         result["issues"].append(make_issue(
             "uncertainty", "manufacturer_from_lookup",
-            f"The BOM does not state the manufacturer of {mpn}; {names[0]} comes from lookup evidence {', '.join(ids)}.",
+            f"The BOM does not state the manufacturer of {mpn}; {names[0]} comes from lookup evidence {', '.join(ids)}.{tie_break}",
             scope, location))
-        note(f"Resolved after lookup: the manufacturer {names[0]} comes from evidence {', '.join(ids)}, not from the BOM.{ignored}")
+        note(f"Resolved after lookup: the manufacturer {names[0]} comes from evidence {', '.join(ids)}, not from the BOM.{tie_break}{ignored}")
     else:
         value["candidates"] = [{"kind": "mpn", "value": mpn, "namespace": name} for name in names]
         result["issues"].append(make_issue(
             "uncertainty", "manufacturer_conflict",
             f"The lookup names several manufacturers for {mpn}: {', '.join(names)} (evidence {', '.join(ids)}).",
             scope, location))
-        note(f"Still ambiguous: the lookup names several manufacturers ({', '.join(names)}); one candidate is kept for each.{ignored}")
+        note(f"Still ambiguous: the lookup names several manufacturers ({', '.join(names)}); one candidate is kept for each.{tie_break}{ignored}")
     return result

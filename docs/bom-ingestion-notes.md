@@ -106,7 +106,7 @@ It is **resolved** only if none of these apply; otherwise it is **ambiguous** wi
 
 **Distributor numbers.** Listed as kind `distributor`, with the distributor from its column or header (`Ref Mouser`). If a Mouser number contains a different part number, the line gets `distributor_pn_mismatch`, and the MPN is kept.
 
-**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed` and/or `identifier_from_description`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`; several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
+**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed` and/or `identifier_from_description`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`. Several resolve it the same way only when exactly one matches a hint: a manufacturer named in the line's manufacturer, description or value cell (when the line is passed), or the prefix rule for the MPN. Otherwise several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
 
 ## 7. Results on `sami_bom.csv`
 

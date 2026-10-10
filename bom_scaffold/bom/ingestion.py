@@ -59,11 +59,13 @@ def lookup_subject(identity: Outcome[IdentityResult]) -> PartIdentity | None:
     return lookup_subject_for(identity)
 
 
-def confirm_manufacturer(identity: Outcome[IdentityResult],
-                         lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+def confirm_manufacturer(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]],
+                         line: BomLine | None = None) -> Outcome[IdentityResult]:
     """Use the manufacturer named in Student 3's lookup evidence for an MPN-only lookup.
 
     Returns a new outcome. Exactly one manufacturer for the exact same MPN resolves
-    the line; several keep it ambiguous; none (or a failed lookup) leaves it ambiguous.
+    the line. Several resolve it only when exactly one matches a manufacturer named
+    in the line's cells (pass the BomLine) or hinted by an MPN prefix rule; otherwise
+    they keep it ambiguous. None (or a failed lookup) leaves it ambiguous.
     """
-    return confirm_with_lookup(identity, lookup)
+    return confirm_with_lookup(identity, lookup, line)
