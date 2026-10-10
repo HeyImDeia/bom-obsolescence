@@ -201,6 +201,11 @@ RE_VALUE = re.compile(
 # Wider than the pipeline: real MPNs contain commas (PMEG2005CT,215) and
 # brackets (BM08B-SURS-TF(LF)(SN)).
 RE_MPN = re.compile(r"^(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9\-_/.,+#()\[\]]{3,39}$")
+# Several part numbers in one cell ('LM358DR / LM358DT'): split on a spaced '/',
+# a ';' or a comma followed by a space. Never on a comma inside a token
+# (PMEG2005CT,215) or an unspaced '/', which real ordering codes contain
+# (APTD1608SECK/J4-PF, 1206L035/16YR, CR0805-J/-000ELF).
+PART_NUMBER_SEPARATOR = re.compile(r"\s+/\s+|\s*;\s*|,\s+")
 RE_DISTPN = re.compile(r"^(\d{2,4}-[A-Za-z0-9\-/]+|C\d{4,}|[A-Z0-9]{3,}-ND)$")
 RE_MONEY = re.compile(r"^[$€£﷼]?\s*\d+(\.\d{1,4})?\s*(USD|EUR|SAR|GBP)?$", re.I)
 
@@ -243,7 +248,11 @@ def profile_column(values: Sequence[object]) -> list[tuple[str, float]]:
     scores["distributor_pn"] = _fraction(vals, lambda v: bool(RE_DISTPN.match(v)))
     scores["unit_cost"] = _fraction(vals, lambda v: bool(RE_MONEY.match(v))) * 0.9
 
-    mpn = _fraction(vals, lambda v: bool(RE_MPN.match(v)) and " " not in v)
+    def mpn_like(v: str) -> bool:
+        pieces = PART_NUMBER_SEPARATOR.split(v)
+        return all(bool(RE_MPN.match(p)) and " " not in p for p in pieces)
+
+    mpn = _fraction(vals, mpn_like)
     if len(set(vals)) / len(vals) > 0.6:
         mpn += 0.1
     scores["part_identifier"] = min(mpn, 1.0)

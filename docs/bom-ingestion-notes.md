@@ -85,6 +85,8 @@ Checked on the part-number cell in this order; the first match wins. If there is
 | 9 | Electrical value | unresolved · `value_only` | `22R`, `4k7`, `100nF 50V X7R`, `12.1k/1%/R0603` |
 | 10 | Description text | unresolved · `description_only` | `Vertical jack connector` |
 | 11 | Part-number shape | resolved or ambiguous (section 6) | `PMEG2005CT,215`, `MT3608(SOT23-6)` |
+
+Before these rules, a part-number cell holding several part numbers (`LM358DR / LM358DT`, `A; B`, `A, B`) is split when every piece is MPN-shaped and not a value: the first is read as the identifier, the rest go to `approved_alternates`, with issue `alternates_in_cell`. An unspaced `/` (`APTD1608SECK/J4-PF`), a comma inside a token (`PMEG2005CT,215`), brackets and values (`10k / 1%`) never split.
 | 12 | Anything else | unresolved · `unrecognized_identifier` | `C1` |
 
 ## 6. When a part number resolves

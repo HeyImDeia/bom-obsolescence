@@ -178,5 +178,52 @@ class ApprovedAlternateColumnTests(BomFileTests):
         self.assertNotIn("approved_alternates", without[0]["value"])
 
 
+class SeveralPartNumbersInOneCellTests(BomFileTests):
+    def identity(self, cell, manufacturer="Texas Instruments"):
+        [identity] = self.identities([["MPN", "Manufacturer"], [cell, manufacturer]])
+        return identity
+
+    def test_slash_separated_cell_gives_primary_and_alternate_shown_in_the_report(self):
+        from bom_scaffold.reporting import render_report
+        from tests.test_reporting import _part, _run
+        identity = self.identity("LM358DR / LM358DT")
+        result = identity["value"]
+        self.assertEqual((result["state"], result["selected"]), ("resolved", mpn("LM358DR", "Texas Instruments")))
+        self.assertEqual(result["approved_alternates"], [mpn("LM358DT", "Texas Instruments")])
+        self.assertIn("alternates_in_cell", issue_codes(identity))
+        part = _part(with_candidate=False)
+        part["identity"] = identity
+        report = render_report(_run([part]), "markdown")["value"]
+        self.assertIn("Approved alternates in BOM: LM358DT (Texas Instruments)", report)
+
+    def test_comma_and_space_separated_cell_splits(self):
+        identity = self.identity("GRM155R61H104KE19D, CL05B104KO5NNNC", manufacturer="")
+        result = identity["value"]
+        self.assertEqual(result["candidates"], [mpn("GRM155R61H104KE19D", None)])
+        self.assertEqual(result["approved_alternates"], [mpn("CL05B104KO5NNNC", None)])
+        self.assertIn("alternates_in_cell", issue_codes(identity))
+
+    def test_comma_inside_a_part_number_and_values_do_not_split(self):
+        pmeg = self.identity("PMEG2005CT,215", manufacturer="NXP")
+        self.assertEqual(pmeg["value"]["selected"], mpn("PMEG2005CT,215", "NXP Semiconductors"))
+        value = self.identity("10k / 1%", manufacturer="")
+        for identity in (pmeg, value):
+            self.assertNotIn("approved_alternates", identity["value"])
+            self.assertNotIn("alternates_in_cell", issue_codes(identity))
+        self.assertEqual(value["value"]["state"], "unresolved")
+
+    def test_slash_without_spaces_belongs_to_the_part_number(self):
+        # Real MPNs from the corpora: Kingbright, Littelfuse and Bourns ordering codes.
+        for cell in ("APTD1608SECK/J4-PF", "1206L035/16YR", "CR0805-J/-000ELF"):
+            with self.subTest(cell=cell):
+                identity = self.identity(cell, manufacturer="Bourns")
+                self.assertEqual(identity["value"]["selected"]["value"], cell)
+                self.assertNotIn("approved_alternates", identity["value"])
+
+    def test_repeated_part_numbers_in_a_cell_are_listed_once(self):
+        identity = self.identity("LM358DR; LM358DT; LM358DT; LM358DR")
+        self.assertEqual(identity["value"]["approved_alternates"], [mpn("LM358DT", "Texas Instruments")])
+
+
 if __name__ == "__main__":
     unittest.main()

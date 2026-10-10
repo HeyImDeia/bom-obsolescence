@@ -15,7 +15,9 @@ from dataclasses import dataclass
 from typing import Sequence
 
 from .reading import make_issue
-from .column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, alternate_pairs, normalize_header
+from .column_mapping import (
+    ACCEPT_AT, MAYBE_AT, PART_NUMBER_SEPARATOR, SYNONYM_INDEX, alternate_pairs, normalize_header,
+)
 from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, norm_text, prefix_hint
 from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
@@ -255,6 +257,19 @@ def is_description(identifier: str) -> bool:
     words = text.split(" ")
     return len(words) > 1 and any(
         not re.search(r"\d", w) and len(re.sub(r"[\W\d_]", "", w)) >= 3 for w in words)
+
+
+def split_part_numbers(text: str) -> list[str]:
+    """'LM358DR / LM358DT' -> ['LM358DR', 'LM358DT'], each once; [] unless every piece is a part number.
+
+    '10k / 1%', 'OPA2350UA/2K5' (a reel suffix) and bracketed notes are never split.
+    """
+    if re.search(r"[()\[\]]", text):
+        return []
+    pieces = [p.strip() for p in PART_NUMBER_SEPARATOR.split(text)]
+    if len(pieces) < 2 or not all(p and " " not in p and mpn_shaped(p) and not is_value_only(p) for p in pieces):
+        return []
+    return list(dict.fromkeys(pieces))
 
 
 def mpn_shaped(identifier: str) -> bool:
@@ -621,16 +636,21 @@ def _alternate_identity(identifier: str, manufacturer: str | None) -> PartIdenti
     return {"kind": "mpn", "value": norm_mpn(text), "namespace": namespace}
 
 
-def _approved_alternates(line: BomLine, candidates: list[PartIdentity]) -> list[PartIdentity]:
-    """Alternate part-number columns, each with its paired manufacturer; the candidate itself is left out."""
+def _approved_alternates(line: BomLine, candidates: list[PartIdentity],
+                         in_cell: list[PartIdentity]) -> list[PartIdentity]:
+    """Alternates split from the part-number cell, then alternate part-number columns, each
+    with its paired manufacturer; the candidate itself and repeats are left out."""
+    listed = list(in_cell)
     roles = line.get("column_roles")
-    if not roles:
-        return []
-    cells = line["raw_cells"]
+    if roles:
+        cells = line["raw_cells"]
+        for column, maker in alternate_pairs(line.get("headers") or [None] * len(cells), roles):
+            alternate = _alternate_identity(cells[column] or "", cells[maker] if maker is not None else None)
+            if alternate:
+                listed.append(alternate)
     found: list[PartIdentity] = []
-    for column, maker in alternate_pairs(line.get("headers") or [None] * len(cells), roles):
-        alternate = _alternate_identity(cells[column] or "", cells[maker] if maker is not None else None)
-        if alternate and not any(_same_part(alternate["value"], c["value"]) for c in [*candidates, *found]):
+    for alternate in listed:
+        if not any(_same_part(alternate["value"], c["value"]) for c in [*candidates, *found]):
             found.append(alternate)
     return found
 
@@ -662,6 +682,10 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     identifier = norm_text(raw_identifier)
     if identifier_field == "value" and identifier:
         notes.append(f'No column is accepted as a manufacturer part number, so the value column "{view.header("value")}" was read as the identifier.')
+    cell_text = raw_identifier
+    in_cell = split_part_numbers(identifier) if identifier_field == "part_identifier" else []
+    if in_cell:
+        raw_identifier = identifier = in_cell[0]
 
     provenance = _read_provenance(view, scope, location, issues)
     manufacturer = _read_manufacturer(view, provenance)
@@ -671,7 +695,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
 
     is_mpn = kind.category == "mpn"
     if raw_identifier and (is_mpn or not repeats_sku):
-        observed.append({"kind": "mpn" if is_mpn else "other", "value": raw_identifier,
+        observed.append({"kind": "mpn" if is_mpn else "other", "value": cell_text,
                          "namespace": manufacturer.raw if is_mpn and manufacturer.observed else None})
     elif raw_identifier:
         notes.append("The part-number cell repeats the distributor number, so it is listed once, as a distributor identity.")
@@ -735,7 +759,15 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     if linked:
         notes.append(f"Known evidence {', '.join(linked)} refers to this line's identifiers; it is linked but does not change the identity state.")
 
-    alternates = _approved_alternates(line, candidates) if state != "unsupported" else []
+    cell_alternates: list[PartIdentity] = [
+        {"kind": "mpn", "value": norm_mpn(part), "namespace": manufacturer.canonical if manufacturer.observed else None}
+        for part in in_cell[1:]]
+    if cell_alternates and state != "unsupported":
+        message = (f'The part-number cell "{cell_text}" lists several part numbers; "{in_cell[0]}" is the candidate '
+                   f'and the rest are approved alternates ({", ".join(a["value"] for a in cell_alternates)})')
+        issues.append(make_issue("uncertainty", "alternates_in_cell", message + ".", scope, location))
+        notes.append(message + ".")
+    alternates = _approved_alternates(line, candidates, cell_alternates) if state != "unsupported" else []
     if alternates:
         listed = ", ".join(a["value"] + (f' ({a["namespace"]})' if a["namespace"] else "") for a in alternates)
         notes.append(f"The BOM lists approved alternates: {listed}. They are recorded beside the identity, "
