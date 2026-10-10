@@ -86,5 +86,51 @@ class HeaderWordRuleTests(BomFileTests):
         self.assertNotEqual(fields["Mfr P/N"], "part_identifier")
 
 
+class ContentVerifiedColumnTests(BomFileTests):
+    def test_unnamed_column_of_known_manufacturers_lets_lines_resolve(self):
+        identities = self.identities([
+            ["MPN", "", "Qty"],
+            ["LM358DR", "Texas Instruments", "2"],
+            ["STM32F103C8T6", "STMicroelectronics", "1"],
+            ["GRM155R71C104KA88D", "Murata", "10"],
+            ["RC0402FR-0710KL", "Yageo", "4"],
+        ])
+        self.assertEqual([i["value"]["state"] for i in identities], ["resolved"] * 4)
+        self.assertEqual(identities[1]["value"]["selected"],
+                         {"kind": "mpn", "value": "STM32F103C8T6", "namespace": "STMicroelectronics"})
+
+    def test_column_with_odd_header_and_known_manufacturers_is_the_manufacturer(self):
+        fields = self.accepted_fields([
+            ["Manuf.", "MPN", "Qty"],
+            ["Texas Instruments", "LM358DR", "2"], ["STMicroelectronics", "STM32F103C8T6", "1"],
+            ["Murata", "GRM155R71C104KA88D", "10"], ["Yageo", "RC0402FR-0710KL", "4"]])
+        self.assertEqual(fields["Manuf."], "manufacturer")
+
+    def test_unnamed_column_of_prefix_rule_part_numbers_is_the_part_number(self):
+        fields = self.accepted_fields([
+            ["Ref", "Stuff", "Qty"],
+            ["U1", "STM32F103C8T6", "1"], ["C1", "GRM155R71C104KA88D", "10"],
+            ["R1", "RC0402FR-0710KL", "4"], ["U2", "ATMEGA328P-AU", "1"]])
+        self.assertEqual(fields["Stuff"], "part_identifier")
+
+    def test_supplier_column_with_manufacturer_like_values_stays_a_distributor(self):
+        for header in ("Supplier", "Supplier Co."):
+            with self.subTest(header=header):
+                fields = self.accepted_fields([
+                    ["MPN", header, "Qty"],
+                    ["LM358DR", "Texas Instruments", "2"], ["STM32F103C8T6", "STMicroelectronics", "1"],
+                    ["GRM155R71C104KA88D", "Murata", "10"], ["RC0402FR-0710KL", "Yageo", "4"]])
+                self.assertNotEqual(fields[header], "manufacturer")
+
+    def test_a_field_taken_by_a_header_matched_column_is_not_replaced(self):
+        fields = self.accepted_fields([
+            ["Manufacturer", "Second Maker", "MPN"],
+            ["Texas Instruments", "STMicroelectronics", "LM358DR"],
+            ["STMicroelectronics", "Texas Instruments", "STM32F103C8T6"],
+            ["Murata", "Yageo", "GRM155R71C104KA88D"]])
+        self.assertEqual(fields["Manufacturer"], "manufacturer")
+        self.assertNotEqual(fields["Second Maker"], "manufacturer")
+
+
 if __name__ == "__main__":
     unittest.main()

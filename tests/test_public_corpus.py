@@ -14,7 +14,7 @@ except ImportError:
     openpyxl = python_calamine = None
 
 # Recorded with scripts/corpus_measures.py; update both when a change raises them.
-FILES_WITH_COLUMNS = 9    # of 19 files
+FILES_WITH_COLUMNS = 10   # of 19 files
 LOOKUP_LINES = 838        # of 1327 BOM Lines
 
 

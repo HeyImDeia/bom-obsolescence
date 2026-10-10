@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Sequence
 
 from ..contracts import ColumnRole
+from .part_names import known_manufacturer, prefix_hint
 
 ACCEPT_AT = 0.80
 MAYBE_AT = 0.60
@@ -258,6 +259,37 @@ def profile_column(values: Sequence[object]) -> list[tuple[str, float]]:
                   key=lambda kv: kv[1], reverse=True)
 
 
+# -- content verified by our own tables ------------------------------------------
+# A column whose header is not recognised is accepted when its values are
+# checked against the manufacturer name table or the MPN prefix rules, not just
+# shaped like a field. It scores exactly ACCEPT_AT, below every header match,
+# so it only takes a field no header claims.
+VERIFIED_SHARE = 0.70
+VERIFIED_MIN_VALUES = 3
+
+
+def verified_by_tables(header: object, values: Sequence[object]) -> tuple[str, str] | None:
+    """(field, reason) when the values are known manufacturers or prefix-rule MPNs."""
+    vals = [_cell_text(v) for v in values]
+    vals = [v for v in vals if v and v.lower() != "nan"]
+    if len(vals) < VERIFIED_MIN_VALUES:
+        return None
+    # A header word from a confusable field ('Supplier Co.') keeps its group's meaning.
+    hinted = {SYNONYM_INDEX[w] for w in normalize_header(header).split() if w in SYNONYM_INDEX}
+    checks = [
+        ("manufacturer", "known manufacturer names", known_manufacturer),
+        ("part_identifier", "part numbers matching the MPN prefix rules",
+         lambda v: bool(RE_MPN.match(v)) and " " not in v and prefix_hint(v.upper()) is not None),
+    ]
+    for fld, what, check in checks:
+        if any(h != fld and confusable(h, fld) for h in hinted):
+            continue
+        share = _fraction(vals, check)
+        if share >= VERIFIED_SHARE:
+            return fld, f"header not recognised; {share:.0%} of sampled values are {what}"
+    return None
+
+
 # -- the mapper ---------------------------------------------------------------
 
 @dataclass
@@ -290,9 +322,8 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
 
     for column, header in enumerate(headers):
         normalized = normalize_header(header)
-        if not normalized:
-            continue
-        synonym = SYNONYM_INDEX.get(normalized)
+        values = [row[column] if column < len(row) else None for row in sample]
+        synonym = SYNONYM_INDEX.get(normalized) if normalized else None
         # Header words score 0.01-0.02 below an exact alias, so an alias wins a tie for the field.
         header_method, header_reason, below_alias = "synonym", f"header is an alias for {synonym}", 0.0
         word_role = None if synonym else header_word_role(header)
@@ -300,8 +331,9 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
             synonym, words = word_role
             header_method, below_alias = "header-words", 0.02
             header_reason = f"header words ({words}) name {synonym}"
-        profile = profile_column([row[column] if column < len(row) else None for row in sample])
+        profile = profile_column(values)
         top_field, top_score = profile[0] if profile else (None, 0.0)
+        verified = None if synonym else verified_by_tables(header, values)
 
         if synonym and top_field == synonym:
             fld, method = synonym, f"{header_method}+content"
@@ -316,7 +348,9 @@ def map_columns(headers: Sequence[object], rows: Sequence[Sequence[object]]) -> 
         elif synonym:
             fld, confidence, method = synonym, 0.82 - below_alias / 2, header_method
             reason = header_reason
-        elif top_field and top_score >= 0.6:
+        elif verified:
+            (fld, reason), confidence, method = verified, ACCEPT_AT, "content-verified"
+        elif normalized and top_field and top_score >= 0.6:
             fld, confidence, method = top_field, min(0.78, 0.45 + 0.4 * top_score), "content"
             reason = f"header not recognised; {top_score:.0%} of sampled values look like {top_field}"
         else:

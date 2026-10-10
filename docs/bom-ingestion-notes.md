@@ -46,6 +46,7 @@ python -m unittest discover -s tests -t .
 | [bom/reading.py](../bom_scaffold/bom/reading.py) | Reading CSV/TSV and spreadsheets (XLSX/XLSM, XLS/XLSB/ODS), header detection, skipped rows, line IDs, `declared_fields`. |
 | [column_mapping.py](../bom_scaffold/bom/column_mapping.py) | Header aliases, value checks, one column per field, confidence. |
 | [identity_rules.py](../bom_scaffold/bom/identity_rules.py) | Identity rules, manufacturers, distributor numbers, evidence, mismatches, MPN-only lookup and confirmation. |
+| [part_names.py](../bom_scaffold/bom/part_names.py) | Manufacturer name table, prefix rules and the known-manufacturer check, shared by the column mapper and the identity rules. |
 | [data/mpn_prefix_rules.json](../bom_scaffold/bom/data/mpn_prefix_rules.json) | Prefix → manufacturer hints (from the `more` folder). |
 | [tests/](../tests) | Unit, fixture, full-corpus and hand-off tests; data described in [tests/data/README.md](../tests/data/README.md). |
 | [scripts/run_student2.py](../scripts/run_student2.py) | Runs both steps on one BOM and writes the output files: `python scripts/run_student2.py tests/data/sami_bom.csv output`. |
@@ -61,10 +62,11 @@ The code ports parts of `more/bom_pipeline.py` and fixes bugs found there, e.g. 
 | Header alias, and the values agree | 0.84–0.99 | accepted |
 | Header alias only | 0.82 | accepted |
 | Header words: a maker word (`mfr`, `mfg`, `manuf`, `manufacturer`, `maker`) or a distributor word (`supplier`, `vendor`, `distributor`, `mouser`, `digikey`, `lcsc`, `farnell`) plus a number word (`part`, `pn`, `p/n`, `no`, `number`, `code`, `#`); `Mfr. P/N`, `LCSC P/N` | 0.81–0.97, one step below an alias | accepted |
+| Unknown or empty header, and at least 70% of 3+ sampled values are known manufacturer names or part numbers matching `mpn_prefix_rules.json` (`content-verified`) | 0.80, below every header match, so only a field no header claims | accepted |
 | Unknown header, values look right | up to 0.78 | maybe |
 | Header and values disagree | 0.55 | none, with a note |
 
-One field gets one column. A header that also names other information (`Mfr Part Description`, `Supplier Part Price`) gets no word rule, nor does one with both a maker and a distributor word. Values never override headers that are easily confused (manufacturer vs distributor, part number vs value vs package).
+One field gets one column. A header that also names other information (`Mfr Part Description`, `Supplier Part Price`) gets no word rule, nor does one with both a maker and a distributor word. A content-verified column is skipped when a header word belongs to a confusable field (`Supplier Co.` stays out of manufacturer). Values never override headers that are easily confused (manufacturer vs distributor, part number vs value vs package).
 
 ## 5. Identity rules
 

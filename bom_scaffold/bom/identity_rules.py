@@ -12,17 +12,14 @@ import copy
 import json
 import re
 from dataclasses import dataclass
-from functools import cache
-from pathlib import Path
 from typing import Sequence
 
 from .reading import make_issue
 from .column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, normalize_header
+from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, norm_text, prefix_hint
 from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
 )
-
-PREFIX_RULES_PATH = Path(__file__).with_name("data") / "mpn_prefix_rules.json"
 
 # A manufacturer filled in by joining against another source counts as observed
 # only when Student 2 has checked that source. px4_master was checked on 2026-09-16:
@@ -45,15 +42,6 @@ VERIFIED_JOIN_SOURCES: dict[str, dict] = {
 
 # -- text normalisation (pipeline section 5) --------------------------------------
 
-_INVISIBLE = re.compile(r"[​-‏‪-‮⁦-⁩﻿]")
-
-
-def norm_text(value: object) -> str:
-    """Trim, collapse inner whitespace, strip zero-width and bidi marks."""
-    text = _INVISIBLE.sub("", "" if value is None else str(value))
-    return re.sub(r"\s+", " ", text).strip()
-
-
 def norm_mpn(value: object) -> str:
     """Uppercase, remove whitespace, strip end punctuation. Nothing else.
 
@@ -64,52 +52,7 @@ def norm_mpn(value: object) -> str:
     return text.strip(".,;:-_")
 
 
-# Canonical names, including well-known acquisitions, because distributor data
-# lists the current owner. The explanation always names the original text.
-_MANUFACTURER_NAMES = [
-    (r"murata", "Murata"),
-    (r"\btdk\b", "TDK"),
-    (r"panasonic", "Panasonic"),
-    (r"samsung electro", "Samsung Electro-Mechanics"),
-    (r"\bavx\b|kyocera avx", "AVX"),
-    (r"yageo", "Yageo"),
-    (r"vishay", "Vishay"),
-    (r"texas instr|\bti\b", "Texas Instruments"),
-    (r"analog devices|linear tech|\bmaxim\b", "Analog Devices"),
-    (r"stmicro|\bst\b", "STMicroelectronics"),
-    (r"microchip|atmel|micrel", "Microchip"),
-    # The pipeline merged these into "Nexperia/NXP"; they are separate companies.
-    (r"nexperia", "Nexperia"),
-    (r"\bnxp\b|freescale", "NXP Semiconductors"),
-    (r"infineon|international rectifier|cypress semi", "Infineon"),
-    (r"\bon semi|onsemi|fairchild", "onsemi"),
-    (r"\bkoa\b", "KOA Speer"),
-    (r"nichicon", "Nichicon"),
-    (r"molex", "Molex"),
-    (r"\bjst\b", "JST"),
-    (r"\b3m\b", "3M"),
-    (r"measurement specialties|te connectivity", "TE Connectivity"),
-    (r"intersil|renesas", "Renesas"),
-]
-_COMPANY_SUFFIX = re.compile(
-    r"\b(corp(oration)?|inc(orporated)?|ltd|limited|gmbh|co|company|electronics?|"
-    r"semiconductors?|technolog(y|ies)|group|plc|llc)\b\.?", re.I)
-_GENERIC_MANUFACTURER = re.compile(
-    r"^(generic|various|any|multiple|multi[\s-]?source\b.*|tbd|tbc|unknown|n/?a|none|-+|"
-    r"standard|std|no[\s-]?brand|unbranded|see (description|notes))$", re.I)
 _MULTIPLE_MANUFACTURERS = re.compile(r";|\||\bor\b", re.I)
-
-
-def canonical_manufacturer(value: object) -> str:
-    """'Murata Electronics North America' -> 'Murata'; 'Keystone Electronics' -> 'Keystone'."""
-    text = norm_text(value)
-    if not text:
-        return ""
-    for pattern, name in _MANUFACTURER_NAMES:
-        if re.search(pattern, text, re.I):
-            return name
-    stripped = re.sub(r"\s+", " ", _COMPANY_SUFFIX.sub("", text)).strip(" ,.-/&")
-    return stripped or text
 
 
 _DISTRIBUTOR_NAMES = [
@@ -154,25 +97,6 @@ def distributor_sku_pattern(sku: str) -> tuple[str | None, str | None]:
 def _same_part(a: str, b: str) -> bool:
     a, b = norm_mpn(a), norm_mpn(b)
     return a == b or re.sub(r"[^A-Z0-9]", "", a) == re.sub(r"[^A-Z0-9]", "", b)
-
-
-@cache
-def _prefix_rules() -> tuple[tuple[str, str], ...]:
-    try:
-        rules = json.loads(PREFIX_RULES_PATH.read_text(encoding="utf-8"))["rules"]
-    except (OSError, ValueError, KeyError, TypeError):
-        return ()
-    pairs = []
-    for prefix, label in rules.items():
-        # The shipped file mixes names ("AVX" / "AVX Corp/Kyocera Corp"); canonicalise on load.
-        name = label if _GENERIC_MANUFACTURER.match(label) else canonical_manufacturer(label)
-        pairs.append((prefix.upper(), name))
-    return tuple(sorted(pairs, key=lambda pair: len(pair[0]), reverse=True))
-
-
-def prefix_hint(mpn: str) -> tuple[str, str] | None:
-    """Longest matching prefix rule. A hint about the maker, never identity proof."""
-    return next(((p, name) for p, name in _prefix_rules() if p and mpn.startswith(p)), None)
 
 
 # -- classification rules ---------------------------------------------------------
@@ -508,7 +432,7 @@ def _read_manufacturer(view: _View, provenance: object) -> _Manufacturer:
         else:
             info.reason = f'the provenance has no manufacturer tag, so "{raw}" is not treated as observed'
             return info
-    if _GENERIC_MANUFACTURER.match(raw):
+    if GENERIC_MANUFACTURER.match(raw):
         info.reason = f'manufacturer "{raw}" names no single company'
     elif _MULTIPLE_MANUFACTURERS.search(raw):
         info.code, info.reason = "multiple_manufacturers", f'manufacturer "{raw}" lists more than one company'
@@ -629,7 +553,7 @@ def _prefix_notes(value: str, manufacturer: _Manufacturer) -> list[str]:
     if not manufacturer.observed:
         return [f'Hint only: mpn_prefix_rules.json lists part numbers starting "{prefix}" for {name}{strength}; '
                 "prefix rules are not identity proof, so the namespace stays empty."]
-    if not _GENERIC_MANUFACTURER.match(name) and name != manufacturer.canonical:
+    if not GENERIC_MANUFACTURER.match(name) and name != manufacturer.canonical:
         return [f'mpn_prefix_rules.json lists "{prefix}" for {name}{strength}; the observed manufacturer {manufacturer.canonical} is kept.']
     return []
 
@@ -956,7 +880,7 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
                  and isinstance(r["subject"].get("value"), str) and norm_mpn(r["subject"]["value"]) == mpn]
     named = [(r, canonical_manufacturer(r["subject"]["namespace"])) for r in same_part
              if isinstance(r["subject"].get("namespace"), str) and norm_text(r["subject"]["namespace"])
-             and not _GENERIC_MANUFACTURER.match(norm_text(r["subject"]["namespace"]))]
+             and not GENERIC_MANUFACTURER.match(norm_text(r["subject"]["namespace"]))]
     others = len(records) - len(same_part)
     ignored = f" {others} record(s) about other part numbers were ignored." if others else ""
     if not named:
