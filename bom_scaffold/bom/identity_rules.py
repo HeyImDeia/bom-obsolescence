@@ -1000,6 +1000,7 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
         return result   # resolved already, or not eligible for an MPN-only lookup
 
     value = result["value"]
+    assert value is not None   # lookup_subject_for gives a subject only for an identity value
     mpn = subject["value"]
     scope = f"confirm_manufacturer:line {value.get('line_id') or '(unknown)'}"
     location = next((i["source_location"] for i in result["issues"]
@@ -1035,6 +1036,24 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
     value["evidence_ids"] = list(dict.fromkeys([*value.get("evidence_ids", []), *ids]))
     carried = {r.get("evidence_id") for r in result["evidence"] if isinstance(r, dict)}
     result["evidence"] += [copy.deepcopy(r) for r, _ in named if r["evidence_id"] not in carried]
+
+    # A manufacturer the BOM states (a part number read from the description of a
+    # line with a manufacturer column) is never replaced, only confirmed.
+    stated = next((c["namespace"] for c in value.get("candidates") or []
+                   if isinstance(c, dict) and isinstance(c.get("namespace"), str)), None)
+    if stated:
+        if any(name.casefold() == stated.casefold() for name in names):
+            confirmed: PartIdentity = {"kind": "mpn", "value": mpn, "namespace": stated}
+            value.update(state="resolved", selected=confirmed, candidates=[confirmed])
+            note(f"Resolved after lookup: evidence {', '.join(ids)} confirms {mpn} from {stated}, the manufacturer the BOM states.{ignored}")
+        else:
+            value["candidates"] = [{"kind": "mpn", "value": mpn, "namespace": name} for name in [stated, *names]]
+            result["issues"].append(make_issue(
+                "uncertainty", "manufacturer_conflict",
+                f"The BOM states {stated} for {mpn}, but the lookup names {', '.join(names)} (evidence {', '.join(ids)}).",
+                scope, location))
+            note(f"Still ambiguous: the BOM states {stated}, but the lookup names {', '.join(names)}.{ignored}")
+        return result
 
     tie_break = ""
     if len(names) > 1:

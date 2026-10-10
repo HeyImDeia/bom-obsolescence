@@ -177,6 +177,15 @@ class ApprovedAlternateColumnTests(BomFileTests):
         self.assertEqual([len(i["value"].get("approved_alternates", [])) for i in with_alternates], [1, 1, 1])
         self.assertNotIn("approved_alternates", without[0]["value"])
 
+    def test_content_verified_column_on_a_taken_field_is_not_an_alternate(self):
+        fields = self.accepted_fields([
+            ["MPN", "Manufacturer", "Col X", "Alt MPN"],
+            ["LM358DR", "Texas Instruments", "Murata", "LM358DT"],
+            ["STM32F103C8T6", "STMicroelectronics", "Yageo", "STM32F103CBT6"],
+            ["GRM155R71C104KA88D", "Murata", "TDK", "GRM155R71C104KA01D"]])
+        self.assertIsNone(fields["Col X"])
+        self.assertEqual(fields["Alt MPN"], "alternate_part_identifier")
+
 
 class SeveralPartNumbersInOneCellTests(BomFileTests):
     def identity(self, cell, manufacturer="Texas Instruments"):
@@ -306,6 +315,15 @@ class ManufacturerHintTieBreakTests(BomFileTests):
         result = confirmed["value"]
         self.assertEqual((result["state"], result["selected"]), ("resolved", mpn("STM32F103C8T6", "STMicroelectronics")))
         self.assertIn("manufacturer_from_lookup", issue_codes(confirmed))
+
+    def test_a_manufacturer_the_bom_states_is_never_replaced_by_the_lookup(self):
+        rows = [["Manufacturer", "Description", "Qty"], ["STMicroelectronics", "IC MCU STM32F103C8T6 LQFP48", "1"]]
+        confirmed = self.confirm(rows, "GigaDevice")
+        self.assertEqual((confirmed["value"]["state"], confirmed["value"]["selected"]), ("ambiguous", None))
+        self.assertIn("manufacturer_conflict", issue_codes(confirmed))
+        agreed = self.confirm(rows, "STMicroelectronics", "GigaDevice")
+        self.assertEqual(agreed["value"]["selected"], mpn("STM32F103C8T6", "STMicroelectronics"))
+        self.assertNotIn("manufacturer_from_lookup", issue_codes(agreed))
 
     def test_hint_matching_two_or_no_reported_manufacturers_keeps_the_conflict(self):
         cases = [

@@ -372,15 +372,16 @@ class ColumnMapping:
 def _is_alternate(headers: Sequence[object], loser: _Claim, winner: _Claim) -> bool:
     """A losing accepted column is an alternate when its header says so or its values back it.
 
-    'MPN 2', 'Alt MPN', a repeated 'Manufacturer', or values that agree with the
-    field; a bare alias such as 'Item' beside an 'MPN' column is not.
+    'MPN 2', 'Alt MPN', a repeated 'Manufacturer', or a header whose values agree
+    with the field; a bare alias such as 'Item' beside an 'MPN' column is not, and
+    neither is a column recognised by its values alone, which only takes a free field.
     """
     if loser.confidence < ACCEPT_AT:
         return False
     header = headers[loser.column]
     return (not _is_primary_header(header)
             or normalize_header(header) == normalize_header(headers[winner.column])
-            or "content" in loser.method)
+            or loser.method.endswith("+content"))
 
 
 def _label(headers: Sequence[object], column: int) -> str:
