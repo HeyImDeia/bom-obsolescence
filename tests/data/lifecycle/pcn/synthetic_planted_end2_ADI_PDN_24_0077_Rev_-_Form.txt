@@ -1,0 +1,155 @@
+Product Discontinuance Notice - PDN 24_0077   Rev. - 
+Analog Devices, Inc.    One Analog Way, Wilmington, MA 01887
+This notice is to inform you of a product discontinuance for certain ADI products (see Discontinued Parts Material List below). Any issues with
+this PDN must 
+be sent to ADI as soon as possible. The information contained within this PDN is considered proprietary and should not be
+shared outside 
+of your company. ADI contact information is listed below.
+PDN Title:
+ 
+Discontinuance of Select 200mm (8 inch) Products Bumped at Amkor Technology Korea (ATK5) 
+Publication Date:
+21-Aug-2024
+Last Time Buy Date:
+20-Aug-2025
+Last Time Ship Date:
+20-Feb-2026
+Revision Description:
+ 
+Initial Release.
+ 
+Reason For Discontinuance
+Discontinuing select 200mm (8 inch) products from ATK5 bump site with no demand in past two years.
+ 
+Supporting Documents
+None
+ 
+For questions on this PDN, send email to the regional contacts below or contact your local ADI sales representative
+Americas:
+PDN_Americas@analog.com
+Europe:
+PDN_Europe@analog.com
+Japan:
+PDN_Japan@analog.com
+ 
+ 
+ 
+ 
+Rest of Asia:
+PDN_ROA@analog.com
+PDN 24_0077 Discontinued Parts Material List
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+AD5810BCBZ-REEL 
+AD5810 
+None 
+N/A 
+ 
+AD5810BCBZ-REEL7 
+AD5810 
+None 
+N/A 
+ 
+AD5816-1BCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BBCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCNZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCNZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816D-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBCNZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816EBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816G-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816GBBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+Analog Devices, Inc. PDN 24_0077_Rev_- 
+Page 1 of 3
+AD58201BCBZ-RL 
+AD58201 
+None 
+N/A 
+ 
+AD58201BCBZ-RL7 
+AD58201 
+None 
+N/A 
+ 
+Model
+Product Family
+Replacement Part
+
+
+SYSTEM: the correct category for this notice is routine_change.
+
