@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "meta": {
+  "dry_run": false,
+  "models": [
+   "qwen"
+  ],
+  "started_at": "2026-10-12T18:26:10.622009+00:00",
+  "sample": ".git\\quarter-recovery-sample.json",
+  "budget_minutes": null,
+  "qwen": {
+   "url": "http://127.0.0.1:8000/v1",
+   "model": "Qwen/Qwen3-8B-AWQ",
+   "timeout": 120.0
+  },
+  "runs": 1,
+  "now": "2026-10-12T18:26:10.622009+00:00",
+  "today": "2026-10-12",
+  "gate": false,
+  "parts": 1,
+  "notices": 0,
+  "qwen_groups": 0,
+  "finished_at": "2026-10-12T18:26:22.931484+00:00"
+ },
+ "notice_answers": [],
+ "part_results": [
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "TDA8037TT/C1J",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 16,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "This Discontinuation Notice confirms to your company that NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 0.059,
+   "calls": 4,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "end_of_life",
+       "probabilities": {
+        "end_of_life": 1.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s5",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 1.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "TDA8037TT/C1J",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 18,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 12.154,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.829
+    },
+    {
+     "seconds": 3.06
+    },
+    {
+     "seconds": 7.206
+    }
+   ]
+  }
+ ]
+}

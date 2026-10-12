@@ -1,5 +1,17 @@
 # Proposal: Nimble 9B in place of Qwen in the Evidence Researcher (W3)
 
+Latest diagnostic evidence, 2026-10-12: the user reduced the next benchmark to 75 notices
+and 12 parts, then stopped after two completed runs per model. On 40 real notices twice,
+Nimble had 66/80 acceptable categories and 56/74 accepted quotes; Qwen had 60/80 and 33/76.
+Part label and risk matched the oracle in 24/24 Nimble rows and 20/24 Qwen rows. Both models
+passed the two absolute safety rules. These results favor prioritizing Nimble improvements,
+but the selected sample does not settle a production switch. The final Qwen part was
+recovered separately after interruption; the record explains it. See
+[quarter-size run](nimble-benchmark-quarter-run.md) and
+[scored report](nimble-benchmark-quarter-report.md). The earlier sample findings below
+remain historical evidence. The original full-set, three-run benchmark was not run, and
+the user accepted 47 recorded parts as sufficient; the 14 additional parts are outside scope.
+
 Status: draft for review. Tested on the T4 on 2026-10-10 and benchmarked against Qwen on an L4
 on 2026-10-12, on a sample. Owner: W3.
 
