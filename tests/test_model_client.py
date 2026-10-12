@@ -148,7 +148,17 @@ class DecisionModelClientTests(unittest.TestCase):
         self.assertEqual(request.full_url, "http://127.0.0.1:11434/v1/systemone")
         self.assertEqual(json.loads(request.data), {"model": "nimble", "state": {"text": "notice"},
                                                     "questions": self.QUESTIONS, "keep_alive": "30m"})
-        self.assertEqual(timeout, DEFAULT_TIMEOUT_SECONDS)
+        self.assertEqual(timeout, 60.0)
+
+    def test_qwen_client_keeps_its_own_default_timeout(self):
+        self.assertEqual(OpenAICompatibleClient().timeout_seconds, 120.0)
+        self.assertEqual(DEFAULT_TIMEOUT_SECONDS, 120.0)
+
+    def test_a_longer_timeout_for_the_first_load_is_passed_through(self):
+        opener = _Opener({"answers": {"category": {"type": "choice", "choice": "a"}}})
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
+            DecisionModelClient(timeout_seconds=600)({"text": "notice"}, self.QUESTIONS)
+        self.assertEqual(opener.calls[0][1], 600)
 
     def test_missing_or_extra_answers_are_an_invalid_response(self):
         for payload in ({"answers": {}}, {"answers": {"category": {}, "other": {}}}, {"answers": []}, {}):
