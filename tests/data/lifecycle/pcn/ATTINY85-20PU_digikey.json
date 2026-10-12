@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "ATTINY85-20PU",
+    "namespace": "Microchip"
+  },
+  "recorded_at": "2026-10-12T16:18:21.956235+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "ATTINY85-20PU",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "ATTINY85-20PU",
+          "Manufacturer": {
+            "Name": "Microchip Technology"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/ATTINY85-20PU/735469",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 19614,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "ATTINY85-20PU-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "ATTINY85-20PU-ND"
+      ],
+      "answer_file": "ATTINY85-20PU_pcns.json"
+    }
+  ]
+}

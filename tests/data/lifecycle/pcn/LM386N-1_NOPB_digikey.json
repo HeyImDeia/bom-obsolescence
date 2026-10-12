@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LM386N-1/NOPB",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:20:43.096809+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LM386N-1/NOPB",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LM386N-1/NOPB",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM386N-1-NOPB/6284",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 5815,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-44414-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-44414-5-ND"
+      ],
+      "answer_file": "LM386N-1_NOPB_pcns.json"
+    }
+  ]
+}

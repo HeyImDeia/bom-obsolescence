@@ -1,0 +1,243 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LM317T",
+    "namespace": "STMicroelectronics"
+  },
+  "recorded_at": "2026-10-12T16:16:13.932537+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LM317T",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "LM317T"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 4491,
+              "Name": "Lumimax Optoelectronic Technology"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 5536,
+              "Name": "TAEJIN"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 4518,
+              "Name": "UMW"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317TG",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T/LF01",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 4491,
+              "Name": "Lumimax Optoelectronic Technology"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T/LF01",
+            "Manufacturer": {
+              "Id": 14,
+              "Name": "National Semiconductor"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 5536,
+              "Name": "TAEJIN"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 4518,
+              "Name": "UMW"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T/NOPB",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T-DG",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T-BP",
+            "Manufacturer": {
+              "Id": 353,
+              "Name": "MCC (Micro Commercial Components)"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "6005319",
+            "Manufacturer": {
+              "Id": 1882,
+              "Name": "SICK, Inc."
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM317T/E7001848",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "LM317T",
+        497
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LM317T",
+          "Manufacturer": {
+            "Name": "STMicroelectronics"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/LM317T/591677",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 104641,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "497-1575-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "497-1575-5-ND"
+      ],
+      "answer_file": "LM317T_pcns.json"
+    }
+  ]
+}

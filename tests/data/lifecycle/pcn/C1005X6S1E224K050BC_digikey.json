@@ -1,0 +1,50 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "C1005X6S1E224K050BC",
+    "namespace": "TDK"
+  },
+  "recorded_at": "2026-10-12T16:14:06.856206+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "C1005X6S1E224K050BC",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "C1005X6S1E224K050BC",
+          "Manufacturer": {
+            "Name": "TDK"
+          },
+          "ProductStatus": {
+            "Status": "Not For New Designs"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/tdk/C1005X6S1E224K050BC/2732797",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 33675,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "445-7362-2-ND"
+            },
+            {
+              "DigiKeyProductNumber": "445-7362-1-ND"
+            },
+            {
+              "DigiKeyProductNumber": "445-7362-6-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "445-7362-2-ND"
+      ],
+      "answer_file": "C1005X6S1E224K050BC_pcns.json"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "296-1287-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "296-1287-ND",
+      "PcnChangeDate": "2026-10-05T19:22:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Assembly Material 27/Jul/2023",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5487/PCN20230721002.1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1287-ND",
+      "PcnChangeDate": "2026-10-05T19:22:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Material Chg 15/Jan/2021",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5334/PCN20200908000.1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1287-ND",
+      "PcnChangeDate": "2026-10-05T19:22:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Design 13/Jun/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6277/PCN20240613000.1.pdf"
+    }
+  ]
+}

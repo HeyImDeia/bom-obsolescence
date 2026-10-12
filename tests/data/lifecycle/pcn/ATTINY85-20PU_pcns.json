@@ -1,0 +1,45 @@
+{
+  "DigiKeyPartNumber": "ATTINY85-20PU-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "ATTINY85-20PU-ND",
+      "PcnChangeDate": "2026-10-01T12:12:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Copper Bonding Wire 23/Jul/2014",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1116/WC142802.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATTINY85-20PU-ND",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Marking Chgs 11/Jul/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2317/GBNG-15KQFZ896.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATTINY85-20PU-ND",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Final Test Site 27/Mar/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6146/MFOL-18PVHH137-Final.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATTINY85-20PU-ND",
+      "PcnChangeDate": "2026-10-08T22:06:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Boxes 07/Dec/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2550/KSRA-07KYGY179.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATTINY85-20PU-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Dev Bag Label Changes 30/Jun/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf"
+    }
+  ]
+}

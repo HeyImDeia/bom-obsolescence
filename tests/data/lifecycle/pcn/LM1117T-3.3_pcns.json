@@ -1,0 +1,13 @@
+{
+  "DigiKeyPartNumber": "LM1117T-3.3-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "LM1117T-3.3-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    }
+  ]
+}

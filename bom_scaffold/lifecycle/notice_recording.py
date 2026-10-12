@@ -28,7 +28,10 @@ from urllib.parse import unquote, urlsplit
 
 from ..clients.digikey import DigiKeyClient, DigiKeyDuplicateProducts, DigiKeyError, DigiKeyNoRecord
 from ..contracts import PartIdentity
-from .pcn_documents import NoticeUnreadable, approved_document_url, read_notice
+from .pcn_classifier import _EOL_WORDS
+from .pcn_documents import (
+    NoticeUnreadable, PdfReaderMissing, approved_document_url, mpn_coverage, parse_notice, read_notice,
+)
 from .sources import DigiKeyLifecycleSources
 
 
@@ -72,11 +75,27 @@ class NotRecorded(LookupError):
 class ListedNotice:
     """One entry of a part's change-notice list. A notice shared by parts has one row per part."""
     part: str
+    manufacturer: str       # DigiKey's name for the part's manufacturer; the requested one without a product
     description: Any
     pcn_type: Any
     link: Any
     file: str | None        # the notice's text file, when it was read
     unreadable: str | None  # why there is no text
+
+
+@dataclass(frozen=True)
+class RecordedNotice:
+    """One notice of the set: one document address, with every part that lists it."""
+    address: str
+    file: str | None
+    unreadable: str | None
+    layout: str | None                   # the parser's layout of the text
+    listings: tuple[ListedNotice, ...]
+    coverage: dict[str, str]             # part -> exact / family / none: does the text name the part
+
+    @property
+    def manufacturers(self) -> tuple[str, ...]:
+        return tuple(sorted({listing.manufacturer for listing in self.listings}))
 
 
 class NoticeFixtures:
@@ -124,8 +143,31 @@ class NoticeFixtures:
                 elif not document:
                     reason = "not recorded"
                 notices.append(ListedNotice(
-                    part=part["subject"]["value"], description=entry.get("PcnDescription"),
-                    pcn_type=entry.get("PcnType"), link=link, file=document.get("file"), unreadable=reason))
+                    part=part["subject"]["value"], manufacturer=_part_facts(part)[0],
+                    description=entry.get("PcnDescription"), pcn_type=entry.get("PcnType"), link=link,
+                    file=document.get("file"), unreadable=reason))
+        return notices
+
+    def recorded_notices(self) -> list[RecordedNotice]:
+        """The notice-level set: every document address once, with its parts, layout and coverage.
+
+        List entries without a link on the approved host have no document and are not here
+        (see `listed_notices`). The text is parsed by Python only; no model is involved.
+        """
+        by_address: dict[str, list[ListedNotice]] = {}
+        for listing in self.listed_notices():
+            if approved_document_url(listing.link):
+                by_address.setdefault(listing.link, []).append(listing)
+        notices = []
+        for address, listings in by_address.items():
+            first = listings[0]
+            text = self.read_document(address) if first.file else None
+            notices.append(RecordedNotice(
+                address=address, file=first.file, unreadable=first.unreadable,
+                layout=parse_notice(text, first.part).layout if text is not None else None,
+                listings=tuple(listings),
+                coverage={listing.part: mpn_coverage(text, listing.part) for listing in listings}
+                if text is not None else {}))
         return notices
 
     # ------------------------------------------------------------- recording
@@ -201,6 +243,68 @@ class NoticeFixtures:
 
 def _safe(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9.+-]", "_", name)[:120]
+
+
+def _part_facts(part: dict[str, Any]) -> tuple[str, str]:
+    """A loaded part's manufacturer and status as DigiKey gave them."""
+    products = [call["answer"].get("Product") for call in part["calls"]
+                if call["call"] == "product_details" and isinstance(call.get("answer"), dict)]
+    product = products[-1] if products and isinstance(products[-1], dict) else {}
+    maker = product.get("Manufacturer")
+    name = maker.get("Name") if isinstance(maker, dict) else None
+    raw = product.get("ProductStatus")
+    status = raw.get("Status") if isinstance(raw, dict) else raw
+    return (name if isinstance(name, str) and name.strip() else part["subject"]["namespace"] or "unknown",
+            status if isinstance(status, str) and status.strip() else
+            "no status" if product else "no DigiKey product record")
+
+
+def summarize(fixtures: NoticeFixtures) -> dict[str, Any]:
+    """Counts over the recorded set: parts, list entries, and notices once per document address."""
+    loaded = fixtures._parts()
+    parts = [_part_facts(part) for part in loaded]
+    listed = fixtures.listed_notices()
+    notices = fixtures.recorded_notices()
+    # DigiKey's own label, by the end-of-life guard's word list; the text is not consulted.
+    end_of_life = [notice for notice in notices
+                   if any(isinstance(listing.pcn_type, str) and _EOL_WORDS.search(listing.pcn_type)
+                          for listing in notice.listings)]
+    layouts: dict[str, dict[str, int]] = {}
+    for notice in notices:
+        for maker in notice.manufacturers if notice.layout else ():
+            layouts.setdefault(maker, {})[notice.layout or ""] = layouts.get(maker, {}).get(notice.layout or "", 0) + 1
+
+    def count(values: Any) -> dict[str, int]:
+        counted: dict[str, int] = {}
+        for value in values:
+            counted[str(value)] = counted.get(str(value), 0) + 1
+        return dict(sorted(counted.items()))
+
+    with_document = sum(len(notice.listings) for notice in notices)
+    return {
+        "parts": len(parts),
+        "parts_by_manufacturer": count(maker for maker, _ in parts),
+        "parts_by_status": count(status for _, status in parts),
+        "list_entries": len(listed),
+        "notices": len(notices),
+        "duplicates_removed": with_document - len(notices),
+        "texts": sum(notice.file is not None for notice in notices),
+        "unreadable_by_reason": count(notice.unreadable for notice in notices if notice.unreadable),
+        "entries_without_document": count(
+            entry.unreadable for entry in listed if not approved_document_url(entry.link)),
+        # A notice listed by parts of two manufacturers counts for both.
+        "notices_by_manufacturer": count(maker for notice in notices for maker in notice.manufacturers),
+        "texts_by_layout": count(notice.layout for notice in notices if notice.layout),
+        "texts_by_manufacturer_and_layout": {maker: dict(sorted(layouts[maker].items())) for maker in sorted(layouts)},
+        "notices_by_pcn_type": count(notice.listings[0].pcn_type for notice in notices),
+        "end_of_life_by_pcn_type": {"notices": len(end_of_life),
+                                    "texts": sum(notice.file is not None for notice in end_of_life)},
+        "per_part": [{
+            "part": part["subject"]["value"], "manufacturer": maker, "status": status,
+            "list_entries": sum(entry.part == part["subject"]["value"] for entry in listed),
+            "texts": sum(entry.part == part["subject"]["value"] and entry.file is not None for entry in listed),
+        } for part, (maker, status) in zip(loaded, parts)],
+    }
 
 
 def _listed(part: dict[str, Any]) -> list[dict[str, Any]]:
@@ -354,6 +458,10 @@ def record_parts(fixtures: NoticeFixtures, subjects: Sequence[PartIdentity], cli
             fixtures.save_document(address, text=read_document(address))
         except NoticeUnreadable as exc:
             fixtures.save_document(address, unreadable=exc.reason)
+        except PdfReaderMissing:
+            raise
+        except Exception as exc:  # The part's change-notice call is spent: lose one notice, not the part.
+            fixtures.save_document(address, unreadable=f"reader failed ({type(exc).__name__})")
 
     def reader(address: str) -> str:
         keep(address)

@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "MC7805CTOS-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "MC7805CTOS-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "MC7805CTOS-ND",
+      "PcnChangeDate": "2026-10-02T15:12:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Multiple Devices 20/Aug/2008",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/10/PD16140.pdf"
+    }
+  ]
+}

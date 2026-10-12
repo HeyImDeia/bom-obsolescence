@@ -1,0 +1,51 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "SQ3585EV-T1_GE3",
+    "namespace": "Vishay Siliconix"
+  },
+  "recorded_at": "2026-10-12T16:22:28.045168+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "SQ3585EV-T1_GE3",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "SQ3585EV-T1_GE3",
+          "Manufacturer": {
+            "Name": "Vishay Siliconix"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-siliconix/SQ3585EV-T1-GE3/7566747",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2026-10-05T05:00:00+00:00",
+          "QuantityAvailable": 19349,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "SQ3585EV-T1_GE3TR-ND"
+            },
+            {
+              "DigiKeyProductNumber": "SQ3585EV-T1_GE3CT-ND"
+            },
+            {
+              "DigiKeyProductNumber": "SQ3585EV-T1_GE3DKR-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "SQ3585EV-T1_GE3TR-ND"
+      ],
+      "answer_file": "SQ3585EV-T1_GE3_pcns.json"
+    }
+  ]
+}

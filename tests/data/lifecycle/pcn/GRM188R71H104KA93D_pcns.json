@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "490-1519-2-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "490-1519-2-ND",
+      "PcnChangeDate": "2018-04-05T13:27:15Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "490-1519-2-ND",
+      "PcnChangeDate": "2026-09-24T13:38:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "GR ZRA Series 26/Mar/2018",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2590/HEMCG2-2681b%203.26.2018.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "490-1519-2-ND",
+      "PcnChangeDate": "2025-04-05T04:55:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "GRM Series Production Capacity 31/Jul/2023",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5507/D06517-A-A2127.pdf"
+    }
+  ]
+}

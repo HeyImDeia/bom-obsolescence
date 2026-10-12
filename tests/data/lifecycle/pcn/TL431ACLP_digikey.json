@@ -1,0 +1,215 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "TL431ACLP",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:19:31.232384+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "TL431ACLP",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "TL431ACLP"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "TL431ACLP",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLP",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLP",
+            "Manufacturer": {
+              "Id": 278,
+              "Name": "Microsemi Corporation"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "TL431ACLPR",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPRAG",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLP",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPM",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPRE3",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPME3",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPREG",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPR5",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLP-Z",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPRPG",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPE3",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPG",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLP",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPX",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPRA",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPRE",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLPRP",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "TL431ACLP",
+            "Manufacturer": {
+              "Id": 278,
+              "Name": "Microsemi Corporation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "TL431ACLP",
+        296
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "TL431ACLP",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/TL431ACLP/276229",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 6171,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-1287-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-1287-ND"
+      ],
+      "answer_file": "TL431ACLP_pcns.json"
+    }
+  ]
+}

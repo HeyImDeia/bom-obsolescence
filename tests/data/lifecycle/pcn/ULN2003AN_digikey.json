@@ -1,0 +1,134 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "ULN2003AN",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:18:52.388201+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "ULN2003AN",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "ULN2003AN"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "ULN2003AN",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003AN",
+            "Manufacturer": {
+              "Id": 5536,
+              "Name": "TAEJIN"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "ULN2003AN",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003ANSR",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003AN",
+            "Manufacturer": {
+              "Id": 5536,
+              "Name": "TAEJIN"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003ANS",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003ANSRE4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003ANSRG4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ULN2003ANE4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "ULN2003AN",
+        296
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "ULN2003AN",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/ULN2003AN/277624",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 9822,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "2156-ULN2003AN-ND"
+            },
+            {
+              "DigiKeyProductNumber": "296-1979-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "2156-ULN2003AN-ND"
+      ],
+      "answer_file": "ULN2003AN_pcns.json"
+    }
+  ]
+}

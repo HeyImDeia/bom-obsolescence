@@ -1,0 +1,315 @@
+- 1 - 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+ 
+Product Advisory (PA) 
+ 
+Subject:  Change of the standard outer label of Renesas Electronics 
+Publication Date:  
+Initial: September 1, 2023 
+Rev 1: December 8, 2025 
+Effective Date: Refer to Appendix A to D 
+ 
+Revision Description: 
+Initial Release 
+Rev 1: Update the country of origin on the outer label to show two countries: Fabrication and Assembly. 
+ 
+ 
+ 
+Description of Change:  
+Renesas Electronics will update and streamline the standard outer labels in shipments for all products in 
+conjunction with our systems integration plan. 
+Kindly refer to Appendix A to D for comparison on the current and new standard labels. 
+There is no change in barcode specifications (EAN-128 (GS1-128)) and saved data. 
+ 
+ 
+Affected Product List:  
+All products, including legacy Intersil, IDT, Dialog and Renesas except custom-labeled products. 
+ 
+ 
+Reason for Change:  
+To integrate company-wide outer labels through the integration of SCM systems, including logistic systems. 
+ 
+ 
+
+- 2 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+ 
+Impact on Fit, Form, Function, Quality & Reliability:  
+This change will have no impact on the form, fit, function, quality, reliability and environmental compliance 
+of the devices. 
+ 
+ 
+Qualification Status: Not applicable 
+ 
+ 
+Sample Availability Date: Not applicable 
+ 
+ 
+Device Material Declaration: Not applicable 
+ 
+ 
+Note:  
+The effective dates of Renesas standard outer label and standard interior label will be as follows, according 
+to OneRenesas Program schedule. 
+ 
+Legacy INTERSIL, IDT, DIALOG   May 2026 
+Legacy RENESAS              Between 2027 and 2028 (tentative) 
+ 
+ 
+ 
+Questions or requests pertaining to this change notice, including additional data, must be sent  to Renesas 
+within 30 days of the publication date. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+- 3 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+APPENDIX A: REN-POWER (LEGACY INTERSIL) PRODUCTS 
+ 
+Effective Date: May 2026 
+ 
+Product Identification: 
+ The new standard outer label after the change is as follows. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+- 4 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+Comparison before and after change for REN-POWER (LEGACY INTERSIL) products 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+For additional information regarding this notice, please contact your regional change coordinator (below)  
+Americas: PCN-US@Renesas.COM  Europe: PCN-EU@Renesas.COM  Japan: PCN-JP@Renesas.COM  Asia Pac: PCN-APAC@Renesas.COM  
+ 
+ 
+ 
+
+- 5 - 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+ 
+APPENDIX B: REN-ANALOG (LEGACY IDT) PRODUCTS 
+ 
+Effective Date: May 2026 
+ 
+Product Identification: 
+ The new standard outer label after the change is as follows. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+- 6 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+Comparison before and after change for REN-ANALOG (LEGACY IDT) products 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+For additional information regarding this notice, please contact Idt-pcn@lm.renesas.com. 
+
+- 7 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+APPENDIX C: REN-POWER & CONNECTIVITY (LEGACY DIALOG) PRODUCTS 
+ 
+Effective Date: May 2026 
+ 
+Product Identification: 
+ The new standard outer label after the change is as follows. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+- 8 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+Comparison before and after change for REN-POWER & CONNECTIVITY (LEGACY DIALOG) products 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+For additional information regarding this notice, please contact your Renesas sales representative. 
+
+- 9 - 
+ 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+APPENDIX D: REN-CORE (LEGACY RENESAS) PRODUCTS 
+ 
+Effective Date: Between 2027 and 2028 (tentative) 
+ 
+Product Identification: 
+ The new standard outer label after the change is as follows. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+- 10 - 
+ 
+ 
+ 
+ 
+ 
+PA230003(R1) 
+Comparison before and after change for REN-CORE (LEGACY RENESAS) products 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+For additional information regarding this notice, please contact your Renesas sales representative. 

@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "MC7805CT",
+    "namespace": "onsemi"
+  },
+  "recorded_at": "2026-10-12T16:14:46.858690+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "MC7805CT",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "MC7805CT",
+          "Manufacturer": {
+            "Name": "onsemi"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC7805CT/592242",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2009-02-11T06:00:00+00:00",
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "MC7805CTOS-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "MC7805CTOS-ND"
+      ],
+      "answer_file": "MC7805CT_pcns.json"
+    }
+  ]
+}

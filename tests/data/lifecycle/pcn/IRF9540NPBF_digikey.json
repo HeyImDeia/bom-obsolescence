@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "IRF9540NPBF",
+    "namespace": "Infineon"
+  },
+  "recorded_at": "2026-10-12T16:19:16.703056+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "IRF9540NPBF",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "IRF9540NPBF",
+          "Manufacturer": {
+            "Name": "Infineon Technologies"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/IRF9540NPBF/812088",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 9076,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "IRF9540NPBF-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "IRF9540NPBF-ND"
+      ],
+      "answer_file": "IRF9540NPBF_pcns.json"
+    }
+  ]
+}

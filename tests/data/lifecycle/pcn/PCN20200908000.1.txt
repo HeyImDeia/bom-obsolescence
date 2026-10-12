@@ -1,0 +1,145 @@
+ 
+Texas Instruments Incorporated                                                                                             PCN#20200908000.1
+                                                                                                                 
+ 
+ 
+PCN Number: 20200908000.1 PCN Date:  Jan. 15, 2021 
+Title: Qualification of an additional Mold compound for select devices 
+Customer Contact: PCN Manager Dept: Quality Services 
+Proposed 1st Ship Date: Apr. 15, 2021 Estimated Sample 
+Availability: 
+Date provided at 
+sample request 
+Change Type:  
+ Assembly Site  Design  Wafer Bump Site 
+ Assembly Process  Data Sheet  Wafer Bump Material 
+ Assembly Materials  Part number change  Wafer Bump Process 
+ Mechanical Specification  Test Site  Wafer Fab Site 
+ Packing/Shipping/Labeling  Test Process  Wafer Fab Materials 
+  Wafer Fab Process 
+PCN Details 
+Description of Change:  
+ 
+This PCN is to inform of an additional mold compound qualification for the devices in the product 
+affected section as follows: 
+ 
+What Current Additional 
+Mold Compound SID#R-01 or 
+SID#402042101  SID#R-35 
+ 
+Reason for Change: 
+Continuity of supply 
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / negative):  
+None 
+Anticipated impact on Material Declaration  
+ No Impact to the 
+Material Declaration 
+ Material Declarations or Product Content reports are driven from 
+production data and will be available following the production 
+release.  Upon production release the revised reports can be 
+obtained from the TI ECO website. 
+Changes to product identification resulting from this PCN:  
+None 
+Product Affected:  
+BQ2022ALPR LM4040D82ILP TL431BCLP TLV431ILPR 
+BQ2026LPR LM4040D82ILPR TL431BCLPR TLVH431ACLP 
+LM285LP-1-2 LM4041C12ILP TL431BILP TLVH431ACLPR 
+LM285LP-2-5 LM4041C12ILPR TL431BILPR TLVH431AILP 
+LM285LPR-2-5 LM4041CILP TL431BQLP TLVH431AILPR 
+LM285LPRE3-1-2 LM4041CILPR TL431BQLPM TLVH431AQLP 
+LM317LCLP LM4041D12ILP TL431BQLPR TLVH431AQLPR 
+LM317LCLPR LM4041D12ILPR TL431CLP TLVH431BCLP 
+LM317LILP LM4041DILP TL431CLP-Z TLVH431BCLPR 
+LM317LILPR LM4041DILPR TL431CLPE3-J TLVH431BILP 
+LM336BLP-2-5 LP2950-30LP TL431CLPM TLVH431BILPR 
+LM336BLPR-2-5 LP2950-30LPR TL431CLPME3-J TLVH431BQLP 
+ 
+Texas Instruments Incorporated                                                                                             PCN#20200908000.1
+                                                                                                                 
+ 
+LM336LP-2-5 LP2950-33LPE3 TL431CLPR TLVH431BQLPR 
+LM336LPR-2-5 LP2950-33LPRE3 TL431ILP TLVH431CLP 
+LM385BLP-1-2 LP2950-50LPRE3 TL431ILPR TLVH431CLPR 
+LM385BLP-2-5 LT1009CLP TL750L05CLP TLVH431ILP 
+LM385BLPR-1-2 LT1009CLPM TL750L05CLPR TLVH431ILPR 
+LM385BLPR-2-5 LT1009CLPR TL750L08CLP TLVH431QLP 
+LM385LP-1-2 LT1009ILP TL750L10CLP TLVH431QLPR 
+LM385LP-2-5 LT1009ILPR TL750L10CLPR UA78L02ACLP 
+LM385LPR-1-2 MC79L05ACLP TL750L12CLP UA78L05ACLP 
+LM385LPR-2-5 MC79L05ACLPR TL7757CLP UA78L05ACLPM 
+LM4040C10ILP MC79L12ACLP TL7757CLPR UA78L05ACLPR 
+LM4040C10ILPR MC79L12ACLPR TL7757ILP UA78L05AILP 
+LM4040C20ILP MC79L12CLP TL7757ILPR UA78L05AILPR 
+LM4040C20ILPR MC79L15ACLP TLE2425CLP UA78L05CLP 
+LM4040C25ILP MC79L15ACLPR TLE2425ILP UA78L05CLPR 
+LM4040C25ILPR SN1102023LP TLE2426CLP UA78L06ACLP 
+LM4040C30ILP SN1102023LPB TLE2426CLPR UA78L06ACLPR 
+LM4040C30ILPR TL1431CLP TLE2426ILP UA78L08ACLP 
+LM4040C41ILP TL1431CLPME3 TLE2426ILPR UA78L08ACLPE3 
+LM4040C41ILPR TL1431CLPR TLV431ACLP UA78L08ACLPR 
+LM4040C50ILP TL317CLP TLV431ACLPR UA78L08ACLPRE3 
+LM4040C50ILPR TL317CLPR TLV431AILP UA78L09ACLP 
+LM4040C82ILP TL317LP TLV431AILPM UA78L09ACLPE3 
+LM4040C82ILPR TL430CLP TLV431AILPR UA78L09ACLPR 
+LM4040D10ILP TL431ACLP TLV431BCLP UA78L09ACLPRE3 
+LM4040D20ILPR TL431ACLP-Z TLV431BCLPR UA78L10ACLP 
+LM4040D25ILP TL431ACLPM TLV431BILP UA78L10ACLPE3 
+LM4040D25ILPR TL431ACLPME3 TLV431BILPR UA78L10ACLPR 
+LM4040D30ILP TL431ACLPR TLV431BQLP UA78L12ACLP 
+LM4040D30ILPR TL431ACLPRE3 TLV431BQLPR UA78L12ACLPM 
+LM4040D41ILP TL431AILP TLV431CLP UA78L12ACLPR 
+LM4040D41ILPR TL431AILPM TLV431CLPR UA78L15ACLP 
+LM4040D50ILP TL431AILPR TLV431ILP UA78L15ACLPR 
+LM4040D50ILPR TL431AILPRE3-J 
+  
+ 
+  
+ 
+Texas Instruments Incorporated                                                                                             PCN#20200908000.1
+                                                                                                                 
+ 
+ 
+ 
+  
+For questions regarding this notice, e-mails can be sent to the contacts shown below or your 
+local Field Sales Representative. 
+ 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com  
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+WW PCN Team  PCN_ww_admin_team@list.ti.com  
+ 
+ 
+IMPORTANT NOTICE AND DISCLAIMER 
+ 
+ 
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), 
+DESIGN RESOURCES (INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER 
+DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS 
+IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND 
+IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT 
+OF THIRD PARTY INTELLECTUAL PROPERTY RIGHTS.  
+ 
+These resources are intended for skilled developers designing with TI products. You 
+are solely responsible for (1) selecting the appropriate TI products for your 
+application, (2) designing, validating and testing your application, and (3) ensuring 
+your application meets applicable standards, and any other safety, security, or other 
+requirements. These resources are subject to change without notice. TI grants you 
+ 
+Texas Instruments Incorporated                                                                                             PCN#20200908000.1
+                                                                                                                 
+ 
+permission to use these resources only for development of an application that uses 
+the TI products described in the resource. Other reproduction and display of these 
+resources is prohibited. No license is granted to any other TI intellectual property 
+right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, 
+costs, losses, and liabilities arising out of your use of these resources.  
+ 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers for 
+TI products. 
+ 

@@ -1,0 +1,47 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LTC1050CN8",
+    "namespace": "Analog Devices"
+  },
+  "recorded_at": "2026-10-12T16:15:00.952157+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LTC1050CN8",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LTC1050CN8",
+          "Manufacturer": {
+            "Name": "Analog Devices Inc."
+          },
+          "ProductStatus": {
+            "Status": "Discontinued at DigiKey"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CN8/118106",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "LTC1050CN8-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "LTC1050CN8-ND"
+      ],
+      "error": {
+        "type": "DigiKeyNoRecord",
+        "code": "digikey_no_record",
+        "message": "DigiKey has no change notifications for this product."
+      }
+    }
+  ]
+}

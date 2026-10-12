@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "296-1626-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "296-1626-ND",
+      "PcnChangeDate": "2026-10-01T19:23:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Assembly/Wafer Site 13/Jun/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6258/PCN20240613009.1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1626-ND",
+      "PcnChangeDate": "2026-10-06T19:22:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Material Set 30/Mar/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf"
+    }
+  ]
+}

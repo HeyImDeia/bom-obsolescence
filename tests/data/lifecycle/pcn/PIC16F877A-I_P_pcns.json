@@ -1,0 +1,37 @@
+{
+  "DigiKeyPartNumber": "PIC16F877A-I/P-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "PIC16F877A-I/P-ND",
+      "PcnChangeDate": "2026-10-07T10:42:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev 13/Apr/2020",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/483/JAON-07XOUF239.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "PIC16F877A-I/P-ND",
+      "PcnChangeDate": "2026-10-01T12:12:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Wire Chg 13/Jan/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/964/Wire_Chg_13_Jan_2016.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "PIC16F877A-I/P-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Dev Bag Label Changes 30/Jun/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "PIC16F877A-I/P-ND",
+      "PcnChangeDate": "2026-10-09T02:56:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Label and Packing Changes 23/Sep/2015",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1883/Label_and_Packing_Changes_23_Sep_2015.pdf"
+    }
+  ]
+}

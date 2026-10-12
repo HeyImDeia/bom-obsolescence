@@ -1,0 +1,129 @@
+ 
+Texas Instruments, Inc.  PDN# 20151204003A 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PDN Number: 20151204003A PDN Date: 04/28/2016 
+(Original date of issue:09/25/2015) 
+Title: (Addendum for PDN 20150901004)  
+Withdrawal of the Select Devices Sourced in GFAB6  
+Customer Contact: PCN Manager Dept: Quality Services 
+Last Date to Order: 09/25/2016 Last Date to Ship: 03/25/2017 
+Change Type: Product Withdrawal - End Of Life 
+Product Withdrawal/Discontinuance Notification Details 
+Description of Withdrawal/Discontinuance: 
+The purpose of Revision A is to reinstate select devices originally notified to be 
+discontinued in PDN20150901004. Group 1A shows the 22 devices being reinstated 
+to active status. 
+ 
+This addendum is to reinstate 8 devices originally identified for discontinuance (Product 
+Affected Section, Group 1). These devices were previously qualified and in production in GFAB6 
+and GFAB8. Since the GFAB6 line is being discontinued, GFAB8 is now the primary fab option. 
+Additionally, a correction is being made to some recommended replacement parts for a subset 
+of devices which are still being discontinued (Product Affected Section, Group 2). 
+ 
+The Last Date to Order and the Last Date to Ship remain the same as originally communicated.  
+Please ensure life time buy orders are placed before the expiration date shown above.  
+ 
+Original Description of Withdrawal/Discontinuance (in PDN20150901004)  
+Texas Instruments, Incorporated (TI) is announcing the withdrawal of select devices sourced in 
+GFAB6. A lifetime buy is being offered with the date given above. Recommended replacements 
+are being offered on most devices as shown in page 2 of this document. 
+Reason for Withdrawal/Discontinuance: 
+Manufacturing support for the 6 inch line is discontinuing. 
+Product Affected:  
+ 
+Texas Instruments, Inc.  PDN# 20151204003A 
+Group 1:  Reinstates Selected Devices to Active Status  
+LM5111-4MY/NOPB LM833MMX/NOPB LM96530SQE/NOPB LM837MX/NOPB 
+LM5111-4M/NOPB LM96530SQ/NOPB LM96530SQX/NOPB LM5068MM-4/NOPB 
+Group 1A:  Revision A Reinstates Selected Devices to Ac tive Status  
+LM1876TF/NOPB LM386N-1/NOPB LM4755TSX/NOPB LME49720NA/NOPB 
+LM1877MX-9/NOPB LM386N-3/NOPB LM833M/NOPB LME49723MA/NOPB 
+LM1894MX/NOPB LM386N-4/NOPB LM833N/NOPB LME49724MR/NOPB 
+LM380N-8/NOPB LM4562MA/NOPB LME49600TS/NOPB LME49725MA/NOPB 
+LM380N/NOPB LM4562NA/NOPB LME49710MAX/NOPB 
+  LM386M-1/NOPB LM4752TS/NOPB LME49710NA/NOPB 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Group 2:  Corrects Recommended Replacement Parts  
+Part 
+Being 
+Discontinued 
+Original Recommended 
+Replacement Part 
+Original 
+Replacement 
+Code 
+Corrected 
+Recommended 
+Replacement Part 
+Corrected 
+Replacement 
+Code 
+DS14C88M SN75C188DR Q DS14C88M/NOPB S 
+DS14C88MX SN75C188DR Q DS14C88MX/NOPB S 
+DS14C89AM SN75C189ADR Q DS14C89AM/NOPB S 
+DS14C89AMX SN75C189ADR Q DS14C89AMX/NOPB S 
+LM185BYH-1.2 LM285LP-1-2 F LM185BYH-1.2/NOPB S 
+LM185H-1.2 LM285LP-1-2 F LM185H-1.2/NOPB S 
+LM2577M-ADJ/NOPB LM2585S-ADJ/NOPB F LM2577SX-ADJ/NOPB P 
+LM2577N-ADJ/NOPB LM2585S-ADJ/NOPB F LM2577SX-ADJ/NOPB P 
+LM2577S-12/NOPB LM2585S-12/NOPB Q LM2577S-ADJ/NOPB Q 
+LM2577SX-12/NOPB LM2585SX-12/NOPB Q LM2577SX-ADJ/NOPB Q 
+LM2577T-12 LM2585T-12/NOPB Q LM2577T-ADJ/NOPB Q 
+LM2577T-12/LB03 LM2585T-12/NOPB Q LM2577T-ADJ/NOPB Q 
+LM2577T-12/LF03 LM2585T-12/NOPB Q LM2577T-ADJ/NOPB Q 
+LM2577T-12/NOPB LM2585T-12/NOPB Q LM2577T-ADJ/NOPB Q 
+LM2577T-15 LM2585T-ADJ/NOPB F LM2577T-ADJ/NOPB Q 
+LM2577T-15/LB03 LM2585T-ADJ/NOPB F LM2577T-ADJ/NOPB Q 
+LM2577T-15/NOPB LM2585T-ADJ/NOPB F LM2577T-ADJ/NOPB Q 
+LM2675MX-ADJ LMR14020SDDAR  F LM2675MX-ADJ/NOPB S 
+LM2930T-5.0 LP2985IM5X-5.0/NOPB F LM2930T-5.0/NOPB S 
+LM2990T-5.2 LM2991SX/NOPB F LM2990T-5.2/NOPB S 
+ 
+Replacement Notes: 
+F = Similar functionality but not equivalent. 
+P = Same functionality but not pin-for-pin equivalent and may not be parametrically equivalent. 
+ 
+Texas Instruments, Inc.  PDN# 20151204003A 
+Q = Same functionality and PIN-OUT as the compared device but is NOT an exact equivalent. 
+S = EXACT equivalent in functionality and parametrically to the compared device. 
+ 
+ 
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below 
+or your local Field Sales Representative.  
+ 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com 
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+Japan PCNJapanContact@list.ti.com 
+ 

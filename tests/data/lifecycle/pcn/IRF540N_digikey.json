@@ -1,0 +1,22 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "IRF540N",
+    "namespace": "Infineon Technologies"
+  },
+  "recorded_at": "2026-10-12T16:16:34.274097+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "IRF540N",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyNoRecord",
+        "code": "digikey_no_record",
+        "message": "DigiKey returned no matching record."
+      }
+    }
+  ]
+}

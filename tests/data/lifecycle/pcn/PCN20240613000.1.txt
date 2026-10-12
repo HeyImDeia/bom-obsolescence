@@ -1,0 +1,127 @@
+ 
+PCN Number: 20240613000.1 PCN Date: June 13, 2024
+Title: Qualification of RFAB using qualified Process Technology, Die Revision and 
+additional Assembly Site/BOM options for select devices
+Customer Contact: Change Management Team Dept: Quality Services
+Proposed 1st Ship Date: September 11, 2024 Sample requests
+accepted until: July 13, 2024*
+*Sample requests received after July 13, 2024 will not be supported.
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Material
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+Texas Instruments is pleased to announce the qualification of its RFAB fabrication facility as 
+an additional Wafer Fab option in addition to Assembly site/BOM options for the devices 
+listed below.
+Current Fab Site Additional Fab Site
+Current Fab
+Site
+Process Wafer Diameter Additional
+Fab Site
+Process Wafer
+Diameter
+SFAB JI1 150 mm RFAB TIB 300 mmSFAB JI2 150 mm
+The die was also changed as a result of the process change.
+Construction differences are as follows:
+Group 1 BOM comparision:
+ TFME (Current) TFME (new)
+Mount Compound SID#A-03 SID# A-21
+Mold Compound SID#R-07 SID# R-27 
+Bond Wire composition/diameter Au, 1.0 mil Au, 0.8 mil
+Group 2 BOM comparision:
+ ASEWH TFME JETCZ
+Mold Compound
+SID#4022009101 SID#R-35 S#13101010008
+9
+Bond Wire 
+composition/diameter Au, 1.0 mil Au, 1.0 mil Au, 0.8 mil
+Qual details are provided in the Qual Data Section.
+Reason for Change:
+These changes are part of our multiyear plan to transition products from our 150-millimeter 
+factories to newer, more efficient manufacturing processes and technologies, underscoring 
+our commitment to product longevity and supply continuity.  
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / 
+negative):
+None
+Impact on Environmental Ratings: 
+Checked boxes indicate the status of environmental ratings following implementation of this 
+change. If below boxes are checked, there are no changes to the associated environmental 
+ratings.
+RoHS REACH Green Status IEC 62474
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613000.1
+ No Change  No Change  No Change  No Change
+Changes to product identification resulting from this PCN:
+Fab Site 
+Information:
+Chip Site Chip Site Origin
+Code (20L)
+Chip Site Country Code
+(21L) Chip Site City
+SH-BIP-1 SHE USA Sherman
+RFAB RFB USA Richardson
+Die Rev:
+Current                        New    
+Die Rev [2P] Die Rev [2P]
+A, - A
+Assembly Site Information:
+Assembly Site Assembly Site
+Origin (22L)
+Assembly Country
+Code (23L) Assembly City
+TFME NFM CHN
+Economic
+Development
+Zone
+ASEWH AWH CHN Weihai
+JCETCZ JCC CHN Chuzhou
+Sample product shipping label (not actual product label):
+Product Affected:
+Group 1 Device list (RFAB/Process migration and TFME BOM update):
+TL431ACPK TL431QPK TLV431AQPK TLVH431BIPK
+TL431AIPK TL432AIPK TLV431BCPK TLVH431BQPK
+TL431AQPK TL432AQPK TLV431BIPK TLVH431CPK
+TL431BCPK TL432BCPK TLV431BQPK TLVH431IPK
+TL431BIPK TL432BIPK TLV431QPK TLVH431QPK
+TL431BQPK TL432BQPK TLVH431ACPK TLVH432AIPK
+TL431CPK TL432CPK TLVH431AIPK TLVH432BCPK
+TL431CPK3 TL432IPK TLVH431AQPK TLVH432CPK
+TL431IPK TL432QPK TLVH431BCPK TLVH432QPK
+Group 2 Device list (RFAB/Process migration, die change plus JCETCZ as new 
+Assembly site & BOM update):
+TL431ACLP TL431AILPM-NT2 TL431BILPR TL431CLPM
+TL431ACLPM TL431AILPR TL431BQLP TL431CLPR
+TL431ACLPR TL431BCLP TL431BQLPM TL431ILP
+TL431AILP TL431BCLPR TL431BQLPR TL431ILPR
+TL431AILPM TL431BILP TL431CLP
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613000.1
+ For alternate parts with similar or improved performance, please visit the product page on 
+TI.com 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613000.1
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613000.1
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613000.1

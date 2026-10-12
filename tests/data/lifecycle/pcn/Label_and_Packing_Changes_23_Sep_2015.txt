@@ -1,0 +1,60 @@
+Page
+ 
+1
+ of 
+2
+Product Change Notification / 
+JAON-26TVUR288
+Date: 
+23-Sep-2015
+PCN Type: 
+Manufacturing Change
+Notification Subject: 
+CCB 1727 Final Notice: Implement Label and Packing Changes for Microchip products.
+Notification Text: 
+PCN Status: 
+Final notification
+Microchip Parts Affected:
+This change will affect virtually every Microchip product.
+Description of Changes:
+Implement Label and Packing Changes for Microchip products.
+Change MSL Caution 
+Labels.
+Change type of Humidity Indicator Card (HIC).
+Change location of inner label on plastic reel.
+Add 
+MICROCHIP logo and Seal date on inner label.
+Note: Please review the attached document for pre and post details of the changes.
+Reason for Change:
+To Improve Manufacturability.
+Change Implementation Status:
+In Progress
+Estimated First Ship Date:
+November 19, 2015 (Date Code: 1547)
+NOTE:
+  
+Please be advised that after the estimated first ship date and during the transition period customers may 
+receive pre and post change parts, due to existing inventory of the pre changed parts.
+Markings to Distinguish Revised from Unrevised Devices:   
+Traceability, MSL Labels, Inner Labels, HIC.
+Document Revision History:
+September 23, 2015: 
+Issued final notification. 
+Attachments: 
+MCHP Pre and Post Packing Changes.pdf
+
+Please contact your local 
+Microchip sales office
+ with questions or concerns regarding this notification. 
+Terms and Conditions:
+If you wish to change your product/process change notification (PCN) profile please log on to our 
+website at 
+http://www.microchip.com/PCN
+ sign into myMICROCHIP to open the myMICROCHIP 
+home page, then select a profile option from the left navigation bar. 
+To opt out of future offer or information emails (other than product change notification emails), click 
+here to go to 
+microchipDIRECT
+ and login, then click on the "My account" link, click on "Update 
+profile" and un-check the box that states "Future offers or information about Microchip's products 
+or services."

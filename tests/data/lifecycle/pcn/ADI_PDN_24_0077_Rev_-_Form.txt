@@ -1,0 +1,465 @@
+Product Discontinuance Notice - PDN 24_0077   Rev. - 
+Analog Devices, Inc.    One Analog Way, Wilmington, MA 01887
+This notice is to inform you of a product discontinuance for certain ADI products (see Discontinued Parts Material List below). Any issues with
+this PDN must 
+be sent to ADI as soon as possible. The information contained within this PDN is considered proprietary and should not be
+shared outside 
+of your company. ADI contact information is listed below.
+PDN Title:
+ 
+Discontinuance of Select 200mm (8 inch) Products Bumped at Amkor Technology Korea (ATK5) 
+Publication Date:
+21-Aug-2024
+Last Time Buy Date:
+20-Aug-2025
+Last Time Ship Date:
+20-Feb-2026
+Revision Description:
+ 
+Initial Release.
+ 
+Reason For Discontinuance
+Discontinuing select 200mm (8 inch) products from ATK5 bump site with no demand in past two years.
+ 
+Supporting Documents
+None
+ 
+For questions on this PDN, send email to the regional contacts below or contact your local ADI sales representative
+Americas:
+PDN_Americas@analog.com
+Europe:
+PDN_Europe@analog.com
+Japan:
+PDN_Japan@analog.com
+ 
+ 
+ 
+ 
+Rest of Asia:
+PDN_ROA@analog.com
+PDN 24_0077 Discontinued Parts Material List
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+AD5810BCBZ-REEL 
+AD5810 
+None 
+N/A 
+ 
+AD5810BCBZ-REEL7 
+AD5810 
+None 
+N/A 
+ 
+AD5816-1BCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BBCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCNZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCNZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816D-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816DBCNZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816EBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816G-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816GBBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+Analog Devices, Inc. PDN 24_0077_Rev_- 
+Page 1 of 3
+AD58201BCBZ-RL 
+AD58201 
+None 
+N/A 
+ 
+AD58201BCBZ-RL7 
+AD58201 
+None 
+N/A 
+ 
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+AD58202BCBZ-1-RL 
+AD58202 
+None 
+N/A 
+ 
+AD58202BCBZ-1-RL7 
+AD58202 
+None 
+N/A 
+ 
+AD58203BCBZ-RL 
+AD58203 
+None 
+N/A 
+ 
+AD58203BCBZ-RL7 
+AD58203 
+None 
+N/A 
+ 
+AD5823GBCDZ-RL 
+AD5823 
+None 
+N/A 
+ 
+AD5823GBCDZ-RL7 
+AD5823 
+None 
+N/A 
+ 
+AD5834BCBZ-REEL 
+AD5834 
+None 
+N/A 
+ 
+AD5834BCBZ-REEL7 
+AD5834 
+None 
+N/A 
+ 
+AD5835BCBZ-REEL 
+AD5835 
+None 
+N/A 
+ 
+AD5835BCBZ-REEL7 
+AD5835 
+None 
+N/A 
+ 
+AD5837-1BCDZ-RL 
+AD5837-1 
+None 
+N/A 
+ 
+AD5837-1BCDZ-RL7 
+AD5837-1 
+None 
+N/A 
+ 
+AD5837BCDZ-RL 
+AD5837 
+None 
+N/A 
+ 
+AD5837BCDZ-RL7 
+AD5837 
+None 
+N/A 
+ 
+AD5840BCDZ-RL 
+AD5840 
+None 
+N/A 
+ 
+AD5840BCDZ-RL7 
+AD5840 
+None 
+N/A 
+ 
+AD5841A1BCDZ-RL 
+AD5841 
+None 
+N/A 
+ 
+AD5841A1BCDZ-RL7 
+AD5841 
+None 
+N/A 
+ 
+AD5844A0BCDZ-R7U1 
+AD5844 
+None 
+N/A 
+ 
+AD5844A0BCDZ9R7U1 
+AD5844 
+None 
+N/A 
+ 
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+AD5844A0BCDZS-R7U1 
+AD5844 
+None 
+N/A 
+ 
+AD5844A0BCDZS9R7U1 
+AD5844 
+None 
+N/A 
+ 
+AD5851BCDZ-RL7 
+AD5851 
+None 
+N/A 
+ 
+AD5852BCDZ-RL 
+DAC-DUMP 
+None 
+N/A 
+ 
+AD5852BCDZ-RL7 
+AD5852 
+None 
+N/A 
+ 
+AD5860A15BCDZ-R7U1 
+AD5860 
+None 
+N/A 
+ 
+AD5860A1SBCDZ-R7U1 
+AD5860 
+None 
+N/A 
+ 
+AD5860A1SBCDZ-RLU1 
+AD5860 
+None 
+N/A 
+ 
+AD5860A251BCDZR7U1 
+AD5860 
+None 
+N/A 
+ 
+AD5860A25BCDZ-R7U1 
+AD5860 
+None 
+N/A 
+ 
+AD5860A2S1BCDZR7U1 
+AD5860 
+None 
+N/A 
+ 
+AD5860A2SBCDZ-R7U1 
+AD5860 
+None 
+N/A 
+ 
+AD71126ACBZ-R7 
+SSM2518 
+None 
+N/A 
+ 
+AD71126ACBZ-RL 
+SSM2518 
+None 
+N/A 
+ 
+AD7149-2ACBZT-R7U1 
+AD7149 
+None 
+N/A 
+ 
+AD7149-2ACBZT-RLU1 
+AD7149 
+None 
+N/A 
+ 
+Analog Devices, Inc. PDN 24_0077_Rev_- 
+Page 2 of 3
+AD7149-5ACBZTSR7U1 
+AD7149 
+None 
+N/A 
+ 
+AD7149-5ACBZTSRLU1 
+AD7149 
+None 
+N/A 
+ 
+AD7149-5ACBZTUR7U1 
+AD7149 
+None 
+N/A 
+ 
+AD7149-5ACBZTURLU1 
+AD7149 
+None 
+N/A 
+ 
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+AD7149-6HF1ACBZTSR7U1 
+AD7149 
+None 
+N/A 
+ 
+AD7149-6HF1ACBZTUR7U1 
+AD7149 
+None 
+N/A 
+ 
+AD7166BCDZ-E-RLU1 
+AD7166 
+None 
+N/A 
+ 
+AD81/008Z-0RL7 
+AD7146 
+None 
+N/A 
+ 
+AD81/025Z-A0TKR7U1 
+AD81025 
+None 
+N/A 
+ 
+AD81/025Z-A0TUR7U1 
+AD81025 
+None 
+N/A 
+ 
+ADP1649ACBZ-R7 
+ADP1649 
+None 
+N/A 
+ 
+ADP1654ACBZ-R7 
+ADP1654 
+None 
+N/A 
+ 
+ADP1655ACBZ-R7 
+ADP1655 
+None 
+N/A 
+ 
+ADP2127ACNZ-1.20R7 
+ADP2127 
+None 
+N/A 
+ 
+ADP2127ACNZ1.260R7 
+ADP2127 
+None 
+N/A 
+ 
+ADUX1050-1BCDZ-RL 
+ADUX1050 
+None 
+N/A 
+ 
+ADUX1050-1BCDZ-RL7 
+ADUX1050 
+None 
+N/A 
+ 
+ADUX1050-2BCDZ-RL 
+ADUX1050 
+None 
+N/A 
+ 
+ADUX1050-2BCDZ-RL7 
+ADUX1050 
+None 
+N/A 
+ 
+ADV7524ABCBZ-1RL 
+ADV7524A 
+None 
+N/A 
+ 
+Appendix A - PDN 24_0077 Revision History
+Rev
+Publish Date
+Rev Description
+Rev. -
+21-Aug-2024 
+Initial Release.
+ 
+Analog Devices, Inc. Proprietary Information
+DocId:3145 
+    
+Layout Rev:4 
+    
+Parent DocId:None 
+   
+Analog Devices, Inc. PDN 24_0077_Rev_- 
+Page 3 of 3

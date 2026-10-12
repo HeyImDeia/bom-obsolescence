@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "505-AD620ANZ-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "505-AD620ANZ-ND",
+      "PcnChangeDate": "2026-10-08T19:22:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Wafer Fabrication Site 06/Jun/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/ADI_PCN_25_0091_Rev_-_Form.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "505-AD620ANZ-ND",
+      "PcnChangeDate": "2026-10-08T19:22:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Wafer Fabrication Site 16/Jul/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/ADI_PCN_25_0091_Rev_A_Form.pdf"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-10-02T17:17:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "ATMEGA Datasheet 13/Dec/2018",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/734/SYST-12UKED913.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Test Site 16/Aug/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6360/150_MAAN-12RYAO996.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "ATMEGA168-20PU/ATMEGA48-20PU/ATMEGA8-16PUA4/ATMEGA88V-10PU Test Site 25/Apr/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6818/CAAN-21SZYF762.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-10-08T22:06:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Boxes 07/Dec/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2550/KSRA-07KYGY179.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Dev Bag Label Changes 30/Jun/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Marking Chgs 11/Jul/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2317/GBNG-15KQFZ896.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "ATMEGA168-20PU-ND",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "ATMEGA168-20PU/ATMEGA48-20PU/ATMEGA8-16PUA4/ATMEGA88V-10PU Test Site 02/Oct/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7531/CAAN-21SZYF762-Final.pdf"
+    }
+  ]
+}

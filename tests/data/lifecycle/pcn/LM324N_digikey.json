@@ -1,0 +1,222 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LM324N",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:17:17.704670+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LM324N",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "LM324N"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 5536,
+              "Name": "TAEJIN"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 600010,
+              "Name": "Intersil"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 600026,
+              "Name": "Harris Corporation"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NSR",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 5536,
+              "Name": "TAEJIN"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NS",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 600010,
+              "Name": "Intersil"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 600026,
+              "Name": "Harris Corporation"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N/NOPB",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NSRE4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NSRG4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NG",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N",
+            "Manufacturer": {
+              "Id": 488,
+              "Name": "onsemi"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NE3",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NE4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324NS",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "LM324N/PB",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "LM324N",
+        296
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LM324N",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM324N/277627",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 47846,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-1391-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-1391-5-ND"
+      ],
+      "answer_file": "LM324N_pcns.json"
+    }
+  ]
+}

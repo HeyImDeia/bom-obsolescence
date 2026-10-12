@@ -1,0 +1,64 @@
+Date: 11 Jul 2017 
+Product Category: 
+Notification subject: CCB 2971 Final Notice: Implement marking changes for virtually all Atmel products 
+Notification text: PCN Status: 
+Final notification.
+Microchip Parts Affected:
+All virtually Atmel products.
+Description of Change:
+Implement marking changes for virtually all Atmel products
+Pre Change: 
+Atmel top marking format and with bottom marking.
+Post Change:
+Microchip top marking format,  traceability code and without bottom mark.
+Pre and Post Change Summary:
+Pre Change Post Change
+Top Mark Atmel top marking format  Microchip top marking format 
+and traceability code
+Bottom Mark With bottom marking Without bottom marking
+See attached pre and post marking guidelines
+Impacts to Data Sheet: 
+Where applicable
+Change Impact:
+None    
+Reason for Change:
+To improve manufacturability and traceability by standardizing marking format for virtually all Atmel products as part 
+of the integration of Microchip and Atmel.
+Change Implementation Status:
+In Progress
+Estimated First Ship Date:
+September 01, 2017
+Note: Please be advised that after the estimated first ship date customers may receive pre and post change parts.
+Time Table Summary:
+July 2017 --> September 2017
+Workweek
+27 28 29 30 31 35 36 37 38 39
+Final PCN Issue 
+Date X
+X
+Product Change Notification - GBNG-15KQFZ896   
+Page 1 of 2Product Change Notification - GBNG-15KQFZ896 - 11 Jul 2017 - CCB 2971 Final Notic...
+7/20/2017http://www.microchip.com/mymicrochip/NotificationDetails.aspx?pcn=GBNG-15KQFZ8...
+Estimated 
+Implementation 
+Date
+Method to Identify Change:  
+Top marking and Traceability Code
+Qualification Report:
+Not applicable
+Revision History:
+July 11, 2017: Issued final notification.
+The change described in this PCN does not alter Microchip’s current regulatory compliance regarding the material 
+content of the applicable products.
+Attachment(s): PCN_GBNG-15KQFZ896_Part Marking Guideline_Part1.pdf
+PCN_GBNG-15KQFZ896_Part Marking Guideline_Part2.pdf
+Please contact your local Microchip sales office with questions or concerns regarding this notification. 
+Terms and Conditions:
+If you wish to change your product/process change notification (PCN) profile please log on to our website at 
+http://www.microchip.com/PCN sign into myMICROCHIP to open the myMICROCHIP home page, then select a profile option from 
+the left navigation bar. 
+To opt out of future offer or information emails (other than product change notification emails), click here to go to microchipDIRECT
+and login, then click on the "My account" link, click on "Update profile" and un-check the box that states "Future offers or 
+information about Microchip's products or services."
+Page 2 of 2Product Change Notification - GBNG-15KQFZ896 - 11 Jul 2017 - CCB 2971 Final Notic...
+7/20/2017http://www.microchip.com/mymicrochip/NotificationDetails.aspx?pcn=GBNG-15KQFZ8...

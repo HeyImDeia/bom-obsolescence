@@ -1,0 +1,37 @@
+{
+  "DigiKeyPartNumber": "445-4890-2-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "445-4890-2-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "445-4890-2-ND",
+      "PcnChangeDate": "2026-10-09T10:15:00Z",
+      "PcnTypeId": "50",
+      "PcnType": "PCN Part Status Change",
+      "PcnDescription": "Life Cycle Status 29/Jul/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2432/Ceramic%20Capacitor%20Product%2007292016.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "445-4890-2-ND",
+      "PcnChangeDate": "2026-10-09T10:15:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Multiple Ceramic Capacitors 17/Jul/2018",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2589/TDK%20-%20Ceramic%20Capacitor%20End%20of%20Life%20Notification%20to%20Distributors%20and%20Reps%20%2007172018%20%28002%29.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "445-4890-2-ND",
+      "PcnChangeDate": "2026-10-09T10:15:00Z",
+      "PcnTypeId": "41",
+      "PcnType": "PCN Part Number",
+      "PcnDescription": "MLCC Part Number Change 30/Nov/2012",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4844/PCN_445_Part_Number_Change.pdf"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+ 
+Texas Instruments, Inc.  PCN# 20150116000B 
+ 
+PCN Number: 20150116000B PCN Date: 05/19/2015 
+Title: Qualification of JCET as an Alternate Assembly Site for Select Devices in PDIP Package  
+Customer Contact: PCN Manager Dept: Quality Services 
+Proposed 1st Ship Date: 04/19/2015 Estimated Sample Availability: Provided upon 
+Request 
+Change Type:  
+ Assembly Site  Assembly Process  Assembly Materials 
+ Design  Electrical Specification  Mechanical Specification 
+ Test Site   Packing/Shipping/Labeling  Test Process 
+ Wafer Bump Site  Wafer Bump Material  Wafer Bump Process 
+ Wafer Fab Site  Wafer Fab Materials  Wafer Fab Process 
+  Part number change  
+PCN Details 
+Description of Change:  
+ 
+Revision B is to announce the retraction of the OP07CP device. This device will continue to be 
+manufactured as prior and will not be subjected to the change described in this notification.  This 
+device is identified with a strikethrough and is highlighted in yellow in the Product Affected 
+Section.  
+ 
+Texas Instruments is pleased to announce the qualification of JCET ChuZhou as an alternate 
+Assembly site for the PDIP devices listed below.  Material differences between the current sites 
+and new site is shown below: 
+ 
+Package 14 pin PDIP 16 pin PDIP 8 pin PDIP 14 pin PDIP 8 pin PDIP 14 pin PDIP 16 pin PDIP 8 pin PDIP 14 pin PDIP 16 pin PDIP
+Mount Compound 4042500 4042500 4147858 4147858 4147858 4147858 4147858 11204001701 11204001701 11204001701
+Mold Compound 4042503 4042503 141002027 141002027 4042503 4042503 4042503 13102026801 13102026801 13102026801
+Lead Finish NiPdAu NiPdAu NiPdAu NiPdAu NiPdAu NiPdAu NiPdAu Matte Sn Matte Sn Matte Sn
+Bond wire composition CU CU Au Au CU CU CU Cu Cu Cu
+Bond wire diameter 0.96 MIL 0.96 MIL 1.0 MIL 0.8 MIL 0.96 MIL 0.96 MIL 0.96 MIL 1.0 MIL 1.0 MIL 1.0 MIL
+MLA ALP FMX JCETCZ 
+ 
+ 
+ 
+Upon expiry of this PCN TI will combine lead free solutions in a single standard part 
+number, for example; CD4052BE – can ship with both Matte Sn and NiPdAu/Ag.  
+ 
+Example: 
+– Customer order for 7500units of CD4052BE with 2500 units SPQ (Standard 
+Pack Quantity per Reel). 
+ 
+–  TI can satisfy the above order in one of the following ways.  
+I. 3 Reels of NiPdAu finish. 
+II. 3 Reels of Matte Sn finish 
+III. 2 Reels of Matte Sn and 1 reel of NiPdAu finish. 
+IV. 2 Reels of NiPdAu and 1 reel of Matte Sn finish.  
+ 
+Reason for Change: 
+Continuity of Supply 
+Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative):  
+None 
+ 
+ 
+ 
+Texas Instruments, Inc.  PCN# 20150116000B 
+Changes to product identification resulting from this PCN: 
+Assembly Site 
+TI Malaysia Assembly Site Origin (22L) ASO: MLA 
+Microchip Technology Assembly Site Origin (22L) ASO: ALP 
+TI Mexico Assembly Site Origin (22L) ASO: MEX 
+JCET Chuzhou Assembly Site Origin (22L) ASO: GP6 
+Sample product shipping label   (not actual product label) 
+ 
+Topside Device marking:  
+Assembly site code for MLA= K 
+Assembly site code for ALP= 8 
+Assembly site code for MEX= M 
+Assembly site code for GP6= F 
+ 
+ 
+Product Affected  
+CD4052BE LM2902N LM393AP SN74HC04N 
+CD4066BE LM2904P NA555P SN74HC138N 
+CD4541BE LM293P NE5532P SN74HC14N 
+LM239N LM324NE3 OP07CP SN74HC165N 
+LM258AP LM339AN SN74HC00N SN74HC595N 
+LM258P LM358AP SN74HC02N ULN2003AIN 
+ 
+ 
+ 
+ 
+Texas Instruments, Inc.  PCN# 20150116000B 
+ 
+ 
+ 
+Texas Instruments, Inc.  PCN# 20150116000B 
+ 
+ 
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below 
+or your local Field Sales Representative. 
+ 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com  
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+Japan PCNJapanContact@list.ti.com 
+ 

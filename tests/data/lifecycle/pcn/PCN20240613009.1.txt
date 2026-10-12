@@ -1,0 +1,164 @@
+ 
+PCN Number: 20240613009.1 PCN Date: June 13, 2024
+Title: Qualification of DFAB and additional Assembly Site/BOM options for select 
+devices
+Customer Contact: Change Management Team Dept: Quality Services
+Proposed 1st Ship Date: September 11, 2024 Sample requests
+accepted until: July 13, 2024*
+*Sample requests received after July 13, 2024 will not be supported.
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Material
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+Texas Instruments is pleased to announce the qualification of its DFAB fabrication facility as 
+an additional Wafer Fab option in addition to Assembly Site/BOM options for the devices 
+listed below.
+Current Fab Site Additional Fab Site
+Current Fab
+Site
+Process Wafer Diameter Additional
+Fab Site
+Process Wafer
+Diameter
+SFAB JI1 150 mm DFAB JI1 200 mm
+Construction differences are as follows:
+Group 1: There are no assembly differences 
+Group 2 device: No material differences between TAI and FMX
+Qual details are provided in the Qual Data Section.
+Reason for Change:
+These changes are part of our multiyear plan to transition products from our 150-millimeter 
+factories to newer, more efficient manufacturing processes and technologies, underscoring 
+our commitment to product longevity and supply continuity.  
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / 
+negative):
+None
+Impact on Environmental Ratings: 
+Checked boxes indicate the status of environmental ratings following implementation of this 
+change. If below boxes are checked, there are no changes to the associated environmental 
+ratings.
+RoHS REACH Green Status IEC 62474
+ No Change  No Change  No Change  No Change
+Changes to product identification resulting from this PCN:
+Fab Site 
+Information:
+Chip Site Chip Site Origin
+Code (20L)
+Chip Site Country Code
+(21L) Chip Site City
+SH-BIP-1 SHE USA Sherman
+ DL-LIN DLN USA Dallas
+Assembly Site Information:
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613009.1
+Assembly Site Assembly Site
+Origin (22L)
+Assembly Country
+Code (23L) Assembly City
+TAI TAI TWN Chung Ho, New Taipei
+City
+FMX MEX MEX Aguascalientes
+Sample product shipping label (not actual product label):
+Group 1 Product Affected (Wafer fab only):
+LM211D SN74LS00NSRG4 SN74LS14DRE4 SN75468D
+LM211DE4 SN74LS04D SN74LS14DRG4 SN75468DE4
+LM211DG4 SN74LS04DG4 SN74LS14N SN75468DR
+LM211DR SN74LS04DR SN74LS14NE4 SN75468N
+LM211DRG4 SN74LS04DRG4 SN74LS14NSR SN75468N-A
+LM211P SN74LS04N SN74LS156NSR SN75468NE4
+LM211PW SN74LS04NE4 SN74LS164DR SN75468NSR
+LM211PWR SN74LS04NSR SN74LS164N SN75468NSRG4
+LM236D-2-5 SN74LS05D SN74LS164NE4 SN75C185DWR
+LM236DR-2-5 SN74LS05DR SN74LS165ADR TL026CD
+LM311D SN74LS05N SN74LS166ADR TL026CDR
+LM311DR SN74LS05NE4 SN74LS20N TL026CPSR
+LM311P SN74LS06D SN74LS20NE4 TL1431CD
+LM311PSR SN74LS06DBR SN74LS21DR TL1431CDR
+LM311PW SN74LS06DG4 SN74LS247DR TL1431CLP
+LM311PWR SN74LS06DR SN74LS247N TL1431CLPME3
+LM336BD-2-5 SN74LS06DRE4 SN74LS247NE4 TL1431CLPR
+LM336BDR-2-5 SN74LS06N SN74LS247NSR TL7700CDGKR
+LM336BLP-2-5 SN74LS06NE4 SN74LS266D TL7700CDGKT
+LM336BLPR-2-5 SN74LS06NS SN74LS266DG4 TL7700CPS
+LM336D-2-5 SN74LS06NSG4 SN74LS273DWR TL7700CPSR
+LM336DR-2-5 SN74LS06NSR SN74LS273N TL7700CPW
+LM336LP-2-5 SN74LS06NSRG4 SN74LS273NE4 TL7700CPWR
+LM336LPR-2-5 SN74LS07D SN74LS273NSR TL7700CPWRG4
+LP211D SN74LS07DBR SN74LS32DR TL7702ACD
+LP211DR SN74LS07DBRG4 SN74LS32DRE4 TL7702ACDR
+LP311D SN74LS07DR SN74LS32DRG4 TL7702AID
+LP311DR SN74LS07DRE4 SN74LS32N TL7702AIDR
+LP311P SN74LS07N SN74LS32NE4 TL7702BCD
+LT1009CD SN74LS07NSR SN74LS32NSR TL7702BCDR
+LT1009CDR SN74LS07NSRG4 SN74LS32NSRG4 TL7702BID
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613009.1
+LT1009CLP SN74LS08D SN74LS373DWR TL7702BIDR
+LT1009CLPM SN74LS08DR SN74LS373N TL7705ACD
+LT1009CLPR SN74LS08DRE4 SN74LS373NE4 TL7705ACDR
+LT1009ID SN74LS08N SN74LS373NSR TL7705ACPS
+LT1009IDR SN74LS08NE4 SN74LS374DWR TL7705ACPSR
+LT1009ILP SN74LS08NSR SN74LS374N TL7705AID
+LT1009ILPR SN74LS09DR SN74LS374NE4 TL7705AIDR
+LT1013CD SN74LS09DRE4 SN74LS374NSR TL7705BCD
+LT1013CDR SN74LS09NSR SN74LS377DWR TL7705BCDR
+LT1013CP SN74LS123D SN74LS47D TL7705BID
+LT1013DD SN74LS123DE4 SN74LS47DR TL7705BIDR
+LT1013DDE4 SN74LS123DR SN74LS47N TL7705CPS-B
+LT1013DDG4 SN74LS123DRG4 SN74LS47NE4 TL7705CPSR-B
+LT1013DDR SN74LS123N SN74LS47NSR TL7709ACD
+LT1013DID SN74LS123NE4 SN74LS540DBR TL7709ACDR
+LT1013DIDR SN74LS123NSR SN74LS540DWR TL7712ACD
+LT1013DIP SN74LS123NSRG4 SN74LS540N TL7712ACDR
+LT1013DP SN74LS136DR SN74LS540NS TL7712AIDR
+LT1014CN SN74LS138D SN74LS540NSR TL7715ACD
+LT1014DDW SN74LS138DG4 SN74LS541DBR TL7726CD
+LT1014DDWR SN74LS138DR SN74LS541DW TL7726CDR
+LT1014DIDW SN74LS138DRE4 SN74LS541DWR TL7726ID
+LT1014DIDWR SN74LS138N SN74LS541N TL7726IDR
+P82B715DR SN74LS138NE4 SN74LS541NE4 TL7733BCD
+P82B715DRG4 SN74LS139ADR SN74LS541NSR TL7733BCDR
+P82B715P SN74LS139ADRE4 SN74LS74ADR TL7733BID
+P82B715PE4 SN74LS139AN SN74LS74ADRG4 TL7733BIDR
+P82B96DGKR SN74LS139ANE4 SN74LS74AN TPD4E002DRL2
+P82B96DGKRG4 SN74LS145DR SN74LS74ANE4 TPD4E002DRLR
+P82B96DR SN74LS145DRE4 SN74LS74ANSR TPD5E003DPFR
+P82B96DRG4 SN74LS145N SN74LS74ANSRG4 TS321IDBVR
+P82B96P SN74LS145NE4 SN74LS86ADR TS321IDBVT
+P82B96PWR SN74LS145NSR SN74LS86ADRE4 TS321IDR
+P82B96PWRG4 SN74LS14D SN74LS86AN TSS521DR
+SN74LS00DR SN74LS14DBR SN74LS86ANE4 TSS721ADR
+SN74LS00N SN74LS14DE4 SN74LS86ANSR
+SN74LS00NE4 SN74LS14DG4 SN75185DBR
+SN74LS00NSR SN74LS14DR SN75185DWR
+Group 2 Product Affected (Wafer fab, Assembly site from TAI to FMX):
+TL7705BQD TL7705BQDG4 TL7705BQDR TL7705BQDRG4
+ For alternate parts with similar or improved performance, please visit the product page on 
+TI.com 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613009.1
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613009.1
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240613009.1

@@ -1,0 +1,37 @@
+{
+  "DigiKeyPartNumber": "497-1575-5-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "497-1575-5-ND",
+      "PcnChangeDate": "2026-10-01T12:15:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Adv Material Notice 8/Apr/2019",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/325/CRP-19-11478.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-1575-5-ND",
+      "PcnChangeDate": "2026-06-08T23:34:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "IPD/15/9234 11/May/2015",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/IPD-15-9234.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-1575-5-ND",
+      "PcnChangeDate": "2026-09-23T08:54:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev 13/Sep/2023",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5559/AMS-23-14285.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-1575-5-ND",
+      "PcnChangeDate": "2026-10-09T01:45:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Box Label Chg 28/Jul/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/853/CRP-16-9871.pdf"
+    }
+  ]
+}

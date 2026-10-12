@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "STM32F103C8T6",
+    "namespace": "STMicroelectronics"
+  },
+  "recorded_at": "2026-10-12T16:15:25.863477+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "STM32F103C8T6",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "STM32F103C8T6",
+          "Manufacturer": {
+            "Name": "STMicroelectronics"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32F103C8T6/1646338",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 7398,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "497-6063-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "497-6063-ND"
+      ],
+      "answer_file": "STM32F103C8T6_pcns.json"
+    }
+  ]
+}

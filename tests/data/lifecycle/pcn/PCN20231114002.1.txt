@@ -1,0 +1,173 @@
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+PCN Number:  20231114002.1 PCN Date:   November 
+15, 2023 
+Title: Qualification of RFAB using qualified Process Technology, Die Revision and additional 
+Assembly site/BOM options for select devices  
+Customer Contact:  Change Management Team  Dept: Quality Services  
+Proposed 1st Ship Date:  Feb 14, 2024 Sample requests 
+accepted until: Dec 14, 2023* 
+*Sample requests received after December 14, 2023 will not be supported.  
+Change Type:   
+ Assembly Site  Design  Wafer Bump Material  
+ Assembly Process   Data Sheet  Wafer Bump Process  
+ Assembly Materials   Part number change   Wafer Fab Site  
+ Mechanical Specification   Test Site  Wafer Fab Material  
+ Packing/Shipping/Labeling   Test Process   Wafer Fab Process  
+PCN Details 
+Description of Change:  
+Texas Instruments is pleased to announce the addition of RFAB using the TIB qualified process 
+technology and additional Assembly site (MLA) and BOM options  for select  devices listed below in 
+the product affected section.   
+ 
+Current Fab Site  Additional Fab Site  
+Current Fab 
+Site 
+Process Wafer 
+Diameter 
+Additional 
+Fab Site 
+Process Wafer 
+Diameter 
+SFAB JI1 150 mm RFAB TIB 300 mm 
+The die was also changed as a result of the process change.  
+ 
+Construction differences are as follows:  
+ 
+Group 1 BOM Table  (Process  migration & BOM option qualification):   
+  Current  Proposed 
+Wire type/diam  0.8mil Au, 0.96mil Cu  0.8mil Cu 
+ 
+Group 2 BOM Table (Process  migration & MLA as an additional Assembly site):   
+  TI Mexico TI Malaysia  
+Wire type/diam  0.96mil Cu 0.8mil Cu 
+ 
+Group 3 BOM Table (Process  migration & MLA as an additional Assembly site) :  
+  UTL2 TI Malaysia 
+Wire type/diam  1.0mil au 0.8mil Cu 
+Mount compound  PZ0013 4147858 
+Mold compound  CZ0094 4211880 
+ 
+Qual details are provided in the Qual Data Section.  
+Reason for Change:  
+Continuity of supply  
+Anticipated impact on Form, Fit, Function, Quality or Re liability (positive / negative):  
+None 
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+Impact on Environmental Ratings :  
+ 
+Checked boxes indicate the status of environmental ratings following implementation of this 
+change. If below boxes are checked, there are no changes to the associated environment al ratings. 
+ 
+RoHS REACH Green Status  IEC 62474 
+ No Change  No Change  No Change  No Change 
+ 
+Changes to product identification resulting from this PCN:  
+Fab Site Information:     
+Chip Site Chip Site Origin 
+Code (20L) Chip Site Country Code (21L)  Chip Site City 
+SH-BIP-1 SHE USA Sherman 
+RFAB RFB USA Richardson  
+ 
+Die Rev: 
+Current                        New     
+Die Rev [2P] Die Rev [2P] 
+A, B A 
+ 
+Assembly Site Information:  
+Assembly Site Assembly Site Origin 
+(22L) 
+Assembly Country Code 
+(23L) Assembly City  
+TI Mexico MEX MEX Aguascalientes 
+UTL2 NS2 THA Bangpakong, 
+Chachoengsao  
+TI Malaysia  MLA MYS Kuala Lumpur  
+ 
+Sample product shipping label (not actual product label)  
+ 
+ 
+ 
+Product Affected:  
+Group 1 Device list: (Process  migration & BOM option qualification)  
+LM833DR RC4560IP RC4580IP TL5580IPWR  
+MC33078DR  RC4560IPWR  RC4580IPWR    
+NE5532AP  RC4580IDR  SA5532AP   
+NE5532P RC4580IDR-NF SA5532P   
+ 
+Group 2 Device list: ( Process migration & MLA as an additional Assembly site ) 
+NE5532ADR RC4560IDR  SA5532DR TL5580IDR 
+NE5532DR SA5532ADR TL5580AIDR    
+ 
+Group 3 Device list : (Process migration & MLA as an additional Assembly site)   
+LM833DGKR MC33078DGKR  
+ 
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated            TI Information – Selective Disclosure                 PCN# 20231114002.1                                                                                                                 
+ 
+ 
+ 
+For questions regarding thi s notice, e -mails can be sent to Change Management team  or your 
+local Field Sales Representative.  
+ 
+ 
+IMPORTANT NOTICE AND DISCLAIMER  
+ 
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, 
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS.  
+ 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or 
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource. 
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources.  
+ 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

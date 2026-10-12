@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "GRM188R71H104KA93D",
+    "namespace": "Murata Electronics"
+  },
+  "recorded_at": "2026-10-12T16:14:23.718106+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "GRM188R71H104KA93D",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "GRM188R71H104KA93D",
+          "Manufacturer": {
+            "Name": "Murata Electronics"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587143",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2019-03-31T05:00:00+00:00",
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "490-1519-2-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "490-1519-2-ND"
+      ],
+      "answer_file": "GRM188R71H104KA93D_pcns.json"
+    }
+  ]
+}
