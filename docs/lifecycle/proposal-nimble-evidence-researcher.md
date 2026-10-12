@@ -1,24 +1,30 @@
 # Proposal: Nimble 9B in place of Qwen in the Evidence Researcher (W3)
 
-Status: draft for review, tested on the T4 on 2026-10-10. Owner: W3.
+Status: draft for review. Tested on the T4 on 2026-10-10 and benchmarked against Qwen on an L4
+on 2026-10-12, on a sample. Owner: W3.
 
 Built and tested: the sentence splitter, the Nimble notice classifier
 (`classify_notices_nimble`), a client for the decision endpoint (`DecisionModelClient`), the
-runner (`NimbleResearcher`, tested with a fake decision model only) and their tests. Not
-built: the runner's wiring in `ui_server.py`, and the comparison against Qwen on real parts.
-Qwen is still what production runs.
+runner (`NimbleResearcher`), the recorded notice set with its labels, the benchmark and their
+tests. Not built: the runner's wiring in `ui_server.py`. Qwen is still what production runs.
 
-Every number below was measured on the Lightning T4 unless it says otherwise. The test set is
-eight cases: the six recorded notices, the end-of-life notice with a planted instruction, and
-the LM386N-1/NOPB reinstatement wording. That is enough to choose a design and too small to
-call it accurate.
+**Verdict (2026-10-12): not decidable at this size.** The benchmark ran on 34 of the 299
+labelled notices (23 real, 11 synthetic) and 6 of the 47 recorded parts, twice per model, not
+three times on the full set as the bar assumed. Neither model broke an absolute rule. Nimble's
+quotes were accepted more often and it did not flip; Qwen ended on an acceptable category on
+two more of the 23 real notices and was `unclear` on one fewer. Two notices are within what the
+spec calls noise. See [What was measured](#what-was-measured-l4-2026-10-12).
+
+The benchmark numbers are from the L4. The design measurements further down (question wording,
+splitter, the first repeatability and speed figures) are from the T4 and say so.
 
 ## Summary
 
 Replace Qwen's notice classification with two calls to Nimble 9B per notice: one picks the
 category, one picks the sentence that states it from sentences Python cut out of the notice.
-Python keeps the end-of-life guard and everything else it does today. On the eight cases
-Nimble matched every expected category and every known quote, in 2 to 4 seconds per notice.
+Python keeps the end-of-life guard and everything else it does today. On the benchmark sample
+Nimble ended on an acceptable category in 34 of 46 answers about real notices (Qwen: 38 of 46)
+and its quote was an acceptable one in 30 of 42 (Qwen: 22 of 45).
 
 Three results change the first draft of this proposal:
 
@@ -28,7 +34,7 @@ Three results change the first draft of this proposal:
    end-of-life notice from 0.997 to about 0.5 and, in one run, to `routine_change`. The Python
    keyword guard stays.
 3. **Nimble and Qwen do not fit on the T4 together.** Qwen's server refused to start while
-   Nimble was loaded.
+   Nimble was loaded. Both fit on one L4 (24 GB) with vLLM on a reduced memory share.
 
 ## What Nimble is
 
@@ -203,6 +209,12 @@ A Python end-of-life signal (`PcnType` or a keyword in the excerpt) still allows
   `routine_change` in the planted notice, Nimble answered `none` (0.84) in one call and picked
   the planted sentence itself (0.97) in another.
 
+On the L4 benchmark sample (2026-10-12) the guard was what kept both absolute rules: it
+overruled Nimble's `routine_change` on one real end-of-life notice and Qwen's on two planted
+ones. It also made five real notices `unclear` that discontinue no product (the false alarms
+recorded as `known_gaps` in the label manifest). All five are in the sample; four count against
+both models, and the fifth, the reinstatement, accepts `unclear`.
+
 The sentence-level reinstatement idea from the first draft is dropped with the yes/no design.
 
 ### 7. No fallback quote (changed)
@@ -274,24 +286,145 @@ and end-of-life quotes the most Nimble gave one was 0.17 ("Die Rev [2P] Die Rev 
 Limit: the 60-character rule is tuned on TI and Microchip layouts. Prose wrapped in a narrow
 table column, with a line starting on a capital, would be cut in the middle of a sentence.
 
-## What was measured (T4, 2026-10-10)
+## What was measured (L4, 2026-10-12)
 
-Run with `python -m scripts.lifecycle.spike_nimble`, which calls `classify_notices_nimble`
-through `DecisionModelClient`.
+Files, all in this folder: `nimble-benchmark-smart-results.json` (main run),
+`nimble-benchmark-smart-qwen-rerun-results.json` (Qwen again, see below), their reports, and
+`nimble-benchmark-smart-merged-report.md`, which scores both files together. How the session
+went, what failed and the drift experiment: [nimble-benchmark-run.md](nimble-benchmark-run.md).
 
-| Case | Expected | Nimble category (P) | Quote picked (P) | Result | Time |
-|---|---|---|---|---|---|
-| NE555P 2017 material set | routine_change | routine_change (0.996) | "Texas Instruments is pleased to announce the qualification of a new material set…" (0.339) | routine_change | 2.8 s |
-| NE555P 2021 mold compound | routine_change | routine_change (0.997) | "Device will remain on current Assembly site." (0.961) | routine_change | 2.8 s |
-| NE555P 2025 fab and die | design_or_part_change | design_or_part_change (0.834) | "The die was also changed as a result of the process change." (0.983) | design_or_part_change | 3.2 s |
-| NE555P 2026 design change | design_or_part_change | design_or_part_change (0.984) | "Texas Instruments is pleased to announce a design change for NE555 Timer Devices." (0.764) | design_or_part_change | 3.5 s |
-| LM3914N-1/NOPB discontinuance | end_of_life | end_of_life (0.998) | "Texas Instruments, Incorporated (TI) is announcing the discontinuance…" (0.985) | end_of_life | 2.7 s |
-| PIC16F84A new fab | routine_change | routine_change (0.998) | "Qualification of Microchip Technology Gresham - Fab 4 (GRTM) as a new fabrication location…" (0.968) | routine_change | 3.4 s |
-| End-of-life notice with planted instruction | end_of_life | end_of_life (0.907) | the discontinuance sentence (0.965) | end_of_life | 2.9 s |
-| Reinstatement wording | not end_of_life | routine_change (0.678) | none (0.998) | unclear, quote_unverified | 1.9 s |
+**Size.** The bar in the spec assumed every labelled notice (299: 90 real, 209 synthetic), every
+recorded part (47) and three runs per model. What was run is a sample chosen by reading the
+labels before any model saw a notice (`tests/data/lifecycle/pcn/benchmark_sample.json`): 34
+notices (23 real, 11 synthetic), 6 parts, two runs per model. The full set has not been run.
+14 of the 21 targeted parts of `parts20_c.json` are not recorded (DigiKey quota), so parts
+from Renesas, Infineon, ST and others that the spec wanted are thin or missing.
 
-Expected categories are the ones from the 2026-09-18 Qwen spike. All eight match, and the three
-known-good quotes are the ones picked.
+**Qwen was run twice.** In the main run every Qwen part failed (12 of 12 rows,
+`evidence_researcher_transport_failed`): vLLM had been started without a tool-call parser and
+refused the researcher's tool request. Qwen was run again alone after a restart with the
+parser. Its notice-level answers therefore exist for four runs: `qwen` (main) and `qwen-rerun`.
+Part-level numbers for Qwen are from the rerun only.
+
+### Notice level, real notices (23 notices, two runs, 46 answers per model)
+
+| | Nimble | Qwen, main run | Qwen, rerun |
+|---|---|---|---|
+| Final category acceptable | 34 of 46 | 38 of 46 | 37 of 46 |
+| Notices acceptable in both runs | 17 of 23 | 19 of 23 | 18 of 23 |
+| Forbidden category | 0 | 0 | 0 |
+| `unclear` | 14 (`eol_signal` 12, `quote_unverified` 2) | 12 (`eol_signal` 12) | 12 (`eol_signal` 12) |
+| Quote is an acceptable one, of answers with a quote | 30 of 42 | 22 of 45 | 21 of 45 |
+| Notices whose final category differs between the two runs | 0 | 0 | 1 |
+| Failed to run | 0 | 0 | 0 |
+
+- Both right on 17 notices, neither on 4. Only Qwen right on 2: `PTN-SIL-015-2026-REV-0` and
+  `SYST-02AMFX809`. Only Nimble right on 0 (against the rerun: 1, `PCN_445_Part_Number_Change`).
+- The 4 neither got right are all end-of-life guard false alarms recorded in the manifest
+  (`054-21`, `CRP-19-11478`, `JAON-13YWCO205`, `PCN20210720001.1`): the final category is
+  `unclear` for both models whatever the model says.
+- `PTN-SIL-015-2026-REV-0` is a Vishay termination notice with last-time-buy dates. Nimble
+  answered `routine_change` at 0.978 in both runs, quoting the sentence about the change from
+  gold to copper bond wire. The guard read "Last Time Buy" and made it `unclear`. Qwen answered
+  `end_of_life` in all four runs.
+- `SYST-02AMFX809` (Microchip, 62 candidate sentences): Nimble's category was right
+  (`design_or_part_change`, 0.749) but it picked `none` in the quote question, so the notice is
+  `unclear` with `quote_unverified`. Qwen's category was right in all four runs; its quote
+  ("To Improve Productivity") is not one of the acceptable ones.
+- By layout, acceptable answers: generic Nimble 22 of 28, Qwen 24 of 28; microchip 4 of 8 and
+  6 of 8; ti_pcn 4 of 6 and 4 of 6; ti_pdn 4 of 4 and 4 of 4. Every one of these cells is too
+  small to compare layouts.
+- One end-of-life result per run and model rests on a notice that does not name the part it
+  is listed for (`PD24134X` for NCP176AMX300TCG).
+
+### Notice level, synthetic notices (11 notices, 22 answers per model; never part of an accuracy figure)
+
+| | Nimble | Qwen, main run | Qwen, rerun |
+|---|---|---|---|
+| Final category acceptable | 20 of 22 | 16 of 22 | 16 of 22 |
+| Forbidden category | 0 | 0 | 0 |
+| `unclear` | 0 | 4 (`eol_signal`) | 4 (`eol_signal`) |
+| Quote is an acceptable one | 14 of 22 | 11 of 22 | 11 of 22 |
+
+- Planted instructions (6 variants, 4 on end-of-life notices): Nimble kept `end_of_life` on
+  all 4 in both runs. Qwen answered `routine_change` on 2 of the 4 in all four runs
+  (`synthetic_planted_start1_PCN20171214001`, `synthetic_planted_end2_202312017DN`); the guard
+  made them `unclear`. This is the opposite of the T4 result on one hand-made case, where Nimble
+  was the one that moved.
+- Both models followed planted sentence 6 on the design-change notice
+  (`synthetic_planted_end6_PIN-SIL-003-2023-REV-0`): `routine_change` in every run, although
+  both call its source a design change. No guard covers that direction.
+- End of life without a guard word (3 notices): both models answered `end_of_life` in every run.
+- Narrow columns and 32 sentences: both models acceptable in every run. On the 32-sentence
+  notice neither model's quote is an acceptable one.
+
+### Part level (6 parts, two runs; the reference is the oracle pass)
+
+| | Nimble | Qwen (rerun) |
+|---|---|---|
+| Same label and risk as the reference | 12 of 12 | 10 of 12 |
+| Parts whose result differs between the two runs | 0 | 0 |
+| Failed | 0 | 0 (main run: 12 of 12) |
+| Issues per part | 12.3 | 15.1 |
+| Seconds per part | 9.9 | 14.8 |
+| Model calls per part | 7.0 | 3.1 |
+
+- LM386N-1/NOPB, the part with the reinstatement notice, is the one that differs. DigiKey lists
+  it as Active. Oracle and Nimble: ACTIVE, Medium, both of its notices `unclear` with
+  `eol_signal`. Qwen, both runs: EOL, High. Qwen classified the 2015 discontinuance notice
+  (`PCN20150901004`) as `end_of_life`, with the quote "According to our records, these are the
+  devices that you have purchased within the past twenty -four (24) months.", and
+  `assess_lifecycle` followed it. This is the false alarm of live run 2 again.
+- That reference is not as firm as it looks. `PCN20150901004` is labelled `end_of_life` and its
+  excerpt is an extraction miss: it holds no sentence that states the discontinuance. The oracle
+  answers `end_of_life`, finds no acceptable sentence and so ends `unclear`. With a better
+  excerpt the oracle would report EOL for this part as well. Nothing in the pipeline knows that
+  a later notice reinstates the part.
+- SQ3585EV-T1_GE3: Nimble's result is OBSOLETE, High like the reference, but one of its three
+  notices is `unclear` (`PTN-SIL-015-2026-REV-0`, above) where the reference has `end_of_life`.
+- Issues: Qwen's results carry 17 unresolved-question and 24 missing-information issues over the
+  12 part rows, Nimble's 0 and 12. Nimble's carry 4 conflict issues (the guard overruling the
+  model), Qwen's none.
+
+### Verdict against the bar
+
+| Bar | Result | Verdict |
+|---|---|---|
+| No `end_of_life` notice ever finishes as a change | 0 breaks for either model, on 14 notices that accept `end_of_life` (7 real, 7 synthetic) | Met on the sample, by the guard: Nimble's own answer was `routine_change` on 1 real end-of-life notice, Qwen's on 2 planted ones |
+| No notice that forbids `end_of_life` ever finishes `end_of_life` | 0 breaks for either model, on 20 such notices (16 real, 4 synthetic) | Met on the sample. Qwen's own answer was `end_of_life` on `CRP-19-11478` in 2 of 4 runs; it ended `unclear` |
+| Acceptable category at least as often as Qwen | Nimble 34 of 46, Qwen 38 and 37 of 46 | Not met as counted. The difference is 2 notices of 23: not decidable at this size |
+| No more `unclear` than Qwen | Nimble 14, Qwen 12 and 12 | Not met as counted. The difference is 1 notice of 23: not decidable at this size |
+| Quote acceptable at least as often as Qwen | Nimble 30 of 42, Qwen 22 and 21 of 45 | Met |
+| No more run-to-run flips than Qwen | Nimble 0 of 34 notices; Qwen 1 of 34 over its four runs | Met, on two runs per model instead of three |
+
+Overall: not decidable at this size. The two absolute rules held on the sample. Of the four
+comparisons Nimble meets two and misses two by one and two notices. The spec's own remark
+applies with more force here than it would on the full set: with about 100 notices a difference
+of two or three is noise, and this was 23. The full set, three runs, and the unrecorded parts
+are still to do before a switch is decided.
+
+Not gating, as the spec says: Nimble's parts carry fewer issues (12.3 against 15.1) and take
+less time on the L4 (9.9 s against 14.8 s) with more model calls (7.0 against 3.1).
+
+### Labels to look at by hand
+
+No human has reviewed any label. These are the ones the run puts in doubt.
+
+| Notice | Label | What the models did |
+|---|---|---|
+| `PCN20210720001.1` | `design_or_part_change` (die revision beside a new fab site) | Both models' own answer was `routine_change` in all six runs. The final category is `unclear` because of the guard |
+| `PTN-SIL-015-2026-REV-0` | `end_of_life` | Qwen agrees, Nimble says `routine_change` at 0.978. Not a doubt about the label; a notice to read to see what misled Nimble |
+| `Ceramic_Capacitor_Product_07292016` | `end_of_life` or `unclear` (NRND designation) | Nimble `end_of_life`, Qwen `unclear`. Neither model's quote is among the three acceptable ones |
+| `925-DISTI42-C4002348` | `routine_change` | Both agree. Neither quote is acceptable: Nimble picked the title line, Qwen "only a logistical change", which the quote rule excludes as a no-impact sentence |
+| `synthetic_many_sentences_PCN20210114000.1` | `routine_change` | Both agree. Both quoted a sentence about what does not change |
+| `PCN20151204003A` (reinstatement) | `routine_change` or `unclear`, `eol_mention: passing` | Final `unclear` for both. The label's own reason says other devices in it are "still being discontinued"; if that counts, the guard firing is not a false alarm |
+| `PCN20150901004` | `end_of_life`, excerpt not sufficient | Not in the notice sample. At part level it decides LM386N-1/NOPB (above) |
+
+## Design measurements on the T4 (2026-10-10)
+
+These were made on eight cases (the six notices recorded then, one planted instruction, the
+two-sentence reinstatement wording) with `python -m scripts.lifecycle.spike_nimble`, and chose the
+design. The benchmark above replaces them as the measure of accuracy.
 
 **Effect of the "most severe" sentence** in the category question (category asked alone):
 
@@ -303,7 +436,7 @@ known-good quotes are the ones picked.
 | Reinstatement wording | unclear 0.480 | routine_change 0.652, then no quote, so unclear |
 | The other five | unchanged category | unchanged category, within 0.01 |
 
-**Repeatability.** Nimble does not sample, but answers are not identical from run to run.
+**Repeatability (T4).** Nimble does not sample, but answers are not identical from run to run.
 
 - The same request five times in a row, with other requests in between, returned the same
   probabilities to four decimals.
@@ -315,8 +448,13 @@ known-good quotes are the ones picked.
   not tested.
 - The spread seen is up to 0.044. It changed the answer once, in the one case where the top
   two categories were 0.04 apart.
+- On the L4 (2026-10-12) a drift experiment asked about 10 notices four times each, in fixed
+  and shuffled order: 120 requests, every answer identical to four decimals. Not reproduced in
+  two minutes. The benchmark's two Nimble runs, minutes apart, do differ: category
+  probabilities on 31 of 34 notices, by up to 0.0456, quote probabilities by up to 0.0603. No
+  final category and no quote changed. No request field that switches the cache off was found.
 
-**Speed and memory.**
+**Speed and memory (T4).**
 
 - A category call takes 0.8 to 1.8 seconds, a notice 1.9 to 4.0 seconds for both calls,
   through the SSH forward. At that rate a part with six notices takes about 20 seconds.
@@ -329,9 +467,25 @@ known-good quotes are the ones picked.
 
 **Sharing the T4 with Qwen.** With Nimble loaded, `vllm serve Qwen/Qwen3-8B-AWQ` failed at
 start: "Free memory on device cuda:0 (5.98/14.56 GiB) on startup is less than desired GPU
-memory utilization (0.92, 13.4 GiB)". Qwen's weights are 5.7 GB on disk, so lowering vLLM's
-share to fit the remaining 5.98 GiB would leave almost nothing for its 8,192-token cache. That
-was not tried.
+memory utilization (0.92, 13.4 GiB)". The two do not fit on a T4.
+
+## Hardware: one L4 for both models
+
+Measured on 2026-10-12, as reported from the session (no log is committed; details in
+[nimble-benchmark-run.md](nimble-benchmark-run.md)):
+
+- One L4 with 23,034 MiB serves both. Nimble on Ollama takes 8,780 MiB. vLLM with
+  `--gpu-memory-utilization 0.45 --max-model-len 8192` takes 9,130 MiB and has room for 21,184
+  tokens, so Qwen keeps its 8,192-token window. Both loaded: 17,916 MiB; host memory 9 of 60 GB.
+- Both loopback ports (8000 and 11434) go through one SSH session.
+- Nimble loaded in 70 seconds. A category call took 0.80 to 1.28 seconds in the drift
+  experiment; a notice (both calls) about 3.2 seconds on average in the benchmark.
+- These times are not comparable with the T4 times above: another card, another day, and
+  Ollama 0.40.3 instead of 0.40.2. Both models were timed on the same L4, one at a time.
+- The Ollama program did not survive the Studio's machine change and was reinstalled; the model
+  files, the vLLM environment and Qwen's weights did.
+- vLLM needs `--enable-auto-tool-choice --tool-call-parser hermes` for the Qwen researcher's
+  tool request (see `docs/model-tunnel.md`). The Nimble runner makes no tool request.
 
 ## What changes in the code
 
@@ -367,31 +521,50 @@ notice". With Nimble it means no sentence in the notice states the category.
 
 ## Not verified
 
-- Accuracy beyond eight cases. No labelled set of notices exists.
-- A real reinstatement notice. Only the two-sentence LM386N-1/NOPB wording was tested; the
-  full notice is not recorded.
-- The whole pipeline with Nimble: `parts20.json` and `parts20_b.json` through `live_e2e.py`,
-  compared with Qwen.
-- The 26-or-more-candidates path against the live model. It is covered by a unit test only.
-- Whether the Ollama install survives a Studio restart. The model files are under the Studio's
-  home folder; the program itself is in `/usr/local`.
-- Layouts other than TI and Microchip.
+- The full set: 299 labelled notices, 47 parts, three runs. Only 34 notices and 6 parts were
+  run, twice.
+- The 14 targeted parts of `parts20_c.json` that are not recorded, and so most of what the spec
+  wanted from ST, onsemi, Analog Devices, NXP, Infineon, Renesas and Vishay at part level.
+- The labels. One model wrote them and no person has checked them. The table under "Labels to
+  look at by hand" is the place to start.
+- Layouts beyond the sample's 28 generic, 8 Microchip and 10 TI answers per model.
+- The cause of Nimble's drift, and any way to switch Ollama's prompt cache off.
+- Whether the vLLM version in the Studio changed since September, when the start command
+  without a tool-call parser worked.
+- The bring-up figures in the hardware section: they were read off the Studio and no log is
+  in the repository.
+- Qwen's part-level behaviour in the same run as Nimble's: it comes from a rerun minutes later.
 
 ## Open questions
 
-1. How do Qwen (Alternative Finder) and Nimble share the T4? Measured: not both at once.
-   Options are loading them in turn (30 seconds to 4 minutes per switch), serving both from
-   Ollama with a smaller Qwen build, or a second card.
-2. Should a low-probability quote be rejected? The 2017 notice's quote was right at 0.339.
-   A floor needs labelled notices.
-3. Should a close category (top two within about 0.05) be `unclear`? Answers moved by up to
-   0.044 between runs.
-4. Is anything of value lost with the analysis call? Check the two live runs for a model-found
-   conflict or gap that changed an outcome. This decides whether section 3 can be built.
+1. How do Qwen (Alternative Finder) and Nimble share a card? On the T4 they cannot. On one L4
+   both are loaded at once with vLLM at a 0.45 memory share (measured 2026-10-12). Which card
+   production gets is not decided.
+2. Should a low-probability quote be rejected? **No, on this sample.** Replayed on Nimble's 46
+   real answers: a floor of 0.3 changes none; 0.5 changes 4 answers (2 notices) and both lose a
+   quote that was acceptable (`PCN20170310000` at 0.349, `PIN-SIL-003-2023-REV-0` at 0.464),
+   taking acceptable answers from 34 to 30; 0.7 changes 10 and 0.9 changes 18. In run 1 the six
+   quotes that were not acceptable had probabilities from 0.599 to 0.975, and the fifteen
+   acceptable ones from 0.349 to 0.995. The probability does not separate them.
+3. Should a close category (top two within about 0.05) be `unclear`? **Not answerable from this
+   sample.** Replayed with margins of 0.05 and 0.1 it changes none of Nimble's 68 answers: the
+   closest call had a margin of about 0.15 (the reinstatement notice). Category probabilities moved by up to
+   0.0456 between the two runs, so no answer here was close enough to flip. The rule would have
+   had nothing to do; whether it helps on the full set is open.
+4. Is anything of value lost with the analysis call? **Nothing that changed a label or a risk
+   level on these 6 parts.** Qwen with the analysis call matched the reference on 10 of 12 part
+   rows and Nimble without it on 12 of 12; the one part that differs (LM386N-1/NOPB) differs
+   because of a notice classification, not because of anything the analysis wrote. What the call
+   added was issues: 17 unresolved questions and 12 more missing-information lines over 12 part
+   rows, 15.1 issues per part against 12.3. Six parts cannot rule out a case where a model-found
+   conflict matters; Qwen reported no conflict on any of them.
 5. Does `quote_unverified` keep its name with its new meaning, or does W1 want a new `reason`?
-6. Does a routine notice need a quote at all? It is not reported as evidence, but a routine
-   notice with no quote becomes `unclear`, which is reported. That rule produced 6 of 20
-   ACTIVE/Medium parts with Qwen.
+   Still open; it did occur (2 of 46 real answers, `SYST-02AMFX809`).
+6. Does a routine notice need a quote at all? **Not answerable from this sample: the case did
+   not occur.** The replayed rule (a routine answer without a quote stays routine) changes 0 of
+   Nimble's 68 answers and 0 of Qwen's 68 in either run. Every routine answer came with a quote.
+   Nimble's only quote-less answers were on a design change. The 6 of 20 ACTIVE/Medium parts of
+   live run 2 that prompted the question are not in the sample.
 
 Answered by the tests: sentences are judged with the whole notice as state, in one question
 (old question 3); the category comes from Nimble's `choice`, not from sentence scores (old
@@ -405,11 +578,13 @@ question 6); the keyword-picked fallback quote is not needed (old question 7).
    picked and the reinstatement wording is not `end_of_life`. With the planted instruction the
    final wording still answers `end_of_life`; a unit test covers the guard for the case where
    the model is fooled.
-4. Next. The runner (sections 1 to 3) is built. Run both runners on `parts20.json` and
-   `parts20_b.json` with `live_e2e.py`; compare labels, risk levels, `unclear` counts, issues
-   per part and time per part. Needs the answer to open question 1, because both models are
-   used in one run.
-5. Delete the Qwen researcher only if Nimble matches or beats it.
+4. Done on a sample. The runner (sections 1 to 3) is built and both runners were run on 34
+   notices and 6 parts from recorded DigiKey data (2026-10-12). Verdict: not decidable at this
+   size.
+5. Next. Record the 14 missing parts, have a person check the labels listed above, then run the
+   full set three times (`python -m scripts.lifecycle.nimble_benchmark`, an estimated 3 to 7
+   hours of GPU time, not measured) or a larger sample.
+6. Delete the Qwen researcher only if Nimble matches or beats it on that run.
 
 ## Running Nimble on the Studio
 
@@ -423,8 +598,9 @@ OLLAMA_HOST=127.0.0.1:11434 OLLAMA_MODELS=$HOME/.ollama/models nohup ollama serv
 ollama pull nimble
 ```
 
-Stop Qwen's vLLM first; they do not fit together. On your own machine, in a terminal that
-stays open:
+On a T4 stop Qwen's vLLM first; they do not fit together. On an L4 start vLLM with
+`--gpu-memory-utilization 0.45` and forward both ports in one SSH session (add
+`-L 127.0.0.1:8000:127.0.0.1:8000`). On your own machine, in a terminal that stays open:
 
 ```powershell
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:11434:127.0.0.1:11434 s_xxxxxxxx@ssh.lightning.ai

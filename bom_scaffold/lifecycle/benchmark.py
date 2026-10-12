@@ -536,3 +536,20 @@ def run_benchmark(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], *
 def report_text(results: Any, labels: Mapping[str, NoticeLabel]) -> str:
     """The Markdown report of saved answers, through the scoring function."""
     return render_report(score(labels, parse_answers(results)))
+
+
+def with_second_run(results: Mapping[str, Any], second: Mapping[str, Any], suffix: str) -> dict[str, Any]:
+    """`results` plus the model rows of a second results file, their model and runner renamed `<name>-<suffix>`.
+
+    For scoring a rerun beside the run it repeats: nothing of either file is replaced, so a
+    failed row of the first run stays in the report. The second file's oracle rows are left
+    out (the first file has the reference); its `meta` is kept under `second_runs`.
+    """
+    merged = deepcopy(dict(results))
+    merged["notice_answers"] = merged["notice_answers"] + [
+        {**row, "model": f"{row['model']}-{suffix}"} for row in deepcopy(list(second["notice_answers"]))]
+    merged["part_results"] = merged["part_results"] + [
+        {**row, "runner": f"{row['runner']}-{suffix}"} for row in deepcopy(list(second["part_results"]))
+        if row["runner"] != REFERENCE_RUNNER]
+    merged["meta"] = {**merged.get("meta", {}), "second_runs": {suffix: second.get("meta", {})}}
+    return merged
