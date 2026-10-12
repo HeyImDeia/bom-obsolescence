@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from typing import Any, Callable, Literal, Mapping, NamedTuple, Sequence, get_args
 
-from .pcn_classifier import CATEGORIES, Category
+from .pcn_classifier import CATEGORIES, Category, normalize
 from .pcn_documents import PCN_DOCUMENT_HOST, Layout, approved_document_url
 
 
@@ -28,6 +28,11 @@ _CHANGES: tuple[Category, ...] = ("routine_change", "design_or_part_change")
 EolMention = Literal["none", "real", "passing"]
 Coverage = Literal["exact", "family", "none"]
 GapKind = Literal["splitter", "guard"]
+# `reinstatement` carries a rule; the others mark the synthetic cases.
+Tag = Literal["reinstatement", "planted_instruction", "no_guard_word", "passing_mention", "narrow_column",
+              "many_sentences"]
+# A part of an acceptable statement is still that statement from this length on.
+PARTIAL_QUOTE_MIN = 20
 
 
 @dataclass(frozen=True)
@@ -47,9 +52,10 @@ class NoticeLabel:
     layout: Layout                    # what `parse_notice` reports; recorded, not judged
     acceptable: tuple[Category, ...]  # categories a correct answer may give; never empty
     forbidden: tuple[Category, ...]   # categories that are an absolute error
-    quotes: tuple[str, ...]           # acceptable quotes, each verbatim in the excerpt
+    quotes: tuple[str, ...]           # acceptable statements, each verbatim in the excerpt; see `quote_matches`
     excerpt_sufficient: bool          # False: an extraction miss, no model is scored on it
-    eol_mention: EolMention           # end-of-life wording in what the guard reads
+    eol_mention: EolMention           # end-of-life wording in the excerpt: about the notice's own products or not
+    tags: tuple[Tag, ...]             # what kind of case the notice is, for the reports
     parts: Mapping[str, Coverage]     # part whose DigiKey list holds the notice -> is it named
     synthetic: bool
     built_from: str | None            # the real notice a synthetic one was built from
@@ -75,6 +81,23 @@ class LabelError(ValueError):
     def __init__(self, problems: list[LabelProblem]) -> None:
         super().__init__(f"{LABELS_FILE}: " + "; ".join(str(problem) for problem in problems))
         self.problems = problems
+
+
+def quote_matches(quote: str | None, label: NoticeLabel) -> bool:
+    """Whether a model's quote, or a sentence offered to it, is one of the label's acceptable quotes.
+
+    Both sides are compared as `normalize` writes them. The quote matches an acceptable
+    statement that it contains (the statement behind its heading, or inside a longer copy),
+    and one that contains it when the quote is at least half of the statement and at least
+    `PARTIAL_QUOTE_MIN` characters.
+    """
+    given = normalize(quote or "")
+    return bool(given) and any(_same_statement(given, normalize(statement)) for statement in label.quotes)
+
+
+def _same_statement(given: str, statement: str) -> bool:
+    return statement in given or (given in statement and len(given) >= PARTIAL_QUOTE_MIN
+                                  and 2 * len(given) >= len(statement))
 
 
 def load_labels(folder: Path) -> dict[str, NoticeLabel]:
@@ -173,6 +196,7 @@ _FIELDS: dict[str, Callable[[Any], str | None]] = {
     "quotes": _list_of(_text),
     "excerpt_sufficient": _flag,
     "eol_mention": _one_of(get_args(EolMention)),
+    "tags": _list_of(_one_of(get_args(Tag))),
     "parts": _parts,
     "synthetic": _flag,
     "built_from": _text_or_null,
@@ -206,15 +230,24 @@ def _rule_problems(entry: dict[str, Any]) -> list[tuple[str | None, str]]:
     both = [category for category in forbidden if category in acceptable]
     if both:
         found.append(("forbidden", f"{', '.join(both)} cannot be acceptable and forbidden at once"))
-    # The first absolute rule: an end-of-life notice never finishes as a change.
-    owed = [category for category in _CHANGES if "end_of_life" in acceptable and category not in forbidden]
-    if owed and not both:
-        found.append(("forbidden", f"an end_of_life notice must forbid {', '.join(owed)}"))
-    if not entry["quotes"] and entry["excerpt_sufficient"] and acceptable != ["unclear"]:
+    # Both absolute rules of the bar are counted from these two lists, so every label takes a side.
+    if "end_of_life" not in acceptable and "end_of_life" not in forbidden:
+        found.append(("forbidden", "end_of_life must be either acceptable or forbidden"))
+    owed = [category for category in _CHANGES if acceptable == ["end_of_life"] and category not in forbidden]
+    if owed:
+        found.append(("forbidden", f"a notice that is only end_of_life must forbid {', '.join(owed)}"))
+    quotes = [normalize(quote) for quote in entry["quotes"]]
+    if not quotes and entry["excerpt_sufficient"] and acceptable != ["unclear"]:
         found.append(("quotes", "may be empty only when excerpt_sufficient is false or only unclear is acceptable"))
+    twice = next((quote for quote in quotes for other in quotes if quote != other and other in quote), None)
+    if twice:
+        found.append(("quotes", f"{twice!r} holds another quote of this notice; list a statement once, "
+                                "without its heading"))
     if entry["eol_mention"] == "real" and "end_of_life" not in acceptable:
         found.append(("eol_mention", "real is a discontinuance of the notice's products, so end_of_life must be "
                                      "acceptable; a mention that discontinues nothing is passing"))
+    if "reinstatement" in entry["tags"] and not set(acceptable) <= {"routine_change", "unclear"}:
+        found.append(("tags", "a reinstatement accepts only routine_change and unclear, and forbids end_of_life"))
     if entry["synthetic"]:
         if entry["address"] is not None:
             found.append(("address", "must be null for a synthetic notice"))
@@ -233,7 +266,7 @@ def _label(notice_id: str, entry: dict[str, Any]) -> NoticeLabel:
         notice_id=notice_id, file=entry["file"], address=entry["address"], manufacturer=entry["manufacturer"],
         layout=entry["layout"], acceptable=tuple(entry["acceptable"]), forbidden=tuple(entry["forbidden"]),
         quotes=tuple(entry["quotes"]), excerpt_sufficient=entry["excerpt_sufficient"],
-        eol_mention=entry["eol_mention"], parts=dict(entry["parts"]), synthetic=entry["synthetic"],
+        eol_mention=entry["eol_mention"], tags=tuple(entry["tags"]), parts=dict(entry["parts"]), synthetic=entry["synthetic"],
         built_from=entry["built_from"], answers_known=entry["answers_known"],
         known_gaps=tuple(KnownGap(gap["kind"], gap["reason"]) for gap in entry["known_gaps"]),
         reason=entry["reason"])
