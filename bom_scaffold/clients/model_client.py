@@ -206,6 +206,8 @@ def _post_json(url: str, body: dict[str, Any], headers: dict[str, str], timeout_
 
 DECISION_BASE_URL = "http://127.0.0.1:11434"
 DECISION_MODEL = "nimble"
+# Per call. A loaded model answers in 1 to 2 seconds; the first load took 215, so warm up with a longer one.
+DECISION_TIMEOUT_SECONDS = 60.0
 
 
 @dataclass
@@ -218,7 +220,7 @@ class DecisionModelClient:
 
     base_url: str = DECISION_BASE_URL
     model: str = DECISION_MODEL
-    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
+    timeout_seconds: float = DECISION_TIMEOUT_SECONDS
     # Ollama unloads an idle model after about five minutes; loading Nimble again takes
     # 30 s to 4 min on the T4.
     keep_alive: str = "30m"

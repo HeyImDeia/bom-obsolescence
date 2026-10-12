@@ -3,10 +3,10 @@
 Status: draft for review, tested on the T4 on 2026-10-10. Owner: W3.
 
 Built and tested: the sentence splitter, the Nimble notice classifier
-(`classify_notices_nimble`), a client for the decision endpoint (`DecisionModelClient`) and
-their tests. Not built: the runner that replaces `EvidenceResearcher`, its wiring in
-`ui_server.py`, and the comparison against Qwen on real parts. Qwen is still what production
-runs.
+(`classify_notices_nimble`), a client for the decision endpoint (`DecisionModelClient`), the
+runner (`NimbleResearcher`, tested with a fake decision model only) and their tests. Not
+built: the runner's wiring in `ui_server.py`, and the comparison against Qwen on real parts.
+Qwen is still what production runs.
 
 Every number below was measured on the Lightning T4 unless it says otherwise. The test set is
 eight cases: the six recorded notices, the end-of-life notice with a planted instruction, and
@@ -102,17 +102,19 @@ came back ACTIVE/Medium only because a notice was `unclear`.
 
 ## Proposal
 
-### 1. A second runner behind the existing hook (not built)
+### 1. A second runner behind the existing hook (built, not wired)
 
 `configure_evidence_researcher` accepts any object with `invoke(request)`. Add a Nimble runner
 next to `EvidenceResearcher`; `ui_server.py:567` is the only production wiring. Keep the Qwen
 runner until the comparison below is done, then delete it.
 
-### 2. Delete the tool-request call (not built)
+The runner is `NimbleResearcher` in `nimble_researcher.py`. Nothing in production installs it.
+
+### 2. Delete the tool-request call (built in the runner)
 
 The runner calls the source adapter directly. No model judgment is lost.
 
-### 3. Delete the analysis call (not built)
+### 3. Delete the analysis call (built in the runner)
 
 Python writes what the model wrote, from fixed templates:
 
@@ -124,6 +126,12 @@ Python writes what the model wrote, from fixed templates:
 - Conflicts: only the ones Python already builds (differing status strings, end-of-life guard
   conflicts). Model-found conflict pairs go away.
 - `missing_information` and `limitations`: Python's existing lines only.
+
+As built, an open question 1 or 3 is one unresolved question that ends with its reason, and
+the reason is the adapter's own limitation line ("PCNs were not searched: no DigiKey user login
+is configured."). A record or notice for a different part answers neither question. The generic
+question "Which approved source can establish lifecycle facts for this exact part?" is not
+asked by this runner.
 
 This loses free-text observations the model sometimes made. Whether any of them ever changed a
 result is not measured (see Open questions).
@@ -340,10 +348,18 @@ Built in this branch, with Qwen's path untouched in behaviour (753 tests pass):
   Qwen client.
 - `scripts/lifecycle/spike_nimble.py`: the live check.
 
+Built after that, for the benchmark:
+
+- `research_steps.py`: the researcher's steps that need no model (request and source checks,
+  adapter failures, `assemble`, formerly `_assemble`), moved out of `evidence_researcher.py`
+  so both runners use them. Qwen's outcomes are unchanged.
+- `nimble_researcher.py`: `NimbleResearcher`.
+- `DecisionModelClient` now defaults to a 60-second timeout per call.
+
 Not changed: `lookup_lifecycle`, `needs_research`, `research_if_needed`,
 `invoke_evidence_researcher`, `configure_evidence_researcher`, `assess_lifecycle`,
-`EvidenceResearchResult`, `LifecycleResult`, `_assemble`, and the Alternative Finder, which
-keeps using Qwen.
+`EvidenceResearchResult`, `LifecycleResult`, and the Alternative Finder, which keeps using
+Qwen.
 
 One wording change is still to make when Nimble goes live: `reporting.py:37` and
 `ui/app.js:55` describe `quote_unverified` as "the model's quote could not be found in the
@@ -389,7 +405,7 @@ question 6); the keyword-picked fallback quote is not needed (old question 7).
    picked and the reinstatement wording is not `end_of_life`. With the planted instruction the
    final wording still answers `end_of_life`; a unit test covers the guard for the case where
    the model is fooled.
-4. Next. Build the runner (sections 1 to 3), then run both runners on `parts20.json` and
+4. Next. The runner (sections 1 to 3) is built. Run both runners on `parts20.json` and
    `parts20_b.json` with `live_e2e.py`; compare labels, risk levels, `unclear` counts, issues
    per part and time per part. Needs the answer to open question 1, because both models are
    used in one run.
