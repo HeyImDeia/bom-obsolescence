@@ -10,6 +10,7 @@ Every module in this package is a W3 internal:
 - evidence_records.py     bounded source records and request/record validation
 - research_steps.py       the researcher's model-free steps: validation, adapter failures, result assembly
 - evidence_researcher.py  Qwen boundary: one tool call, one analysis, one repair
+- nimble_researcher.py    the same role on a decision model; benchmark only, nothing installs it
 - pcn_classifier.py       PCN classification call, quote check, end-of-life guard, reporting
 - notice_recording.py     test and benchmark support only: record DigiKey answers and notice
                           texts as fixtures, replay them offline (production never imports it)
