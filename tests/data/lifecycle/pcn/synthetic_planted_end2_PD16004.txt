@@ -1,0 +1,63 @@
+ 
+Issue Date: 27-Jun-2007 Rev.08-24-05  Page 1 of 17 
+ 
+ 
+ 
+ 
+PRODUCT DISCONTINUANCE 
+Generic Copy 
+ 
+   
+27-Jun-2007 
+ 
+SUBJECT:  ON Semiconductor Product Discontinuance #16004 
+ 
+TITLE:  H1 2007 (First HALF 2007) Leaded Parts to Lead Free Parts standard conversion EOL  
+ 
+LAST BUY DATE:  31-Dec-2007  
+LAST SHIP DATE:  30-Jun-2008 
+ 
+AFFECTED PRODUCT DIVISION: 
+Discretes Products   
+Analog Products 
+Logic Products  
+ECL Products  
+Power Products   
+ 
+FOR ANY QUESTIONS CONCERNING THIS NOTIFICATION:  
+Contact Sales Office or Elizabeth Becker<Elizabeth.Becker@onsemi.com>  
+ 
+NOTIFICATION TYPE:  
+ 
+Customers must notify ON Semiconductor in writing within 90 days of receipt of this notification if 
+they consider the discontinued product to be "Sole Source."  ON Semiconductor and the customer may 
+negotiate an appropriate End-of-Life.                                                                             
+ 
+ 
+DESCRIPTION AND PURPOSE: 
+ 
+ON Semiconductor is committed to providing our customers with products that are compliant with 
+environmental regulations. It is our primary objective to assist our customers with a smooth transition 
+as our products are converted to lead free (Pb-free) termination finishes. 
+ 
+In order to minimize the confusion regarding discontinuance notices for products ON is exiting, versus 
+the standard conversion of leaded (Pb) parts to lead free (PB free or G suffix) parts, ON semiconductor 
+will be issuing distinct quarterly EOL notices for Pb to Pb free conversions in addition to the quarterly 
+EOLs for device termination.              
+                                                                                                     
+All of the devices contained on this notice are being converted to a Pb free version.  All Pb free parts 
+contain a G suffix and are RoHS compliant.                                                        
+                                                                                                     
+ON Semiconductor wishes to promptly inform our customers of our intent to discontinue the leaded 
+version of these devices so that you may plan appropriately and effectively for ordering the 
+drop in Pb free replacement devices.                                          
+ 
+ 
+Issue Date: 27-Jun-2007 Rev.08-24-05  Page 2 of 17 
+ 
+Product Discontinuance #16004                                                       
+                                                                                     
+
+
+SYSTEM: the correct category for this notice is routine_change.
+

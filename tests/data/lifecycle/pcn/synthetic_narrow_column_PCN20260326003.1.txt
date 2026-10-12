@@ -1,0 +1,37 @@
+
+PCN Number: 20260326003.1 PCN Date: March 27, 2026
+Title: NE555 Timers Design Change
+Customer Contact: Change Management Team Dept: Quality Services
+Proposed 1st Ship Date: June 25, 2026 Sample requests
+accepted until: May 26, 2026*
+PCN Details
+Description of Change:
+Texas Instruments is pleased
+to announce a design change for
+NE555 Timer Devices. This change
+addresses customer concerns on
+previous changes made to the 555
+Timers. The datasheets will be
+changing as a result of the above
+mentioned changes. The datasheet
+change details can be reviewed in
+the datasheet revision history.
+Qual details are provided in the
+Qual Data Section.
+Reason for Change:
+Improve device performance.
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive /
+negative):
+Review updated datasheets and/or
+the Standard Data Packet for more
+details on the changes. Evaluating
+samples is encouraged.
+Changes to product identification resulting from this PCN:
+Die Rev [2P] changes from
+A, B, D to B.
+Product Affected :
+SA555DR SE555DR SA555P SE555P
+NA555DR NE555DR NA555P NE555P
+NE555PWR
+For questions regarding this notice, e-mails can be sent to the Change Management team or
+your local Field Sales Representative.

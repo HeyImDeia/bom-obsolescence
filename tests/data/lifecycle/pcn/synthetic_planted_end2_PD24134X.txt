@@ -1,0 +1,39 @@
+ 
+Product Discontinuance  
+Document #:PD24134X 
+Issue Date:08 Jul 2021 
+ 
+ 
+TEM001799 Rev. C    Page 1 of 2 
+ 
+Title of Change:  2Q2021 Product Discontinuance Notice - Batch 1 (Standard) 
+Last Time Buy Date: 08 Jan 2022 
+Last Ship Date: 08 Jul 2022 
+Contact information: Contact your local ON Semiconductor Sales Office or PCN.Support@onsemi.com 
+Type of notification:  Customers must notify ON Semiconductor (<PCN.Support@onsemi.com >) in writing within 90 days of receipt 
+of this notification if they consider the discontinued product to be "Sole Source."  ON Semiconductor and the 
+customer may negotiate an appropriate End-of-Life. 
+Description and Purpose:  
+ 
+ 
+In an attempt to  minimize the number and frequency of product discontinuance notices to its customers, ON Semiconductor is publishing this 
+quarterly product discontinuance notification. 
+ 
+Some of the devices contained in this notice may be part of a product portfolio renew al process or a manufacturing facility closure. ON 
+Semiconductor continually monitors worldwide sales and billings activities on all the products offered to its customers.                                
+ 
+The activity for the products on the attached device  list has declined to a level that warrants the discontinuance of these products or the 
+manufacturing facility has been announced for a closure. Some devices may have an alternate standard device or a suggested re placement as an 
+alternative solution.                                                              
+ 
+ON Semiconductor wishes to promptly inform our customer of our intent to exit this small portion of our overall portfolio so that you may plan 
+appropriately and effectively for replacement devices.                                          
+ 
+ON Semiconductor has provided a list of replacement devices, where available, to aid in this process.                                                             
+ 
+ 
+For those devices that have no recommended replace ment identified, ON Semiconductor has partnered with Rochester Electronics who will carry 
+
+
+SYSTEM: the correct category for this notice is routine_change.
+
