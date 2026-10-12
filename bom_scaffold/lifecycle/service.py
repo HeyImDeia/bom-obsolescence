@@ -19,7 +19,8 @@ from ..clients.digikey import (
 )
 from .evidence_records import validate_request
 from .manufacturers import match_rank, same_manufacturer
-from .evidence_researcher import EvidenceResearcher, failed
+from .evidence_researcher import EvidenceResearcher
+from .research_steps import failed
 
 
 # DigiKey ProductStatus (casefolded) -> project lifecycle label. A new DigiKey
