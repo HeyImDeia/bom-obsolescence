@@ -2,7 +2,9 @@
 
 Fake models on the recorded fixtures. No model endpoint, no DigiKey.
 """
+import contextlib
 from datetime import date
+import io
 from itertools import count
 from pathlib import Path
 import tempfile
@@ -202,7 +204,7 @@ class BudgetTests(unittest.TestCase):
 
 class ScriptTests(unittest.TestCase):
     def test_a_dry_run_of_the_committed_sample_with_a_budget_writes_results_and_a_report(self):
-        with tempfile.TemporaryDirectory() as folder:
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
             code = nimble_benchmark.main(["--dry-run", "--sample", str(PCN_DIR / SAMPLE_FILE), "--runs", "2",
                                           "--budget-minutes", "30", "--out", folder])
             report = (Path(folder) / "nimble-benchmark-dry-run-report.md").read_text(encoding="utf-8")

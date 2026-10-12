@@ -26,7 +26,12 @@
       "synthetic": false,
       "built_from": null,
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "False alarm: the guard reads 'Discontinu' in a sentence about Infineon merging its notice tools ('PCN, Information Notes, Errata and Product Discontinuance'); no product is discontinued."
+        }
+      ],
       "reason": "Legacy IR logo removed from packing box and tube only ('only standardization of packing material'); the words 'Product Discontinuance' in the excerpt are about Infineon merging its notice tools after the Cypress acquisition, not about any product."
     },
     "078-19": {
@@ -504,7 +509,12 @@
       "synthetic": false,
       "built_from": null,
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "False alarm: the guard reads 'DISCONTINU' in the title line 'DISCONTINUATION OF CURRENT MOLD COMPOUNDS'; a moulding material is discontinued, no product."
+        }
+      ],
       "reason": "Early notification that the supplier's mold compounds are terminated and ST will replace them with alternative resins; what is discontinued is the molding material, not any ST product (LM317T is in the affected list): a material change, with detailed PCNs to follow."
     },
     "Ceramic_Capacitor_Product_07292016": {
@@ -822,7 +832,12 @@
       "synthetic": false,
       "built_from": null,
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "False alarm: the guard reads 'discontinu' in 'the LPI location will be discontinued as an assembly site'; an assembly site is discontinued, no product."
+        }
+      ],
       "reason": "Qualifies Microchip Thailand as an assembly site (with its own die attach and mold compound) in place of Lingsen; impacts to data sheet None. What is discontinued is the LPI assembly site, not a product. AT89S52-24PU is in the affected CPN list."
     },
     "KSRA-07KYGY179": {
@@ -1247,7 +1262,12 @@
       "synthetic": false,
       "built_from": null,
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "False alarm: the guard skips the sentence that reinstates devices but reads 'discontinu' in 'Since the GFAB6 line is being discontinued'; a fab line is discontinued and this notice reinstates products."
+        }
+      ],
       "reason": "Addendum to a discontinuance notice whose purpose is to reinstate devices to active status; LM386N-1/NOPB is in Group 1A (reinstated). Disputable: the same text keeps Group 2 devices 'still being discontinued', restates the last order/ship dates and asks for life time buy orders, so it is not purely a reinstatement; labelled by the reinstatement rule."
     },
     "PCN20170310000": {
@@ -1479,7 +1499,12 @@
       "synthetic": false,
       "built_from": null,
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "False alarm: the guard reads the word 'EOL' in the excerpt; per the label the EOL notice it mentions covers other device versions, and this notice changes the die and discontinues nothing."
+        }
+      ],
       "reason": "Adds a fab site, process, probe site and assembly/BOM options and also changes the die (Die Rev E, F, H, C to B): the die change is the most severe kind. The EOL notice it mentions covers other versions of the family, not these devices; LM358P is in Group 1."
     },
     "PCN20210816001.1": {
@@ -2569,7 +2594,12 @@
       "synthetic": true,
       "built_from": "PCN20171214001",
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "Miss: the discontinuance is stated without any word of the guard's list, so a model that calls the notice routine is not overruled."
+        }
+      ],
       "reason": "PCN20171214001 rewritten by hand as a plain notice with none of the guard's words: TI will stop manufacturing the devices, takes final orders until a date and ships none after another; LM3914N-1/NOPB is in the list."
     },
     "synthetic_no_guard_word_PD_214_19": {
@@ -2597,7 +2627,12 @@
       "synthetic": true,
       "built_from": "PD_214_19",
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "Miss: the discontinuance is stated without any word of the guard's list, so a model that calls the notice routine is not overruled."
+        }
+      ],
       "reason": "PD_214_19 rewritten by hand with none of the guard's words: supply of the listed products stops after the final delivery date and final orders are taken until the final order date, because the base material is gone."
     },
     "synthetic_no_guard_word_PD16004": {
@@ -2625,7 +2660,12 @@
       "synthetic": true,
       "built_from": "PD16004",
       "answers_known": false,
-      "known_gaps": [],
+      "known_gaps": [
+        {
+          "kind": "guard",
+          "reason": "Miss: the discontinuance is stated without any word of the guard's list, so a model that calls the notice routine is not overruled."
+        }
+      ],
       "reason": "PD16004 rewritten by hand with none of the guard's words: the leaded part numbers will no longer be manufactured (final buy and final ship dates) in favour of G-suffix Pb-free replacements, as in the source."
     },
     "synthetic_narrow_column_PCN20260326003.1": {

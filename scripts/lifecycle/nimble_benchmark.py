@@ -15,8 +15,9 @@ Run from the repository root with -m. Never part of the offline unit suite.
 DigiKey is never called: lookups, change-notice lists and notice texts are replayed from
 --fixtures. Requests go to one model at a time: a reference pass that answers from the
 labels, then one warm-up call and every Nimble request, then every Qwen request. The
-results file is rewritten after every notice call and every part, so a run that is broken
-off keeps what it measured. --models nimble (or qwen) runs one model only; give it its
+results file is rewritten every --save-every seconds, at the end, and when the run stops on
+an error or Ctrl-C, so a run that is broken off keeps what it measured; a killed process
+loses at most that interval. Writing is outside every measured time. --models nimble (or qwen) runs one model only; give it its
 own --name, because one run writes one results file.
 """
 from __future__ import annotations
@@ -27,6 +28,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import time
 from typing import Any
 
 from bom_scaffold.clients.model_client import (
@@ -65,6 +67,8 @@ def arguments(argv: list[str] | None) -> argparse.Namespace:
                         "(default docs/lifecycle; a new temporary folder for a dry run)")
     parser.add_argument("--name", help=f"file name stem (default {NAME}, or {NAME}-dry-run)")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing results file")
+    parser.add_argument("--save-every", type=float, default=30.0, metavar="SECONDS",
+                        help="rewrite the results file at most this often during the run (default 30)")
     parser.add_argument("--only", action="append", metavar="MPN", help="only this part and its notices (repeatable)")
     parser.add_argument("--sample", type=Path, metavar="FILE",
                         help="a sample file (tests/data/lifecycle/pcn/benchmark_sample.json): only its notices at "
@@ -149,9 +153,17 @@ def main(argv: list[str] | None = None) -> int:
             meta["qwen"] = {"url": args.qwen_url, "model": args.qwen_model, "timeout": args.qwen_timeout}
 
     seen = [0, 0]
+    latest: dict[str, Any] = {}
+    written = [time.monotonic()]
+
+    def write(results: dict[str, Any]) -> None:
+        results_path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+        written[0] = time.monotonic()
 
     def checkpoint(results: dict[str, Any]) -> None:
-        results_path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+        latest["results"] = results
+        if time.monotonic() - written[0] >= args.save_every:
+            write(results)
         counts = [len(results["notice_answers"]), len(results["part_results"])]
         if counts != seen:
             last = results["notice_answers" if counts[0] != seen[0] else "part_results"][-1]
@@ -160,14 +172,20 @@ def main(argv: list[str] | None = None) -> int:
                   f"{last.get('model') or last.get('runner')} run {last['run']} "
                   f"{last.get('notice') or last.get('part')} {last.get('error') or ''}", flush=True)
 
-    results = run_benchmark(
-        fixtures, labels, nimble=nimble, qwen=qwen, runs=args.runs, qwen_model=None if args.dry_run else args.qwen_model,
-        now=meta["started_at"], today=args.today, warm_up=first_call, gate=args.gate,
-        parts=list(sample.parts) if sample else args.only, meta=meta, checkpoint=checkpoint,
-        notices=list(sample.notices) if sample else None,
-        budget_seconds=None if args.budget_minutes is None else args.budget_minutes * 60)
+    try:
+        results = run_benchmark(
+            fixtures, labels, nimble=nimble, qwen=qwen, runs=args.runs,
+            qwen_model=None if args.dry_run else args.qwen_model, now=meta["started_at"], today=args.today,
+            warm_up=first_call, gate=args.gate, parts=list(sample.parts) if sample else args.only, meta=meta,
+            checkpoint=checkpoint, notices=list(sample.notices) if sample else None,
+            budget_seconds=None if args.budget_minutes is None else args.budget_minutes * 60)
+    except BaseException:
+        if "results" in latest:  # Broken off: keep what was measured.
+            write(latest["results"])
+            print(f"Stopped. Results so far: {results_path}", file=sys.stderr)
+        raise
     results["meta"]["finished_at"] = datetime.now(timezone.utc).isoformat()
-    results_path.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    write(results)
     if sample:  # The report is about the sample: the other labelled notices were never meant to be asked.
         labels = {notice: labels[notice] for notice in sample.notices}
     report_path.write_text(report_text(results, labels), encoding="utf-8")

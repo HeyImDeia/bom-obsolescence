@@ -59,8 +59,33 @@ python -m scripts.lifecycle.nimble_benchmark [--runs 3] [--models nimble,qwen] [
 - One model at a time: the oracle pass, one warm-up call and all of Nimble, then all of Qwen.
 - The real run writes `docs/lifecycle/nimble-benchmark-results.json` (every raw answer with its
   probabilities, issues, seconds and model calls per part) and `nimble-benchmark-report.md`. It
-  rewrites the results after every call, and refuses to replace an existing file without
+  rewrites the results every `--save-every` seconds (default 30), at the end and when it is
+  broken off, and refuses to replace an existing file without
   `--overwrite`. A notice or part that fails is a row with its `error`.
+
+### Known splitter and guard gaps
+
+`tests/lifecycle/test_notice_manifest.py` puts every labelled notice through the researcher hook
+with the oracle as the model. It checks that an acceptable quote is among the sentences offered,
+that every offered sentence is in the excerpt, and that the end-of-life guard overrules a model
+that answers `routine_change` exactly when the label's `eol_mention` is `real`. A failure is a
+`known_gaps` entry in `labels.json`, which the test asserts; a fix must remove the entry.
+
+On the set of 2026-10-12 (90 real and 209 synthetic notices):
+
+| Kind | Layout | Real | Synthetic |
+|---|---|---|---|
+| splitter | any | 0 | 0 |
+| guard, false alarm | generic | 2 | 0 |
+| guard, false alarm | microchip | 1 | 0 |
+| guard, false alarm | ti_pcn | 1 | 0 |
+| guard, false alarm | ti_pdn | 1 | 0 |
+| guard, miss | generic | 0 | 3 |
+
+The five false alarms read an end-of-life word that is about something other than the notice's
+products (a mould compound, an assembly site, a fab line, the name of a notice tool, an earlier
+EOL notice). The three misses are the synthetic notices written without any guard word. With a
+correct model a false alarm ends as `unclear`, never as a wrong category.
 
 ## Recorded notices and replay
 
