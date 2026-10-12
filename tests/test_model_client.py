@@ -160,6 +160,15 @@ class DecisionModelClientTests(unittest.TestCase):
             DecisionModelClient(timeout_seconds=600)({"text": "notice"}, self.QUESTIONS)
         self.assertEqual(opener.calls[0][1], 600)
 
+    def test_extra_request_fields_are_sent_but_cannot_replace_the_request(self):
+        opener = _Opener({"answers": {"category": {"type": "choice", "choice": "a"}}})
+        extra = {"options": {"num_ctx": 8192}, "state": "replaced"}
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
+            DecisionModelClient(extra_body=extra)({"text": "notice"}, self.QUESTIONS)
+        self.assertEqual(json.loads(opener.calls[0][0].data), {
+            "model": "nimble", "state": {"text": "notice"}, "questions": self.QUESTIONS, "keep_alive": "30m",
+            "options": {"num_ctx": 8192}})
+
     def test_missing_or_extra_answers_are_an_invalid_response(self):
         for payload in ({"answers": {}}, {"answers": {"category": {}, "other": {}}}, {"answers": []}, {}):
             self.assertEqual(self.call(payload)[0], "model_response_invalid", payload)

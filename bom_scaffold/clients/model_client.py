@@ -224,6 +224,8 @@ class DecisionModelClient:
     # Ollama unloads an idle model after about five minutes; loading Nimble again takes
     # 30 s to 4 min on the T4.
     keep_alive: str = "30m"
+    # Further request fields for the server (Ollama options); they never replace the ones above.
+    extra_body: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.base_url = self.base_url.rstrip("/")
@@ -233,7 +235,7 @@ class DecisionModelClient:
     def __call__(self, state: Any, questions: dict[str, Any]) -> dict[str, Any]:
         """One request; returns the answers by question name."""
         result = _post_json(f"{self.base_url}/v1/systemone",
-                            {"model": self.model, "state": state, "questions": questions,
+                            {**self.extra_body, "model": self.model, "state": state, "questions": questions,
                              "keep_alive": self.keep_alive},
                             {"Content-Type": "application/json", "Accept": "application/json"}, self.timeout_seconds)
         answers = result.get("answers")

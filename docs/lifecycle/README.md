@@ -36,6 +36,32 @@ python -m scripts.lifecycle.live_e2e scripts/lifecycle/parts20_b.json results.js
 python -m scripts.lifecycle.record_notices scripts/lifecycle/parts20.json [--max-calls N] [--reserve 5]
 ```
 
+## Nimble benchmark
+
+`scripts/lifecycle/nimble_benchmark.py` runs Nimble and Qwen as the Evidence Researcher on the
+recorded notices (below) and scores them against `labels.json`. DigiKey is replayed, never
+called. The runs are in `bom_scaffold/lifecycle/benchmark.py`, the scoring in
+`benchmark_scoring.py`; production imports neither.
+
+```bash
+# Fake models, no endpoint; writes to a new temporary folder.
+python -m scripts.lifecycle.nimble_benchmark --dry-run
+# The real run: Nimble (Ollama) and Qwen (vLLM) on loopback forwards, three runs each.
+python -m scripts.lifecycle.nimble_benchmark [--runs 3] [--models nimble,qwen] [--nimble-body KEY=JSON]
+```
+
+- Notice level: every labelled notice through each model's own classifier. Nimble gets one
+  notice per request. Qwen gets each part's notices in groups of up to six, newest first; a
+  notice that several parts list is asked in each of those groups, its result row is the
+  first part's and the other answers are kept in the row's `other_groups`.
+- Part level: every recorded part through the lookup, each researcher and `assess_lifecycle`.
+  The runner `oracle` answers from the labels: the label and risk a perfect classifier gives.
+- One model at a time: the oracle pass, one warm-up call and all of Nimble, then all of Qwen.
+- The real run writes `docs/lifecycle/nimble-benchmark-results.json` (every raw answer with its
+  probabilities, issues, seconds and model calls per part) and `nimble-benchmark-report.md`. It
+  rewrites the results after every call, and refuses to replace an existing file without
+  `--overwrite`. A notice or part that fails is a row with its `error`.
+
 ## Recorded notices and replay
 
 `scripts/lifecycle/record_notices.py` saves, for each part of a part list, DigiKey's answers and
