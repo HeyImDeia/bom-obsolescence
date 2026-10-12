@@ -138,12 +138,14 @@ def assemble(request: EvidenceResearchRequest, records: list[SourceRecord],
              tool_limits: list[str], make_id: Callable[[], str], pcn: PcnReport | None = None, *,
              conflicts: Sequence[dict[str, Any]] = (), missing_information: Sequence[str] = (),
              limitations: Sequence[str] = (),
-             unresolved_questions: Sequence[str] = ()) -> EvidenceResearchResult:
+             unresolved_questions: Sequence[str] = (), ask_which_source: bool = True) -> EvidenceResearchResult:
     """Build the result. Findings, IDs, mismatches and classifications are Python's alone.
 
     The keyword arguments are what the runner adds, placed before Python's own lines:
     `conflicts` as `{"record_ids": [...], "explanation": ...}` over record IDs (`prior_<n>`
     for prior evidence), the rest as text. Repeated lines are reported once.
+    `ask_which_source=False` is for a runner whose own unresolved questions already say why
+    no exact-subject record was found.
     """
     subject = request["subject"]
     exact = [r for r in records if r["subject"] == subject]
@@ -193,7 +195,8 @@ def assemble(request: EvidenceResearchRequest, records: list[SourceRecord],
     unresolved = list(unresolved_questions)
     if not exact:
         missing.append("The approved search returned no usable exact-subject source records.")
-        unresolved.append("Which approved source can establish lifecycle facts for this exact part?")
+        if ask_which_source:
+            unresolved.append("Which approved source can establish lifecycle facts for this exact part?")
     if not any(r["authority"] == "manufacturer" and r["category"] == "lifecycle" for r in exact):
         missing.append("This search did not obtain an explicit manufacturer lifecycle declaration.")
     return {"findings": findings, "conflicts": list(dict.fromkeys(found)),

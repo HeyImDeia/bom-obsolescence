@@ -131,6 +131,7 @@ The research code lives in `lifecycle/`:
 |---|---|
 | `evidence_researcher.py` | Runs the review and validates the model's answers |
 | `research_steps.py` | The steps of the review that need no model: request and source checks, source failures, building the result |
+| `nimble_researcher.py` | The same review on the Nimble decision model, for the benchmark only. The app does not use it |
 | `sources.py` | The source adapter that fetches records for the researcher |
 | `evidence_records.py` | Internal source records and the JSON shape checks for model output |
 | `pcn_documents.py` | Downloads change-notice PDFs from DigiKey's document host and extracts header fields and a details excerpt |
