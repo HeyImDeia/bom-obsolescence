@@ -1,7 +1,7 @@
 # Lifecycle and Nimble development
 
 Read this page first. Use [runtime details](evidence-researcher.md) when changing
-source handling or validation, and [benchmark evidence](benchmark.md) when measuring
+source handling or validation, and [the two-run Nimble/Qwen record](benchmark.md) when measuring
 a classifier change. These three files replace the overlapping proposals, plans,
 handoffs, generated reports and raw result files formerly in this directory.
 
