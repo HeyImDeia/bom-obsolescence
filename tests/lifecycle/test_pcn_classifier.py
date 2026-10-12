@@ -509,6 +509,15 @@ class ResearcherIntegrationTests(unittest.TestCase):
         self.assertEqual(outcome["issues"][-1]["code"], "evidence_researcher_source_invalid")
         self.assertEqual(len(self.calls), 1)
 
+    def test_classified_notice_over_the_record_budget_fails_before_the_analysis_call(self):
+        n = ne555p_notices()[0]
+        n.record["limitations"] = [f"Limitation {i}." for i in range(6)]  # Full: the unclear note is a seventh.
+        unverified = answer(("pcn_0", "design_or_part_change", "This sentence is not in the notice."))
+        outcome = self.run_researcher([n], [unverified, unverified], ["digikey_status", "pcn_0"])
+        self.assertEqual(outcome["status"], "failed")
+        self.assertEqual(outcome["issues"][-1]["code"], "evidence_researcher_source_invalid")
+        self.assertEqual(len(self.calls), 3)  # Tool call, PCN call, PCN repair.
+
 
 if __name__ == "__main__":
     unittest.main()
