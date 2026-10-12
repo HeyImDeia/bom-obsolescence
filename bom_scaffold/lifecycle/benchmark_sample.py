@@ -76,7 +76,7 @@ ASSUMED_SECONDS = {
     "qwen_call": 3.0,           # not measured: fixed cost of one classification call ...
     "qwen_per_notice": 4.0,     # ... plus this per notice in it (about 80 output tokens each)
     "qwen_repair_share": 0.25,  # not measured: a quarter of the classification calls are sent again
-    "qwen_part": 40.0,          # live-runs.md: 25 to 40 s per part; the upper end
+    "qwen_part": 40.0,          # benchmark.md: September live runs, 25 to 40 s per part; the upper end
 }
 
 

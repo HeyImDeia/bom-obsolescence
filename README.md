@@ -265,7 +265,7 @@ For narrower investigations:
 | Topic | Document |
 |---|---|
 | File reading and identity | [Input notes](docs/bom-ingestion-notes.md), [input/output contract](docs/bom-ingestion-io-contract.md) |
-| Lifecycle and research | [Lifecycle guide](docs/lifecycle/README.md), [Evidence Researcher](docs/lifecycle/evidence-researcher.md), [open issues](docs/lifecycle/open-issues.md) |
+| Lifecycle and research | [Current implementation and next improvements](docs/lifecycle/README.md), [runtime contract](docs/lifecycle/evidence-researcher.md), [benchmark evidence](docs/lifecycle/benchmark.md) |
 | Replacements | [Alternative Finder architecture](docs/alternative-finder-architecture.md) |
 | Checks and reports | [Checks and reporting contract](docs/replacement-checks-reporting-contract.md) |
 | Browser interface | [UI guide](ui/README.md) |

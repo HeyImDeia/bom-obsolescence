@@ -8,8 +8,8 @@ Run from the repository root with -m. Never part of the offline unit suite.
 
     python -m scripts.lifecycle.nimble_benchmark
         The real run. Needs Nimble on Ollama at --nimble-url and Qwen on vLLM at --qwen-url
-        (both loopback forwards). Writes docs/lifecycle/nimble-benchmark-results.json and
-        docs/lifecycle/nimble-benchmark-report.md, and refuses to replace an existing
+        (both loopback forwards). Writes runs/lifecycle/nimble-benchmark-results.json and
+        runs/lifecycle/nimble-benchmark-report.md, and refuses to replace an existing
         results file unless --overwrite is given.
 
 DigiKey is never called: lookups, change-notice lists and notice texts are replayed from
@@ -43,7 +43,7 @@ from bom_scaffold.lifecycle.notice_recording import NoticeFixtures
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests/data/lifecycle/pcn"
-RESULTS_FOLDER = ROOT / "docs/lifecycle"
+RESULTS_FOLDER = ROOT / "runs/lifecycle"
 NAME = "nimble-benchmark"
 
 
@@ -64,7 +64,7 @@ def arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--models", default="nimble,qwen", help="which models to run, comma separated (default both)")
     parser.add_argument("--fixtures", type=Path, default=FIXTURES, help="the recorded set with its labels.json")
     parser.add_argument("--out", type=Path, help="folder for the results and the report "
-                        "(default docs/lifecycle; a new temporary folder for a dry run)")
+                        "(default runs/lifecycle; a new temporary folder for a dry run)")
     parser.add_argument("--name", help=f"file name stem (default {NAME}, or {NAME}-dry-run)")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing results file")
     parser.add_argument("--save-every", type=float, default=30.0, metavar="SECONDS",

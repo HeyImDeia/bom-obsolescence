@@ -6,7 +6,7 @@ Run from the repository root with -m, e.g.
 Never part of the offline unit suite. Needs vLLM serving Qwen at --base-url and the
 DigiKey credentials and user login. Every part costs one change-notice call (the
 endpoint allows 50 per window), so --runs multiplies that. By default the researcher
-runs on every part, as in the recorded runs (docs/lifecycle/live-runs.md); --gate
+runs on every part, as in the September runs (docs/lifecycle/benchmark.md); --gate
 uses research_if_needed, which skips it for a clean Active part like the real flow.
 """
 from __future__ import annotations

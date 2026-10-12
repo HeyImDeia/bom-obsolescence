@@ -311,7 +311,7 @@ def classify_notices(complete: Callable[..., dict[str, Any]], notices: list[PcnN
 # ------------------------------------------------------------------ Nimble (decision model)
 # Nimble picks from the answers it is given and cannot copy text, so Python supplies the
 # sentences and the model picks one. Wording as measured on the T4 on 2026-10-10
-# (docs/lifecycle/proposal-nimble-evidence-researcher.md).
+# (docs/lifecycle/benchmark.md).
 NIMBLE_CRITERIA: dict[Category, str] = {
     "end_of_life": "the notice discontinues the part, announces last-time-buy, or obsolescence",
     "design_or_part_change": "die/design change, datasheet/specification change, or part-number/marking change "
