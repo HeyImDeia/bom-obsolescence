@@ -183,11 +183,13 @@ class NoticeFixtures:
     def save_part(self, subject: PartIdentity, calls: list[dict[str, Any]], recorded_at: str) -> None:
         path = self._part_file(subject)
         saved = []
+        name: str | None = path.name.replace("_digikey.json", "_pcns.json")
         for call in calls:
-            if call["call"] == "product_change_notifications" and "answer" in call:
-                name = path.name.replace("_digikey.json", "_pcns.json")
+            # One list file per part: a further change-notice answer stays in the part file.
+            if name and call["call"] == "product_change_notifications" and "answer" in call:
                 self._write_json(name, call["answer"])
                 call = {"call": call["call"], "args": call["args"], "answer_file": name}
+                name = None
             saved.append(call)
         self._write_json(path.name, {"subject": subject, "recorded_at": recorded_at, "calls": saved})
 

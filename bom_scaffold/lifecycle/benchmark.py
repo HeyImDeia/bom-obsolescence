@@ -325,7 +325,9 @@ def qwen_group(transport: Transport, model: str | None, notices: Sequence[PcnNot
     the notice, also when Python rejected its quote. Seconds are the group's, shared equally.
     """
     recorded = _Recorded(transport, timer, _qwen_call)
-    complete = EvidenceResearcher(recorded, lambda _: SourceBatch(), frozenset(), model=model)._completion
+    # The recorder hides the client, so its model name is passed on here.
+    complete = EvidenceResearcher(recorded, lambda _: SourceBatch(), frozenset(),
+                                  model=model or getattr(transport, "model", None))._completion
     numbered = _numbered(notices)
     started = timer()
     rows: list[dict[str, Any]]
@@ -485,13 +487,16 @@ def run_benchmark(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], *
             configure_evidence_researcher(None)
 
     def unreadable(model: str, run: int) -> None:
-        # A labelled text with no excerpt never reaches a model; say so instead of dropping it.
+        # A wanted notice that never reaches a model is a row that says why, not a dropped one: its
+        # text gives no excerpt, or no recorded part lists it with a text.
         for notice_id, label in labels.items():
             wanted = (parts is None or any(part in parts for part in label.parts)) if notices is None \
                 else notice_id in notices
             if notice_id not in answered and wanted:
-                results["notice_answers"].append({"model": model, "run": run, "notice": notice_id,
-                                                  "parts": [], "error": "no_excerpt"})
+                text = (fixtures.folder / label.file).read_text(encoding="utf-8")
+                results["notice_answers"].append({
+                    "model": model, "run": run, "notice": notice_id, "parts": [],
+                    "error": "not_listed" if parse_notice(text, "").excerpt else "no_excerpt"})
 
     oracle = _Recorded(OracleDecisions(labels, fixtures.folder, only=sorted(known)), timer, _nimble_call)
     part_level(REFERENCE_RUNNER, NimbleResearcher(oracle, source, DIGIKEY_SOURCE_HOSTS), oracle.calls, 1)
@@ -513,7 +518,8 @@ def run_benchmark(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], *
             unreadable("nimble", run)
         elif model == "qwen" and qwen is not None and sent is not None:
             if level == "parts":
-                part_level("qwen", EvidenceResearcher(sent, source, DIGIKEY_SOURCE_HOSTS, model=qwen_model),
+                part_level("qwen", EvidenceResearcher(sent, source, DIGIKEY_SOURCE_HOSTS,
+                                                      model=qwen_model or getattr(qwen, "model", None)),
                            sent.calls, run)
                 return
             for rows in _qwen_notices(qwen, qwen_model, groups, run, timer, spent):
@@ -551,5 +557,6 @@ def with_second_run(results: Mapping[str, Any], second: Mapping[str, Any], suffi
     merged["part_results"] = merged["part_results"] + [
         {**row, "runner": f"{row['runner']}-{suffix}"} for row in deepcopy(list(second["part_results"]))
         if row["runner"] != REFERENCE_RUNNER]
-    merged["meta"] = {**merged.get("meta", {}), "second_runs": {suffix: second.get("meta", {})}}
+    meta = merged.get("meta", {})
+    merged["meta"] = {**meta, "second_runs": {**meta.get("second_runs", {}), suffix: second.get("meta", {})}}
     return merged
