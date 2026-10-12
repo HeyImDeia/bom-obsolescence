@@ -8,6 +8,7 @@ Every module in this package is a W3 internal:
 - sources.py              approved source adapter for the Evidence Researcher (DigiKey + PCNs)
 - pcn_documents.py        PCN PDF download, text and layout table (pypdf, lazy)
 - evidence_records.py     bounded source records and request/record validation
+- research_steps.py       the researcher's model-free steps: validation, adapter failures, result assembly
 - evidence_researcher.py  Qwen boundary: one tool call, one analysis, one repair
 - pcn_classifier.py       PCN classification call, quote check, end-of-life guard, reporting
 """

@@ -344,6 +344,86 @@ class EvidenceResearcherTests(unittest.TestCase):
         self.assert_failed(result, "evidence_researcher_output_invalid")
         self.assertEqual(len(result["issues"]), 2)
 
+    def test_model_transport_failures_are_safe_and_stable(self):
+        for error in (ModelClientError("model_unavailable", "secret=PRIVATE"), RuntimeError("secret=PRIVATE")):
+            with self.subTest(error=error):
+                def broken(_, error=error):
+                    raise error
+
+                result = self.invoke(transport=broken)
+                self.assert_failed(result, "evidence_researcher_transport_failed")
+                self.assertEqual(self.search_calls, [])
+                self.assertNotIn("PRIVATE", json.dumps(result))
+
+    def test_adapter_exception_is_a_partial_result(self):
+        def broken(_):
+            raise RuntimeError("secret=PRIVATE")
+
+        result = self.invoke(search=broken, transport=FakeTransport([
+            analysis(reviewed_record_ids=[], question_reviews=unanswered())]))
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["evidence"], [])
+        self.assertEqual(result["issues"], [{
+            "kind": "operational", "code": "evidence_researcher_tool_failed",
+            "message": "An approved source lookup failed; source coverage is incomplete.",
+            "scope": "invoke_evidence_researcher"}])
+        self.assertNotIn("PRIVATE", json.dumps(result))
+
+    def test_a_repeated_adapter_failure_code_is_one_issue(self):
+        batch = SourceBatch([record()], ["evidence_researcher_tool_timeout", "evidence_researcher_tool_failed",
+                                         "evidence_researcher_tool_timeout"])
+        result = self.invoke(batch=batch)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([i["code"] for i in result["issues"]],
+                         ["evidence_researcher_tool_timeout", "evidence_researcher_tool_failed"])
+
+    def test_malformed_source_batch_fails_closed(self):
+        for batch in ([record()], {"records": [record()]}, SourceBatch([record()], failure_codes="bad"),
+                      SourceBatch([record()], failure_codes=["x"] * 9),
+                      SourceBatch([record()], limitations=[""])):
+            with self.subTest(batch=batch):
+                result = self.invoke(batch=batch)
+                self.assert_failed(result, "evidence_researcher_source_invalid")
+                self.assertEqual(len(result["issues"]), 1)
+                self.assertEqual(len(self.transport.calls), 1)
+
+    def test_invalid_records_keep_the_adapter_failure_issue(self):
+        batch = SourceBatch([record(claim="x" * 801)], ["evidence_researcher_tool_timeout"])
+        result = self.invoke(batch=batch)
+        self.assert_failed(result, "evidence_researcher_source_invalid")
+        self.assertEqual([i["code"] for i in result["issues"]],
+                         ["evidence_researcher_tool_timeout", "evidence_researcher_source_invalid"])
+        self.assertEqual(len(self.transport.calls), 1)
+
+    def test_runner_called_directly_rejects_an_invalid_request(self):
+        # invoke_evidence_researcher validates first; the runner must not depend on it.
+        transport = FakeTransport()
+        runner = EvidenceResearcher(transport, lambda _: SourceBatch([record()]),
+                                    frozenset({"manufacturer.example"}))
+        result = runner.invoke(request(questions=["x"] * 5))
+        self.assert_failed(result, "evidence_research_request_invalid")
+        self.assertEqual(result["issues"], [{
+            "kind": "input", "code": "evidence_research_request_invalid",
+            "message": "The research request is invalid or exceeds the supported budget.",
+            "scope": "invoke_evidence_researcher"}])
+        self.assertEqual(transport.calls, [])
+
+    def test_reused_colliding_or_blank_evidence_ids_fail_the_research(self):
+        prior = {key: value for key, value in record().items()
+                 if key not in ("record_id", "authority", "category", "lifecycle_status")}
+        prior["evidence_id"] = "ev_prior"
+        cases = [("ev_same", request(), [record(), record(record_id="r2")], ["r1", "r2"]),
+                 (" ", request(), [record()], ["r1"]),
+                 ("ev_prior", request(known_evidence=[prior]), [record()], ["r1", "prior_0"])]
+        for evidence_id, supplied, records, reviewed in cases:
+            with self.subTest(evidence_id=evidence_id):
+                transport = FakeTransport([analysis(reviewed_record_ids=reviewed)])
+                runner = EvidenceResearcher(
+                    transport, lambda _: SourceBatch(records),
+                    frozenset({"manufacturer.example"}), evidence_id_factory=lambda: evidence_id)
+                self.assert_failed(runner.invoke(supplied), "evidence_researcher_failed")
+                self.assertEqual(len(transport.calls), 2)  # The analysis was accepted; assembly failed.
+
     def test_prior_evidence_is_reviewed_but_not_reissued(self):
         previous = self.invoke()["evidence"][0]
         previous["evidence_id"] = "ev_prior"
