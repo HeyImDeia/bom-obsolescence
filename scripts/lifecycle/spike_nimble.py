@@ -1,7 +1,7 @@
 """Live spike: classify recorded PCN notices with Nimble on the T4.
 
-Throwaway spike from 2026-10-10; results are in
-docs/lifecycle/proposal-nimble-evidence-researcher.md. Needs Ollama 0.35+ with `nimble`
+Throwaway spike from 2026-10-10; original results are recoverable through
+docs/lifecycle/benchmark.md. Needs Ollama 0.35+ with `nimble`
 pulled, reachable on NIMBLE_BASE_URL (default http://127.0.0.1:11434). From the repository root:
 
     python -m scripts.lifecycle.spike_nimble            # the production classifier on every case

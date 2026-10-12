@@ -8,7 +8,7 @@ Run from the repository root with -m. Never part of the offline unit suite.
 
     python -m scripts.lifecycle.nimble_drift
         The real run. Needs Nimble on Ollama at --nimble-url (a loopback forward). Writes
-        docs/lifecycle/nimble-drift-results.json and prints the report.
+        runs/lifecycle/nimble-drift-results.json and prints the report.
 
 The same category question is asked about ten labelled real notices (end of life, design
 change, routine, a passing mention of discontinuance, the reinstatement). Per setting there
@@ -48,7 +48,7 @@ from bom_scaffold.lifecycle.pcn_classifier import CATEGORIES, NIMBLE_CATEGORY_QU
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests/data/lifecycle/pcn"
-RESULTS_FOLDER = ROOT / "docs/lifecycle"
+RESULTS_FOLDER = ROOT / "runs/lifecycle"
 NAME = "nimble-drift"
 # Three end-of-life notices, two design changes (the 2025 one was the close call on the T4),
 # three routine ones, a passing mention of discontinuance, and the reinstatement.
@@ -221,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
                         "in turn (default 4)")
     parser.add_argument("--seed", type=int, default=39, help="seed of the shuffled orders")
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
-    parser.add_argument("--out", type=Path, help="folder for the results (default docs/lifecycle; a new temporary "
+    parser.add_argument("--out", type=Path, help="folder for the results (default runs/lifecycle; a new temporary "
                         "folder for a dry run)")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing results file")
     parser.add_argument("--nimble-url", default=DECISION_BASE_URL)

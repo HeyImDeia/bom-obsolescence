@@ -2,9 +2,9 @@
 
 Run from the repository root with -m:
 
-    python -m scripts.lifecycle.merge_benchmark_results docs/lifecycle/nimble-benchmark-smart-results.json \
-        docs/lifecycle/nimble-benchmark-smart-qwen-rerun-results.json rerun \
-        docs/lifecycle/nimble-benchmark-smart-merged-report.md --sample tests/data/lifecycle/pcn/benchmark_sample.json
+    python -m scripts.lifecycle.merge_benchmark_results runs/lifecycle/nimble-benchmark-smart-results.json \
+        runs/lifecycle/nimble-benchmark-smart-qwen-rerun-results.json rerun \
+        runs/lifecycle/nimble-benchmark-smart-merged-report.md --sample tests/data/lifecycle/pcn/benchmark_sample.json
 
 The rerun's rows are added under the names `<model>-<suffix>` (here `qwen-rerun`); nothing of the
 first file is replaced, so its failed rows stay in the report. Only the report is written.
