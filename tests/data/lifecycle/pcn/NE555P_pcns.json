@@ -3,7 +3,15 @@
   "ProductChangeNotifications": [
     {
       "DigiKeyPartNumber": "296-NE555P-ND",
-      "PcnChangeDate": "2026-09-02T08:43:00Z",
+      "PcnChangeDate": "2026-08-25T17:49:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "NE555 Timers Design Change 27/Mar/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8924/PCN20260326003.1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-NE555P-ND",
+      "PcnChangeDate": "2026-09-28T09:46:00Z",
       "PcnTypeId": "39",
       "PcnType": "PCN Assembly/Origin",
       "PcnDescription": "Mold Compound 24/Feb/2021",
@@ -11,15 +19,7 @@
     },
     {
       "DigiKeyPartNumber": "296-NE555P-ND",
-      "PcnChangeDate": "2026-08-25T17:49:00Z",
-      "PcnTypeId": "38",
-      "PcnType": "PCN Design/Specification",
-      "PcnDescription": "Mult Dev Datasheet 12/Feb/2025",
-      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/203/PCN20250212004.1.pdf"
-    },
-    {
-      "DigiKeyPartNumber": "296-NE555P-ND",
-      "PcnChangeDate": "2026-09-17T09:11:00Z",
+      "PcnChangeDate": "2026-10-06T19:22:00Z",
       "PcnTypeId": "38",
       "PcnType": "PCN Design/Specification",
       "PcnDescription": "Material Set 30/Mar/2017",
@@ -30,8 +30,8 @@
       "PcnChangeDate": "2026-08-25T17:49:00Z",
       "PcnTypeId": "38",
       "PcnType": "PCN Design/Specification",
-      "PcnDescription": "NE555 Timers Design Change 27/Mar/2026",
-      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8924/PCN20260326003.1.pdf"
+      "PcnDescription": "Mult Dev Datasheet 12/Feb/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/203/PCN20250212004.1.pdf"
     }
   ]
 }

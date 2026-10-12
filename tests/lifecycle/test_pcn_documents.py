@@ -257,7 +257,10 @@ class AdapterTests(unittest.TestCase):
 
     def test_non_approved_host_is_not_fetched(self):
         pcns = pcn_list("NE555P_pcns.json")
-        pcns["ProductChangeNotifications"][0]["PcnLink"] = "https://www.ti.com/lit/PCN20210114000.1.pdf"
+        # By description: DigiKey's list order changes between recordings.
+        [mold_compound] = [entry for entry in pcns["ProductChangeNotifications"]
+                           if entry["PcnDescription"] == "Mold Compound 24/Feb/2021"]
+        mold_compound["PcnLink"] = "https://www.ti.com/lit/PCN20210114000.1.pdf"
         batch = self.run_adapter(pcns)
         self.assertEqual(len(batch.notices), 3)
         self.assertNotIn("https://www.ti.com/lit/PCN20210114000.1.pdf", self.read)

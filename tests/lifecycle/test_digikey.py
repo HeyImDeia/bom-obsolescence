@@ -1,3 +1,4 @@
+from email.message import Message
 import io
 import json
 import os
@@ -289,6 +290,27 @@ class DigiKeyClientTests(unittest.TestCase):
 
         self.assertEqual(caught.exception.code, "digikey_rate_limited")
         self.assertNotIn("secret-token", str(caught.exception))
+
+    def test_response_observer_sees_the_headers_of_answers_and_refusals(self):
+        answer = FakeResponse({"ProductChangeNotifications": []})
+        answer.headers = Message()
+        answer.headers["X-RateLimit-Remaining"] = "49"
+        refused = Message()
+        refused["Retry-After"] = "30"
+        limited = HTTPError("https://api.digikey.com/example", 429, "limited", refused, None)
+        seen = []
+        api = client(three_legged_access_token="user-token")
+        api.response_observer = lambda url, headers: seen.append((url, dict(headers)))
+
+        with patch("bom_scaffold.clients.digikey.urlopen", side_effect=[answer, limited]):
+            api.product_change_notifications("ABC123-ND")
+            with self.assertRaises(DigiKeyError):
+                api.product_change_notifications("XYZ9-ND")
+
+        self.assertEqual(seen, [
+            ("https://api.digikey.com/ChangeNotifications/v3/Products/ABC123-ND", {"X-RateLimit-Remaining": "49"}),
+            ("https://api.digikey.com/ChangeNotifications/v3/Products/XYZ9-ND", {"Retry-After": "30"}),
+        ])
 
 
 if __name__ == "__main__":
