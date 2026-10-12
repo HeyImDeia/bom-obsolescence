@@ -31,7 +31,7 @@ import time
 from typing import Any, Callable, Iterator, Mapping, Sequence
 
 from ..contracts import PartIdentity
-from .benchmark_scoring import REFERENCE_RUNNER, VERSION, parse_answers, render_report, score
+from .benchmark_scoring import NOT_RUN, REFERENCE_RUNNER, VERSION, parse_answers, render_report, score
 from .evidence_records import SourceBatch, SourceRecord, parse_json
 from .evidence_researcher import EvidenceResearcher, _choice
 from .nimble_researcher import NimbleResearcher
@@ -187,6 +187,23 @@ def notice_groups(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], n
     return groups
 
 
+def sampled_groups(groups: Sequence[NoticeGroup], notices: Sequence[str],
+                   parts: Sequence[str] = ()) -> list[NoticeGroup]:
+    """The groups cut down to a sample: each sampled notice once, in the first part's group that lists it.
+
+    The groups of `parts` (the sample's parts) come first, so a notice they share with other
+    parts is asked with theirs.
+    """
+    seen: set[str] = set()
+    kept: list[NoticeGroup] = []
+    for part, group in sorted(groups, key=lambda group: group[0] not in parts):  # Stable.
+        mine = [(notice_id, notice) for notice_id, notice in group if notice_id in notices and notice_id not in seen]
+        seen.update(notice_id for notice_id, _ in mine)
+        if mine:
+            kept.append((part, mine))
+    return kept
+
+
 def _notice(folder: Path, label: NoticeLabel, part: str, manufacturer: str, link: Any, pcn_type: str | None,
             now: str) -> PcnNotice | None:
     parsed = parse_notice((folder / label.file).read_text(encoding="utf-8"), part)
@@ -333,25 +350,33 @@ def qwen_group(transport: Transport, model: str | None, notices: Sequence[PcnNot
     return rows
 
 
-def _nimble_notices(ask: Ask, groups: Sequence[NoticeGroup], run: int,
-                    timer: Callable[[], float]) -> Iterator[dict[str, Any]]:
+def _nimble_notices(ask: Ask, groups: Sequence[NoticeGroup], run: int, timer: Callable[[], float],
+                    spent: Callable[[], bool] = lambda: False) -> Iterator[dict[str, Any]]:
     seen: set[str] = set()
     for part, group in groups:
         for notice_id, notice in group:
             if notice_id not in seen:  # Asked once, as the first part that lists it.
                 seen.add(notice_id)
                 yield {"model": "nimble", "run": run, "notice": notice_id, "parts": [part] if part else [],
-                       **nimble_notice(ask, notice, timer=timer)}
+                       **({"error": NOT_RUN} if spent() else nimble_notice(ask, notice, timer=timer))}
 
 
 def _qwen_notices(transport: Transport, model: str | None, groups: Sequence[NoticeGroup], run: int,
-                  timer: Callable[[], float]) -> Iterator[list[dict[str, Any]]]:
+                  timer: Callable[[], float], spent: Callable[[], bool] = lambda: False) -> Iterator[list[dict[str, Any]]]:
     """The new rows after each call; a notice asked again in a later part's group is added to its row."""
     first: dict[str, dict[str, Any]] = {}
     for part, group in groups:
         for start in range(0, len(group), MAX_NOTICES):
             chunk = group[start:start + MAX_NOTICES]
             new = []
+            if spent():  # The time budget is used up: the group is not sent.
+                for notice_id, _ in chunk:
+                    if notice_id not in first:
+                        first[notice_id] = {"model": "qwen", "run": run, "notice": notice_id,
+                                            "parts": [part] if part else [], "error": NOT_RUN}
+                        new.append(first[notice_id])
+                yield new
+                continue
             for (notice_id, _), answer in zip(chunk, qwen_group(transport, model, [n for _, n in chunk], timer=timer)):
                 answer["group"]["part"] = part
                 if notice_id in first:
@@ -406,18 +431,37 @@ def run_benchmark(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], *
                   warm_up: Callable[[], Any] | None = None, gate: bool = False,
                   parts: Sequence[str] | None = None, meta: Mapping[str, Any] | None = None,
                   checkpoint: Callable[[dict[str, Any]], Any] | None = None,
-                  timer: Callable[[], float] = time.perf_counter) -> dict[str, Any]:
+                  timer: Callable[[], float] = time.perf_counter, notices: Sequence[str] | None = None,
+                  budget_seconds: float | None = None) -> dict[str, Any]:
     """Run the oracle pass, then Nimble, then Qwen; return the saved answers.
 
     A model given as None is left out. `warm_up` is called once before the first Nimble
     request and its failure stops the run. `checkpoint` gets the results so far after every
     notice call and every part, so an interrupted run keeps what it measured.
+
+    `notices` is a sample: the notice level asks only these, each once, and `parts` then
+    limits the part level only. With `budget_seconds` the models take turns within each run
+    (Nimble notices, Qwen notices, Nimble parts, Qwen parts), and once that much time has
+    passed since the start no further notice, group or part is begun: each one left is
+    saved with the error `NOT_RUN`.
     """
+    began = timer()
     client = fixtures.replay_client()
     source = DigiKeyLifecycleSources(client, clock=lambda: now, read_document=fixtures.read_document)
     subjects = [s for s in fixtures.subjects() if parts is None or s["value"] in parts]
-    groups = notice_groups(fixtures, labels, now, parts=parts)
+    if notices is None:
+        groups = notice_groups(fixtures, labels, now, parts=parts)
+    else:  # Only the sampled texts are parsed.
+        groups = sampled_groups(notice_groups(fixtures, {key: labels[key] for key in notices if key in labels}, now),
+                                notices, parts or ())
     answered = {notice_id for _, group in groups for notice_id, _ in group}
+    # The oracle also answers the part level, which reads notices of the parts that are not sampled.
+    known = answered if notices is None else answered | {
+        listing.file[:-4] for listing in fixtures.listed_notices()
+        if listing.file and listing.part in [s["value"] for s in subjects]}
+
+    def spent() -> bool:
+        return budget_seconds is not None and timer() - began > budget_seconds
     results: dict[str, Any] = {
         "version": VERSION,
         "meta": {**(meta or {}), "runs": runs, "now": now, "today": today.isoformat(), "gate": gate,
@@ -433,8 +477,9 @@ def run_benchmark(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], *
         configure_evidence_researcher(runner)
         try:
             for subject in subjects:
-                results["part_results"].append({"runner": name, "run": run, **part_result(
-                    subject, client, calls, now=now, today=today, gate=gate, timer=timer)})
+                results["part_results"].append({"runner": name, "run": run, **(
+                    {"part": subject["value"], "error": NOT_RUN} if name != REFERENCE_RUNNER and spent()
+                    else part_result(subject, client, calls, now=now, today=today, gate=gate, timer=timer))})
                 save()
         finally:
             configure_evidence_researcher(None)
@@ -442,33 +487,48 @@ def run_benchmark(fixtures: NoticeFixtures, labels: Mapping[str, NoticeLabel], *
     def unreadable(model: str, run: int) -> None:
         # A labelled text with no excerpt never reaches a model; say so instead of dropping it.
         for notice_id, label in labels.items():
-            if notice_id not in answered and (parts is None or any(part in parts for part in label.parts)):
+            wanted = (parts is None or any(part in parts for part in label.parts)) if notices is None \
+                else notice_id in notices
+            if notice_id not in answered and wanted:
                 results["notice_answers"].append({"model": model, "run": run, "notice": notice_id,
                                                   "parts": [], "error": "no_excerpt"})
 
-    oracle = _Recorded(OracleDecisions(labels, fixtures.folder, only=sorted(answered)), timer, _nimble_call)
+    oracle = _Recorded(OracleDecisions(labels, fixtures.folder, only=sorted(known)), timer, _nimble_call)
     part_level(REFERENCE_RUNNER, NimbleResearcher(oracle, source, DIGIKEY_SOURCE_HOSTS), oracle.calls, 1)
-    if nimble is not None:
-        if warm_up:
-            started = timer()
-            warm_up()
-            results["meta"]["warm_up_seconds"] = _seconds(timer() - started)
-        asked = _Recorded(nimble, timer, _nimble_call)
-        for run in range(1, runs + 1):
-            for row in _nimble_notices(nimble, groups, run, timer):
+    asked = _Recorded(nimble, timer, _nimble_call) if nimble is not None else None
+    sent = _Recorded(qwen, timer, lambda args, response: {}) if qwen is not None else None
+    if nimble is not None and warm_up:
+        started = timer()
+        warm_up()
+        results["meta"]["warm_up_seconds"] = _seconds(timer() - started)
+
+    def step(model: str, level: str, run: int) -> None:
+        if model == "nimble" and nimble is not None and asked is not None:
+            if level == "parts":
+                part_level("nimble", NimbleResearcher(asked, source, DIGIKEY_SOURCE_HOSTS), asked.calls, run)
+                return
+            for row in _nimble_notices(nimble, groups, run, timer, spent):
                 results["notice_answers"].append(row)
                 save()
             unreadable("nimble", run)
-            part_level("nimble", NimbleResearcher(asked, source, DIGIKEY_SOURCE_HOSTS), asked.calls, run)
-    if qwen is not None:
-        sent = _Recorded(qwen, timer, lambda args, response: {})
-        for run in range(1, runs + 1):
-            for rows in _qwen_notices(qwen, qwen_model, groups, run, timer):
+        elif model == "qwen" and qwen is not None and sent is not None:
+            if level == "parts":
+                part_level("qwen", EvidenceResearcher(sent, source, DIGIKEY_SOURCE_HOSTS, model=qwen_model),
+                           sent.calls, run)
+                return
+            for rows in _qwen_notices(qwen, qwen_model, groups, run, timer, spent):
                 results["notice_answers"].extend(rows)
                 save()
             unreadable("qwen", run)
-            part_level("qwen", EvidenceResearcher(sent, source, DIGIKEY_SOURCE_HOSTS, model=qwen_model),
-                       sent.calls, run)
+
+    # Without a budget one model finishes before the other starts. With one, the models take turns
+    # inside each run, so that a cut-off leaves comparable data for both.
+    turns = [(model, level, run) for run in range(1, runs + 1) for level in ("notices", "parts")
+             for model in ("nimble", "qwen")] if budget_seconds is not None else \
+        [(model, level, run) for model in ("nimble", "qwen") for run in range(1, runs + 1)
+         for level in ("notices", "parts")]
+    for model, level, run in turns:
+        step(model, level, run)
     save()
     return results
 

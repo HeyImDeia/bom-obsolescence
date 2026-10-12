@@ -36,6 +36,7 @@ from bom_scaffold.clients.model_client import (
     DEFAULT_TIMEOUT_SECONDS, DecisionModelClient, OpenAICompatibleClient,
 )
 from bom_scaffold.lifecycle.benchmark import FakeNimble, FakeQwen, report_text, run_benchmark, warm_up
+from bom_scaffold.lifecycle.benchmark_sample import estimate, load_sample, sample_problems
 from bom_scaffold.lifecycle.notice_labels import load_labels
 from bom_scaffold.lifecycle.notice_recording import NoticeFixtures
 
@@ -69,6 +70,12 @@ def arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--save-every", type=float, default=30.0, metavar="SECONDS",
                         help="rewrite the results file at most this often during the run (default 30)")
     parser.add_argument("--only", action="append", metavar="MPN", help="only this part and its notices (repeatable)")
+    parser.add_argument("--sample", type=Path, metavar="FILE",
+                        help="a sample file (tests/data/lifecycle/pcn/benchmark_sample.json): only its notices at "
+                             "notice level, each asked once, and only its parts at part level")
+    parser.add_argument("--budget-minutes", type=float, metavar="N",
+                        help="start nothing new once N minutes have passed; what is left is saved as 'time budget'. "
+                             "The models then take turns inside each run instead of one after the other")
     parser.add_argument("--gate", action="store_true",
                         help="part level: skip research for a clean Active part, as research_if_needed does")
     parser.add_argument("--today", type=date.fromisoformat, default=date.today(),
@@ -90,6 +97,10 @@ def arguments(argv: list[str] | None) -> argparse.Namespace:
     args.models = [name.strip() for name in args.models.split(",") if name.strip()]
     if args.runs < 1 or not args.models or set(args.models) - {"nimble", "qwen"}:
         parser.error("--runs must be at least 1 and --models a list of nimble and qwen")
+    if args.sample and args.only:
+        parser.error("--sample names its own parts; do not give --only with it")
+    if args.budget_minutes is not None and args.budget_minutes <= 0:
+        parser.error("--budget-minutes must be more than 0")
     return args
 
 
@@ -103,9 +114,21 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     folder.mkdir(parents=True, exist_ok=True)
     fixtures, labels = NoticeFixtures(args.fixtures), load_labels(args.fixtures)
+    sample = load_sample(args.sample) if args.sample else None
+    if sample:
+        problems = sample_problems(sample, labels, fixtures)
+        if problems:
+            print(f"{args.sample}: " + "; ".join(problems), file=sys.stderr)
+            return 2
+        cost = estimate(sample, labels, fixtures, runs=args.runs)
+        print(f"Sample: {len(sample.notices)} notices, {len(sample.parts)} parts; estimated model time for "
+              f"{args.runs} runs of both models: {cost['total_minutes']} minutes (assumed timings, not measured).",
+              flush=True)
     extra = dict(args.nimble_body)
     meta: dict[str, Any] = {"dry_run": args.dry_run, "models": args.models,
-                            "started_at": datetime.now(timezone.utc).isoformat()}
+                            "started_at": datetime.now(timezone.utc).isoformat(),
+                            "sample": str(args.sample) if args.sample else None,
+                            "budget_minutes": args.budget_minutes}
     nimble: Any = None
     qwen: Any = None
     first_call: Any = None
@@ -153,7 +176,9 @@ def main(argv: list[str] | None = None) -> int:
         results = run_benchmark(
             fixtures, labels, nimble=nimble, qwen=qwen, runs=args.runs,
             qwen_model=None if args.dry_run else args.qwen_model, now=meta["started_at"], today=args.today,
-            warm_up=first_call, gate=args.gate, parts=args.only, meta=meta, checkpoint=checkpoint)
+            warm_up=first_call, gate=args.gate, parts=list(sample.parts) if sample else args.only, meta=meta,
+            checkpoint=checkpoint, notices=list(sample.notices) if sample else None,
+            budget_seconds=None if args.budget_minutes is None else args.budget_minutes * 60)
     except BaseException:
         if "results" in latest:  # Broken off: keep what was measured.
             write(latest["results"])
@@ -161,6 +186,8 @@ def main(argv: list[str] | None = None) -> int:
         raise
     results["meta"]["finished_at"] = datetime.now(timezone.utc).isoformat()
     write(results)
+    if sample:  # The report is about the sample: the other labelled notices were never meant to be asked.
+        labels = {notice: labels[notice] for notice in sample.notices}
     report_path.write_text(report_text(results, labels), encoding="utf-8")
     failed = sum(1 for row in results["notice_answers"] + results["part_results"] if row.get("error"))
     print(f"Results: {results_path}\nReport:  {report_path}\nRows with an error: {failed}", flush=True)

@@ -26,6 +26,7 @@ from .pcn_classifier import CATEGORIES, Category
 
 VERSION = 1
 REFERENCE_RUNNER = "oracle"  # the part-level pass that answers from the labels
+NOT_RUN = "time budget"      # the `error` of a notice or part the run's time budget left out
 UNCLEAR_REASONS = ("eol_signal", "quote_unverified", "model_unclear")
 QUOTE_FLOORS = (0.3, 0.5, 0.7, 0.9)
 CLOSE_MARGINS = (0.05, 0.1)
@@ -282,6 +283,16 @@ def score(labels: Mapping[str, NoticeLabel], answers: SavedAnswers, *,
         if bare:
             report.notes.append(f"{model}: {bare} of {len(given)} answers carry no probabilities; the quote floor "
                                 "and the close-category rule are replayed on the other answers only.")
+    # What the time budget left out is counted with the errors below; say how much it was, by run.
+    for kind, rows in (("notice answers", [(a.model, a.run, a.error) for a in answers.notice_answers]),
+                       ("parts", [(p.runner, p.run, p.error) for p in answers.part_results])):
+        for name in sorted({name for name, _, _ in rows}):
+            cut = {run: sum(1 for n, r, e in rows if (n, r, e) == (name, run, NOT_RUN))
+                   for run in sorted({r for n, r, _ in rows if n == name})}
+            if any(cut.values()):
+                total = sum(1 for n, _, _ in rows if n == name)
+                report.notes.append(f"{name}: {sum(cut.values())} of {total} {kind} were not run ({NOT_RUN}): "
+                                    + ", ".join(f"run {run} {count}" for run, count in cut.items()) + ".")
     return report
 
 
