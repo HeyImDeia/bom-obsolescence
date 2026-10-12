@@ -1,34 +1,34 @@
 # Evidence Researcher runtime
 
 `lifecycle.invoke_evidence_researcher(request)` keeps the public
-`Outcome[EvidenceResearchResult]` contract. `contracts.py` only gains the proposed
-`pcn_classifications` field (see [decisions](../decisions.md)) and
-`assess_lifecycle` remains a separate, unimplemented step.
+`Outcome[EvidenceResearchResult]` contract. The UI now installs `NimbleResearcher`.
+Python owns source lookup, evidence assembly, safety guards and `assess_lifecycle`.
+The previous Qwen runner remains available for historical benchmark replay;
+Qwen still powers the Alternative Finder.
 
 ## Configure once in the Python application
 
 ```python
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
 from bom_scaffold.clients.digikey import DigiKeyClient
-from bom_scaffold.lifecycle.evidence_researcher import EvidenceResearcher
+from bom_scaffold.lifecycle.nimble_researcher import NimbleResearcher
 from bom_scaffold.lifecycle.sources import DigiKeyLifecycleSources, DIGIKEY_SOURCE_HOSTS
-from bom_scaffold.clients.model_client import OpenAICompatibleClient
+from bom_scaffold.clients.model_client import DecisionModelClient
 
-model = OpenAICompatibleClient.from_environment()
-configure_evidence_researcher(EvidenceResearcher(
-    transport=model,
+model = DecisionModelClient.from_environment()
+configure_evidence_researcher(NimbleResearcher(
+    ask=model,
     search=DigiKeyLifecycleSources(DigiKeyClient.from_environment()),
     approved_hosts=DIGIKEY_SOURCE_HOSTS,
-    model=model.model,
 ))
 result = invoke_evidence_researcher(request)
 ```
 
 Use an SSH-forwarded loopback address for Lightning (`scripts/model_tunnel.ps1`,
 see [starting the model](../model-tunnel.md)); the model server need not be
-public. The shared client reads `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`,
-and `VLLM_TIMEOUT_SECONDS`, and the Alternative Finder uses the same client and
-settings. It uses the standard library, rejects redirects, limits response size,
+public. The researcher reads `NIMBLE_BASE_URL`, `NIMBLE_MODEL`, and
+`NIMBLE_TIMEOUT_SECONDS`. The Alternative Finder retains its separate `VLLM_*`
+settings and OpenAI-compatible client. Both use the standard library, reject redirects, limit response size,
 and has no hidden retries. A callable transport and source adapter can be injected for tests.
 Clearing configuration with `configure_evidence_researcher(None)` makes invocation
 fail explicitly. Invalid requests fail before any model or source call.
@@ -86,7 +86,31 @@ records below are evaluation data, not additional production adapters.
 - **Live check (2026-09-18):** NE555P, LM3914N-1/NOPB and PIC16F84A-04/P read
   correctly; one Microchip PDF took over 10 s once and was reported, not retried.
 
-## Trust boundary and budgets
+## Nimble trust boundary and budgets
+
+Python validates the request, calls the approved source adapter directly and validates
+its records. Nimble sees only each notice's title and excerpt. It chooses a category,
+then selects a supporting sentence supplied by Python. Each quote request contains
+one group of at most 25 sentences and a `none` choice. When several groups return a
+sentence, another request compares those winners. Long notices therefore take more
+than two requests; unrelated groups no longer share the same question schema.
+
+Python checks every quote against the excerpt and applies the existing end-of-life
+guard. No supporting sentence leaves the notice unclear. The runner does not ask
+Nimble to select tools, write explanations or generate evidence metadata. Python
+assembles findings and preserves conflicts, limitations, mismatches and open questions.
+Transport failures fail the research explicitly. There is no fallback to Qwen.
+
+The source and evidence budgets below still apply. There is one source call, at most
+six classified notices and eight new source records. Each model request has the
+configured timeout, default 60 seconds. Warm a cold model first as described in the
+setup guide. The quote-request change has offline regression coverage; its effect on
+live accuracy and latency has not been measured.
+
+## Historical Qwen trust boundary and budgets
+
+The following describes the retained `EvidenceResearcher` used by benchmark scripts,
+not the UI's runtime researcher.
 
 1. Python validates the complete request, including lookup/prior evidence shapes,
    identities, dates and duplicate evidence IDs.

@@ -132,6 +132,27 @@ class ModelClientTests(unittest.TestCase):
 class DecisionModelClientTests(unittest.TestCase):
     QUESTIONS = {"category": {"type": "choice", "instructions": "Which?", "criteria": {"a": None, "b": None}}}
 
+    def test_environment_settings_are_independent_of_qwen(self):
+        settings = {"NIMBLE_BASE_URL": "https://decisions.example/", "NIMBLE_MODEL": "nimble-test",
+                    "NIMBLE_TIMEOUT_SECONDS": "9.5", "VLLM_MODEL": "qwen-test"}
+        with mock.patch.dict(os.environ, settings, clear=True), \
+                mock.patch("bom_scaffold.clients.model_client.load_environment"):
+            client = DecisionModelClient.from_environment()
+        self.assertEqual((client.base_url, client.model, client.timeout_seconds),
+                         ("https://decisions.example", "nimble-test", 9.5))
+
+    def test_missing_settings_use_defaults_and_invalid_settings_are_safe_errors(self):
+        with mock.patch.dict(os.environ, {}, clear=True), \
+                mock.patch("bom_scaffold.clients.model_client.load_environment"):
+            self.assertEqual(DecisionModelClient.from_environment(), DecisionModelClient())
+        for settings in ({"NIMBLE_TIMEOUT_SECONDS": "later"}, {"NIMBLE_TIMEOUT_SECONDS": "0"},
+                         {"NIMBLE_TIMEOUT_SECONDS": "nan"}, {"NIMBLE_BASE_URL": "http://10.0.0.5:11434"}):
+            with self.subTest(settings=settings), mock.patch.dict(os.environ, settings, clear=True), \
+                    mock.patch("bom_scaffold.clients.model_client.load_environment"):
+                with self.assertRaises(ModelClientError) as caught:
+                    DecisionModelClient.from_environment()
+                self.assertEqual(caught.exception.code, "model_configuration_invalid")
+
     def call(self, payload):
         opener = _Opener(payload)
         with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):

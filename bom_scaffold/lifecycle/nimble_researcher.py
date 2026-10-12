@@ -1,8 +1,8 @@
 """Evidence Researcher on a decision model (Nimble): no tool request, no analysis call.
 
-Benchmark only: nothing in production installs it. The source adapter is called
-directly, each notice is classified with two decision-model calls, and Python
-writes everything else (docs/lifecycle/proposal-nimble-evidence-researcher.md).
+The UI installs this runner. Python calls the source adapter directly, the model
+classifies notices and selects supporting sentences, and Python builds the research
+result. The previous Qwen runner remains available for historical benchmark replay.
 """
 from __future__ import annotations
 

@@ -23,6 +23,7 @@ class LoadEnvironmentTests(unittest.TestCase):
             "DIGIKEY_CLIENT_ID=digikey-id\n"
             "NEXAR_CLIENT_ID=nexar-id\n"
             "VLLM_MODEL=Qwen/Qwen3-8B-AWQ\n"
+            "NIMBLE_MODEL=nimble\n"
             "W4_CACHE_PATH=cache.sqlite3\n"
             "SOMETHING_ELSE=ignored\n"
         )
@@ -33,6 +34,7 @@ class LoadEnvironmentTests(unittest.TestCase):
             self.assertEqual(os.environ["DIGIKEY_CLIENT_ID"], "digikey-id")
             self.assertEqual(os.environ["NEXAR_CLIENT_ID"], "nexar-id")
             self.assertEqual(os.environ["VLLM_MODEL"], "Qwen/Qwen3-8B-AWQ")
+            self.assertEqual(os.environ["NIMBLE_MODEL"], "nimble")
             self.assertEqual(os.environ["W4_CACHE_PATH"], "cache.sqlite3")
             self.assertNotIn("SOMETHING_ELSE", os.environ)
 
@@ -126,6 +128,7 @@ class SetupFilesTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("127.0.0.1:8000:127.0.0.1:8000", script)
+        self.assertIn("127.0.0.1:11434:127.0.0.1:11434", script)
         self.assertIn("-N", script)
 
     def test_python_never_starts_ssh(self) -> None:

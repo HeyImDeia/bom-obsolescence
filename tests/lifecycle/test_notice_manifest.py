@@ -96,14 +96,15 @@ def measurements():
     for notice_id, label in labels.items():
         subject_notice = notice(label)
         final, _, calls = research(oracle, subject_notice)
-        # The first quote call offers every sentence; a later one is the play-off between groups.
-        first = next((questions for _, questions in calls if "quote_0" in questions), {})
-        offered = [sentence for question in first.values()
-                   for key, sentence in question["criteria"].items() if key != "none"]
+        # Quote groups use separate requests; include every group and any play-off.
+        quote_questions = [question for _, questions in calls for name, question in questions.items()
+                           if name.startswith("quote_")]
+        offered = list(dict.fromkeys(sentence for question in quote_questions
+                                    for key, sentence in question["criteria"].items() if key != "none"))
         _, reason, _ = research(calls_it_routine, subject_notice)
         measured[notice_id] = Measured(
             offered, [s for s in offered if quote_problem(s, subject_notice.excerpt) is not None],
-            bool(first), any(quote_matches(s, label) for s in offered), final, reason == "eol_signal")
+            bool(quote_questions), any(quote_matches(s, label) for s in offered), final, reason == "eol_signal")
     return labels, measured
 
 

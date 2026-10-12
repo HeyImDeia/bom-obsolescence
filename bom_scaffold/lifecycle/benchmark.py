@@ -299,12 +299,17 @@ def nimble_notice(ask: Ask, notice: PcnNotice, *, timer: Callable[[], float] = t
     if isinstance(first, dict):
         row["model_category"] = first.get("choice") if first.get("choice") in CATEGORIES else None
         row["category_probabilities"] = _probabilities(first)
-    if decision is not None and decision.quote and len(calls) > 1 and "answers" in calls[-1]:
-        # The last quote call decides: with over 25 sentences it is the play-off between the groups.
-        for name, question in asked[-1].items():
-            answer = calls[-1]["answers"].get(name)
-            if isinstance(answer, dict) and question["criteria"].get(answer.get("choice")) == decision.quote:
-                row["quote_probability"] = (_probabilities(answer) or {}).get(answer["choice"])
+    if decision is not None and decision.quote:
+        # A later group can return none. Keep the probability from the last call
+        # that actually selected the winning sentence, including any play-off.
+        for questions, call in reversed(list(zip(asked, calls))):
+            for name, question in questions.items():
+                answer = call.get("answers", {}).get(name)
+                if isinstance(answer, dict) and question["criteria"].get(answer.get("choice")) == decision.quote:
+                    row["quote_probability"] = (_probabilities(answer) or {}).get(answer["choice"])
+                    break
+            if "quote_probability" in row:
+                break
     row.update(seconds=_seconds(timer() - started), calls=len(calls), raw_calls=calls)
     return row
 

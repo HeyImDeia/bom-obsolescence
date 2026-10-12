@@ -1,5 +1,12 @@
 # Proposal: Nimble 9B in place of Qwen in the Evidence Researcher (W3)
 
+Implementation after the benchmark, 2026-10-12: the user chose to replace Qwen in
+the Evidence Researcher first. The UI now installs Nimble with independent settings;
+the Alternative Finder keeps Qwen. Quote groups now use separate requests, with
+offline regression coverage. Live accuracy and latency after that change remain
+unmeasured. See [the development plan](nimble-improvement-plan.md). The benchmark
+measurements and earlier proposal below remain evidence from before this change.
+
 Latest diagnostic evidence, 2026-10-12: the user reduced the next benchmark to 75 notices
 and 12 parts, then stopped after two completed runs per model. On 40 real notices twice,
 Nimble had 66/80 acceptable categories and 56/74 accepted quotes; Qwen had 60/80 and 33/76.
@@ -18,7 +25,7 @@ on 2026-10-12, on a sample. Owner: W3.
 Built and tested: the sentence splitter, the Nimble notice classifier
 (`classify_notices_nimble`), a client for the decision endpoint (`DecisionModelClient`), the
 runner (`NimbleResearcher`), the recorded notice set with its labels, the benchmark and their
-tests. Not built: the runner's wiring in `ui_server.py`. Qwen is still what production runs.
+tests. The runner is now wired in `ui_server.py`; Qwen remains in the Alternative Finder.
 
 **Verdict (2026-10-12): not decidable at this size.** The benchmark ran on 34 of the 299
 labelled notices (23 real, 11 synthetic) and 6 of the 47 recorded parts, twice per model, not

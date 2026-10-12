@@ -25,7 +25,7 @@ What you need for a live run:
 | Model endpoint | Evidence Researcher and Alternative Finder | Yes, for research and explanations |
 | Nexar | Extra cross-references | Optional, with its own live-call setting |
 
-The model defaults to Qwen3-8B-AWQ through an OpenAI-compatible endpoint. Follow [the model setup guide](docs/model-tunnel.md) to reach it.
+The Evidence Researcher uses Nimble on Ollama. The Alternative Finder uses Qwen3-8B-AWQ through its OpenAI-compatible endpoint. Follow [the model setup guide](docs/model-tunnel.md) to reach both.
 
 The setup helper checks dependencies, credentials, and model access. It can install missing packages, create the settings file, and offer the DigiKey user login before it launches the app:
 
@@ -129,9 +129,9 @@ The research code lives in `lifecycle/`:
 
 | File | Job |
 |---|---|
-| `evidence_researcher.py` | Runs the review and validates the model's answers |
+| `evidence_researcher.py` | The historical Qwen runner retained for benchmark replay |
 | `research_steps.py` | The steps of the review that need no model: request and source checks, source failures, building the result |
-| `nimble_researcher.py` | The same review on the Nimble decision model, for the benchmark only. The app does not use it |
+| `nimble_researcher.py` | The runtime Evidence Researcher. Nimble chooses notice categories and supporting sentences; Python builds the result |
 | `sources.py` | The source adapter that fetches records for the researcher |
 | `evidence_records.py` | Internal source records and the JSON shape checks for model output |
 | `pcn_documents.py` | Downloads change-notice PDFs from DigiKey's document host and extracts header fields and a details excerpt |
@@ -139,7 +139,7 @@ The research code lives in `lifecycle/`:
 
 After a full lookup, the Evidence Researcher reviews gaps, conflicts, and change notices. The current source adapter uses DigiKey product information and the change notices DigiKey lists. The model has no open web access.
 
-Python controls which sources are read and validates every record and model response. The model reviews the evidence and helps classify notices. Python computes the final lifecycle result.
+Python controls which sources are read and validates every record and model response. Nimble classifies notices and selects supporting sentences. Python preserves research gaps, builds the evidence records and computes the final lifecycle result.
 
 Research can also find that a source describes the wrong part. When that happens, the coordinator marks the original identity as uncertain, keeps the gathered evidence for review, and blocks the replacement search. Without that check, the application could recommend a replacement for a component that was never in the BOM.
 
@@ -202,7 +202,7 @@ The browser shows the findings and lets users reopen saved runs.
 
 ## Where the model is used
 
-There are two runtime AI roles, the Evidence Researcher (step 5) and the Alternative Finder (step 6). They share one model transport in `clients/model_client.py`.
+There are two runtime AI roles, the Nimble Evidence Researcher (step 5) and the Qwen Alternative Finder (step 6). Their separate transports live in `clients/model_client.py` and use independent `NIMBLE_*` and `VLLM_*` settings.
 
 In both roles the model reads evidence that Python has already fetched. Python decides which sources are read, checks the shape of every model answer, and computes the risk and check results. A model explanation cannot override a failed check.
 
@@ -226,7 +226,7 @@ tests/                  Regression suite, sample BOMs, recorded source responses
 docs/                   Design notes and contracts for each step
 ```
 
-The lifecycle and replacement code use the same DigiKey client and the same model transport from `clients/`.
+The lifecycle and replacement code share the DigiKey client. Each role uses its own model transport from `clients/`.
 
 `contracts.py` defines the data that passes between steps. Read [interfaces](docs/interfaces.md), [contracts](docs/contracts.md), and [decisions](docs/decisions.md) before you change what one step hands to the next. The requirement keys offered in the browser come from `assessment.py`, and the candidate format is shared between `alternatives/` and `assessment.py`, so changes there touch both sides.
 

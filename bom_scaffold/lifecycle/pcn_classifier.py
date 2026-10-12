@@ -1,4 +1,4 @@
-"""PCN classification: one Qwen call per part, then Python checks and reporting.
+"""PCN classification on Nimble or the historical Qwen runner, then Python checks.
 
 The source adapter hands over `PcnNotice`s with Python-owned metadata (links,
 dates, publisher) and a details excerpt. Here the model sorts each notice into a
@@ -336,7 +336,7 @@ _NO_QUOTE = "none"
 
 def classify_notices_nimble(ask: Callable[[Any, dict[str, Any]], dict[str, Any]],
                             notices: list[PcnNotice]) -> list[PcnDecision]:
-    """Two decision-model calls per notice: its category, then the sentence that states it.
+    """Choose a category, then a supporting sentence in groups of at most 25.
 
     `ask(state, questions)` returns the answers by question name; transport failures
     propagate. The quote is one of Python's candidate sentences, so it is verbatim by
@@ -381,13 +381,16 @@ def _pick_quote(ask: Callable[[Any, dict[str, Any]], dict[str, Any]], state: dic
     while options:
         # More than 25 sentences: one question per group, then the group winners play off.
         groups = [options[i:i + MAX_QUOTE_OPTIONS] for i in range(0, len(options), MAX_QUOTE_OPTIONS)]
-        answers = ask(state, {f"quote_{g}": {
-            "type": "choice",
-            "instructions": f"Which one sentence of the notice most directly states {_QUOTE_SUBJECT[category]}?",
-            "criteria": {**{f"s{i}": s for i, s in enumerate(group)}, _NO_QUOTE: "no sentence in the notice states this"},
-        } for g, group in enumerate(groups)})
         options = []
         for g, group in enumerate(groups):
+            # Each field sees the whole schema. Separate groups keep other groups'
+            # sentences out of this request instead of enlarging every field's prompt.
+            answers = ask(state, {f"quote_{g}": {
+                "type": "choice",
+                "instructions": f"Which one sentence of the notice most directly states {_QUOTE_SUBJECT[category]}?",
+                "criteria": {**{f"s{i}": s for i, s in enumerate(group)},
+                             _NO_QUOTE: "no sentence in the notice states this"},
+            }})
             pick = _picked(answers, f"quote_{g}", [f"s{i}" for i in range(len(group))])
             if pick is not None:
                 options.append(group[int(pick[1:])])

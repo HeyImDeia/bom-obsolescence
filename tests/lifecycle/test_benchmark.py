@@ -10,7 +10,7 @@ import unittest
 
 from bom_scaffold.clients.model_client import ModelClientError
 from bom_scaffold.lifecycle.benchmark import (
-    FakeNimble, FakeQwen, OracleDecisions, notice_groups, report_text, run_benchmark, with_second_run,
+    FakeNimble, FakeQwen, OracleDecisions, nimble_notice, notice_groups, report_text, run_benchmark, with_second_run,
 )
 from bom_scaffold.lifecycle.benchmark_scoring import parse_answers
 from bom_scaffold.lifecycle.notice_labels import load_labels, quote_matches
@@ -18,7 +18,7 @@ from bom_scaffold.lifecycle.notice_recording import NoticeFixtures
 from bom_scaffold.lifecycle.pcn_classifier import classify_notices_nimble
 from bom_scaffold.lifecycle.pcn_documents import parse_notice
 
-from .test_pcn_classifier import DESIGN_QUOTE
+from .test_pcn_classifier import DESIGN_QUOTE, FakeDecisionModel, ne555p_notices
 
 
 PCN_DIR = Path(__file__).resolve().parents[1] / "data/lifecycle/pcn"
@@ -104,6 +104,21 @@ class Broken:
 
 
 class BenchmarkRunTests(unittest.TestCase):
+    def test_quote_probability_comes_from_the_winning_group_when_later_groups_return_none(self):
+        notice = ne555p_notices()[0]
+        notice.excerpt = " ".join(f"Sentence number {i} of this notice." for i in range(30))
+        notice.sentences = None
+        model = FakeDecisionModel(
+            {"category": {"choice": "design_or_part_change"}},
+            {"quote_0": {"choice": "s3", "probabilities": {"s3": 0.8, "none": 0.2}}},
+            {"quote_1": {"choice": "none", "probabilities": {"none": 1.0}}},
+        )
+        row = nimble_notice(model, notice)
+        self.assertIsNone(row["error"])
+        self.assertEqual(row["quote"], "Sentence number 3 of this notice.")
+        self.assertEqual(row["quote_probability"], 0.8)
+        self.assertEqual(row["calls"], 3)
+
     def run_it(self, **changes):
         self.saved = []
         options = dict(nimble=FakeNimble(), qwen=FakeQwen(), runs=2, now=NOW, today=TODAY, parts=PARTS,

@@ -105,12 +105,21 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 
 ## OpenAICompatibleClient — [model_client.py](../bom_scaffold/clients/model_client.py)
 
-- **Purpose:** one Qwen/vLLM HTTP client shared by the Evidence Researcher and Alternative Finder.
+- **Purpose:** Qwen/vLLM HTTP client for the Alternative Finder. The historical Qwen Evidence Researcher remains available to benchmark scripts.
 - **Configuration:** `VLLM_BASE_URL`, `VLLM_MODEL`, `VLLM_API_KEY`, and `VLLM_TIMEOUT_SECONDS`; `from_environment()` reads this set once for either role. Like the DigiKey and Nexar clients and the W4 cache path, it gets them from `~/.bom-obsolescence.env` through the one loader in [settings.py](../bom_scaffold/settings.py); real environment variables win.
 - **Receives:** an OpenAI-compatible chat payload, or messages plus a strict JSON schema through `complete_json`.
 - **Returns:** the raw response envelope for the Evidence Researcher, or decoded JSON for the Alternative Finder.
 - **Must preserve:** one request at a time, no automatic retries, non-thinking mode for structured calls, bounded responses, loopback-only plain HTTP, and credentials excluded from errors and representations.
 - **Owner:** shared infrastructure; prompts, repair, validation, and caching remain in their role modules.
+
+## DecisionModelClient — [model_client.py](../bom_scaffold/clients/model_client.py)
+
+- **Purpose:** Nimble/Ollama HTTP client for the runtime Evidence Researcher.
+- **Configuration:** `NIMBLE_BASE_URL`, `NIMBLE_MODEL`, and `NIMBLE_TIMEOUT_SECONDS`; the same settings loader reads these independently of `VLLM_*`. Defaults are loopback port 11434, model `nimble`, and 60 seconds per request.
+- **Receives:** a notice state and named choice questions through `/v1/systemone`.
+- **Returns:** answers by question name. Invalid envelopes and transport failures produce operational errors.
+- **Must preserve:** loopback-only plain HTTP, bounded responses and typed choices. Python owns sources, sentence candidates, the end-of-life guard and final lifecycle risk. Quote selection sends one group of at most 25 sentences per request, plus a `none` choice, then compares the group winners.
+- **Next component:** `NimbleResearcher`, installed by `ui_server.configure_research`. No automatic fallback to Qwen.
 
 ## lookup_lifecycle — [lifecycle/](../bom_scaffold/lifecycle/__init__.py)
 - **Purpose:** Python performs standard provider lookup.

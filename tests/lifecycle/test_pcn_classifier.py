@@ -380,12 +380,31 @@ class NimbleClassifyTests(unittest.TestCase):
         n.excerpt = " ".join(f"Sentence number {i} of this notice." for i in range(30))
         n.sentences = None
         [decision] = self.classify([n], picks(category="design_or_part_change"),
-                                   picks(quote_0="s3", quote_1="s4"), picks(quote_0="s1"))
+                                   picks(quote_0="s3"), picks(quote_1="s4"), picks(quote_0="s1"))
         self.assertEqual(decision.quote, "Sentence number 29 of this notice.")
-        self.assertEqual([len(q["criteria"]) for q in self.model.calls[1][1].values()], [26, 6])
-        self.assertEqual(self.model.calls[2][1]["quote_0"]["criteria"], {
+        self.assertEqual([len(next(iter(q.values()))["criteria"]) for _, q in self.model.calls[1:]], [26, 6, 3])
+        self.assertTrue(all(len(q) == 1 for _, q in self.model.calls))
+        self.assertNotIn("Sentence number 29", json.dumps(self.model.calls[1][1]))
+        self.assertEqual(self.model.calls[3][1]["quote_0"]["criteria"], {
             "s0": "Sentence number 3 of this notice.", "s1": "Sentence number 29 of this notice.",
             "none": "no sentence in the notice states this"})
+
+    def test_later_group_can_supply_the_only_supporting_quote(self):
+        n = self.design_notice()
+        n.excerpt = " ".join(f"Sentence number {i} of notice." for i in range(62))
+        n.sentences = None
+        [decision] = self.classify([n], picks(category="design_or_part_change"), picks(quote_0="none"),
+                                   picks(quote_1="none"), picks(quote_2="s11"))
+        self.assertEqual(decision.quote, "Sentence number 61 of notice.")
+        self.assertEqual(len(self.model.calls), 4)
+
+    def test_no_support_in_any_group_stays_unclear(self):
+        n = self.design_notice()
+        n.excerpt = " ".join(f"Sentence number {i} of this notice." for i in range(30))
+        n.sentences = None
+        [decision] = self.classify([n], picks(category="design_or_part_change"),
+                                   picks(quote_0="none"), picks(quote_1="none"))
+        self.assertEqual((decision.category, decision.quote), ("unclear", None))
 
     def test_documentless_eol_notice_needs_no_model_call(self):
         n = notice("pcn_0", "20171214001", "PCN20171214001.txt", None, pcn_type="PCN Obsolescence/EOL", text=False)

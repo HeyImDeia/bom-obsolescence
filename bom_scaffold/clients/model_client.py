@@ -1,4 +1,4 @@
-"""One Qwen/vLLM transport shared by both model-backed roles.
+"""HTTP transports for the Alternative Finder and Nimble Evidence Researcher.
 
 The roles own prompts and validation.  This module owns only endpoint settings,
 HTTP transport, and the OpenAI-compatible response envelope so those details
@@ -231,6 +231,24 @@ class DecisionModelClient:
         self.base_url = self.base_url.rstrip("/")
         if not _loopback_or_https(self.base_url) or not 0 < self.timeout_seconds <= 600:
             raise ValueError("Invalid model endpoint or timeout")
+
+    @classmethod
+    def from_environment(cls) -> "DecisionModelClient":
+        """Build the Evidence Researcher's client from the shared settings file."""
+        try:
+            load_environment()
+        except SettingsError as exc:
+            raise ModelClientError("model_configuration_invalid", str(exc)) from exc
+        try:
+            return cls(
+                base_url=os.getenv("NIMBLE_BASE_URL", "").strip() or DECISION_BASE_URL,
+                model=os.getenv("NIMBLE_MODEL", "").strip() or DECISION_MODEL,
+                timeout_seconds=float(os.getenv("NIMBLE_TIMEOUT_SECONDS", "").strip() or DECISION_TIMEOUT_SECONDS),
+            )
+        except (TypeError, ValueError) as exc:
+            raise ModelClientError(
+                "model_configuration_invalid", "Nimble endpoint settings or timeout are invalid."
+            ) from exc
 
     def __call__(self, state: Any, questions: dict[str, Any]) -> dict[str, Any]:
         """One request; returns the answers by question name."""

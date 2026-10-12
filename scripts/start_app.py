@@ -12,11 +12,11 @@ In order, it checks:
   3. The settings file ~/.bom-obsolescence.env, and creates it from the example if it is missing.
   4. The DigiKey credentials, by signing in and looking up one part (NE555P).
   5. The DigiKey user login that change notices (PCNs) need, and offers to do it here.
-  6. The Qwen model on the T4, through the SSH tunnel. This script never opens SSH itself;
+  6. Nimble for the Evidence Researcher and Qwen for the Alternative Finder, through SSH. This script never opens SSH itself;
      it tells you the commands and can wait while you run them.
   7. Nexar (optional).
 Then it starts the UI server (python -m bom_scaffold.ui_server) with the Evidence Researcher on,
-so Qwen reads and classifies the change notices that are fetched.
+so Nimble classifies the change notices that are fetched.
 """
 from __future__ import annotations
 
@@ -230,8 +230,56 @@ def model_status(model) -> tuple[bool, str]:
     return False, f"{model.base_url} serves {', '.join(map(str, ids)) or 'no model'}, not {model.model}"
 
 
-def check_model() -> None:
-    heading("Model (Qwen on the T4)")
+def nimble_status(model) -> tuple[bool, str]:
+    """Check the installed Ollama model name without loading its weights."""
+    try:
+        with urlopen(Request(f"{model.base_url}/api/tags"), timeout=5) as response:
+            names = [item["name"] for item in json.loads(response.read())["models"]]
+    except (URLError, OSError, ValueError, KeyError, TypeError):
+        return False, f"nothing answers with an Ollama model list at {model.base_url}"
+    # Ollama's list includes the tag even when the configured name omits it.
+    expected = model.model if ":" in model.model.rsplit("/", 1)[-1] else f"{model.model}:latest"
+    if expected in names:
+        return True, f"{model.model} at {model.base_url}"
+    return False, f"{model.base_url} lists {', '.join(map(str, names)) or 'no model'}, not {model.model}"
+
+
+def check_nimble_model() -> None:
+    heading("Evidence Researcher (Nimble)")
+    from bom_scaffold.clients.model_client import DecisionModelClient, ModelClientError
+
+    try:
+        model = DecisionModelClient.from_environment()
+    except ModelClientError as error:
+        say("XX", "Nimble settings", str(error), "Check NIMBLE_BASE_URL, NIMBLE_MODEL and NIMBLE_TIMEOUT_SECONDS.")
+        return
+    ready, found = nimble_status(model)
+    if ready:
+        say("ok", "Nimble model", found)
+        return
+    target = os.getenv("LIGHTNING_SSH_TARGET", "").strip() or "s_xxxxxxxx@ssh.lightning.ai"
+    say("!!", "Nimble model", found, f"""
+Start Ollama in the Studio with Nimble installed, then open the forward on this computer:
+  .\\scripts\\model_tunnel.ps1 -Target {target}
+See docs/model-tunnel.md for the pinned version and warm-up request.
+Without Nimble, fetched notices cannot be classified; the app reports the research failure.""")
+    if not ask("Wait here while you start Nimble?", False):
+        return
+    print("       Waiting for Nimble (Ctrl+C to go on without it) ", end="", flush=True)
+    try:
+        while not ready:
+            time.sleep(5)
+            print(".", end="", flush=True)
+            ready, found = nimble_status(model)
+        print()
+        say("ok", "Nimble model", found)
+    except KeyboardInterrupt:
+        print()
+        say("!!", "Nimble model", "going on without it")
+
+
+def check_alternative_model() -> None:
+    heading("Alternative Finder (Qwen)")
     from bom_scaffold.clients.model_client import ModelClientError, OpenAICompatibleClient
 
     try:
@@ -246,13 +294,13 @@ def check_model() -> None:
     target = os.getenv("LIGHTNING_SSH_TARGET", "").strip() or "s_xxxxxxxx@ssh.lightning.ai"
     say("!!", "Model", found, f"""
 1. Start the Lightning Studio and run in its terminal:
-     vllm serve {model.model} --host 127.0.0.1 --port 8000 --max-model-len 8192 --max-num-seqs 1 --dtype half --enable-auto-tool-choice --tool-call-parser hermes
+     vllm serve {model.model} --host 127.0.0.1 --port 8000 --max-model-len 8192 --max-num-seqs 1 --dtype half --gpu-memory-utilization 0.45 --enable-auto-tool-choice --tool-call-parser hermes
    and wait for "Application startup complete".
 2. On this computer, in another terminal that stays open:
      .\\scripts\\model_tunnel.ps1 -Target {target}
    (or: ssh -N -L 127.0.0.1:8000:127.0.0.1:8000 {target})
-Without the model the app still runs: no change-notice reading by Qwen, and replacement
-explanations use Python's wording. Results are marked partial.""")
+Without Qwen, replacement explanations use Python's wording. Results are marked partial.
+The Nimble Evidence Researcher uses its own endpoint.""")
     if not ask("Wait here while you start it?", False):
         return
     print("       Waiting for the model (Ctrl+C to go on without it) ", end="", flush=True)
@@ -266,6 +314,11 @@ explanations use Python's wording. Results are marked partial.""")
     except KeyboardInterrupt:
         print()
         say("!!", "Model", "going on without it")
+
+
+def check_model() -> None:
+    check_nimble_model()
+    check_alternative_model()
 
 
 # ---------- 7. Nexar ----------
