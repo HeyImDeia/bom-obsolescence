@@ -7,7 +7,7 @@ import unittest
 
 from bom_scaffold.clients.model_client import ModelClientError
 from bom_scaffold.lifecycle.benchmark import (
-    FakeNimble, FakeQwen, OracleDecisions, notice_groups, report_text, run_benchmark,
+    FakeNimble, FakeQwen, OracleDecisions, notice_groups, report_text, run_benchmark, with_second_run,
 )
 from bom_scaffold.lifecycle.benchmark_scoring import parse_answers
 from bom_scaffold.lifecycle.notice_labels import load_labels, quote_matches
@@ -207,6 +207,29 @@ class BenchmarkRunTests(unittest.TestCase):
         with self.assertRaises(ModelClientError):
             self.run_it(warm_up=no_model, nimble=lambda *a: asked.append(a))
         self.assertEqual(asked, [])
+
+
+class SecondRunTests(unittest.TestCase):
+    def test_a_rerun_is_scored_beside_the_run_it_repeats_and_replaces_nothing(self):
+        first = {"version": 1, "meta": {"runs": 1}, "notice_answers": [
+            {"model": "qwen", "run": 1, "notice": "PCN20260326003.1", "final_category": "design_or_part_change"}],
+            "part_results": [{"runner": "oracle", "run": 1, "part": "NE555P", "label": "ACTIVE", "risk": "Low"},
+                             {"runner": "qwen", "run": 1, "part": "NE555P",
+                              "error": "evidence_researcher_transport_failed"}]}
+        second = {"version": 1, "meta": {"runs": 1}, "notice_answers": [
+            {"model": "qwen", "run": 1, "notice": "PCN20260326003.1", "final_category": "unclear"}],
+            "part_results": [{"runner": "oracle", "run": 1, "part": "NE555P", "label": "ACTIVE", "risk": "Low"},
+                             {"runner": "qwen", "run": 1, "part": "NE555P", "label": "ACTIVE", "risk": "Low"}]}
+        merged = with_second_run(first, second, "rerun")
+        saved = parse_answers(merged)
+        self.assertEqual([(a.model, a.final_category) for a in saved.notice_answers],
+                         [("qwen", "design_or_part_change"), ("qwen-rerun", "unclear")])
+        self.assertEqual([(p.runner, p.error, p.label) for p in saved.part_results], [
+            ("oracle", None, "ACTIVE"), ("qwen", "evidence_researcher_transport_failed", None),
+            ("qwen-rerun", None, "ACTIVE")])
+        self.assertEqual(merged["meta"]["second_runs"], {"rerun": {"runs": 1}})
+        self.assertEqual(len(first["part_results"]), 2)  # The inputs are not changed.
+        self.assertIn("qwen-rerun", report_text(merged, {"PCN20260326003.1": labels()["PCN20260326003.1"]}))
 
 
 if __name__ == "__main__":

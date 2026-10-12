@@ -10,7 +10,7 @@ folder, so it stays easy to find after the branches merge.
 | `tests/data/lifecycle/` | Test data: W2 identity sample, YAGEO reference records, recorded PCN notices (`pcn/`, see below). |
 | `requirements.txt` (repository root) | Pins `pypdf`, W3's only non-standard-library dependency (PCN PDFs), next to the spreadsheet readers. |
 | `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint): `smoke_evidence_researcher.py`, `live_e2e.py` (the end-to-end driver behind [live runs](live-runs.md)) with its part lists `parts20.json` (run 1) and `parts20_b.json` (run 2), `digikey_login.py`, `record_notices.py` (DigiKey only, no model) with the targeted list `parts20_c.json`, `recorded_set_summary.py` (offline). |
-| `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md), [live runs](live-runs.md), [open issues](open-issues.md). |
+| `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md), [live runs](live-runs.md), [open issues](open-issues.md), the [Nimble proposal](proposal-nimble-evidence-researcher.md) and the [record of its L4 benchmark session](nimble-benchmark-run.md) with the results files. |
 
 Public interface (names unchanged, see [interfaces](../interfaces.md)):
 `lookup_lifecycle`, `needs_research`, `research_if_needed`, `invoke_evidence_researcher`,
