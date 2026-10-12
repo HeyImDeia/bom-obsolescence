@@ -1,8 +1,11 @@
 """The benchmark's pieces with fake models, on the recorded fixtures. No model, no DigiKey."""
+from dataclasses import replace
 from datetime import date
 from functools import cache
 import json
 from pathlib import Path
+import shutil
+import tempfile
 import unittest
 
 from bom_scaffold.clients.model_client import ModelClientError
@@ -209,7 +212,48 @@ class BenchmarkRunTests(unittest.TestCase):
         self.assertEqual(asked, [])
 
 
+class ReviewFindingTests(unittest.TestCase):
+    def test_qwen_requests_name_the_clients_model_when_none_is_given(self):
+        class Client(FakeQwen):
+            model = "Qwen/another-build"
+
+        named = []
+
+        class Listening(Client):
+            def __call__(self, payload):
+                named.append(payload["model"])
+                return super().__call__(payload)
+
+        run_benchmark(fixtures(), labels(), nimble=None, qwen=Listening(), runs=1, now=NOW, today=TODAY,
+                      parts=["NE555P"])
+        self.assertEqual(set(named), {"Qwen/another-build"})  # Notice level and part level.
+        named.clear()
+        run_benchmark(fixtures(), labels(), nimble=None, qwen=Listening(), runs=1, now=NOW, today=TODAY,
+                      parts=["NE555P"], qwen_model="Qwen/named-here")
+        self.assertEqual(set(named), {"Qwen/named-here"})
+
+    def test_a_wanted_notice_that_no_model_saw_says_why(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        # A folder with two texts and no recorded part: neither notice is in any group.
+        shutil.copy(PCN_DIR / "PCN20260326003.1.txt", folder.name)
+        (Path(folder.name) / "blank.txt").write_text("  \n", encoding="utf-8")
+        design = labels()["PCN20260326003.1"]
+        some = {"PCN20260326003.1": design, "blank": replace(design, notice_id="blank", file="blank.txt")}
+        results = run_benchmark(NoticeFixtures(Path(folder.name)), some, nimble=FakeNimble(), qwen=None, runs=1,
+                                now=NOW, today=TODAY, notices=list(some))
+        self.assertEqual({row["notice"]: row["error"] for row in results["notice_answers"]},
+                         {"PCN20260326003.1": "not_listed", "blank": "no_excerpt"})
+
+
 class SecondRunTests(unittest.TestCase):
+    def test_a_second_rerun_keeps_the_first_reruns_meta(self):
+        empty = {"version": 1, "notice_answers": [], "part_results": []}
+        once = with_second_run({**empty, "meta": {"runs": 2}}, {**empty, "meta": {"n": 1}}, "rerun")
+        twice = with_second_run(once, {**empty, "meta": {"n": 2}}, "third")
+        self.assertEqual(twice["meta"], {"runs": 2, "second_runs": {"rerun": {"n": 1}, "third": {"n": 2}}})
+        self.assertEqual(once["meta"]["second_runs"], {"rerun": {"n": 1}})
+
     def test_a_rerun_is_scored_beside_the_run_it_repeats_and_replaces_nothing(self):
         first = {"version": 1, "meta": {"runs": 1}, "notice_answers": [
             {"model": "qwen", "run": 1, "notice": "PCN20260326003.1", "final_category": "design_or_part_change"}],

@@ -53,6 +53,18 @@ class RecorderTests(unittest.TestCase):
         self.assertEqual(self.replayed_batch(), expected)
         self.assertEqual(lookup(NoticeFixtures(self.folder).replay_client()), lookup(client))
 
+    def test_two_change_notice_answers_of_one_part_are_both_kept(self):
+        first = {"DigiKeyPartNumber": "A-ND", "ProductChangeNotifications": [{"PcnDescription": "first"}]}
+        second = {"DigiKeyPartNumber": "B-ND", "ProductChangeNotifications": [{"PcnDescription": "second"}]}
+        self.fixtures.save_part(SUBJECT, [
+            {"call": "product_change_notifications", "args": ["A-ND"], "answer": first},
+            {"call": "product_change_notifications", "args": ["B-ND"], "answer": second}], NOW)
+        client = NoticeFixtures(self.folder).replay_client()
+        self.assertEqual(client.product_change_notifications("A-ND"), first)
+        self.assertEqual(client.product_change_notifications("B-ND"), second)
+        # The part's list file is still the first answer, as for every part recorded so far.
+        self.assertEqual(json.loads((self.folder / "NE555P_pcns.json").read_text(encoding="utf-8")), first)
+
     def test_replay_refuses_what_was_not_recorded_instead_of_asking_digikey(self):
         client = PcnClient(details=ne555p_product(), pcns=pcn_list("NE555P_pcns.json"))
         record_parts(self.fixtures, [SUBJECT], client, read_document=fixture_reader)
