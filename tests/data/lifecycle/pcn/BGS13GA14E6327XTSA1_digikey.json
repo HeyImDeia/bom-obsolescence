@@ -1,0 +1,48 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "BGS13GA14E6327XTSA1",
+    "namespace": "Infineon Technologies"
+  },
+  "recorded_at": "2026-10-12T16:21:53.851732+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "BGS13GA14E6327XTSA1",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "BGS13GA14E6327XTSA1",
+          "Manufacturer": {
+            "Name": "Infineon Technologies"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/BGS13GA14E6327XTSA1/6131375",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2019-09-20T05:00:00+00:00",
+          "QuantityAvailable": 7811,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "BGS13GA14E6327XTSA1TR-ND"
+            },
+            {
+              "DigiKeyProductNumber": "2156-BGS13GA14E6327XTSA1-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "BGS13GA14E6327XTSA1TR-ND"
+      ],
+      "answer_file": "BGS13GA14E6327XTSA1_pcns.json"
+    }
+  ]
+}

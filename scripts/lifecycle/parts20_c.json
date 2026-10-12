@@ -1,0 +1,170 @@
+[
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STM32W108CZU73TR",
+   "namespace": "STMicroelectronics"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP176AMX300TCG",
+   "namespace": "onsemi"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ADP1649ACBZ-R7",
+   "namespace": "Analog Devices Inc."
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TDA8037TT/C1J",
+   "namespace": "NXP USA Inc."
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BGS13GA14E6327XTSA1",
+   "namespace": "Infineon Technologies"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F51118ADLF#UA",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SQ3585EV-T1_GE3",
+   "namespace": "Vishay Siliconix"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "L6986HTR",
+   "namespace": "STMicroelectronics"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MC74HC112ADR2G",
+   "namespace": "onsemi"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AD8531ARTZ-REEL7",
+   "namespace": "Analog Devices Inc."
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TJA1050T/CM,118",
+   "namespace": "NXP USA Inc."
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "IR2011PBF",
+   "namespace": "Infineon Technologies"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPC4572G2-E2-A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ILD223T",
+   "namespace": "Vishay Semiconductor Opto Division"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "K825P",
+   "namespace": "Vishay Semiconductor Opto Division"
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC2941IDCB#TRMPBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "expect": "Obsolete"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STUSB4500LBJR",
+   "namespace": "STMicroelectronics"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN3225TMX",
+   "namespace": "onsemi"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MC33660BEFR2",
+   "namespace": "NXP USA Inc."
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "72V05L15JG",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "expect": "Last Time Buy"
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "S27KL0642DPBHI020",
+   "namespace": "Infineon Technologies"
+  },
+  "expect": "Last Time Buy"
+ }
+]

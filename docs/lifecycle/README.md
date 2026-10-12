@@ -9,7 +9,7 @@ folder, so it stays easy to find after the branches merge.
 | `tests/lifecycle/` | Unit tests (offline). |
 | `tests/data/lifecycle/` | Test data: W2 identity sample, YAGEO reference records, recorded PCN notices (`pcn/`, see below). |
 | `requirements.txt` (repository root) | Pins `pypdf`, W3's only non-standard-library dependency (PCN PDFs), next to the spreadsheet readers. |
-| `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint): `smoke_evidence_researcher.py`, `live_e2e.py` (the end-to-end driver behind [live runs](live-runs.md)) with its part lists `parts20.json` (run 1) and `parts20_b.json` (run 2), `digikey_login.py`, `record_notices.py` (DigiKey only, no model). |
+| `scripts/lifecycle/` | Opt-in live scripts (need DigiKey credentials and the Qwen endpoint): `smoke_evidence_researcher.py`, `live_e2e.py` (the end-to-end driver behind [live runs](live-runs.md)) with its part lists `parts20.json` (run 1) and `parts20_b.json` (run 2), `digikey_login.py`, `record_notices.py` (DigiKey only, no model) with the targeted list `parts20_c.json`, `recorded_set_summary.py` (offline). |
 | `docs/lifecycle/` | This folder: [runtime guide](evidence-researcher.md), [PCN evidence PRD](prd-pcn-evidence.md), [live runs](live-runs.md), [open issues](open-issues.md). |
 
 Public interface (names unchanged, see [interfaces](../interfaces.md)):
@@ -63,6 +63,9 @@ fixtures = NoticeFixtures(Path("tests/data/lifecycle/pcn"))
 source = DigiKeyLifecycleSources(fixtures.replay_client(), read_document=fixtures.read_document)
 ```
 
-`LM3914N-1_NOPB_pcns.json`, `PIC16F84A-04_P_pcns.json` and their two notice texts were saved
-before the recorder existed and have no `_digikey.json` yet; NE555P was re-recorded with it on
-2026-10-12 (same four notice texts).
+The set is recorded from three part lists: `parts20.json`, `parts20_b.json` and `parts20_c.json`
+(targeted: parts DigiKey marks Obsolete or Last Time Buy from STMicroelectronics, onsemi, Analog
+Devices, NXP, Infineon, Renesas and Vishay, most valuable first). What is in it, and which parts
+still wait for a quota window, is in [recorded-set.md](recorded-set.md); regenerate that file with
+`python -m scripts.lifecycle.recorded_set_summary` after every recording run (`--json` prints one
+row per notice with its parts, layout and coverage).

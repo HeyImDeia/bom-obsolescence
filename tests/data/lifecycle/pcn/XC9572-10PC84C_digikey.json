@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "XC9572-10PC84C",
+    "namespace": "AMD"
+  },
+  "recorded_at": "2026-10-12T16:14:38.342216+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "XC9572-10PC84C",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "XC9572-10PC84C",
+          "Manufacturer": {
+            "Name": "AMD"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/amd/XC9572-10PC84C/406962",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2012-10-17T05:00:00+00:00",
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "122-1261-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "122-1261-ND"
+      ],
+      "answer_file": "XC9572-10PC84C_pcns.json"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+PCN Number: 20260429001.1 PCN Date: April 30, 
+2026
+Title: Datasheet for NE5532x, SA5532x
+Customer Contact: Change Management team Dept: Quality Services
+Proposed 1st Ship Date: July 29, 2026
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Materials
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+The product datasheet(s) is being updated as summarized below.
+The following change history provides further details.
+The datasheet number will be changing.
+Device Family Change From: Change To:
+NE5532x, SA5532x SLOS075J SLOS075K
+These changes may be reviewed at the datasheet links provided.
+http://www.ti.com/product/  NE5532  
+Reason for Change:
+To more accurately reflect device characteristics.
+Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative):
+There are changes in the electrical specifications. Review the updated datasheet for more details
+on the changes.
+Changes to product identification resulting from this PCN:
+None.
+Product Affected: 
+Texas Instruments, Inc.         TI Information - Selective Disclosure    PCN# 20260429001.1
+SA5532ADR.A NE5532DR SA5532ADRG4 NE5532APSR
+NE5532AP.A SA5532P.A SA5532DR NE5532P
+NE5532P.A NE5532PSR SA5532ADRG4.A SA5532AP
+NE5532DRE4 NE5532ADR NE5532APSRE4 SA5532DR.A
+SA5532AP.A NE5532ADR1G4 SA5532P NE5532DR.A
+NE5532ADR1G4.A SA5532ADR NE5532AP NE5532DRG4
+NE5532ADR.A
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers for 
+TI products.
+Texas Instruments, Inc.         TI Information - Selective Disclosure    PCN# 20260429001.1

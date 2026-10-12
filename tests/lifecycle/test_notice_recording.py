@@ -1,4 +1,5 @@
 """Recorder and replay: the real adapter and lookup on saved DigiKey answers and notice texts."""
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import tempfile
@@ -6,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
-from bom_scaffold.lifecycle.notice_recording import NotRecorded, NoticeFixtures, record_parts
+from bom_scaffold.lifecycle.notice_recording import NotRecorded, NoticeFixtures, record_parts, summarize
 from bom_scaffold.lifecycle.pcn_documents import NoticeUnreadable
 from bom_scaffold.lifecycle.service import _lookup_digikey
 from bom_scaffold.lifecycle.sources import DigiKeyLifecycleSources
@@ -106,6 +107,23 @@ class RecorderTests(unittest.TestCase):
             ("AAA1", elsewhere, None, "link is not on the approved host")])
         self.assertEqual(self.replayed_batch(one.subject), expected)
 
+    def test_a_reader_crash_costs_one_notice_not_the_part(self):
+        # A broken download the reader does not turn into NoticeUnreadable must not lose the
+        # part: its change-notice call is already spent.
+        one = part("AAA1", [0, 1])
+
+        def reader(url):
+            if url == link(1):
+                raise IncompleteRead(b"")
+            return "PCN text"
+
+        run = record_parts(self.fixtures, [one.subject], Catalogue(one), read_document=reader)
+
+        self.assertEqual(run.recorded, ["AAA1"])
+        self.assertEqual(NoticeFixtures(self.folder).documents()[link(1)], {"unreadable": "reader failed (IncompleteRead)"})
+        self.assertEqual([notice.pcn_number for notice in self.replayed_batch(one.subject).notices],
+                         ["Notice 0 24/Feb/2021"])
+
     def test_the_saved_answers_keep_only_the_fields_that_are_read(self):
         one = part("AAA1", [0], DateLastBuyChance="2027-01-31T00:00:00Z", UnitPrice=0.42,
                    Manufacturer={"Id": 296, "Name": "Texas Instruments"},
@@ -204,6 +222,56 @@ class RecorderTests(unittest.TestCase):
         self.assertEqual((client.pcn_calls, run.recorded, run.left), ([parts[0].number], ["AAA1"], ["BBB2"]))
         self.assertIn("budget", run.stopped)
 
+    def test_the_set_is_listed_and_counted_one_notice_per_document(self):
+        design_change, shared, too_long = link(1), link(2), link(3)
+        ne555p = part("NE555P", links=[design_change, shared, too_long, "UNKNOWN"])
+        other = part("XYZ9", links=[shared], maker="onsemi", ProductStatus={"Id": 1, "Status": "Obsolete"})
+        other.pcns["ProductChangeNotifications"][0]["PcnType"] = "PCN Obsolescence/ EOL"
+        gone = part("GONE1", maker="Vishay Siliconix")
+
+        def reader(url):
+            if url == too_long:
+                raise NoticeUnreadable("document has more than 40 pages")
+            if url == shared:
+                return "Product change notice for the NE555 family and others."
+            return (PCN_DIR / "PCN20260326003.1.txt").read_text(encoding="utf-8")
+
+        client = Catalogue(ne555p, other, gone, fail={"GONE1": DigiKeyNoRecord("digikey_no_record", "No record.")})
+        record_parts(self.fixtures, [ne555p.subject, other.subject, gone.subject], client, read_document=reader)
+
+        fixtures = NoticeFixtures(self.folder)
+        self.assertEqual(
+            [(n.address, n.file, n.unreadable, n.layout, n.coverage) for n in fixtures.recorded_notices()], [
+                (design_change, "PCN0001.txt", None, "ti_pcn", {"NE555P": "exact"}),
+                (shared, "PCN0002.txt", None, "generic", {"NE555P": "family", "XYZ9": "none"}),
+                (too_long, None, "document has more than 40 pages", None, {}),
+            ])
+        self.assertEqual(fixtures.recorded_notices()[1].manufacturers, ("Texas Instruments", "onsemi"))
+        self.assertEqual(summarize(fixtures), {
+            "parts": 3,
+            "parts_by_manufacturer": {"Texas Instruments": 1, "Vishay Siliconix": 1, "onsemi": 1},
+            "parts_by_status": {"Active": 1, "Obsolete": 1, "no DigiKey product record": 1},
+            "list_entries": 5,
+            "notices": 3,
+            "duplicates_removed": 1,
+            "texts": 2,
+            "unreadable_by_reason": {"document has more than 40 pages": 1},
+            "entries_without_document": {"no document link": 1},
+            "notices_by_manufacturer": {"Texas Instruments": 3, "onsemi": 1},
+            "texts_by_layout": {"generic": 1, "ti_pcn": 1},
+            "texts_by_manufacturer_and_layout": {"Texas Instruments": {"generic": 1, "ti_pcn": 1},
+                                                 "onsemi": {"generic": 1}},
+            "notices_by_pcn_type": {"PCN Design/Specification": 3},
+            "end_of_life_by_pcn_type": {"notices": 1, "texts": 1},
+            "per_part": [
+                {"part": "GONE1", "manufacturer": "Vishay Siliconix", "status": "no DigiKey product record",
+                 "list_entries": 0, "texts": 0},
+                {"part": "NE555P", "manufacturer": "Texas Instruments", "status": "Active",
+                 "list_entries": 4, "texts": 2},
+                {"part": "XYZ9", "manufacturer": "onsemi", "status": "Obsolete", "list_entries": 1, "texts": 1},
+            ],
+        })
+
 
 class RecordedSetTests(unittest.TestCase):
     """The committed recording (tests/data/lifecycle/pcn), replayed with no DigiKey call."""
@@ -242,11 +310,12 @@ def link(number):
 class part:
     """A DigiKey product with a change-notice list, as a fake client serves it."""
 
-    def __init__(self, mpn, notices=(), links=None, **product_fields):
-        self.subject = {"kind": "mpn", "value": mpn, "namespace": "Texas Instruments"}
+    def __init__(self, mpn, notices=(), links=None, maker="Texas Instruments", **product_fields):
+        self.subject = {"kind": "mpn", "value": mpn, "namespace": maker}
         self.number = f"296-{mpn}-ND"
-        self.details = ne555p_product(ManufacturerProductNumber=mpn,
-                                      ProductVariations=[{"DigiKeyProductNumber": self.number}], **product_fields)
+        self.details = ne555p_product(**{"ManufacturerProductNumber": mpn, "Manufacturer": {"Name": maker},
+                                         "ProductVariations": [{"DigiKeyProductNumber": self.number}],
+                                         **product_fields})
         links = [link(n) for n in notices] if links is None else links
         self.pcns = {"DigiKeyPartNumber": self.number, "ProductChangeNotifications": [
             {"DigiKeyPartNumber": self.number, "PcnChangeDate": "2026-09-02T08:43:00Z", "PcnTypeId": "38",

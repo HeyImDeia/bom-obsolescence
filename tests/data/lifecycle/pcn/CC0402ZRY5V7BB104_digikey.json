@@ -1,0 +1,54 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "CC0402ZRY5V7BB104",
+    "namespace": "Yageo"
+  },
+  "recorded_at": "2026-10-12T16:13:44.488344+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "CC0402ZRY5V7BB104",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "CC0402ZRY5V7BB104",
+          "Manufacturer": {
+            "Name": "YAGEO"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/yageo/CC0402ZRY5V7BB104/302781",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 319858,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "311-1047-2-ND"
+            },
+            {
+              "DigiKeyProductNumber": "311-1047-1-ND"
+            },
+            {
+              "DigiKeyProductNumber": "311-1047-6-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "311-1047-2-ND"
+      ],
+      "error": {
+        "type": "DigiKeyNoRecord",
+        "code": "digikey_no_record",
+        "message": "DigiKey has no change notifications for this product."
+      }
+    }
+  ]
+}

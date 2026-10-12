@@ -1,0 +1,48 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "NCP176AMX300TCG",
+    "namespace": "onsemi"
+  },
+  "recorded_at": "2026-10-12T16:21:22.006928+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "NCP176AMX300TCG",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "NCP176AMX300TCG",
+          "Manufacturer": {
+            "Name": "onsemi"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/NCP176AMX300TCG/5817222",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2022-01-08T06:00:00+00:00",
+          "QuantityAvailable": 180469,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "2832-NCP176AMX300TCGTR-ND"
+            },
+            {
+              "DigiKeyProductNumber": "NCP176AMX300TCG-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "2832-NCP176AMX300TCGTR-ND"
+      ],
+      "answer_file": "NCP176AMX300TCG_pcns.json"
+    }
+  ]
+}

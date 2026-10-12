@@ -1,0 +1,165 @@
+ 
+Product/process change notification  
+PCN N° 2024-072-A   
+ 
+2024-05-14 restricted Page 1 of 3 
+ Template: Z8F80513069 (Version: A)  
+ 
+ 
+ 
+Dear customer, 
+ 
+ 
+Please find attached our Infineon Technologies AG PCN: 
+ 
+ 
+Transfer of the wafer production location to Infineon Technologies Kulim, 
+Malaysia for dedicated GEN5 P-Channel MOSFET products 
+ 
+ 
+ 
+Important information for your attention: 
+ 
+ 
+ Please respond to this PCN by indicating your decision on the approval form, sign it and return to 
+your sales partner before 2024-06-25 
+ 
+ Infineon aligns with the widely recognized JEDEC STANDARD “JESD46“, which stipulates:  
+“Lack of acknowledgement of the PCN within 30 days constitutes acceptance of the 
+change.” 
+ 
+ 
+Your prompt reply will help Infineon to assure a smooth and well-executed transition. If Infineon does not hear 
+from your side by the due date, we will assume your full acceptance to this proposed change and its 
+implementation. 
+ 
+ 
+Your attention and response to this matter is greatly appreciated. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Infineon Technologies AG 
+Postal address  D-81726 München     Internet  www.infineon.com     Headquarters  Am Campeon 1-15, D-85579 Neubiberg     Phone  +49 (0)89 234-0 
+Chairman of the Supervisory Board  Dr. Herbert Diess 
+Management Board  Jochen Hanebeck (CEO), Elke Reichart, Dr. Sven Schneider, Andreas Urschitz, Dr. Rutger Wijburg  
+Registered office  Neubiberg     Commercial register  Amtsgericht München HRB 126492  
+ 
+Product/process change notification  
+PCN N° 2024-072-A   
+ 
+2024-05-14 restricted Page 2 of 3 
+ Template: Z8F80513069 (Version: A)  
+ Products affected Please refer to attached affected product list    
+“pcn_2024-072-A_[customer-no].pdf” 
+ 
+ Detailed change information 
+Subject   Change of the wafer production location from Infineon 
+Technologies Temecula, USA and EPISIL Technologies Inc., 
+Taiwan to Infineon Technologies Kulim, Malaysia for dedicated G5 
+P-Channel MOSFET products 
+  
+Reason  The wafer production of the affected products will be transferred to 
+Infineon Technologies Kulim, according to global Infineon 
+production strategy 
+  
+Description  Old New 
+Wafer Fab Location  EPISIL Technologies Inc., 
+Taiwan 
+ Infineon Technologies 
+Temecula, USA 
+ Infineon Technologies 
+Kulim, Malaysia 
+Wafer Diameter  150mm  200mm  
+Wafer Frontside Metallization  AlSiCU (EPISIL) 
+ AlSI (Temecula) 
+ AlSiCu 
+ 
+ Product identification Traceability is assured via Wafer lot number & country of diffusion 
+Country of diffusion:  
+  United States = Infineon Technologies Temecula 
+  Taiwan = EPISIL Technologies Inc. 
+  Malaysia = Infineon Technologies Kulim 
+ 
+ Impact of change NO change of electrical and thermal parameters as proven via  
+       product qualification and characterization. There is no change 
+       in form, fit and function       
+ 
+NO change in existing datasheet parameters  
+ 
+NO change in quality and reliability. Processes are optimized to  
+       meet product performance according to already applied  
+       Infineon specification. 
+ 
+ 
+Product/process change notification  
+PCN N° 2024-072-A   
+ 
+2024-05-14 restricted Page 3 of 3 
+ Template: Z8F80513069 (Version: A)  
+ Attachments “pcn_2024-072-A_[customer-no].pdf”   affected product list 
+2_cip24072_A                                       qualification report 
+ 
+ Time schedule  
+ Final qualification report available 
+ First samples available on request 
+ Intended start of delivery 2024-08-15  
+ 
+ 
+ 
+ 
+If you have any questions, please do not hesitate to contact your local sales office. 
+ 
+PCN 2024-072-A
+Transfer of the wafer production location to Infineon Technologies Kulim, Malaysia for
+dedicated GEN5 P-Channel MOSFET products
+Affected products sold to DIGI-KEY, THIEF RIVER FALLS, USA (4002348)
+  Sales name  SP number  OPN   Package  Customer part number
+IRF5210PBF SP001559642 IRF5210PBF PG-TO220-3 IRF5210PBF
+IRF5210STRLPBF SP001554020 IRF5210STRLPBF PG-TO263-3 IRF5210STRLPBF
+IRF6215STRLPBF SP001563306 IRF6215STRLPBF PG-TO263-3 IRF6215STRLPBF
+IRF7104TRPBF SP001564756 IRF7104TRPBF PG-DSO-8 IRF7104TRPBF
+IRF7105TRPBF SP001577206 IRF7105TRPBF PG-DSO-8 IRF7105PBFTR-ND,
+IRF7105TRPBF
+IRF7205TRPBF SP001559768 IRF7205TRPBF PG-DSO-8 IRF7205TRPBF
+IRF7306TRPBF SP001554154 IRF7306TRPBF PG-DSO-8 IRF7306TRPBF
+IRF7309TRPBF SP001554164 IRF7309TRPBF PG-DSO-8 IRF7309TRPBF
+IRF7316TRPBF SP001565294 IRF7316TRPBF PG-DSO-8 IRF7316PBFTR-ND,
+IRF7316TRPBF
+IRF7319TRPBF SP001563414 IRF7319TRPBF PG-DSO-8 IRF7319TRPBF
+IRF7342TRPBF SP001566208 IRF7342TRPBF PG-DSO-8 IRF7342TRPBF
+IRF7343TRPBF SP001565516 IRF7343TRPBF PG-DSO-8 IRF7343TRPBF
+IRF7389TRPBF SP001554234 IRF7389TRPBF PG-DSO-8 IRF7389PBFTR-ND,
+IRF7389TRPBF
+IRF7416TRPBF SP001554262 IRF7416TRPBF PG-DSO-8 IRF7416TRPBF,
+IRF7416TRPBFTR-ND
+IRF7509TRPBF SP001570444 IRF7509TRPBF PG-TSSOP-8 IRF7509TRPBF,
+IRF7509TRPBFTR-ND
+IRF7606TRPBF SP001563726 IRF7606TRPBF PG-TSSOP-8 IRF7606TRPBF
+IRF9530NPBF SP001570634 IRF9530NPBF PG-TO220-3 IRF9530NPBF
+IRF9530NSTRLPBF SP001563796 IRF9530NSTRLPBF PG-TO263-3 IRF9530NSTRLPBF
+IRF9540NLPBF SP001575378 IRF9540NLPBF PG-TO262-3 IRF9540NLPBF
+IRF9540NPBF SP001560174 IRF9540NPBF PG-TO220-3 IRF9540NPBF
+IRF9540NSTRLPBF SP001572430 IRF9540NSTRLPBF PG-TO263-3 IRF9540NSTRLPBF
+IRF9952TRPBF SP001555914 IRF9952TRPBF PG-DSO-8 IRF9952PBFTR-ND,
+IRF9952TRPBF
+IRFP9140NPBF SP001556802 IRFP9140NPBF PG-TO247-3 IRFP9140NPBF
+IRFR5410TRPBF SP001557100 IRFR5410TRPBF PG-TO252-3 IRFR5410TRPBF
+IRFR6215TRLPBF SP001565112 IRFR6215TRLPBF PG-TO252-3 IRFR6215TRLPBF
+IRFR6215TRPBF SP001571562 IRFR6215TRPBF PG-TO252-3 IRFR6215TRPBF
+IRFR9120NTRLPBF SP001576108 IRFR9120NTRLPBF PG-TO252-3 IRFR9120NTRLPBF
+IRFR9120NTRPBF SP001557182 IRFR9120NTRPBF PG-TO252-3 IRFR9120NTRPBF
+IRFU5410PBF SP001557796 IRFU5410PBF PG-TO251-3 IRFU5410PBF
+IRLML5103TRPBF SP001572946 IRLML5103TRPBF PG-SOT23-3 IRLML5103TRPBF
+IRLR9343TRPBF SP001552884 IRLR9343TRPBF PG-TO252-3 IRLR9343TRPBF
+Affected products of Infineon PCN List created 2024-05-14

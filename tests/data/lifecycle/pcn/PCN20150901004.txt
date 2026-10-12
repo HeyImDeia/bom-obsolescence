@@ -1,0 +1,301 @@
+ 
+Texas Instruments, Inc.  PCN# 20150901004 
+$CRF_PTNNumber$ 
+Attachments1 
+ 
+Products Affected: 
+ 
+The devices listed on this page are a subset of the complete list of affected devices.  According 
+to our records, these are the devices that you have purchased within the past twenty -four 
+(24) months.  The corresponding customer part number is also listed, if available. 
+ 
+For this PCN, in addition to listing the TI PCN Affected Device and the customer part 
+# (if available) in the table below, we are also including a suggested ‘Replacement’ 
+Device (if available) and the Replacement ‘Code’ separated by “|” as f ollows: 
+ 
+Affected Device | Replacement Device | Code      Customer Part# (if avail)  
+ 
+Replacement Code Key: 
+F  = Similar functionality but not equivalent. 
+P  = Same functionality but not pin-for-pin equivalent and may not be   
+       parametrically equivalent. 
+Q = Same functionality and PIN-OUT as the compared device but is NOT an  
+       exact equivalent. 
+     S = EXACT equivalent in functionality and parametrically to the compared  
+           device. 
+ 
+DEVICE | REPLACEMENT | CODE CUSTOMER PART NUMBER 
+ADC0802LCN | ADC0802LCN/NOPB | S null 
+DAC0800LCN | DAC0800LCN/NOPB | S null 
+DAC0808LCN | DAC0808LCN/NOPB | S null 
+DS14C232CM/NOPB | MAX3232ECDR | Q null 
+DS14C232CMX/NOPB | MAX3232ECDR | Q null 
+DS14C232CN/NOPB | MAX3232ECDR | P null 
+DS14C232TM | MAX3232EIDR | Q null 
+DS14C232TM/NOPB | MAX3232EIDR | Q null 
+DS14C238WMX/NOPB | MAX208CDWR | Q null 
+DS14C335MSA/NOPB | SN75LV4737ADBR | P null 
+DS14C535MSA/NOPB | SN75LV4737ADBR | P null 
+DS26LS31CM | DS26LS31CM/NOPB | S null 
+DS26LS31CN | DS26LS31CN/NOPB | S null 
+DS26LS32ACN/NOPB | DS26LS32ACMX/NOPB | P null 
+DS26LS32CM | DS26LS32CM/NOPB | S null 
+DS26LS32CMX | DS26LS32CMX/NOPB | S null 
+DS26LS32CN | DS26LS32CMX/NOPB | P null 
+DS26LS32CN/NOPB | DS26LS32CMX/NOPB | P null 
+DS3487M/NOPB | DS3487MX/NOPB | Q null 
+DS8922AM | DS8922AM/NOPB | S null 
+DS8923AM | DS8923AM/NOPB | S null 
+DS96175CN | SN75LBC175AN | Q null 
+DS96176CN/NOPB | SN75LBC176AP | Q null 
+DS9637ACM | DS9637ACM/NOPB | S null 
+LM1036M/NOPB | None | None null 
+LM1036MX/NOPB | None | None null 
+LM1036N/NOPB | None | None null 
+LM1851M/NOPB | None | None null 
+LM1851N/NOPB | None | None null 
+LM185H-1.2 | LM285LP-1-2 | F null 
+LM185H-2.5 | LM185H-2.5/NOPB | S null 
+LM1876T/NOPB | LM4766T/NOPB | F null 
+LM1876TF | LM4766T/NOPB | F null 
+LM1876TF/NOPB | LM4766T/NOPB | F null 
+LM1877M-9/NOPB | LM386MX-1/NOPB | F null 
+ 
+Texas Instruments, Inc.  PCN# 20150901004 
+LM1877MX-9/NOPB | LM386MX-1/NOPB | F null 
+LM1894MX/NOPB | TLV320AIC3256 | F null 
+LM25115SD/NOPB | None | None null 
+LM2577M-ADJ/NOPB | LM2585S-ADJ/NOPB | F null 
+LM2577N-ADJ/NOPB | LM2585S-ADJ/NOPB | F null 
+LM2577S-12/NOPB | LM2585S-12/NOPB | Q null 
+LM2577SX-12/NOPB | LM2585SX-12/NOPB | Q null 
+LM2577T-12/NOPB | LM2585T-12/NOPB | Q null 
+LM2577T-15/LB03 | LM2585T-ADJ/NOPB | F null 
+LM2577T-15/NOPB | LM2585T-ADJ/NOPB | F null 
+LM2695SD/NOPB | None | None null 
+LM2930T-8.0 | TL750L08 | P null 
+LM2930T-8.0/NOPB | TL750L08 | P null 
+LM2936Z-3.0/NOPB | LM2936MPX-3.0/NOPB | P null 
+LM2990T-5.2 | LM2991SX/NOPB | F null 
+LM3411AM5-5.0 | LM3411AM5-5.0/NOPB | Q null 
+LM3430SD/NOPB | LM5121MH/NOPB | F null 
+LM3432BSQE/NOPB | TPS61196PWPT | F null 
+LM3432MH/NOPB | TPS61196PWPT | F null 
+LM3432SQ/NOPB | TPS61196PWPT | F null 
+LM3432SQE/NOPB | TPS61196PWPT | F null 
+LM34930TL/NOPB | None | None null 
+LM3501TL-21/NOPB | TPS61165DRVR | F null 
+LM3502SQ-16/NOPB | TPS61150ADRCR | F null 
+LM3502SQ-35/NOPB | TPS61150ADRCR | F null 
+LM3502SQ-44/NOPB | TPS61162AYFFR or  
+TPS61150ADRCR | F 
+null 
+LM3503ITL-35/NOPB | TPS61162AYFFR or 
+LM3528TMX/NOPB | F 
+null 
+LM3503SQ-16/NOPB | TPS61162AYFFR or 
+LM3528TMX/NOPB | F 
+null 
+LM3503SQ-35/NOPB | TPS61162AYFFR or 
+LM3528TMX/NOPB | F 
+null 
+LM3552SD/NOPB | LM3553SDX/NOPB  | F null 
+LM380N-8/NOPB | LM4954TL/NOPB | F null 
+LM380N/NOPB | LM4954TL/NOPB | F null 
+LM386M-1/NOPB | LM386MX-1/NOPB | Q null 
+LM386N-1/NOPB | LM386MX-1/NOPB | Q null 
+LM386N-3/NOPB | LM386MX-1/NOPB | Q null 
+LM386N-4/NOPB | LM386MX-1/NOPB | Q null 
+LM3875TF/NOPB | None | None null 
+LM3876T/NOPB | None | None null 
+LM3876TF/NOPB | None | None null 
+LM3915N-1 | LP3943, LP3944 | F null 
+LM3915N-1/NOPB | LP3943, LP3944 | F null 
+LM3916N-1/NOPB | LP3943, LP3944 | F null 
+LM4120IM5-1.8 | LM4120IM5-1.8/NOPB | S null 
+LM4562MA/NOPB | LM4562MAX/NOPB | Q null 
+LM4562NA/NOPB | LM4562MAX/NOPB | Q null 
+LM4702BTA/NOPB | None | None null 
+LM4702CTA/NOPB | None | None null 
+LM4752TS/NOPB | TPA3110D2 | F null 
+LM4755TS/NOPB | TPA3110D2 | F null 
+LM4755TSX/NOPB | TPA3110D2 | F null 
+LM4765T/NOPB | LM4766T/NOPB | F null 
+LM4766TF/NOPB | LM4766T/NOPB | Q null 
+LM4780TA/NOPB | LM4766T/NOPB | F null 
+LM4781TA/NOPB | LM4766T/NOPB | F null 
+LM4960SQ/NOPB | LM48560TL/NOPB | F null 
+LM5027MH/NOPB | LM5025AMTCX/NOPB | F null 
+LM5068MM-3/NOPB | LM5067MM-1/NOPB or 
+LM5068MM-2/NOPB | P 
+null 
+LM5072MH-50/NOPB | TPS23756 | F null 
+ 
+Texas Instruments, Inc.  PCN# 20150901004 
+LM5073MH/NOPB | TPS2376DDA-H | P null 
+LM5073MHX/NOPB | TPS2376DDA-H | P null 
+LM5100CMA/NOPB | LM5100BMA/NOPB | Q null 
+LM5100CMY/NOPB | LM5100BMAX/NOPB | P null 
+LM5100CSD/NOPB | LM5100BMAX/NOPB | P null 
+LM5111-3M/NOPB | UCC27524AD | F null 
+LM5111-3MY/NOPB | UCC27524AD | F null 
+LM5111-4M/NOPB | UCC27524AD | F null 
+LM5111-4MY/NOPB | UCC27524AD | F null 
+LM62BIM3 | LM62BIM3/NOPB | S null 
+LM62CIM3 | LM62CIM3/NOPB | S null 
+LM62CIM3X | LM62CIM3X/NOPB | S null 
+LM833M/NOPB | LM833MX/NOPB | Q null 
+LM833MMX/NOPB | LM833MM/NOPB | Q null 
+LM833N/NOPB | LM833MM/NOPB | Q null 
+LM837M/NOPB | None | None null 
+LM837MX/NOPB | None | None null 
+LM96530SQE/NOPB | LM96570SQ/NOPB | P null 
+LMC567CM/NOPB | LMC567CMX/NOPB | Q null 
+LMC567CN/NOPB | LMC567CMX/NOPB | Q null 
+LME49600TS/NOPB | None | None null 
+LME49610TS/NOPB | None | None null 
+LME49710MA/NOPB | None | None null 
+LME49710MAX/NOPB | None | None null 
+LME49710NA/NOPB | None | None null 
+LME49713MA/NOPB | None | None null 
+LME49720MA/NOPB | LME49720MAX/NOPB | Q null 
+LME49720NA/NOPB | LME49720MAX/NOPB | Q null 
+LME49722MA/NOPB | None | None null 
+LME49723MA/NOPB | LME49723MAX/NOPB | Q null 
+LME49724MR/NOPB | LME49724MRX/NOPB | Q null 
+LME49725MA/NOPB | None | None null 
+LME49740MA/NOPB | None | None null 
+LME49740MAX/NOPB | None | None null 
+LME49740NA/NOPB | None | None null 
+LME49743MT/NOPB | LME49743MTX/NOPB | Q null 
+LME49810TB/NOPB | None | None null 
+LME49811TB/NOPB | None | None null 
+LME49830TB/NOPB | None | None null 
+LME49860MA/NOPB | None | None null 
+LME49860NA/NOPB | None | None null 
+LME49870MA/NOPB | None | None null 
+LME49880MR/NOPB | LME49860MAX/NOPB | Q null 
+LME49990MA/NOPB | None | None null 
+LME49990MAX/NOPB | None | None null 
+LMF100CIWM | None | None null 
+LMF100CIWM/NOPB | None | None null 
+LMF100CIWMX/NOPB | None | None null 
+LP2952AIM-3.3/NOPB | LP2953AIMX/NOPB | F null 
+LP2957AIT | LP2954AIS/NOPB  | F null 
+LP2957IS/NOPB | LP2957AIT/NOPB  | F null 
+LP2960AIM-5.0/NOPB | LP2960AIMX-5.0/NOPB | S null 
+LP2960IM-3.3/NOPB | LP2960IMX-3.3/NOPB | Q null 
+LP2975AIMM-3.3/NOPB | None | None null 
+LP2975AIMM-5.0/NOPB | None | None null 
+LP2975IMM-3.3/NOPB | None | None null 
+LP2975IMM-5.0/NOPB | None | None null 
+LP2985AITL-3.3/NOPB | LP2985AIM5-3.3/NOPB | S null 
+LP2985AITP-3.0/NOPB | LP2985AIM5-3.0/NOPB | S null 
+LP2985AITP-3.3/NOPB | LP2985AIM5-3.3/NOPB | S null 
+LP2985AITP-5.0/NOPB | LP2985AIM5-5.0/NOPB | S null 
+LP2985AITPX-2.5/NOPB | LP2985AIM5X-2.5/NOPB 
+| S 
+null 
+ 
+Texas Instruments, Inc.  PCN# 20150901004 
+LP2985ITPX-3.3/NOPB | LP2985AIM5X-3.3/NOPB | 
+Q 
+null 
+LP2985ITPX-5.0/NOPB | LP2985AIM5X-5.0/NOPB | 
+Q 
+null 
+TP3465V | None | None null 
+TP3465V/NOPB | None | None null 
+ADC0803LCN | ADC0803LCN/NOPB | S null 
+ADC0834CCWM | ADC0834CCWM/NOPB | S null 
+DS14C232TMX/NOPB | MAX3232EIDR | Q null 
+DS96174CN/NOPB | SN75LBC174AN | Q null 
+DS96175CN/NOPB | SN75LBC175AN | Q null 
+LHV870LC/NOPB | None | None null 
+LHV870LCX/NOPB | None | None null 
+LM1851MX/NOPB | None | None null 
+LM2674LD-3.3/NOPB | LMR14006XDDCT | F null 
+LM2674N-12/NOPB | LMR14006XDDCT | F null 
+LM2930T-5.0 | LP2985IM5X-5.0/NOPB | F null 
+LM3500TL-16/NOPB | TPS61158DRVR or 
+LM3508TLX/NOPB | P 
+null 
+LM3500TL-21/NOPB | TPS61158DRVR or 
+LM3508TLX/NOPB | P 
+null 
+LM3502ITL-16/NOPB | TPS61162AYFFR | F null 
+LM3502ITL-44/NOPB | TPS61162AYFFR | F null 
+LM3503ITL-25/NOPB | TPS61162AYFFR or 
+LM3528TMX/NOPB | F 
+null 
+LM3503ITL-44/NOPB | TPS61162AYFFR or 
+LM3528TMX/NOPB | F 
+null 
+LM3503SQ-25/NOPB | TPS61162AYFFR or 
+LM3528TMX/NOPB | F 
+null 
+LM3551SD/NOPB | LM3553SDX/NOPB  | F null 
+LM3622MX-8.2/NOPB | None | None null 
+LM4961LQ/NOPB | LM48560TL/NOPB | F null 
+LM5068MM-1/NOPB | LM5067MM-1/NOPB or 
+LM5068MM-2/NOPB | P 
+null 
+LM5068MM-4/NOPB | LM5067MM-2/NOPB or 
+LM5068MM-2/NOPB | P 
+null 
+LM5574Q0MT/NOPB | LMR16006YQDDCTQ1 | F null 
+LM833MX | LM833MX/NOPB | Q null 
+LM837MX | None | None null 
+LM9070S/NOPB | None | None null 
+LME49722MAX/NOPB | None | None null 
+LME49880MRX/NOPB | LME49860MAX/NOPB | Q null 
+LP2960AIM-5.0 | LP2960AIMX-5.0/NOPB | S null 
+LP2967ITP-2833/NOPB | None | None null 
+LP2975IMMX-5.0/NOPB | None | None null 
+LP2985AITP-1.8/NOPB | LP2985AIM5-1.8/NOPB | S null 
+LP2985AITP-2.8/NOPB | LP2985AIM5-2.8/NOPB | S null 
+LP2985ITP-2.6/NOPB | LP2985AIM5X-2.6/NOPB | 
+Q 
+null 
+LP2985ITP-3.3/NOPB | LP2985AIM5X-3.3/NOPB | 
+Q 
+null 
+LP2985ITP-5.0/NOPB | LP2985AIM5X-5.0/NOPB | 
+Q 
+null 
+ 
+ 
+Technical details of this Product Change follow on the next page(s). 
+ 
+ 
+Texas Instruments, Inc.  PCN# 20150901004 
+ 
+ 
+PTN Number: 20150901004 PTN Date: 09/28/2015 
+Title: Withdrawal of Select Devices Sourced in GFAB6 
+Customer Contact: PCN Manager Dept: Quality Services 
+Last date to order: 09/28/2016 Last date to ship: 03/28/2017 
+Change Type: Product Withdrawal - End Of Life 
+Product Withdrawal/Discontinuance Notification Details 
+Description of Withdrawal/Discontinuance: 
+Texas Instruments, Incorporated (TI) is announcing the withdrawal of select devices sourced in 
+GFAB6. A lifetime buy is being offered with the date given above. Recommended replacements 
+are being offered on most devices as shown in page 2 of this document. 
+Reason for Withdrawal/Discontinuance: 
+Manufacturing support for the 6 inch line is discontinuing. 
+Product Affected:  
+ 
+Please see affected device list on page 2.  
+ 
+ 
+ 
+ 
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below 
+or your local Field Sales Representative.  
+ 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com 
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+Japan PCNJapanContact@list.ti.com 
+ 

@@ -1,0 +1,239 @@
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+RENESAS 
+STANDARD INTERIOR DUAL 
+LABEL IMPLEMENTATION
+DECEMBER. 2ND. 2025
+ONE RENESAS PROJECT
+RENESAS ELECTRONICS CORPORATION
+Document Number: RAA-A-25-0001
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 2
+Renesas old legacy company names have changed to new ones.  Please use the new names in all 
+communications going forward. OneRenesas Program is targeted to go-live in May 2026 will include REN-PWR, 
+REN-ANA and REN-P&C. 
+Today New Name
+Business nomenclature for supply chain, reporting refers to 
+legacy company:
+a) Ex ISL = REN-Power
+b) Ex IDT = REN-Analog
+c) Ex DLG = REN-P&C
+d) Legacy Renesas = REN-Core
+(Legacy Renesas includes Analog, Power)
+BUSINESS NOMENCLATURE
+New Business nomenclature is based on current company, 
+culture:
+a) REN-PWR = REN-Power (legacy ISL)
+Using REN-PWR and said Ren Power
+b) REN-ANA = REN-Analog (legacy IDT)
+Using REN-ANA and said Ren Analog
+c) REN-P&C = REN-Power&Connectivity (legacy DLG)
+Using REN-P&C and said Ren Power & Connectivity
+d) REN-CORE (legacy Renesas)
+Using REN-Core and said Ren Core
+Phase II - Project Go Live will include REN-CORE and this is targeted to take place between 2027 and 2028
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 3
+IMPLEMENTATION OF STANDARD INNER DUAL LABEL FOR REN-PWR, REN-
+ANA, REN-P&C
+Please be notified that Renesas will start to attach new label on boxes in addition to current labels from 
+middle of January for ensuring smooth transition of labels. 
+1. Purpose
+• As notified in PA220009, Renesas will change from the current inner label to the new inner label at the 
+timing of new systems Go Live.
+*Please be aware that the dates written in PA220009 is old, but the content remains the same. For new 
+dates, please refer to the Customer Update announced on Nov 10 th.
+• For a smooth transition, Renesas will implement dual labels consisting of the current and new label on the 
+same box. This will enable early planning and migration for our customers.
+• Link to PA220009:
+2. Implementation content
+• Paste new label on boxes in addition to current label.
+• Duration : Production start from January 19 th 2026 to May 2026 (new system Go Live in May 2026). 
+Shipment period depends on the consumption of inventory. The specific date in May will be informed later.
+3. Request to customers
+• Until Go Live in May, you may continue to use the current label.
+• After Go Live in May, please start using new label.
+• Renesas recommend for customers to start using the new labels in their receiving and warehouse 
+operations. It is worth noting that the new labels will consist of 2D barcode instead of 1D barcode on the 
+old labels.
+PA220009 - Change of the standard interior label of Renesas Electronics
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 4
+IMPLEMENTATION OF STANDARD INNER DUAL LABEL FOR REN-PWR, REN-
+ANA, REN-P&C
+                    New inner label
+  
+Type of inner label 
+affixed to inner box
+           Current and new
+              inner label
+May/2026
+     Current inner label
+Current standard inner label
+New standard inner label
+Note: Color coding is strictly for illustration of 
+change only. Physical labels will not contain colors.
+• Scope of change: Renesas will attach new label on boxes in addition to current label.
+• Duration: Change is projected to take effect from January 19th 2026 to May 2026 (new system Go Live 
+in May 2026). Shipments with dual labels will continue until the depletion of old label inventory.
+• It is recommended to use the new inner label with 2D barcode for acceptance inspection for a smooth 
+transition.
+• For customers who are not ready for this change, customers can use the old label with 1D barcode until 
+Go Live in May.
+4. Schedule of inner label dual-pasting
+Nov/2025 19th/Jan/2026
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+APPENDIX
+EXAMPLES OF 
+DUAL LABEL PASTING
+NOVEMBRE 2025
+RENESAS ELECTRONICS CORPORATION
+Page 5
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 6
+SN Ex-Company
+Current inner label New inner label 
+Reference 
+page
+Policy of 
+Dual Label pasting
+Where to paste Barcode Where to paste Barcode
+1
+REN-PWR
+(Legacy Intersil)
+Inner Box 1D Inner Box 2D
+Page 7
+Paste dual labels to inner box 
+and inner Bag (MBB etc.)
+2 Inner Bag 1D Inner Bag 2D
+3
+REN-ANA
+(Legacy IDT)
+Inner Box
+(Reel only) 1D Inner Box
+(Reel only) 2D
+Page 8 to 10
+4 Inner Bag 1D Inner Bag 2D
+5
+REN-P&C
+(Legacy Dialog)
+Inner Box 1D Inner Box 2D
+Page 11 to 14
+The basic policy is to paste dual 
+labels only on the inner box.
+*1There are cases where the 
+New label is pasted on the inner 
+bag and cases where it is not.
+6 Inner Bag 1D Inner Bag *1
+Dual label pasting policy
+STANDARD INNER LABEL DUAL-PASTING FOR REN-PWR, REN-ANA, REN-P&C
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 7
+Type Inner Box Inner Bag (Dry Pack) Reel  (Non Dry Pack)
+Reel
+Tube -
+Tray -
+DUAL LABEL PASTING OF REN-PWR(LEGACY INTERSIL)  1/1 Current Label
+New Label
+Dual Label After Go Live
+ Dual Label After Go Live
+ Dual Label After Go Live
+Left
+Left
+Right
+Right
+Left
+Left
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 8
+DUAL LABEL PASTING OF REN-ANA (LEGACY IDT)  1/3
+REEL FORM PACKING COMPARISON (CURRENT VS DUAL LABEL VS AFTER GO LIVE)
+After Go Live (Reel Non-Dry Pack)After Go Live (Reel Dry Pack)
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 9
+TRAY FORM PACKING COMPARISON (CURRENT VS DUAL LABEL VS AFTER GO LIVE)
+DUAL LABEL PASTING OF REN-ANA (LEGACY IDT)  2/3
+After Go Live (Tray Dry Pack) After Go Live (Tray Non-Dry Pack)
+Current labelCurrent label
+Current labelCurrent label
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 10
+TUBE FORM PACKING COMPARISON (CURRENT VS DUAL LABEL VS AFTER GO LIVE)
+DUAL LABEL PASTING OF REN-ANA (LEGACY IDT)  3/3
+After Go Live (Tube Dry Pack) After Go Live (Tube Non-Dry Pack)
+Current label
+Current label
+Current label
+Current label
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 11
+DUAL LABEL PASTING OF REN-P&C (LEGACY DIALOG)  1/4
+Renesas label
+Renesas label
+Renesas label
+current label
+current label
+current label
+new label
+new label
+new label
+new label
+new label
+new label
+Inner Box (Reel)
+Current
+Inner Box (Reel)
+Dual Label
+Inner Box (Reel)
+After Go Live
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 12
+DUAL LABEL PASTING OF REN-P&C (LEGACY DIALOG) 2/4
+12th/May
+Renesas label
+Renesas label
+new label
+new label
+current label
+current label
+new label
+new label
+Inner Box (Reel)
+Current
+Inner Box (Reel)
+Dual Label
+Inner Box (Reel)
+After Go Live
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 13
+DUAL LABEL PASTING OF REN-P&C (LEGACY DIALOG) 3/4
+12th/May
+Renesas label
+Renesas label
+new label
+new label
+new label
+current label
+new label
+current label
+Inner Box (Tray)
+Current
+Inner Box (Tray)
+Dual Label
+Inner Box (Tray)
+Afte Go Live
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 14
+DUAL LABEL PASTING OF REN-P&C (LEGACY DIALOG) 4/4
+12th/May
+Renesas label
+Renesas label
+new label
+new label
+new label
+current label
+new label
+current label
+
+© 2025 Renesas Electronics Corporation. All rights reserved. 
+ Page 15
+WWW.RENESAS.COM

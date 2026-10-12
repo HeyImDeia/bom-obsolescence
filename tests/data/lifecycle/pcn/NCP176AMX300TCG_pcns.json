@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "2832-NCP176AMX300TCGTR-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "2832-NCP176AMX300TCGTR-ND",
+      "PcnChangeDate": "2026-06-12T11:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev EOL 08/Jul/2021",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4887/PD24134X.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "2832-NCP176AMX300TCGTR-ND",
+      "PcnChangeDate": "2023-04-28T17:19:55Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+
+ Search ...
+PRODUCTS APPLICATIONS DESIGN SUPPORT TRAINING SAMPLE AND BUY ABOUT 
+US CONTACT US myMicrochip Login
+|| | | |
+||
+Date: 07 Dec 2016 
+Product Category: 
+Notification subject: CCB 2733.002 Final Notice: Implement Microchip Inner and Outer Boxes Change for Atmel 
+Products 
+Notification text: PCN Status:  
+Final notification
+Microchip Parts Affected:
+This change applies to virtually all Atmel products.
+Description of Change:
+Implement Microchip Inner and Outer Boxes Change for Atmel Products. The following boxes will change:
+Tube Inner Box
+Tube Outer Carton
+Tray Inner Box
+Tray Outer Carton
+7-inches Reel Inner Box
+7-inches Reel Outer Carton
+13-inches Reel Inner Box
+13-inches Reel Outer Carton
+8-inches Sawn Wafer/Die Sale Inner Box
+8-inches Sawn Wafer/Die Sale Outer Carton
+Pre Change: 
+Using Atmel’s packing boxes 
+Post Change: 
+Using Microchip’s packing boxes 
+Pre and Post Change Summary: 
+Pre Change Post Change
+Packing Changes
+Atmel Inner and Outer Packing Boxes
+Microchip Inner and Outer Packing 
+Boxes
+Note: see Atmel Products - Inner and 
+Outer Boxes Packing Pre and Post 
+Changes for reference.
+Product Change Notification - KSRA-07KYGY179   
+Page 1 of 3Product Change Notification - KSRA-07KYGY179 - 07 Dec 2016 - CCB 2733.002 Final ...
+12/8/2016http://www.microchip.com/mymicrochip/NotificationDetails.aspx?pcn=KSRA-07KYGY1...
+Impacts to Data Sheet: 
+No impact anticipated.
+Change Impact:
+None 
+Reason for Change:
+To improve productivity and on time delivery performance as part of the integration of Atmel and Microchip
+Change Implementation Status:
+In Progress
+Earliest Implementation Date:
+January 1, 2017
+Note: The earliest implementation date is the earliest date that we may implement any combination of the changes 
+listed in this PCN as we will not implement any of the proposed changes prior to this date. After the earliest 
+implementation date these changes may occur to any product over the course of many months depending on 
+inventory levels and business conditions.
+Summary Time Table of notable events to date:
+December 2016 January 2017
+Workweek 45 46 47 48 49 01 02 03 04 05
+Final PCN Issue Date X
+Estimated 
+Implementation date X
+Method to Identify Change:  
+Inner and outer boxes.
+Qualification Report:
+Not Applicable
+Revision History:
+December 07, 2016: Issued final notification.
+The change described in this PCN does not alter Microchip’s current regulatory compliance regarding the material 
+content of the applicable products. 
+Attachment(s): CCB 1733.002_Atmel Products - Inner and Outer Boxes Packing Pre and Post Changes.pdf
+Please contact your local Microchip sales office with questions or concerns regarding this notification. 
+Terms and Conditions:
+If you wish to change your product/process change notification (PCN) profile please log on to our website at 
+http://www.microchip.com/PCN sign into myMICROCHIP to open the myMICROCHIP home page, then select a profile option from 
+the left navigation bar. 
+To opt out of future offer or information emails (other than product change notification emails), click here to go to microchipDIRECT
+and login, then click on the "My account" link, click on "Update profile" and un-check the box that states "Future offers or 
+information about Microchip's products or services."
+ Products | Applications | Design Support | Training | Sample and Buy | About Us |
+Page 2 of 3Product Change Notification - KSRA-07KYGY179 - 07 Dec 2016 - CCB 2733.002 Final ...
+12/8/2016http://www.microchip.com/mymicrochip/NotificationDetails.aspx?pcn=KSRA-07KYGY1...

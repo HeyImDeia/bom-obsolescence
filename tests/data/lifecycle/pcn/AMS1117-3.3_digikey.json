@@ -1,0 +1,104 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "AMS1117-3.3",
+    "namespace": "Advanced Monolithic Systems"
+  },
+  "recorded_at": "2026-10-12T16:16:40.070849+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "AMS1117-3.3",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "AMS1117-3.3"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3",
+            "Manufacturer": {
+              "Id": 4518,
+              "Name": "UMW"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3 SOT-223",
+            "Manufacturer": {
+              "Id": 5399,
+              "Name": "Shenzhen Slkormicro Semicon Co., Ltd."
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3   SOT-89",
+            "Manufacturer": {
+              "Id": 5399,
+              "Name": "Shenzhen Slkormicro Semicon Co., Ltd."
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3S",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "BM2V10000006",
+            "Manufacturer": {
+              "Id": 6662,
+              "Name": "Boardoza"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "AMS1117-3.3",
+            "Manufacturer": {
+              "Id": 4518,
+              "Name": "UMW"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

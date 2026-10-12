@@ -1,0 +1,102 @@
+ 
+Texas Instruments Incorporated     TI Information - Selective Disclosure     Notification# 20221219008.0 
+ 
+Notification Number: 20221219008.0 Notification Date: December 21, 2022 
+Title: Datasheet for TL07xx 
+Customer Contact: Notification Manager Dept: Quality Services 
+Change Type: Electrical Specification  
+Description of Change:  
+Texas Instruments Incorporated is announcing an i nformation only notification. 
+The product datasheet(s) is being updated as summarized bel ow. 
+The following change history provides further details.  
+Refer to PCN 20221219006 for major changes associated with the datasheet change.  
+ 
+ 
+ 
+ 
+The datasheet number will be changing. 
+Device Family Change From: Change To: 
+TL07xx SLVSDU9B SLVSDU9C 
+ 
+These changes may be reviewed at the datasheet links provided.  
+http://www.ti.com/product/TL07 1 
+Error! Bookmark not defined. 
+Reason for Change: 
+To accurately reflect device charac teristics.  
+ 
+Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): 
+No anticipated impact. This is a specification change announcement only. There are no changes 
+to the actual device.  
+Changes to product identification resulting from this notification: 
+None. 
+Product Affected:  
+TL071ACD TL072ACDRE4 TL072HIDR TL074CDBR 
+TL071ACDG4 TL072ACDRG4 TL072HIPWR TL074CDG4 
+TL071ACDR TL072ACP TL072ID TL074CDR 
+TL071ACP TL072ACPE4 TL072IDE4 TL074CDRG4 
+TL071BCD TL072ACPS TL072IDG4 TL074CN 
+TL071BCDR TL072BCD TL072IDR TL074CNE4 
+TL071BCP TL072BCDE4 TL072IDRE4 TL074CNS 
+TL071CD TL072BCDG4 TL072IDRG4 TL074CNSR 
+TL071CDR TL072BCDR TL072IP TL074CPW 
+ 
+Texas Instruments Incorporated     TI Information - Selective Disclosure     Notification# 20221219008.0 
+TL071CDRE4 TL072BCP TL072IPE4 TL074CPWR 
+TL071CDRG4 TL072CD TL072MJG TL074CPWRE4 
+TL071CP TL072CDE4 TL074ACD TL074CPWRG4 
+TL071CPE4 TL072CDG4 TL074ACDE4 TL074HIDR 
+TL071CPS TL072CDR TL074ACDR TL074HIDYYR 
+TL071CPSR TL072CDRE4 TL074ACDRE4 TL074HIPWR 
+TL071HIDBVR TL072CDRG4 TL074ACN TL074ID 
+TL071HIDCKR TL072CP TL074ACNE4 TL074IDE4 
+TL071HIDR TL072CP-NG TL074ACNSR TL074IDG4 
+TL071ID TL072CPE4 TL074BCD TL074IDR 
+TL071IDR TL072CPS TL074BCDE4 TL074IDR-NG 
+TL071IDRG4 TL072CPSR TL074BCDR TL074IDRE4 
+TL071IP TL072CPSRG4 TL074BCDRE4 TL074IDRG4 
+TL071IPE4 TL072CPWR TL074BCDRG4 TL074IN 
+TL072ACD TL072CPWRE4 TL074BCN TL074MFK 
+TL072ACDE4 TL072CPWRG4 TL074BCNE4 TL074MJ 
+TL072ACDR TL072HIDDFR TL074CD TL074QDREPA 
+ 
+ 
+ 
+For questions regarding this notice, e -mails can be sent to the contact shown below or your 
+local Field Sales Representative.  
+ 
+Location E-Mail 
+WW Change Management Team  PCN_ww_admin_team@list.ti.com 
+ 
+ 
+IMPORTANT NOTICE AND DISCLAIMER 
+ 
+ 
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL 
+WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES 
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON -INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS.  
+ 
+ 
+ 
+ 
+ 
+These resources are intended for skilled developers designing with TI products. You are solely 
+responsible for (1) selecting the appropriate TI products for your ap plication, (2) designing, validating 
+and testing your application, and (3) ensuring your application meets applicable standards, and any 
+other safety, security, or other requirements. These resources are subject to change without notice. 
+TI grants you perm ission to use these resources only for development of an application that uses the  
+TI products described in the resource. Other reproduction and display of these resources is 
+prohibited. No license is granted to any other TI intellectual property right or to any third party 
+intellectual property  
+ 
+right. TI disclaims responsibility for, and you will fully indemnify TI and its representatives against, 
+any claims, damages, costs, losses, and liabilities arising out of your use of these resources.  
+ 
+TI’s products are provided subject to TI’s Terms of Sale ( www.ti.com/legal/termsofsale.html ) or other 
+applicable terms available either on ti.com or provided in conjunction with such T I products. TI’s 
+provision of these resources does not expand or otherwise alter TI’s applicable warranties or 
+warranty disclaimers for TI products.  
+ 
+ 

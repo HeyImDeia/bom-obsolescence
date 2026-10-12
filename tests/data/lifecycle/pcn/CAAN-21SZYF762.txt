@@ -1,0 +1,78 @@
+Page 1 of 3
+Product Change Notification: CAAN-21SZYF762
+Date: 
+25-Apr-2025
+Product Category: 
+8-Bit Microcontrollers
+Notification Subject: 
+CCB 7196.029 Initial Notice: Qualification of MTAI as a new final test site for ATMEGA168-20PU, 
+ATMEGA48-20PU, ATMEGA8-16PUA4 and ATMEGA88V-10PU catalog part numbers (CPN) 
+available in 28L SPDIP (.300in) package.
+Affected CPNs: 
+CAAN-21SZYF762_Affected_CPN_04252025.pdf
+CAAN-21SZYF762_Affected_CPN_04252025.csv
+PCN Status: Initial Notification
+PCN Type: Manufacturing Change
+Microchip Parts Affected: Please open one of the files found in the Affected CPNs section.
+Note: For your convenience Microchip includes identical files in two formats (.pdf and .xls)
+Description of Change: Qualification of MTAI as a new final test site for ATMEGA168-20PU, 
+ATMEGA48-20PU, ATMEGA8-16PUA4 and ATMEGA88V-10PU catalog part numbers (CPN) 
+available in 28L SPDIP (.300in) package.
+Pre and Post Summary Changes:
+  Pre Change Post Change
+  Final Test Site
+ Microchip Technology Operations 
+(Phils.) Corp.
+(MPHL)
+ Microchip Technology 
+Thailand
+(HQ)
+(MTAI)
+ Packing Method/Material See pre and post change summary for comparison.
+ 
+
+Impacts to Datasheet: None
+Change Impact: None
+Reason for Change: To improve on-time delivery performance by qualifying MTAI as a new final test 
+site.
+Change Implementation Status: In Progress
+Estimated Qualification Completion Date: June 2025
+Note: Please be advised the qualification completion times may be extended because of unforeseen 
+business conditions however implementation will not occur until after qualification has completed and a 
+final PCN has been issued. The final PCN will include the qualification report and estimated first ship 
+date. Also note that after the estimated first ship date guided in the final PCN customers may receive 
+pre and post change parts.
+Timetable Summary:
+ 
+ April 2025   > June 2025
+Work Week  14 15 16 17 18  23 24 25 26 27
+Initial PCN Issue Date    X        
+Qual Report Availability       X     
+Final PCN Issue Date       X     
+ 
+Method to Identify Change: Traceability Code
+Qualification Plan: Please open the attachments included with this PCN labeled as PCN_#_Qual_Plan.
+Revision History: April 25, 2025: Issued initial notification. 
+Note: The change described in this PCN does not alter Microchip's current regulatory compliance 
+regarding the material content of the applicable product.
+Attachments: 
+PCN_CAAN-21SZYF762_Pre and Post Change Summary.pdf
+PCN_CAAN-21SZYF762_Qualification Plan.pdf
+Please contact your local Microchip sales office with questions or concerns regarding this notification. 
+Terms and Conditions:
+If you wish to receive Microchip PCNs via email please register for our PCN email service at our PCN 
+home page select register then fill in the required fields. You will find instructions about registering for 
+Microchips PCN email service in the PCN FAQ section.  
+If you wish to change your PCN profile, including opt out, please go to the PCN home page select 
+login and sign into your myMicrochip account. Select a profile option from the left navigation bar and 
+make the applicable selections.
+CAAN-21SZYF762 - CCB 7196.029 Initial Notice: Qualification of MTAI as a new final test site for ATMEGA168-20PU, 
+ATMEGA48-20PU, ATMEGA8-16PUA4 and ATMEGA88V-10PU catalog part numbers (CPN) available in 28L SPDIP (.300in) 
+package.
+Date: Thursday, April 24, 2025
+Affected Catalog Part Numbers (CPN)
+ 
+ATMEGA168-20PU
+ATMEGA48-20PU
+ATMEGA8-16PUA4
+ATMEGA88V-10PU

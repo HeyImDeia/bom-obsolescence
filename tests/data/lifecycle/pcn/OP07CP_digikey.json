@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "OP07CP",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:19:50.063652+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "OP07CP",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "OP07CP",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/OP07CP/475983",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 19126,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-12853-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-12853-5-ND"
+      ],
+      "answer_file": "OP07CP_pcns.json"
+    }
+  ]
+}

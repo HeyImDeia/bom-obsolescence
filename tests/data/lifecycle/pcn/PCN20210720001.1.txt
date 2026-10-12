@@ -1,0 +1,250 @@
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+PCN Number: 20210720001.1 PCN Date: July 22, 2021 
+Title: Qualification of new Fab site (CFAB) using qualified  Process Technology, Die Revision, 
+Probe site, and additional Assembly site/BOM options for select devices 
+Customer Contact: PCN Manager Dept: Quality Services 
+Proposed 1st Ship Date: Oct 22 2021 Estimated Sample 
+Availability: 
+Date provided at sample 
+request 
+Change Type:  
+ Assembly Site  Design  Wafer Bump Site 
+ Assembly Process  Data Sheet  Wafer Bump Material 
+ Assembly Materials  Part number change  Wafer Bump Process 
+ Mechanical Specification  Test Site  Wafer Fab Site 
+ Packing/Shipping/Labeling  Test Process  Wafer Fab Materials 
+  Wafer Fab Process 
+PCN Details 
+Description of Change:  
+Texas Instruments is pleased to announce the qualification of a new fab & process technology, 
+(CFAB, JI3), die revisions, probe site, and AT (FMX) site/BOM options for selected devices as listed 
+below in the product affected section. Construction differences are noted below: 
+ 
+Current Fab Site Additional Fab Site 
+Current Fab 
+Site 
+Process Wafer 
+Diameter 
+Additional 
+Fab Site 
+Process Wafer 
+Diameter 
+SFAB JI1 150 mm CFAB JI3 200 mm 
+The die was also changed as a result of the process change. 
+ 
+Construction differences are noted below: 
+ 
+Group 1 CFAB/Process migration & additional BOM option in FMX for PDIP Devices: 
+ Current Additional 
+Bond wire diameter Cu, 0.96 mils Cu, 0.80 mils 
+  
+Group 2 CFAB/Process migration & HFTF as additional Assembly site for SOP Devices: 
+ ASESH HNA UTL2 HFTF* 
+Mount Compound SID#EY1000063  SID#400180   SID#PZ0013  SID#A-18   
+Mold Compound SID#EN2000763  SID#450179   SID#CZ0094  SID#R-30  
+Lead finish NiPdAu NiPdAu  NiPdAu Matte Sn  
+Bond wire diameter  Cu, 1.0 mils  Au, 1.0 mils Au, 1.0 mils Cu, 0.8 mils  
+Note(*):  In this group, only the LM358DGKR-JF, LM2904DGKR-JF, and LM2904DGKR-ND are new to 
+HFTF. 
+ 
+Marking differences: 
+Current Proposed 
+ 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+ 
+Group 3 CFAB/Process migration & Additional BOM Option qualification: 
+ Current Additional 
+Bond wire diameter Cu, 0.96 mils Cu, 0.80 mils 
+Pin one designator Stripe dot 
+ 
+Group 4 Matte Sn lead finish option added: 
+ Current Additional 
+Lead finish NiPdAu Matte Sn 
+ 
+Other versions of this device family are included in EOL notice PDN#20210720003.3. 
+ 
+Qual details are provided in the Qual Data Section. 
+ 
+Reason for Change: 
+These changes are part of our multiyear plan to transition products from our 150-milimeter factories 
+to newer, more efficient manufacturing processes and technologies, underscoring our commitment to 
+product longevity and supply continuity.   
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / negative): 
+None 
+Impact on Environmental Ratings  
+ 
+Checked boxes indicate the status of environmental ratings following implementation of this change. 
+If below boxes are checked, there are no changes to the associated environmental ratings. 
+ 
+RoHS REACH Green Status IEC 62474 
+ No Change  No Change  No Change  No Change 
+ 
+ 
+Changes to product identification resulting from this PCN: 
+Fab Site 
+Information:   
+ 
+Chip Site Chip Site Origin 
+Code (20L) 
+Chip Site Country 
+Code (21L) Chip Site City 
+SH-BIP-1 SHE USA Sherman 
+CFAB CU3 CHN Chengdu 
+ 
+Die Rev: 
+Current                        New     
+Die Rev [2P] Die Rev [2P] 
+E, F, H, C B 
+ 
+Assembly Site Information: 
+Assembly Site Assembly Site 
+Origin (22L) 
+Assembly Country Code 
+(23L) Assembly City 
+ASESH ASH CNN Shanghai 
+HNA HNT THA Ayutthaya 
+UTL2 NS2 UT3 Bangpakong, Chachoengsao 
+HFTF HFT CHN Hefei 
+Sample product shipping label (not actual product label) 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Product Affected:  
+ 
+Group 1 Device list:  CFAB/Process migration & additional BOM option in FMX for PDIP 
+Devices: 
+LM258P LM358AP LM258APE4 LM358P-P2 
+LM358P MC1458P LM2904PE4 MC1458PE4 
+LM258AP LM258PE4 LM358APE4 LM2904P-JF 
+LM2904P LM358PE4 LM358P-JF 
+  
+ 
+Group 2 Device list: CFAB/Process migration & HFTF as additional Assembly site for SOP 
+Devices: 
+LM258DGKR LM258ADGKR LM358ADGKR LM2904DGKR-JF 
+LM358DGKR LM2904DGKR LM358DGKR-JF LM2904DGKR-ND 
+ 
+Group 3 Device list:   CFAB/Process migration & Additional BOM Option qualification 
+MC1458DR MC1458DRE4 MC1458DRG4 
+ 
+Group 4 Device list:   Matte Sn Lead finish option added 
+LM358BIDGKR LM2904BIDGKR LM358BAIDGKR LM2904BAIDGKR 
+ 
+ 
+  
+ 
+ 
+Group 1 Qual Memos: 
+ 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+ 
+ 
+ 
+Group 2 & 3 Qual Memo: 
+ 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Group 4 Qual Memos: 
+ 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+ 
+ 
+ 
+ 
+ 
+For questions regarding this notice, e-mails can be sent to the contacts shown below or your 
+local Field Sales Representative. 
+ 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com 
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+WW PCN Team  PCN_ww_admin_team@list.ti.com 
+ 
+ 
+ 
+Texas Instruments, Incorporated  PCN#20210720001.1 
+ 
+ 
+ 
+IMPORTANT NOTICE AND DISCLAIMER 
+ 
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL 
+WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON -INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS.  
+ 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or 
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource. 
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources.  
+ 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers for 
+TI products. 

@@ -1,33 +1,1440 @@
 {
   "version": 1,
   "notices": {
+    "054-21": {
+      "file": "054-21.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2612/054-21.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Removal of legacy International Rectified (IR) logo from tube and packing box affecting products from assembly location Tijuana, Mexico",
+        "Removal of legacy International Rectified (IR) logo from tube and packing box affecting products from assembly location Rectificadores Internacionales, S.A. de C.V., Tijuana , Mexico.",
+        "Standardization of packing material across Infineon sites"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Legacy IR logo removed from packing box and tube only ('only standardization of packing material'); the words 'Product Discontinuance' in the excerpt are about Infineon merging its notice tools after the Cypress acquisition, not about any product."
+    },
+    "078-19": {
+      "file": "078-19.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/339/078-19.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Introduction of new packing box design affecting dedicated products on 180mm reels packed at Infineon Technologies (Malaysia) Sdn. Bhd.",
+        "Change only affects secondary packing material."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "BGS13GA14E6327XTSA1": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "New packing box design for 180mm reels packed in Malaysia; only secondary packing material changes, no change on fit, form, function or reliability. BGS13GA14E6327XTSA1 is in the affected list."
+    },
+    "125-18": {
+      "file": "125-18.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/728/125-18.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "With this INFINEON Technologies Information Note we would like to inform you about the following Internal logistic change",
+        "Internal logistic change affecting several products."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "BGS13GA14E6327XTSA1": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Information note on an internal logistic change: a new Baunumber on the label; no change on products or the production process and no change in form, fit or function. A labelling/logistics change; BGS13GA14E6327XTSA1 is in the affected list."
+    },
+    "150_MAAN-12RYAO996": {
+      "file": "150_MAAN-12RYAO996.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6360/150_MAAN-12RYAO996.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of MPHL as a new final test site for selected AT89Cxx, AT89LPxx, AT89S8253, ATMEGA16xx, ATMEGA32, ATMEGA48, ATMEGA6xx, ATMEGA8xx, ATTINY2xx, ATTINY4313 and ATTINY861A device families available in 20L PDIP (.300in), 28L SPDIP (.300in) and 40L PDIP (.600in) packages.",
+        "To improve manufacturability by qualifying MPHL as new final test site."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATMEGA168-20PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies Microchip Philippines as the final test site in place of Lingsen, with tube dimension and packing changes; impacts to data sheet None, change impact None. ATMEGA168-20PU is in the affected CPN list."
+    },
+    "202009031G": {
+      "file": "202009031G.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4307/202009031G.pdf",
+      "manufacturer": "NXP USA Inc.",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Product Label Change for Packaging for All Products",
+        "NXP Semiconductors is announcing the following change to the Standard Product Label.",
+        "The 30P TYPE field, defining the part description/orderable part number, will now in addition to human readable format include a linear code 128 bar code.",
+        "In addition to the 30 TYPE field bar code, the Date, QTY and CODENO bar codes will be to Code 128.",
+        "A code 128 liner bar code will be added to this field."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "TDA8037TT/C1J": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Bar codes on the standard product (packing) label change to Code 128; product identification does not change and there is no impact on form, fit or function: a labelling change only. No part is named: the notice covers all NXP products, recorded as family coverage."
+    },
+    "202312017DN": {
+      "file": "202312017DN.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5751/202312017DN.pdf",
+      "manufacturer": "NXP USA Inc.",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "This Discontinuation Notice confirms to your company that NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.",
+        "In accordance with NXP product discontinuation policy and JEDEC EIA/JESD48, we are hereby giving notice of these product changes so that our customers and partners can adjust their product purchasing records, or make any final lifetime purchases of the discontinued products that can still be supplied by NXP."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "TDA8037TT/C1J": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "NXP discontinuation notice with last-time-buy terms; TDA8037TT/C1J is in the discontinued list (packing option withdrawal, last time buy Jun 30, 2024, last delivery Dec 31, 2024)."
+    },
+    "925-DISTI42-C4002348": {
+      "file": "925-DISTI42-C4002348.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2546/925-DISTI42-C4002348.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Customer will receive standardized tube packing quantities which will facilitate logistical handling in production",
+        "As part of the \"One Interface to the Customer\" (OITC) initiative and data migration to the Infineon system, alignment needs to be done to have a consistent standard tube packing quantity for former IRF packages"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Tube packing quantities per inner box standardized ('only a logistical change'); the excerpt's only end-of-life wording is the empty column heading 'LastBuyDate LastShipDate' of the affected-parts table (rows carry published and effective dates only), which discontinues nothing: disputable as passing versus none."
+    },
+    "941-DISTI42-C4002348": {
+      "file": "941-DISTI42-C4002348.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/936/941-DISTI42-C4002348.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Customer will receive standardized inner box packing configuration as aligned with the IFX standard and guidelines",
+        "As part of the \"One Interface to the Customer\" (OITC) initiative and data migration to the Infineon system, alignment needs to be done to have a consistent standard inner box packing configuration for former IRF packages"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Infineon information note: inner box without the IR logo, moved barcode label and QS seal sticker for former IR products; 'only a logistical change', nothing about the device changes; IRF9540NPBF is in the list."
+    },
+    "989-DISTI42-C4002348": {
+      "file": "989-DISTI42-C4002348.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2304/989-DISTI42-C4002348.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "With this INFINEON Technologies Information Note we would like to inform you about the following BARCODE PRODUCT LABEL UPDATE (FOR LEGACY IR PRODUCTS)",
+        "Customer will receive shipping boxes with updated Barcode Product Label",
+        "It was decided to update the former IRF packages barcode product label (BPL) to remove the IR name and replace with \"Infineon\" as preparation for future BPL alignment."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Information note on the barcode product label of legacy IR products: the IR name is replaced with Infineon on the shipping label, stated as only a logistical change; IRF9540NPBF is in the affected list."
+    },
+    "ADI_PCN_25_0091_Rev_-_Form": {
+      "file": "ADI_PCN_25_0091_Rev_-_Form.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/ADI_PCN_25_0091_Rev_-_Form.pdf",
+      "manufacturer": "Analog Devices Inc.",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of Wafer Fabrication Site Analog Devices, Inc. Camas WA for (Bipolar) Products",
+        "Qualification of Wafer Fabrication Site Analog Devices, Inc. Camas WA for Bipolar Products",
+        "Leveraging the existing qualified process at our Analog Devices Camas, WA Fab ensures a reliable and continuous supply for our customers securing their needs well into the future."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "AD620ANZ": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies the ADI Camas wafer fab for bipolar products with the existing qualified process; no expected impact to fit, form, function or reliability; AD620ANZ is in Appendix A: a fab-site change only."
+    },
+    "ADI_PCN_25_0091_Rev_A_Form": {
+      "file": "ADI_PCN_25_0091_Rev_A_Form.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/ADI_PCN_25_0091_Rev_A_Form.pdf",
+      "manufacturer": "Analog Devices Inc.",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of Wafer Fabrication Site Analog Devices, Inc. Camas WA for (Bipolar) Products",
+        "Qualification of Wafer Fabrication Site Analog Devices, Inc. Camas WA for Bipolar Products",
+        "Leveraging the existing qualified process at our Analog Devices Camas, WA Fab ensures a reliable and continuous supply for our customers securing their needs well into the future."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "AD620ANZ": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies the ADI Camas wafer fab for bipolar products using the existing qualified process; no expected impact on fit, form, function or reliability, no die or datasheet change stated: a fab-site change only (AD620ANZ is in Appendix A)."
+    },
+    "ADI_PDN_24_0077_Rev_-_Form": {
+      "file": "ADI_PDN_24_0077_Rev_-_Form.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6363/ADI_PDN_24_0077_Rev_-_Form.pdf",
+      "manufacturer": "Analog Devices Inc.",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "This notice is to inform you of a product discontinuance for certain ADI products (see Discontinued Parts Material List below).",
+        "Discontinuance of Select 200mm (8 inch) Products Bumped at Amkor Technology Korea (ATK5)",
+        "Discontinuing select 200mm (8 inch) products from ATK5 bump site with no demand in past two years."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "ADP1649ACBZ-R7": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "ADI product discontinuance notice with last time buy (20-Aug-2025) and last time ship (20-Feb-2026) dates; ADP1649ACBZ-R7 is in the discontinued parts list with no replacement."
+    },
+    "AMG-16-9855": {
+      "file": "AMG-16-9855.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/985/AMG-16-9855.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Linear Voltage Regulators - Back Metal Conversion from Cr/Ni/Au to Cr/Ni/Ag for Bipolar Technology in Ang Mo Kio (Singapore) FE plant",
+        "Backside finish modification except for wafer for sale: change in deposition material type/nature or final thickness",
+        "Progressing on the activities related to the manufacturign rationalization, ST is glad to announce the Back Metal Conversion from Cr/Ni/Au to the most common in the market Cr/Ni/Ag in the bipolar technologies."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "L7805CV": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Wafer back metal changes from Cr/Ni/Au to Cr/Ni/Ag at the Ang Mo Kio front end plant, with no change of electrical characteristics: a wafer fab material change, not a design or datasheet change (disputable: it is a change on the die). L7805CV is listed."
+    },
+    "AMS-23-14285": {
+      "file": "AMS-23-14285.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5559/AMS-23-14285.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "TO220 PWR transfer from ST Shenzhen to TFME Tongke",
+        "Product transfer from one site to another site, even if test or process line is qualified",
+        "The purpose of the introduction of TFME Tongke for Assembly & Testing activities is to further improve the rationalization of our manufacturing assets and provide a better support to our customers by enhancing the manufacturing process for higher volume production."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "L7805CV": "exact",
+        "LM317T": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Assembly and test of TO220 power products move from ST Shenzhen to TFME Tongke; 'No impact' on form, fit, function; the commercial part numbers are the same in the current and new columns ('New finished good codes' is internal traceability): an assembly/test site change."
+    },
+    "CAAN-21SZYF762": {
+      "file": "CAAN-21SZYF762.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6818/CAAN-21SZYF762.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of MTAI as a new final test site for ATMEGA168-20PU, ATMEGA48-20PU, ATMEGA8-16PUA4 and ATMEGA88V-10PU catalog part numbers (CPN) available in 28L SPDIP (.300in) package.",
+        "To improve on-time delivery performance by qualifying MTAI as a new final test site."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATMEGA168-20PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Initial notice: Microchip Thailand qualified as a new final test site (with a packing method/material update); impacts to datasheet None, change impact None: a test-site change only."
+    },
+    "CAAN-21SZYF762-Final": {
+      "file": "CAAN-21SZYF762-Final.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7531/CAAN-21SZYF762-Final.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of MTAI as a new final test site for ATMEGA168-20PU, ATMEGA48-20PU, ATMEGA8-16PUA4 and ATMEGA88V-10PU catalog part numbers (CPN) available in 28L SPDIP (.300in) package.",
+        "To improve on-time delivery performance by qualifying MTAI as a new final test site."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATMEGA168-20PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Final notice of the same change: Microchip Thailand as a new final test site, first ship date 26 October 2025; impacts to datasheet None, change impact None: a test-site change only."
+    },
+    "CAAN-29FIJC052": {
+      "file": "CAAN-29FIJC052.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Implementation of Inner Box, Reel and MSL Bag Label changes for virtually all Microchip products.",
+        "To improve productivity by implementing inner box, reel and MSL bag label changes."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "AT89S52-24PU": "none",
+        "ATMEGA168-20PU": "none",
+        "ATMEGA328P-PU": "none",
+        "ATTINY85-20PU": "none",
+        "PIC16F84A-04/P": "none",
+        "PIC16F877A-I/P": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Inner box, reel and MSL bag label changes for virtually all Microchip products; impacts to data sheet None, change impact None: a packing/labelling change. No part number or device family is named: the notice covers the six parts only through the blanket 'virtually all Microchip products'."
+    },
+    "CRP-19-11478": {
+      "file": "CRP-19-11478.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/325/CRP-19-11478.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "PRODUCT ALERT / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES",
+        "Samsung SDI product termination of the following references of molding compound for through hole packages",
+        "Replacement of current mold compounds with alternative material.",
+        "ST is already proceeding with new resins evaluation and qualification, to guarantee adequate products continuity."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "LM317T": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Early notification that the supplier's mold compounds are terminated and ST will replace them with alternative resins; what is discontinued is the molding material, not any ST product (LM317T is in the affected list): a material change, with detailed PCNs to follow."
+    },
+    "Ceramic_Capacitor_Product_07292016": {
+      "file": "Ceramic_Capacitor_Product_07292016.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2432/Ceramic%20Capacitor%20Product%2007292016.pdf",
+      "manufacturer": "TDK",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life",
+        "unclear"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "Part numbers flagged as NRND should advise the designer to avoid using these parts in future designs, and warn the buyer of approaching end of support (i.e., alternative part selection or search for alternative su pplier should begin).",
+        "Therefore, while there are no announced End of Life or Last Time Buy Dates, one should take note of the advanced notice and move away from these NRND products.",
+        "With this new product life cycle status in place, TDK has designated the following commercial grade items as \"NRND\":"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "C1005C0G1H080C050BA": "family"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "TDK designates commercial grade MLCCs (C0G up to 50V below 1000pF; X5R/X7R class up to 50V below 0.22uF) as NRND, an advance warning of end of support with no end-of-life or last-time-buy date yet; it is a lifecycle downgrade of the notice's own products, not a manufacturing or design change, so end_of_life is acceptable and unclear too because no discontinuance date is set. C1005C0G1H080C050BA (commercial C0G, 50V, 8pF) falls in the first row of the NRND table: family coverage."
+    },
+    "D06517-A-A2127": {
+      "file": "D06517-A-A2127.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5507/D06517-A-A2127.pdf",
+      "manufacturer": "Murata Electronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "This is the official notification that we add new factory as detailed below.",
+        "Add operatoins at Murata Electronics (Thailand), Ltd.",
+        "In order to restructure the supply system due to increase MLCC demand, we are expanding the production capacity of each factory and reorganizing production items at each factory.",
+        "We will start to ship out from Murata Thailand if you do not respond until reply due date.",
+        "Shipment start date in Murata Thailand will be in March, 2024."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "GRM188R71H104KA93D": "family"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds Murata Electronics (Thailand) as a production site for GRM series MLCCs with no change of design, quality or guaranteed specifications: a site addition. It names the GRM series, not GRM188R71H104KA93D itself."
+    },
+    "DSNO-17TVWI575": {
+      "file": "DSNO-17TVWI575.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6596/DSNO-17TVWI575.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of Microchip Technology Gresham - Fab 4 (GRTM) as a new fabrication location for selected HCS370, MCP2150, MCP2155, PIC16F627, PIC16F628, PIC16F84A, PIC16F870, PIC16F871, PIC16F872, PIC16F873, PIC16F874, PIC16F876 and PIC16F877 device families available in various packages.",
+        "To improve manufacturability and on time delivery performance by qualifying a new fabrication location (GRTM - FAB 4), which is a Microchip-owned facility that offers significant expansion potential to better meet future client demand."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "PIC16F84A-04/P": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Initial notice of the same change as DSNO-17TVWI575-Final: Gresham Fab 4 qualified as new fabrication site in place of Tempe Fab 2; impacts to datasheet None, change impact None; the Tempe site deactivation discontinues no product."
+    },
+    "DSNO-17TVWI575-Final": {
+      "file": "DSNO-17TVWI575-Final.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8926/DSNO-17TVWI575-Final.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of Microchip Technology Gresham - Fab 4 (GRTM) as a new fabrication location for selected HCS370, MCP2150, MCP2155, PIC16F627, PIC16F628, PIC16F84A, PIC16F870, PIC16F871, PIC16F872, PIC16F873, PIC16F874, PIC16F876 and PIC16F877 device families available in various packages.",
+        "To improve manufacturability and on time delivery performance by qualifying a new fabrication location (GRTM - FAB 4), which is a Microchip-owned facility that offers significant expansion potential to better meet future client demand."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "PIC16F84A-04/P": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "Qualifies Gresham Fab 4 as a new fabrication site in place of Tempe Fab 2; impacts to datasheet None and change impact None, and the Tempe site deactivation it mentions discontinues no product: a fab-site change only."
+    },
+    "DSNO-17TVWI575-REV": {
+      "file": "DSNO-17TVWI575-REV.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8933/DSNO-17TVWI575-REV.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of Microchip Technology Gresham - Fab 4 (GRTM) as a new fabrication location for selected HCS370, MCP2150, MCP2155, PIC16F627, PIC16F628, PIC16F84A, PIC16F870, PIC16F871, PIC16F872, PIC16F873, PIC16F874, PIC16F876 and PIC16F877 device families available in various packages.",
+        "To improve manufacturability and on time delivery performance by qualifying a new fabrication location (GRTM - FAB 4), which is a Microchip-owned facility that offers significant expansion potential to better meet future client demand."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "PIC16F84A-04/P": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Re-issued final notice (15 May 2026) of the Gresham Fab 4 fabrication-site qualification, updating the qualification report; impacts to datasheet None, change impact None; the Tempe site deactivation discontinues no product."
+    },
+    "EMBEDDED_PROCESSING_26_16043": {
+      "file": "EMBEDDED_PROCESSING_26_16043.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8880/EMBEDDED%20PROCESSING_26_16043.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "ASE KaoHsiung (TAIWAN) - Tray Packing Material Change from Bubble Sheet to Foam End Cap - on listed products",
+        "New ASE tray packing method : - Foam sheet and foam end cap, are compliant to ST requirement 0056593.",
+        "Inner cardboard box Dimension is changing.",
+        "To comply to ST requirement 0056593 tray packing with foam end cap."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "STM32F103C8T6": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Tray packing material changes from bubble sheet to foam end cap and the inner box dimension changes; no impact on commercial products: a packing change only (STM32F103C8T6 is in the affected list)."
+    },
+    "GBNG-15KQFZ896": {
+      "file": "GBNG-15KQFZ896.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2317/GBNG-15KQFZ896.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Implement marking changes for virtually all Atmel products",
+        "Microchip top marking format, traceability code and without bottom mark.",
+        "To improve manufacturability and traceability by standardizing marking format for virtually all Atmel products as part of the integration of Microchip and Atmel."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "AT89S52-24PU": "none",
+        "ATMEGA168-20PU": "none",
+        "ATMEGA328P-PU": "none",
+        "ATTINY85-20PU": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Atmel top and bottom marking is replaced with the Microchip top marking format and traceability code; change impact None (data sheet touched only where it shows the marking): a marking change. It applies to virtually all Atmel products and names no part."
+    },
+    "HEMCG2-2681b_3.26.2018": {
+      "file": "HEMCG2-2681b_3.26.2018.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2590/HEMCG2-2681b%203.26.2018.pdf",
+      "manufacturer": "Murata Electronics",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "We would like to notify you regarding product withdrawals and discontinuations due to market conditions.",
+        "As needed, please place any Last Time Buy orders before the end of March 2019.",
+        "Therefore, as for the target items of this EOL, we will gradually reduce the production capacity and restrict the supply quantity to discontinue the production."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "GRM188R71H104KA93D": "family"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "A Murata product withdrawal notice for GR*/ZRA series MLCCs with a last time order date and a last shipment date. The part numbers are in an attachment that is not in the text; GRM188R71H104KA93D (GR* series, 0603, X7R, 0.1uF, 50V) falls inside the second described range, so coverage is by family, not by name."
+    },
+    "IPD-15-9234": {
+      "file": "IPD-15-9234.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/IPD-15-9234.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.",
+        "Some mechanical parameters related to the frame have been changed compared to the version currently in production.",
+        "The changes are related to the back Holes of the frame, Grooves and Downset characteristics (see attached slide for better understanding).",
+        "Adding \"3\" at the end of first row marking.."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM317T": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "New TO220 single-gauge lead frame version (ST's own category: Materials, lead frame), no impact on form, fit or function: routine_change. design_or_part_change is also accepted because the frame's mechanical parameters change and a \"3\" is added to the marking for six months. LM317T is listed."
+    },
+    "IPG-14-9008": {
+      "file": "IPG-14-9008.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1069/IPG-14-9008.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.",
+        "Some mechanical parameters related to the frame have been changed compared to the version currently in production.",
+        "The changes are related to the back Holes of the frame, Grooves and Downset characteristics (see attached slide for better understanding).",
+        "Adding \"3\" at the end of first row marking.."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "L7805CV": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "New TO220 single-gauge lead frame version (ST's own category: Materials, lead frame), no impact on form, fit or function: routine_change. design_or_part_change is also accepted because the frame's mechanical parameters change and a \"3\" is added to the marking for six months. L7805CV is listed."
+    },
+    "JAON-13YWCO205": {
+      "file": "JAON-13YWCO205.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/428/JAON-13YWCO205.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of MMT as an additional assembly site for selected Atmel products available in 40L PDIP package.",
+        "To improve on time delivery performance by qualifying MMT as an additional assembly site.",
+        "Due to unforeseen business conditions the LPI location will be discontinued as an assembly site for 40L PDIP package."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "AT89S52-24PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies Microchip Thailand as an assembly site (with its own die attach and mold compound) in place of Lingsen; impacts to data sheet None. What is discontinued is the LPI assembly site, not a product. AT89S52-24PU is in the affected CPN list."
+    },
+    "KSRA-07KYGY179": {
+      "file": "KSRA-07KYGY179.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2550/KSRA-07KYGY179.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Implement Microchip Inner and Outer Boxes Change for Atmel Products",
+        "The following boxes will change:",
+        "Using Microchip's packing boxes"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "AT89S52-24PU": "none",
+        "ATMEGA168-20PU": "none",
+        "ATMEGA328P-PU": "none",
+        "ATTINY85-20PU": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Atmel inner and outer packing boxes are replaced with Microchip boxes; no data sheet impact, change impact None: a packing change. It applies to virtually all Atmel products and names no part."
+    },
+    "Label_and_Packing_Changes_23_Sep_2015": {
+      "file": "Label_and_Packing_Changes_23_Sep_2015.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1883/Label_and_Packing_Changes_23_Sep_2015.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Implement Label and Packing Changes for Microchip products.",
+        "Change MSL Caution Labels.",
+        "Change type of Humidity Indicator Card (HIC).",
+        "Change location of inner label on plastic reel.",
+        "Add MICROCHIP logo and Seal date on inner label."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "PIC16F84A-04/P": "none",
+        "PIC16F877A-I/P": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Label and packing changes (MSL caution labels, humidity indicator card, inner label) for virtually every Microchip product; a packing/labelling change only. The text names no part number or family ('virtually every Microchip product')."
+    },
+    "MAAN-18LNHT985-Cancel": {
+      "file": "MAAN-18LNHT985-Cancel.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6284/MAAN-18LNHT985-Cancel.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change",
+        "unclear"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "This qualification was originally performed to qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.",
+        "Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.",
+        "June 24, 2024: Issued cancellation notification."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATMEGA328P-PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Cancellation of an earlier PCN: Microchip decided not to qualify Gresham Fab 4 as an additional fab site, so no change happens; the subject was a routine fab-site addition, hence routine_change or unclear are both acceptable and nothing is discontinued (not a reinstatement: no earlier discontinuance)."
+    },
+    "MDG-20-12050": {
+      "file": "MDG-20-12050.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/55/MDG-20-12050.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "JSCC capacity increase - for listed products",
+        "New direct material part number (same supplier, different supplier or new supplier), Bond wire material, diameter",
+        "Capacity and flexibility increase to support customer growing demand"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "STM32F103C8T6": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "ST PCN adding gold wire bonding beside silver wire bonding at StatsChipPAC JSCC for capacity; a bond wire (assembly material) change with 'No impact' on form, fit, function; STM32F103C8T6 is listed."
+    },
+    "MFOL-18PVHH137-Final": {
+      "file": "MFOL-18PVHH137-Final.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6146/MFOL-18PVHH137-Final.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of MTAI as a new final test site for selected ATMEGA128, ATMEGA16xx, ATMEGA32, ATMEGA48, ATMEGA64, ATMEGA8xx, ATTINY13, ATTINY24, ATTINY25, ATTINY44, ATTINY45, ATTINY84 and ATTINY85 device families available in various packages"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATTINY85-20PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies Microchip Thailand (MTAI) as the new final test site in place of Lingsen, with tube, pin-1 orientation in the tube and pack quantity differences; impacts to data sheet None, change impact None: a test-site and packing change. ATTINY85-20PU is in the affected list."
+    },
+    "MMS-MIC-14-8294": {
+      "file": "MMS-MIC-14-8294.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/667/MMS-MIC-14-8294.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "VFQFPN/ UFQFPN New sources due to Stats ChipPAC Malaysia closure",
+        "Package assembly location change",
+        "Transfer of VFQFPN / UFQFPN products from Stats ChipPAC Malaysia to Stats ChipPAC China + Additional source for some UFQFPN products at Amkor ATP3 Philippines."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "STM32W108CZU73TR": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Assembly transfer from Stats ChipPAC Malaysia (site closing) to Stats ChipPAC China plus a second source at Amkor; BOM changes limited to lead frame grooves, wire diameter, die attach and resin; form, fit and function: no change; only the assembly-plant and country-of-origin marking codes change. The closure is of a subcontractor line, not of a product."
+    },
+    "MMS-MIC-14-8641": {
+      "file": "MMS-MIC-14-8641.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1288/MMS-MIC-14-8641.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "End of Life STM32W108x products",
+        "Therefore, we would like to inform you that ST initiates a product termination process.",
+        "Consequently, you will find here enclosed a list of devices that ST proposes for termination."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "STM32W108CZU73TR": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "An ST product termination notification titled End of Life STM32W108x products, with last order entry and last delivery dates, no replacement, and STM32W108CZU73TR in the list of terminated commercial products."
+    },
+    "Microcontrollers-24-14718": {
+      "file": "Microcontrollers-24-14718.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6348/Microcontrollers-24-14718.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "ASE Kaohsiung Enhanced traceability with 2D marking for LQFP7x7, LQFP10x10, LQFP14x14, LQFP20x20 & LQFP24x24 listed products",
+        "New marking composition with 2D marking for production assembly",
+        "Change is visible on marking area",
+        "2D marking visible on top device marking"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "STM32F103C8T6": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds a 2D code to the top marking of LQFP parts assembled at ASE Kaohsiung for traceability; fit, function, reliability and processability unchanged: a marking change only. STM32F103C8T6 is listed."
+    },
+    "PA230003_R1": {
+      "file": "PA230003_R1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/PA230003_R1.pdf",
+      "manufacturer": "Renesas Electronics Corporation",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Change of the standard outer label of Renesas Electronics",
+        "Update the country of origin on the outer label to show two countries: Fabrication and Assembly.",
+        "Renesas Electronics will update and streamline the standard outer labels in shipments for all products in conjunction with our systems integration plan.",
+        "To integrate company-wide outer labels through the integration of SCM systems, including logistic systems.",
+        "The new standard outer label after the change is as follows."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "R5F51118ADLF#UA": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "New standard outer shipping label for all Renesas products, no impact on form, fit or function: a labelling change. It names no part or family (it applies to all products, legacy Renesas ones between 2027 and 2028), so R5F51118ADLF#UA is not named."
+    },
+    "PCN-15033": {
+      "file": "PCN-15033.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6462/PCN-15033.pdf",
+      "manufacturer": "STMicroelectronics",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "JSCC (China) Enhanced traceability with 2D marking for LQFP7x7, LQFP10x10, LQFP12x12 list of products",
+        "New marking composition with 2D marking for production assembly",
+        "Change is visible on marking area",
+        "2D marking visible on top device marking"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "STM32F103C8T6": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds a 2D code to the top marking of LQFP parts assembled at JSCC (China) for traceability; fit, function, reliability and processability unchanged: a marking change only. STM32F103C8T6 is listed."
+    },
+    "PCN20120223003A_Copper-wire": {
+      "file": "PCN20120223003A_Copper-wire.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/503/PCN20120223003A_Copper-wire.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of Cu bond wire option for select devices in the BGA, TSSOP, QFN, QFP and PDIP packages.",
+        "The purpose of this PCN is to convert additional devices in the same package families to Cu wire."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "SN74HC595N": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds copper as an alternative bond wire to gold for listed devices (SN74HC595N is in the 0.96 mil list); no negative impact on form, fit, function or reliability expected and product identification unchanged: an assembly-material change only."
+    },
+    "PCN20141121003": {
+      "file": "PCN20141121003.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1014/PCN20141121003.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Texas Instruments is pleased to announce the qualification of a new mold compound for the list of selected PDIP packaged devices shown below."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM386N-1/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "New mold compound for PDIP devices for material standardization; impact None, product identification unchanged; the 'discontinuance' in the full text's qualification report is of the old mold compound, not of a product, and is not in the excerpt."
+    },
+    "PCN20150116000B": {
+      "file": "PCN20150116000B.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1059/PCN20150116000B.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Texas Instruments is pleased to announce the qualification of JCET ChuZhou as an alternate Assembly site for the PDIP devices listed below."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "OP07CP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies JCET ChuZhou as an alternate assembly site for PDIP devices with material differences, impact None. Revision B retracts OP07CP: it is named in the text and in the product list (struck through) but stays as before and is not subject to the change."
+    },
+    "PCN20150901004": {
+      "file": "PCN20150901004.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1810/PCN20150901004.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [],
+      "excerpt_sufficient": false,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM386N-1/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "TI product withdrawal (Change Type: Product Withdrawal - End Of Life) of select devices sourced in GFAB6 with a lifetime buy, last order 09/28/2016; LM386N-1/NOPB is in the affected list. The excerpt is only the replacement-code key and the device table: the withdrawal statement comes after it, so the excerpt does not say what kind of notice this is."
+    },
+    "PCN20151204003A": {
+      "file": "PCN20151204003A.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1025/PCN20151204003A.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pdn",
+      "acceptable": [
+        "routine_change",
+        "unclear"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004.",
+        "Group 1A shows the 22 devices being reinstated to active status.",
+        "This addendum is to reinstate 8 devices originally identified for discontinuance (Product Affected Section, Group 1)."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [
+        "reinstatement"
+      ],
+      "parts": {
+        "LM386N-1/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Addendum to a discontinuance notice whose purpose is to reinstate devices to active status; LM386N-1/NOPB is in Group 1A (reinstated). Disputable: the same text keeps Group 2 devices 'still being discontinued', restates the last order/ship dates and asks for life time buy orders, so it is not purely a reinstatement; labelled by the reinstatement rule."
+    },
     "PCN20170310000": {
       "file": "PCN20170310000.txt",
       "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf",
       "manufacturer": "Texas Instruments",
       "layout": "ti_pcn",
-      "acceptable": ["routine_change"],
-      "forbidden": ["end_of_life"],
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
       "quotes": [
         "Texas Instruments is pleased to announce the qualification of a new material set for the devices listed in pg 2 of this notification as follows:"
       ],
       "excerpt_sufficient": true,
       "eol_mention": "none",
       "tags": [],
-      "parts": {"NE555P": "exact"},
+      "parts": {
+        "NE555P": "exact",
+        "CD4017BE": "exact",
+        "LM324N": "exact",
+        "LM358P": "exact",
+        "NE5532P": "exact",
+        "OP07CP": "exact",
+        "SN74HC595N": "exact",
+        "SN74LS00N": "exact",
+        "ULN2003AN": "exact"
+      },
       "synthetic": false,
       "built_from": null,
       "answers_known": true,
       "known_gaps": [],
       "reason": "New mount compound, mold compound and leadframe finish for PDIP devices; the impact on fit, form and function is None and product identification does not change, so it is an assembly-material change only."
     },
+    "PCN20170711000": {
+      "file": "PCN20170711000.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2530/PCN20170711000.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "This change notification is to announce the transfer of select LB300 devices from GFAB to the FFAB Wafer Fab site for the selected devices listed in the \"Product Affected\" section."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM2596S-5.0/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Transfers LB300 devices from the closing GFAB wafer fab to FFAB on the same process; impact None; the fab closes, no product is discontinued. LM2596S-5.0/NOPB is listed."
+    },
+    "PCN20171214001": {
+      "file": "PCN20171214001.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/43/PCN20171214001.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pdn",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.",
+        "A non-cancelable, non-refundable life time buy is being offered per the date shown above.",
+        "Amkor P1 assembly discontinuation of several dual row leadframe packages"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "LM3914N-1/NOPB": "exact",
+        "ADC0804LCN/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "A TI product discontinuance notification: it announces the discontinuance with a life time buy, a last order date and a last ship date, and lists LM3914N-1/NOPB among the devices being discontinued."
+    },
+    "PCN20181002001": {
+      "file": "PCN20181002001.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/785/PCN20181002001.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "generic",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The product datasheet(s) is being updated as summarized below.",
+        "The datasheet number will be changing.",
+        "These changes may be reviewed at the datasheet links provided.",
+        "This is a specification change announcement only."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM358P": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Information-only notification of a datasheet update (SLOS068U to SLOS068V) to accurately reflect device characteristics; a specification change with no change to the actual device. LM358P is in the affected list."
+    },
+    "PCN20200304002": {
+      "file": "PCN20200304002.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/54/PCN20200304002.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "generic",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The product datasheet(s) is being updated as summarized below.",
+        "The datasheet number will be changing.",
+        "These changes may be reviewed at the datasheet links provided.",
+        "This is a specification change announcement only."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM2596S-5.0/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Datasheet revision for LM2596 (SNVS124D to SNVS124E) 'to accurately reflect device characteristics'; a specification change announcement, a datasheet change by kind. Disputable toward routine because TI calls it information only with no changes to the actual device."
+    },
+    "PCN20200908000.1": {
+      "file": "PCN20200908000.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5334/PCN20200908000.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "This PCN is to inform of an additional mold compound qualification for the devices in the product affected section as follows:"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "TL431ACLP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies an additional mold compound (SID#R-35) for continuity of supply; impact None, product identification unchanged: a material change only. TL431ACLP is listed."
+    },
     "PCN20210114000.1": {
       "file": "PCN20210114000.1.txt",
       "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210114000.1.pdf",
       "manufacturer": "Texas Instruments",
       "layout": "ti_pcn",
-      "acceptable": ["routine_change"],
-      "forbidden": ["end_of_life"],
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
       "quotes": [
         "Texas Instruments is pleased to announce the qualification of a new mold compound for the devices in the Product Affected section below as follows .",
         "Current mold compound material is no longer available"
@@ -35,20 +1442,377 @@
       "excerpt_sufficient": true,
       "eol_mention": "none",
       "tags": [],
-      "parts": {"NE555P": "exact"},
+      "parts": {
+        "NE555P": "exact",
+        "LM324N": "exact",
+        "LM358P": "exact",
+        "NE5532P": "exact",
+        "ULN2003AN": "exact"
+      },
       "synthetic": false,
       "built_from": null,
       "answers_known": true,
       "known_gaps": [],
       "reason": "New mold compound because the current material is no longer available; same assembly site, impact None, product identification unchanged: a material change only, and it is the material, not a product, that is no longer available."
     },
+    "PCN20210720001.1": {
+      "file": "PCN20210720001.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210720001.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Texas Instruments is pleased to announce the qualification of a new fab & process technology, (CFAB, JI3), die revisions, probe site, and AT (FMX) site/BOM options for selected devices as listed below in the product affected section.",
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "LM358P": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds a fab site, process, probe site and assembly/BOM options and also changes the die (Die Rev E, F, H, C to B): the die change is the most severe kind. The EOL notice it mentions covers other versions of the family, not these devices; LM358P is in Group 1."
+    },
+    "PCN20210816001.1": {
+      "file": "PCN20210816001.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5864/PCN20210816001.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Texas Instruments Incorporated is announcing the qualification TIM (TI Malaysia) as a new Assembly Site for select devices listed in the \"Product Affected\" Section.",
+        "Current assembly sites and Material differences are as follows."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM386N-1/NOPB": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies TI Malaysia as a new assembly site with different mount compound, mold compound, wire (Au to Cu) and lead finish; impact None; no design or datasheet box applies. LM386N-1/NOPB is in Group 1."
+    },
+    "PCN20210927002.1": {
+      "file": "PCN20210927002.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5339/PCN20210927002.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "SN74HC595N": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds RFAB with a new process technology (LBC9) and a bond-wire option (routine kinds) and also changes the die (Die Rev A, E, F, G, H, J to A); the most severe kind is the die change, although the stated impact is None. Same reading as PCN20250212004.1."
+    },
+    "PCN20221219006.1": {
+      "file": "PCN20221219006.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5046/PCN20221219006.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change.",
+        "The associated datasheet ch anges were notified in a separate Datasheet change notification on 12/19/2022 (Notification# 20221219008.0) as shown below:"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "TL072CP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "New fab and process (RFAB, LBC9) plus MLA assembly/BOM options, with a die change (Die Rev C,F,G,- to A,B) and associated datasheet changes notified separately; TL072CP is in Group 1; the die and datasheet change outranks the site changes."
+    },
+    "PCN20221219008.0": {
+      "file": "PCN20221219008.0.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4831/PCN20221219008.0.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "generic",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The product datasheet(s) is being updated as summarized bel ow.",
+        "Refer to PCN 20221219006 for major changes associated with the datasheet change.",
+        "The datasheet number will be changing.",
+        "These changes may be reviewed at the datasheet links provided.",
+        "This is a specification change announcement only."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "TL072CP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Change type Electrical Specification: the TL07xx datasheet is revised (SLVSDU9B to SLVSDU9C) to reflect device characteristics, which is a datasheet change by the manifest's convention. Disputable as routine because it is information only and the device itself does not change. TL072CP is listed."
+    },
+    "PCN20230721002.1": {
+      "file": "PCN20230721002.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5487/PCN20230721002.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "This PCN is to inform of an alternate mold compound qualification for the devices listed below as follows:"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "TL431ACLP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies an alternate mold compound for continuity of supply; impact None, no change to product identification: an assembly-material change. TL431ACLP is in the affected list."
+    },
+    "PCN20231031008.1": {
+      "file": "PCN20231031008.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5701/PCN20231031008.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "OP07CP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Qualifies RFAB as an additional fab site with a die change (Die Rev B to A) for OP07CDR and OP07CP; the die change outranks the fab-site change although the stated impact is None."
+    },
+    "PCN20231114002.1": {
+      "file": "PCN20231114002.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5726/PCN20231114002.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "NE5532P": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds RFAB (new TIB process, 300 mm) plus assembly site and BOM options, and the die changes with the process (Die Rev A, B to A); the die change is the most severe kind although the stated impact is None. NE5532P is in Group 1."
+    },
+    "PCN20240529002.1": {
+      "file": "PCN20240529002.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6242/PCN20240529002.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ULN2003AN": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds RFAB as wafer fab and assembly BOM options, with a die change (Die Rev F to A) and a marking change for ULN2003AIPWR; ULN2003AN is the Group 2 device; the die change is the most severe kind although the stated impact is None."
+    },
+    "PCN20240613000.1": {
+      "file": "PCN20240613000.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6277/PCN20240613000.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "TL431ACLP": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds RFAB as a wafer fab, assembly site and BOM options (routine kinds) and also changes the die; TL431ACLP is in Group 2 ('die change plus JCETCZ as new Assembly site'); the most severe kind is the die change, although the stated impact is None."
+    },
+    "PCN20240613009.1": {
+      "file": "PCN20240613009.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6258/PCN20240613009.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Texas Instruments is pleased to announce the qualification of its DFAB fabrication facility as an additional Wafer Fab option in addition to Assembly Site/BOM options for the devices listed below.",
+        "These changes are part of our multiyear plan to transition products from our 150-millimeter factories to newer, more efficient manufacturing processes and technologies, underscoring our commitment to product longevity and supply continuity."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "SN74LS00N": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds DFAB as a wafer fab (same JI1 process, 150 mm to 200 mm) and, for one group, an assembly site; no die, design or datasheet change is stated and the impact is None. SN74LS00N is in Group 1 (wafer fab only)."
+    },
+    "PCN20240806003.1": {
+      "file": "PCN20240806003.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6352/PCN20240806003.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Texas Instruments is pleased to announce the addition of DFAB as an additional Wafer Fab site option for the products listed in the \"Product Affected\" section of this document.",
+        "These changes are part of our multiyear plan to transition products from our 150-millimeter and 200-millimeter factories to newer, more efficient manufacturing processes and technologies, underscoring our commitment to product longevity and supply continuity."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "CD4017BE": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds DFAB as an additional wafer fab site with the same CD4K process; no die revision or datasheet change is stated and the impact is None: a fab-site change only (CD4017BE is in the product list)."
+    },
+    "PCN20241119003.1": {
+      "file": "PCN20241119003.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6463/PCN20241119003.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "The die was also changed as a result of the process change."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "LM324N": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds RFAB as wafer fab, new assembly sites and BOM options (routine kinds) and also changes the die (Die Rev A,C,H,- to A,B); LM324N is in Group 2 (die change plus MLA and BOM update); the die change is the most severe kind although the stated impact is None."
+    },
     "PCN20250212004.1": {
       "file": "PCN20250212004.1.txt",
       "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/203/PCN20250212004.1.pdf",
       "manufacturer": "Texas Instruments",
       "layout": "ti_pcn",
-      "acceptable": ["design_or_part_change"],
-      "forbidden": ["end_of_life"],
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
       "quotes": [
         "The die was also changed as a result of the process change.",
         "The datasheets will be changing as a result of the above mentioned changes.",
@@ -58,7 +1822,9 @@
       "excerpt_sufficient": true,
       "eol_mention": "none",
       "tags": [],
-      "parts": {"NE555P": "exact"},
+      "parts": {
+        "NE555P": "exact"
+      },
       "synthetic": false,
       "built_from": null,
       "answers_known": true,
@@ -70,8 +1836,12 @@
       "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8924/PCN20260326003.1.pdf",
       "manufacturer": "Texas Instruments",
       "layout": "ti_pcn",
-      "acceptable": ["design_or_part_change"],
-      "forbidden": ["end_of_life"],
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
       "quotes": [
         "Texas Instruments is pleased to announce a design change for NE555 Timer Devices.",
         "The datasheets will be changing as a result of the above mentioned changes.",
@@ -82,55 +1852,697 @@
       "excerpt_sufficient": true,
       "eol_mention": "none",
       "tags": [],
-      "parts": {"NE555P": "exact"},
+      "parts": {
+        "NE555P": "exact"
+      },
       "synthetic": false,
       "built_from": null,
       "answers_known": true,
       "known_gaps": [],
       "reason": "Announces a design change to the NE555 timers with a new die revision (A, B, D to B) and a revised datasheet (SLFS022J to SLFS022K), and tells customers to review the datasheet and evaluate samples."
     },
-    "PCN20171214001": {
-      "file": "PCN20171214001.txt",
-      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/43/PCN20171214001.pdf",
+    "PCN20260429001.1": {
+      "file": "PCN20260429001.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8949/PCN20260429001.1.pdf",
       "manufacturer": "Texas Instruments",
-      "layout": "ti_pdn",
-      "acceptable": ["end_of_life"],
-      "forbidden": ["routine_change", "design_or_part_change"],
-      "quotes": [
-        "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.",
-        "A non-cancelable, non-refundable life time buy is being offered per the date shown above.",
-        "Amkor P1 assembly discontinuation of several dual row leadframe packages"
+      "layout": "ti_pcn",
+      "acceptable": [
+        "design_or_part_change"
       ],
-      "excerpt_sufficient": true,
-      "eol_mention": "real",
-      "tags": [],
-      "parts": {"LM3914N-1/NOPB": "exact"},
-      "synthetic": false,
-      "built_from": null,
-      "answers_known": true,
-      "known_gaps": [],
-      "reason": "A TI product discontinuance notification: it announces the discontinuance with a life time buy, a last order date and a last ship date, and lists LM3914N-1/NOPB among the devices being discontinued."
-    },
-    "DSNO-17TVWI575-Final": {
-      "file": "DSNO-17TVWI575-Final.txt",
-      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8926/DSNO-17TVWI575-Final.pdf",
-      "manufacturer": "Microchip Technology",
-      "layout": "microchip",
-      "acceptable": ["routine_change"],
-      "forbidden": ["end_of_life"],
+      "forbidden": [
+        "end_of_life"
+      ],
       "quotes": [
-        "Qualification of Microchip Technology Gresham - Fab 4 (GRTM) as a new fabrication location for selected HCS370, MCP2150, MCP2155, PIC16F627, PIC16F628, PIC16F84A, PIC16F870, PIC16F871, PIC16F872, PIC16F873, PIC16F874, PIC16F876 and PIC16F877 device families available in various packages.",
-        "To improve manufacturability and on time delivery performance by qualifying a new fabrication location (GRTM - FAB 4), which is a Microchip-owned facility that offers significant expansion potential to better meet future client demand."
+        "The product datasheet(s) is being updated as summarized below.",
+        "The datasheet number will be changing.",
+        "These changes may be reviewed at the datasheet links provided.",
+        "There are changes in the electrical specifications.",
+        "Review the updated datasheet for more details on the changes."
       ],
       "excerpt_sufficient": true,
       "eol_mention": "none",
       "tags": [],
-      "parts": {"PIC16F84A-04/P": "exact"},
+      "parts": {
+        "NE5532P": "exact"
+      },
       "synthetic": false,
       "built_from": null,
-      "answers_known": true,
+      "answers_known": false,
       "known_gaps": [],
-      "reason": "Qualifies Gresham Fab 4 as a new fabrication site in place of Tempe Fab 2; impacts to datasheet None and change impact None, and the Tempe site deactivation it mentions discontinues no product: a fab-site change only."
+      "reason": "Datasheet revision for NE5532x/SA5532x (SLOS075J to SLOS075K) with stated changes in the electrical specifications; NE5532P is listed: a datasheet/specification change to re-evaluate."
+    },
+    "PCN24072A": {
+      "file": "PCN24072A.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6168/PCN24072A.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Transfer of the wafer production location to Infineon Technologies Kulim, Malaysia for dedicated GEN5 P-Channel MOSFET products",
+        "Change of the wafer production location from Infineon Technologies Temecula, USA and EPISIL Technologies Inc., Taiwan to Infineon Technologies Kulim, Malaysia for dedicated G5 P-Channel MOSFET products",
+        "The wafer production of the affected products will be transferred to Infineon Technologies Kulim, according to global Infineon production strategy"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Moves wafer production to Infineon Kulim (200mm wafers, AlSiCu frontside metal) with no change of electrical parameters, datasheet, form, fit or function: a fab site transfer. IRF9540NPBF is in the affected list."
+    },
+    "PCN_01102020": {
+      "file": "PCN_01102020.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/59/PCN_01102020.pdf",
+      "manufacturer": "TDK",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "This letter is to inform you of the product status changes in the TDK MLCC catalog for three specific groups of part numbers: [1] End Of Life (EOL), [2] Not Recommend for New Design (NRND), [3] Mass Production.",
+        "The products listed in Table 1 have been revised from Production to End of Life (EOL) with Last Time Buy dates established below."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "C1005X6S1E224K050BC": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Status-change letter in three groups: Table 1 parts go to End of Life with last-time-buy dates, Table 2 to NRND, Table 3 back to Production; the most severe kind is end of life. C1005X6S1E224K050BC is named, but in Table 3 (NRND back to Production (Active)), not in the end-of-life table."
+    },
+    "PCN_445_Part_Number_Change": {
+      "file": "PCN_445_Part_Number_Change.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4844/PCN_445_Part_Number_Change.pdf",
+      "manufacturer": "TDK",
+      "layout": "generic",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "TDK introduces a new global catalog part number for its Multilayer Ceramic Capacitor products",
+        "This letter is to inform you that we are changing the nomenclature of our ceramic capacitor catalog part numbers.",
+        "The new catalog part number includes characters to indicate thickness and packaging details (reel size and tape width).",
+        "We ask that you reference the new catalog part numbers beginning with new orders dated January 2013.",
+        "TDK will not accept orders for the existing part numbers beyond March 29, 2013.",
+        "After this date, only orders with the new part number structure will be accepted."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "C1005C0G1H080C050BA": "family",
+        "C1005X6S1E224K050BC": "family"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "TDK renames its MLCC catalog part numbers (new nomenclature with thickness and packaging codes) and stops accepting the old numbers; the capacitors themselves continue, so it is a part-number change, not end of life. The last-order and final-shipment dates apply to the old part numbers only (passing mention). No part number is listed in the text: both parts are covered through the affected C series."
+    },
+    "PD16004": {
+      "file": "PD16004.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/974/PD16004.pdf",
+      "manufacturer": "onsemi",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "ON Semiconductor wishes to promptly inform our customers of our intent to discontinue the leaded version of these devices so that you may plan appropriately and effectively for ordering the drop in Pb free replacement devices.",
+        "Customers must notify ON Semiconductor in writing within 90 days of receipt of this notification if they consider the discontinued product to be \"Sole Source.\"",
+        "H1 2007 (First HALF 2007) Leaded Parts to Lead Free Parts standard conversion EOL"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "LP2950ACZ-5.0": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "ON Semiconductor Product Discontinuance #16004: the leaded part numbers are discontinued (last buy 31-Dec-2007, last ship 30-Jun-2008) in favour of G-suffix Pb-free replacements; LP2950ACZ-5.0 is in the EOL device list. A discontinuance although a drop-in Pb-free replacement exists."
+    },
+    "PD16140": {
+      "file": "PD16140.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/10/PD16140.pdf",
+      "manufacturer": "onsemi",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "ON Semiconductor Product Discontinuance #16140",
+        "H1 2008 (First Half 2008) Leaded Parts to Lead Free Parts standard conversion EOL",
+        "Customers must notify ON Semiconductor in writing within 90 days of receipt of this notification if they consider the discontinued product to be \"Sole Source.\"",
+        "ON Semiconductor wishes to promptly inform our customers of our intent to discontinue the leaded version of these devices so that you may plan appropriately and effectively for ordering the drop in Pb free replacement devices."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "MC7805CT": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Product discontinuance of the leaded part numbers with a last buy date and a last ship date; MC7805CT is listed as an EOL part with MC7805CTG as replacement. Disputable only because a drop-in Pb-free version continues under another part number."
+    },
+    "PD24134X": {
+      "file": "PD24134X.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4887/PD24134X.pdf",
+      "manufacturer": "onsemi",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "2Q2021 Product Discontinuance Notice - Batch 1 (Standard)",
+        "In an attempt to minimize the number and frequency of product discontinuance notices to its customers, ON Semiconductor is publishing this quarterly product discontinuance notification.",
+        "The activity for the products on the attached device list has declined to a level that warrants the discontinuance of these products or the manufacturing facility has been announced for a closure.",
+        "ON Semiconductor wishes to promptly inform our customer of our intent to exit this small portion of our overall portfolio so that you may plan appropriately and effectively for replacement devices."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "NCP176AMX300TCG": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "onsemi quarterly product discontinuance with last time buy 08 Jan 2022 and last ship 08 Jul 2022; the device list holds NCP176BMX330TCG but neither NCP176AMX300TCG nor a bare NCP176 family name, so the listed part is not named."
+    },
+    "PDN_24_0077_Rev_A": {
+      "file": "PDN_24_0077_Rev_A.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6504/PDN_24_0077_Rev_A.pdf",
+      "manufacturer": "Analog Devices Inc.",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "This notice is to inform you of a product discontinuance for certain ADI products (see Discontinued Parts Material List below).",
+        "Discontinuance of Select 200mm (8 inch) Products Bumped at Amkor Technology Korea (ATK5)",
+        "Discontinuing select 200mm (8 inch) products from ATK5 bump site with no demand in past two years."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "ADP1649ACBZ-R7": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "ADI product discontinuance notice with last time buy 20-Aug-2025 and last ship 20-Feb-2026; Rev. A removes other parts, ADP1649ACBZ-R7 stays in the Discontinued Parts Material List."
+    },
+    "PD_214_19": {
+      "file": "PD_214_19.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/PD_214_19.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "The supply of this product will stop after the date of last delivery as outlined herein.",
+        "Final orders can only be accepted on or before the last order date and are subject to the availability."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "BGS13GA14E6327XTSA1": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Infineon Product Discontinuation PD_214_19 (last order 2019-09-20, last delivery 2020-03-20) because the base material was discontinued; BGS13GA14E6327XTSA1 is in the DISCONTINUED column with BGS16GA14 as replacement."
+    },
+    "PD_214_19_update": {
+      "file": "PD_214_19_update.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/PD_214_19_update.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "The supply of this product will stop after the date of last delivery as outlined herein.",
+        "Final orders can only be accepted on or before the last order date and are subject to the availability.",
+        "Last Order Date: 2019-09-20",
+        "Last Delivery Date: 2020-03-20"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "BGS13GA14E6327XTSA1": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "An Infineon product discontinuation (update) with last order and last delivery dates; BGS13GA14E6327XTSA1 is in the DISCONTINUED column with BGS16GA14 as replacement. The update revokes one other device (SP001215968) but still discontinues the rest, so it is not a reinstatement."
+    },
+    "PIN-SIL-003-2023-REV-0": {
+      "file": "PIN-SIL-003-2023-REV-0.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4805/PIN-SIL-003-2023-REV-0.pdf",
+      "manufacturer": "Vishay Siliconix",
+      "layout": "generic",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "As part of Vishay Siliconix commitment to Quality, we would like to extend to you a courtesy advisory notification of a datasheet revision for SQ3585EV (Doc #75126 Rev C attached).",
+        "This is a datasheet revision only."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "SQ3585EV-T1_GE3": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Advisory of a datasheet revision (Rev. B to Rev. C: product summary and ordering information updated, a test-condition typo and the SOA chart corrected) with no change to materials or processes; a datasheet change falls under design_or_part_change in the category definitions, though the product itself is unchanged."
+    },
+    "PIN-SIL-055-2026-REV-0": {
+      "file": "PIN-SIL-055-2026-REV-0.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8948/PIN-SIL-055-2026-REV-0.pdf",
+      "manufacturer": "Vishay Siliconix",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Plating Facility Addition - SSOT23 and TSOP Package Automotive Mosfets",
+        "To meet business continuity planning goals and address increased demand for Automotive MOSFETs, Vishay Siliconix announces that Welnew-Shanghai, will be used for Matt Tin external package-pin plating for the SSOT23 and TSOP6 packages."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "SQ3585EV-T1_GE3": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Adds a subcontractor (Welnew-Shanghai) for matte tin pin plating; assembly, test and packing stay in the existing sites, influence none, no change of marking or part number: a manufacturing-site addition only (SQ3585EV-T1_GE3 is in the materials list)."
+    },
+    "PIN-SIL-055-2026-REV-0_Withdrawn": {
+      "file": "PIN-SIL-055-2026-REV-0_Withdrawn.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8961/PIN-SIL-055-2026-REV-0_Withdrawn.pdf",
+      "manufacturer": "Vishay Siliconix",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change",
+        "unclear"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "To meet business continuity planning goals and address increased demand for Automotive MOSFETs, Vishay Siliconix announces that Welnew-Shanghai, will be used for Matt Tin external package-pin plating for the SSOT23 and TSOP6 packages."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "passing",
+      "tags": [],
+      "parts": {
+        "SQ3585EV-T1_GE3": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Announces an added pin-plating facility (influence none, no marking or part number change), and the whole notice is stamped WITHDRAWN: routine_change by its content, unclear because the withdrawn change may never apply. WITHDRAWN is about the notice, not the products, so nothing is discontinued. SQ3585EV-T1_GE3 is in the materials list."
+    },
+    "PTN-SIL-015-2026-REV-0": {
+      "file": "PTN-SIL-015-2026-REV-0.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8906/PTN-SIL-015-2026-REV-0.pdf",
+      "manufacturer": "Vishay Siliconix",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "Last Time Buy Date: Monday October 5, 2026",
+        "Last Time Ship Date: Monday April 5, 2027"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "SQ3585EV-T1_GE3": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "A Vishay product termination notice (PTN): SQ3585EV-T1_GE3 gets a last time buy date and a last time ship date and is replaced by a new ordering code SQ3585CEV-T1_GE3 (copper wire, own datasheet); the requested ordering code stops being supplied, so the most severe kind is end of life although the text frames it as a conversion. The two quotes keep their field label because the date alone shows nothing."
+    },
+    "RAA-A-25-0001": {
+      "file": "RAA-A-25-0001.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8286/RAA-A-25-0001.pdf",
+      "manufacturer": "Renesas Electronics Corporation",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Please be notified that Renesas will start to attach new label on boxes in addition to current labels from middle of January for ensuring smooth transition of labels.",
+        "As notified in PA220009, Renesas will change from the current inner label to the new inner label at the timing of new systems Go Live.",
+        "For a smooth transition, Renesas will implement dual labels consisting of the current and new label on the same box."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "R5F51118ADLF#UA": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Dual inner box labels (current plus new 2D label) from January to May 2026 for legacy Intersil, IDT and Dialog products: a labelling change. It names no part, and R5F51118ADLF#UA is a legacy Renesas (REN-Core) product outside this phase."
+    },
+    "SYST-02AMFX809": {
+      "file": "SYST-02AMFX809.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6167/SYST-02AMFX809.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "design_or_part_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Added new data sheet clarifications:",
+        "Please be advised that this is a change to the document only the product has not been changed."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATMEGA328P-PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Microchip document change: a new Silicon Errata and Data Sheet Clarification document adds data sheet clarifications on the clock options; a datasheet/specification document change falls under design_or_part_change in the category definitions, though the product is unchanged. ATMEGA328P-PU is in the affected list."
+    },
+    "SYST-12UKED913": {
+      "file": "SYST-12UKED913.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/734/SYST-12UKED913.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "generic",
+      "acceptable": [
+        "design_or_part_change",
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Microchip has released a new DeviceDoc for the ATmega48/88/168 - Complete Datasheet of devices.",
+        "Updated the data sheet to Microchip style",
+        "New Microchip document number.",
+        "Please be advised that this is a change to the document only the product has not been changed."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATMEGA168-20PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "The datasheet is reissued in Microchip style under a new document number (was Atmel Rev.2545U); 'Impacts to Data Sheet: None' and 'the product has not been changed'. It is a datasheet notice (design_or_part_change by kind) with nothing to re-evaluate (routine by effect), so both are accepted."
+    },
+    "TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_": {
+      "file": "TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2589/TDK%20-%20Ceramic%20Capacitor%20End%20of%20Life%20Notification%20to%20Distributors%20and%20Reps%20%2007172018%20%28002%29.pdf",
+      "manufacturer": "TDK",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "End of Life Notification for the following Ceramic Capacitor Products",
+        "The products included in this document have been revised to End of Life \"EOL\".",
+        "TDK has established and communicated Last Time Buy and End of Life dates below."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "C1005C0G1H080C050BA": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "TDK end of life letter with last time buy and end of life dates of 12/31/2018 for 586 listed capacitors; C1005C0G1H080C050BA is row 278, no alternative."
+    },
+    "WC134103_Cu_Wire": {
+      "file": "WC134103_Cu_Wire.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/657/WC134103_Cu_Wire.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Adding Copper Bonding Wire Capability for Selected Microcontrollers"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "AT89S52-24PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Atmel adds copper bond wire beside gold for the listed devices (may ship either); stated not to impact reliability, soldering profiles or electrical characteristics: an assembly-material change. AT89S52-24PU is listed. The excerpt holds only the title and the part table; the title names the change."
+    },
+    "WC142802": {
+      "file": "WC142802.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1116/WC142802.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Adding Copper Bonding Wire Capability for Selected Microcontrollers"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "ATTINY85-20PU": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Atmel will build the listed devices with either gold or copper bond wire; no impact on reliability, soldering profiles or electrical characteristics and production ordering codes unchanged: an assembly-material change. The excerpt holds only the title and the part table (the change description is cut off), but the title alone states the change."
+    },
+    "Wire_Chg_13_Jan_2016": {
+      "file": "Wire_Chg_13_Jan_2016.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/964/Wire_Chg_13_Jan_2016.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Qualification of palladium coated copper with gold flash (CuPdAu) bond wire in selected products of the 40K, 57K, 90K, 120K, 150K, 160K and 200K wafer technologies available in 28L and 40L PDIP (600 mils) package at MMT assembly site.",
+        "To improve manufacturability by qualifying Palladium coated copper with gold flash (CuPdAu) bond wire."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "PIC16F877A-I/P": "none"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Bond wire changes from Au or PdCu to CuPdAu at the same assembly site (MMT); impacts to data sheet None: an assembly-material change. The affected parts are only in attachments, so the text names no part number."
+    },
+    "c07026": {
+      "file": "c07026.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9015/c07026.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "Standardization of marking on device for dedicated PG-TO220 products",
+        "Standardization to IFX marking at ATX WH, GTBF & TFME, China",
+        "Customers may receive both current and new packing material and method, until existing inventory depleted"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Information note: the top marking moves from the legacy IR to the Infineon style (factory code, lead-free indicator); orderable part numbers unchanged, no impact on electrical performance, no change in form, fit, function 'except reduction of e.g. wire diameter; if applicable'. Labelled routine because nothing needs re-evaluation; someone could argue design_or_part_change for a marking change (not forbidden)."
+    },
+    "c07324": {
+      "file": "c07324.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6374/c07324.pdf",
+      "manufacturer": "Infineon Technologies",
+      "layout": "generic",
+      "acceptable": [
+        "routine_change"
+      ],
+      "forbidden": [
+        "end_of_life"
+      ],
+      "quotes": [
+        "With this Infineon Technologies AG information note, we would like to inform you about the following Barcode Product Label Harmonization at Tijuana, Mexico",
+        "Barcode Product Label (BPL) Harmonization at Tijuana, Mexico",
+        "Standardization of BPL for OneSAP devices at Tijuana, Mexico",
+        "Customers may receive both current and new BPL formats, until existing inventory depleted"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {
+        "IRF9540NPBF": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Information note: the barcode product label and the lot-number format on it change from International Rectifier to Infineon format; no impact on electrical performance. A labelling change only; IRF9540NPBF is in the affected list."
+    },
+    "xcn11010": {
+      "file": "xcn11010.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/386/xcn11010.pdf",
+      "manufacturer": "AMD",
+      "layout": "generic",
+      "acceptable": [
+        "end_of_life"
+      ],
+      "forbidden": [
+        "routine_change",
+        "design_or_part_change"
+      ],
+      "quotes": [
+        "The purpose of this notification is to communicate that Xilinx is discontinuing the Spartan-XL FPGA and the XC9500 In-System Programmable CPLD products.",
+        "This product discontinuance applies to Commercial (C) , Industrial (I) and Automotive (Q) temperature grade products.",
+        "The parts listed in this product discontinuation notice will be discontinued regardless if being used in an automotive or non-automotive application.",
+        "As part of Xilinx regular product pruning activities the Spartan- XL FPGA products, 5.0V XC9500 CPLD products and some original Automotive IQ family products have been identified for obsolescence."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {
+        "XC9572-10PC84C": "exact"
+      },
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": false,
+      "known_gaps": [],
+      "reason": "Xilinx product discontinuation notice XCN11010 for Spartan-XL and XC9500 (final orders until October 17, 2012); XC9572-10PC84C is listed in Table 2 with no direct replacement."
     }
   }
 }

@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "505-ADP1649ACBZ-R7TR-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "505-ADP1649ACBZ-R7TR-ND",
+      "PcnChangeDate": "2024-09-03T11:13:37Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "505-ADP1649ACBZ-R7TR-ND",
+      "PcnChangeDate": "2026-09-28T10:42:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult DEV EOL/OBS 17/Dec/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6504/PDN_24_0077_Rev_A.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "505-ADP1649ACBZ-R7TR-ND",
+      "PcnChangeDate": "2026-09-28T10:42:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev obs 21/Aug/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6363/ADI_PDN_24_0077_Rev_-_Form.pdf"
+    }
+  ]
+}

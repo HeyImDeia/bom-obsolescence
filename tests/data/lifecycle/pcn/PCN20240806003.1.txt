@@ -1,0 +1,90 @@
+ 
+PCN Number: 20240806003.1 PCN Date: August 06, 2024
+Title: Qualification of DFAB as an additional Wafer Fab site option for select devices 
+Customer Contact: Change Management Team Dept: Quality Services
+Proposed 1st Ship 
+Date: November 04, 2024 Sample requests
+accepted until:
+September 05, 
+2024*
+*Sample requests received after September 05, 2024 will not be supported.
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Material
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+Texas Instruments is pleased to  announce the addition of DFAB as an additional Wafer Fab 
+site option for the products listed in the “Product Affected” section of this document.
+Current Fab Site Additional Fab Site
+Fab Site Process Wafer
+Diameter
+Fab Site Process Wafer
+Diameter
+SFAB CD4K 150 mm DFAB CD4K 200 mm
+Qual details are provided in the Qual Data Section.
+Reason for Change:
+These changes are part of our multiyear plan to transition products from our 150-millimeter 
+and 200-millimeter factories to newer, more efficient manufacturing processes and 
+technologies, underscoring our commitment to product longevity and supply continuity.  
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / 
+negative):
+None
+Changes to product identification resulting from this PCN:
+Fab Site 
+Information:
+Chip Site Chip Site Origin
+Code (20L)
+Chip Site Country Code
+(21L) Chip Site City
+SH-BIP-1 SHE USA Sherman
+DL-LIN DLN USA Dallas
+Sample product shipping label (not actual product label):
+Product Affected:
+CD4001UBE CD4013BE CD4040BM96 CD4082BM96
+CD4001UBM96 CD4013BM CD4040BPWR CD4082BNSR
+CD4001UBPWR CD4013BM96 CD4041UBE CD4082BPWR
+CD4002BE CD4013BM96G4 CD4041UBM96 CD4093BE
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240806003.1
+CD4002BM96 CD4013BNSR CD4041UBPWR CD4093BM
+CD4002BNSR CD4013BPWR CD4060BE CD4093BM96
+CD4002BPWR CD4017BE CD4060BM CD4093BPWR
+CD40106BE CD4017BM96 CD4060BM96 CD4504BE
+CD40106BM CD4017BPWR CD4060BPWR CD4504BM
+CD40106BM96 CD4020BE CD4068BE CD4504BM96
+CD40106BNSR CD4025BE CD4068BM96 CD4504BPWR
+CD40106BPWR CD4025BM96 CD4068BNSR CD4541BE
+CD40109BNSR CD4025BNSR CD4068BPWR CD4541BM96
+CD40109BPWR CD4025BPW CD4075BE CD4541BPWR
+CD4012BE CD4028BE CD4075BM96 SN0402096BPWR
+CD4012BM96 CD4028BM96 CD4075BNSR
+CD4012BNSR CD4040BE CD4075BPWR
+CD4012BPWR CD4040BM CD4082BE
+ For alternate parts with similar or improved performance, please visit the product page on 
+TI.com 
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240806003.1
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240806003.1

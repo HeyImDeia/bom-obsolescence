@@ -1,0 +1,885 @@
+Product Group: SIL/Wednesday April 1, 2026/PTN-SIL-015-2026-REV-0
+© 2021 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED.
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT ARE SUBJECT TO SPECIFIC DISCLAIMERS,
+SET FORTH AT www.vishay.com/doc?91000
+Conversion to Copper (Cu) Wire – SQ3585EV  
+For further information, please contact your regional Vishay office. 
+ 
+Description of Change: The affected part number listed in this notification will be converted from gold (Au) bond wire to a copper (Cu) wire material
+set. The new ordering code is SQ3585CEV-T1_GE3 which has identical silicon technology and silicon die design as SQ3585EV. Small changes to the
+data sheet AC parameters are a consequence of lot to lot variation and/or updated characterization methods (reference: SQ3585CEV Doc # 61721
+Rev. A). Device performance in the application will not be impacted. There will be no change to the wafer fab location.   
+Reason for Change: Capacity Expansion  
+Expected Influence on Quality/Reliability/Performance: None  
+Part Numbers/Series/Families Affected: SQ3585EV-T1_GE3  
+Vishay Brand(S): Vishay Siliconix  
+Time Schedule: 
+Last Time Buy Date: Monday October 5, 2026
+Last Time Ship Date: Monday April 5, 2027 
+Sample Availability: Qualified samples of replacement product are available on request  
+Product Identification: SQ3585CEV-T1_GE3  
+Qualification Data: AEC Q101 qualification data of replacement product is available. Qualification PPAP is available on request.  
+This PTN is considered approved, without further notification, unless we receive specific customer concerns before Monday September 14,
+2026 or as specified by contract.  
+Issued By: Lance Gurrola, automostechsupport@vishay.com 
+CONTACT INFORMATION
+Americas Europe Asia
+Vishay Siliconix Vishay Electronic GmbH Vishay Intertechnology Asia Pte. Ltd
+2565 Junction Ave Dr.-Felix-Zandman-Platz 1 37A Tampines Street 92 #07-01
+- - -
+San Jose CA United States 95134 Selb  Germany 95100 Singapore  Singapore 528886
+Phone: (408) 988-8000 Phone: 49-9287-71 0 Phone: 65 6788 6668
+Fax: Fax: 49-9287-70435 Fax: 65 6788 0988
+business-americas@vishay.com business-europe@vishay.com business-asia@vishay.com
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 1 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Automotive N- and P-Channel 20 V (D-S) MOSFET
+Marking Code: 9U
+FEATURES
+• TrenchFET® power MOSFET
+• AEC-Q101 qualified
+• 100 % Rg and UIS tested
+• Material categorization:  
+for   definitions   of   compliance   please   see 
+www.vishay.com/doc?99912
+Note
+a. Surface mounted on 1" x 1" FR4 board
+PRODUCT SUMMARY
+N-CHANNEL P-CHANNEL
+VDS (V) 20 -20
+RDS(on) (Ω) at VGS = ± 4.5 V 0.077 0.166
+RDS(on) (Ω) at VGS = ± 2.5 V 0.120 0.318
+ID (A) 3.57 -2.5
+Configuration N- and p-pair
+Top View
+TSOP-6 Dual
+1
+G1
+2
+S2
+3
+G2
+D1
+6
+S1
+5
+D2
+4
+D1
+G1
+S1
+N-Channel MOSFET
+S2
+G2
+D2
+P-Channel MOSFET
+ORDERING INFORMATION
+Package TSOP-6 Dual
+Lead (Pb)-free and halogen-free SQ3585CEV 
+(for detailed order number please see www.vishay.com/doc?79771)
+ABSOLUTE MAXIMUM RATINGS (TA = 25 °C, unless otherwise noted)
+PARAMETER SYMBOL N-CHANNEL P-CHANNEL UNIT
+Drain-source voltage V DS 20 -20 VGate-source voltage V GS ± 12 ± 12
+Continuous drain current TC = 25 °C ID
+3.57 -2.5
+ATC = 125 °C 2 -1.45
+Pulsed drain current I DM 12 -10
+Continuous source current (diode conduction) I S 2.1 -2.1
+Maximum power dissipation TC = 25 °C PD
+1.67 1.67 WTC = 125 °C 0.56 0.56
+Unclamped inductive surge UIS I AV 3.3 3 A
+Operating junction and storage temperature range T J, Tstg -55 to +175 °C
+THERMAL RESISTANCE RATINGS
+PARAMETER SYMBOL N-CHANNEL P-CHANNEL UNITMAX. MAX.
+Maximum junction-to-ambient a Steady state R thJA 150 150 °C/W
+Maximum junction-to-foot (drain) Steady state R thJF 90 90
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 2 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Notes
+a. Pulse test; pulse width ≤ 300 μs, duty cycle ≤ 2 %
+b. Guaranteed by design, not su bject to production testing
+Stresses beyond those listed under “Absolute Maximum Ratings” may cause permanent damage to the device. These are stress ratings only, and functional operation 
+of the device at these or any other conditions beyond those indicated in the operational sections of the specifications is not implied. Exposure to absolute maximum 
+rating conditions for extended periods may affect device reliability.
+SPECIFICATIONS (TJ = 25°C, unless otherwise noted)
+PARAMETER SYMBOL TEST CONDITIONS MIN. TYP. MAX. UNIT
+Static
+Gate threshold voltage V GS(th) 
+VDS = VGS, ID = 250 μA N-Ch 0.6 - 1.5 VVDS = VGS, ID = -250 μA P-Ch -0.6 - -1.5
+Gate-body leakage I GSS VDS = 0 V, VGS = ± 12 V N-Ch - - ± 100 nAP-Ch - - ± 100
+Zero gate voltage drain current I DSS
+VGS = 0 V V DS = 20 V N-Ch - - 1
+μAVGS = 0 V V DS = -20 V P-Ch - - -1
+VGS = 0 V V DS = 20 V, TJ = 55 °C N-Ch - - 5
+VGS = 0 V V DS = -20 V, TJ = 55 °C P-Ch - - -5
+On-state drain current a ID(on)  VGS = 4.5 V V DS ≥ 5 V N-Ch 5 - - AVGS = -4.5 V V DS ≤ -5 V P-Ch -5 - -
+Drain-source on-state resistance a RDS(on) 
+VGS = 4.5 V I D = 1 A N-Ch - 0.049 0.077
+ΩVGS = -4.5 V I D = -1 A P-Ch - 0.140 0.166
+VGS = 2.5 V I D = 1 A N-Ch - 0.066 0.120
+VGS = -2.5 V I D = -1 A P-Ch - 0.265 0.318
+Forward transconductance a gfs 
+VDS = 5 V, ID = 1 A N-Ch - 7 - SVDS = -5 V, ID = -1 A P-Ch - 3 -
+Diode forward voltage a VSD
+IS = 1.05 A, VGS = 0 V N-Ch - 0.80 1.10 VIS = -1.05 A, VGS = 0 V P-Ch - -0.83 -1.10
+Dynamic b
+Total gate charge Q g VGS = 4.5 V V DS = 10 V, ID = 1 A N-Ch - 2.0 3.0
+nC
+VGS = -4.5 V V DS = -10 V, ID = -1 A P-Ch - 3.0 5.0
+Gate-source charge Q gs 
+VGS = 4.5 V V DS = 10 V, ID = 1 A N-Ch - 1.0 -
+VGS = -4.5 V V DS = -10 V, ID = -1 A P-Ch - 1.0 -
+Gate-drain charge Q gd VGS = 4.5 V V DS = 10 V, ID = 1 A N-Ch - 1.0 -
+VGS = -4.5 V V DS = -10 V, ID = -1 A P-Ch - 1.0 -
+Gate resistance R g f = 1 MHz N-Ch 3.4 - 9.1 ΩP-Ch 3.4 - 9.1
+Turn-on delay time t d(on) 
+N-Channel
+VDD = 10 V, RL = 10 Ω
+ID ≅ 1 A, VGEN = 10 V, Rg = 1 Ω
+P-Channel
+VDD = -10 V, RL = 10 Ω
+ID ≅ -1 A, VGEN = -10 V, Rg = 1 Ω
+N-Ch - 11 17
+ns
+P-Ch - 9 14
+Rise time t r
+N-Ch - 15 23
+P-Ch - 18 27
+Turn-off delay time t d(off) N-Ch - 19 29
+P-Ch - 14 21
+Fall time t f
+N-Ch - 8 12
+P-Ch - 5 9
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 3 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+N-CHANNEL TYPICAL CHARACTERISTICS (25 °C unless otherwise noted)
+Output Characteristics
+Transfer Characteristics
+Transconductance
+Transfer Characteristics
+Capacitance
+On-Resistance vs. Drain Current
+10
+100
+1000
+10000
+0
+6
+12
+18
+24
+30
+012345
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VDS - Drain-to-Source Voltage (V)
+VGS = 7 V thru 3.5 V
+VGS =1 . 5V
+VGS =2V
+VGS =2 . 5V
+VGS =3V
+10
+100
+1000
+10000
+0
+0.6
+1.2
+1.8
+2.4
+3
+0 0.6 1.2 1.8 2.4 3
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VGS - Gate-to-Source Voltage (V)
+TC = 25 °C
+TC = -55 °CTC = 125 °C
+0
+4.5
+9
+13.5
+18
+0369 1 2 1 5
+2nd line
+gfs - Transconductance (S)
+ID - Drain Current (A)
+TC = -55 °C
+TC = 25 °C
+TC = 125 °C
+10
+100
+1000
+10000
+0
+9
+18
+27
+36
+45
+0 1.2 2.4 3.6 4.8 6
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VGS - Gate-to-Source Voltage (V)
+TC = 25 °C
+TC = -55 °C
+TC = 125 °C
+10
+100
+1000
+10000
+10
+100
+1000
+0 4 8 1 21 62 0
+Axis Title
+1st line
+2nd line
+2nd line
+C - Capacitance (pF)
+VDS - Drain-to-Source Voltage (V)
+Ciss
+Crss
+Coss
+10
+100
+1000
+10000
+0
+0.04
+0.08
+0.12
+0.16
+0.20
+02468 1 0
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Ω)
+ID - Drain Current (A)
+VGS = 2.5 V
+VGS = 4.5 V
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 4 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+N-CHANNEL TYPICAL CHARACTERISTICS (25 °C unless otherwise noted)
+Gate Charge
+On-Resistance vs. Junction Temperature
+On-Resistance vs. Gate-to-Source Voltage
+Drain Source Breakdown vs. Junction Temperature
+Source-Drain Diode Forward Voltage
+Threshold Voltage
+10
+100
+1000
+10000
+0
+0.9
+1.8
+2.7
+3.6
+4.5
+0 0.5 1 1.5 2 2.5
+Axis Title
+1st line
+2nd line
+2nd line
+VGS - Gate-to-Source Voltage (V)
+Qg - Total Gate Charge (nC)
+ID = 1 A
+VDS = 10 V
+10
+100
+1000
+10000
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+-50 -25 0 25 50 75 100 125 150 175
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Normalized)
+TJ - Junction Temperature (°C)
+VGS = 4.5 V
+ID = 1 A
+VGS = 2.5 V
+10
+100
+1000
+10000
+0
+0.04
+0.08
+0.12
+0.16
+0.20
+012345
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Ω)
+VGS - Gate-to-Source Voltage (V)
+TJ = 150 °C
+TJ = 125 °C TJ = 25 °C
+10
+100
+1000
+10000
+21
+22
+23
+24
+25
+26
+-50 -25 0 25 50 75 100 125 150 175
+Axis Title
+1st line
+2nd line
+2nd line
+VDS - Drain-to-Source Voltage (V)
+TJ - Junction Temperature (°C)
+ID = 1 mA
+10
+100
+1000
+10000
+0.01
+0.1
+1
+10
+100
+0 0.3 0.6 0.9 1.2 1.5
+Axis Title
+1st line
+2nd line
+2nd line
+IS - Source Current (A)
+VSD - Source-to-Drain Voltage (V)
+TJ = 25 °C
+TJ = 150 °C
+10
+100
+1000
+10000
+-0.7
+-0.5
+-0.3
+-0.1
+0.1
+0.3
+- 5 0 - 2 50 2 55 07 5 1 0 0 1 2 5 1 5 0 1 7 5
+Axis Title
+1st line
+2nd line
+2nd line
+VGS(th) - Variance (V)
+TJ - Junction Temperature (°C)
+ID = 5 mA
+ID = 250 μA
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 5 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Safe Operating Area
+Note
+a. V GS > minimum VGS at which RDS(on) is specified
+10
+100
+1000
+10000
+0.01
+0.1
+1
+10
+100
+0.01 0.1 1 10 100
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+V - Drain-to-Source Voltage (V)
+IDM limited
+Limited by RDS(on)
+(a)
+TC = 25 °C
+Single pulse
+BVDSS limited 100 ms, 1 s,
+10 s, DC
+10 ms
+1 ms
+100 μs
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 6 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+N-CHANNEL TYPICAL CHARACTERISTICS (25 °C unless otherwise noted)
+Normalized Thermal Transient Impedance, Junction-to-Ambient
+Normalized Thermal Transient Impedance, Junction-to-Foot
+Square  Wave Pulse Duration (s)
+Normalized Ef fective Transient
+Thermal Impedance
+2
+1
+0.1
+0.01
+10-3 10-2 1 10 60010-110-4
+Duty Cycle = 0.5
+0.2
+0.1
+0.05
+0.02
+Single Pulse
+100
+1.  Duty Cycle, D =
+2. Per Unit Base = R thJ A = 87 °C/W
+3. T JM  - T A = P DMZthJ A(t)
+t1
+t2
+t1
+t2
+Notes:
+4. Surface Mounted
+P DM
+10-3 10-2 11010-110-4
+2
+1
+0.1
+0.01
+0.2
+0.1
+0.05
+0.02
+Single Pulse
+Duty Cycle = 0.5
+Square  Wave Pulse Du ration (s)
+Normalized Ef fective Transient
+The rmal Impedance
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 7 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+P-CHANNEL TYPICAL CHARACTERISTICS (25 °C unless otherwise noted)
+Output Characteristics
+Transfer Characteristics
+Transconductance
+Transfer Characteristics
+Capacitance
+On-Resistance vs. Drain Current
+10
+100
+1000
+10000
+0
+4.5
+9
+13.5
+18
+02468 1 0
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VDS - Drain-to-Source Voltage (V)
+VGS = -7 V thru -5 V
+VGS = -2 V
+VGS = -2.5 V
+VGS = -2 V thru -1.5 V
+VGS = -3 V
+VGS = -3.5 V
+VGS = -4 V
+VGS = -4.5 V
+10
+100
+1000
+10000
+0
+0.6
+1.2
+1.8
+2.4
+3
+012345
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VGS - Gate-to-Source Voltage (V)
+TC = 25 °C
+TC = -55 °C
+TC = 125 °C
+0
+1.2
+2.4
+3.6
+4.8
+6
+0369 1 2
+2nd line
+gfs - Transconductance (S)
+ID - Drain Current (A)
+TC = -55 °CTC = 25 °C
+TC = 125 °C
+10
+100
+1000
+10000
+0
+4
+8
+12
+16
+20
+0 1.2 2.4 3.6 4.8 6
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VGS - Gate-to-Source Voltage (V)
+TC = 25 °C
+TC = -55 °C
+TC = 125 °C
+10
+100
+1000
+10000
+10
+100
+1000
+0 4 8 1 21 62 0
+Axis Title
+1st line
+2nd line
+2nd line
+C - Capacitance (pF)
+VDS - Drain-to-Source Voltage (V)
+Ciss
+Crss
+Coss
+10
+100
+1000
+10000
+0
+0.3
+0.6
+0.9
+1.2
+1.5
+02468 1 0
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Ω)
+ID - Drain Current (A)
+VGS = -2.5 V
+VGS = -4.5 V
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 8 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+P-CHANNEL TYPICAL CHARACTERISTICS (25 °C unless otherwise noted)
+Gate Charge
+On-Resistance vs. Junction Temperature
+On-Resistance vs. Gate-to-Source Voltage
+Drain Source Breakdown vs. Junction Temperature
+Source-Drain Diode Forward Voltage
+Threshold Voltage
+10
+100
+1000
+10000
+0
+0.9
+1.8
+2.7
+3.6
+4.5
+0 0.6 1.2 1.8 2.4 3
+Axis Title
+1st line
+2nd line
+2nd line
+VGS - Gate-to-Source Voltage (V)
+Qg - Total Gate Charge (nC)
+ID = -1 A
+VDS = -10 V
+10
+100
+1000
+10000
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+1.8
+-50 -25 0 25 50 75 100 125 150 175
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Normalized)
+TJ - Junction Temperature (°C)
+VGS = -2.5 V
+ID = -1 A
+VGS =- 4.5 V
+10
+100
+1000
+10000
+0
+0.3
+0.6
+0.9
+1.2
+1.5
+012345
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Ω)
+VGS - Gate-to-Source Voltage (V)
+TJ = 150 °C
+TJ = 125 °C
+TJ = 25 °C
+10
+100
+1000
+10000
+-27
+-26
+-25
+-24
+-23
+-22
+-21
+-20
+-50 -25 0 25 50 75 100 125 150 175
+Axis Title
+1st line
+2nd line
+2nd line
+VDS - Drain-to-Source Voltage (V)
+TJ - Junction Temperature (°C)
+ID = -1 mA
+10
+100
+1000
+10000
+0.01
+0.1
+1
+10
+100
+0 0.3 0.6 0.9 1.2 1.5
+Axis Title
+1st line
+2nd line
+2nd line
+IS - Source Current (A)
+VSD - Source-to-Drain Voltage (V)
+TJ = 25 °C
+TJ = 150 °C
+10
+100
+1000
+10000
+-0.2
+-0.1
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+-50 -25 0 25 50 75 100 125 150 175
+Axis Title
+1st line
+2nd line
+2nd line
+VGS(th) - Variance (V)
+TJ - Junction Temperature (°C)
+ID = -5 mA
+ID = -250 μA
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 9 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Safe Operating Area
+Note
+a. V GS > minimum VGS at which RDS(on) is specified
+0.01
+0.1
+1
+10
+0.01 0.1 1 10 100
+ID - Drain Current (A)
+VDS -D r a i n - t o -Source Voltage (V)
+Limited by RDS(on)
+a
+IDM Limited
+TC = 25 °C
+Single Pulse
+BVDSS Limited
+10 ms
+100 ms, 1 s, 10 s, DC
+ID Limited
+1 ms
+100 μs
+SQ3585CEV
+www.vishay.com Vishay Siliconix
+  
+ 
+S25-1204-Rev. A, 06-Oct-2025 10 Document Number: 61721
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+P-CHANNEL TYPICAL CHARACTERISTICS (25 °C unless otherwise noted)
+Normalized Thermal Transient Impedance, Junction-to-Ambient
+Normalized Thermal Transient Impedance, Junction-to-Foot
+Vishay Siliconix maintains worldw ide manufacturing ca pability. Products may be manufactured at one of several qualified locatio ns. Reliability da ta for Silicon 
+Technology and Package Reliability represent a composite of all qualified locations. For related documents such as package / ta pe drawings, part marking, and 
+reliability data, see www.vishay.com/ppg?61721.
+Square  Wave Pulse Duration (s)
+Normalized Ef fective Transient
+Thermal Impedance
+2
+1
+0.1
+0.01
+10-3 10-2 1 10 60010-110-4
+Duty Cycle = 0.5
+0.2
+0.1
+0.05
+0.02
+Single Pulse
+100
+1.  Duty Cycle, D =
+2. Per Unit Base = R thJ A = 87 °C/W
+3. T JM  - T A = P DMZthJ A(t)
+t1
+t2
+t1
+t2
+Notes:
+4. Surface Mounted
+P DM
+10-3 10-2 11 010-110-4
+2
+1
+0.1
+0.01
+0.2
+0.1
+0.05
+0.02
+Single Pulse
+Duty Cycle = 0.5
+Square  Wave Pulse Du ration (s)
+Normalized Effective Transient
+The rmal Impedance
+Legal Disclaimer Notice
+www.vishay.com Vishay
+   
+ 
+Revision: 01-Jan-2026 1 Document Number: 91000
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Disclaimer
+ALL PRODUCT, PRODUCT SPECIFICATIONS AND DATA AR E SUBJECT TO CHANGE WITH OUT NOTICE TO IMPROVE 
+RELIABILITY, FUNCTION OR DESIGN OR OTHERWISE. 
+Vishay Intertechnology, Inc., its affiliates, agents, and employee s, and all persons acting on it s or their behalf (collectivel y, 
+“Vishay”), disclaim any and all liability for any errors, inaccuracies or incompleteness contained in any datasheet or in any other 
+disclosure relating to any product.
+Vishay makes no warranty, representation or guarantee regarding the suitability of the products for any particular purpose or 
+the continuing production of any product. To the maximum extent permitted by applicable law, Vishay disclaims (i) any and all  
+liability arising out of the application or use of any product , (ii) any and all liability, including without limitation specia l, 
+consequential or incidental damages, and (iii) any and all implied warranties, incl uding warranties of fitness for particular  
+purpose, non-infringement and merchantability.
+Statements regarding the suitability of pro ducts for certain types of applications are based on Vishay's knowledge of typical  
+requirements that are often placed on Vishay products in ge neric applications. Such statements are not binding statements 
+about the suitability of products for a particular application. It is the customer's responsibility to validate that a particular product 
+with the properties described in the product specification is suitable for use in a particular application. Parameters provided in 
+datasheets and / or specificat ions may vary in different applications and performance may vary over time. All operating  
+parameters, including typical parameters, must be validated for each customer application by the customer's technical experts. 
+Product specifications do not expand or otherwise modify Vishay's terms and conditions of purchase, including but not limited 
+to the warranty expressed therein.
+Hyperlinks included in this datasheet may direct users to third-party websites. These links are provided as a convenience and 
+for informational purposes only. Inclusion of these hyperlinks does not constitute an endorsement or an approval by Vishay of 
+any of the products, services or opinions of the corporation, organization or individual associated with the third-party website. 
+Vishay disclaims any and all liability and bears no responsibility for the accuracy, legality or content of the third-party web site 
+or for that of subsequent links.
+Vishay products are not designed for use in life-saving or life -sustaining applications or any application in which the failure  of 
+the Vishay product could result in personal injury or death unless specifically qualified in writing by Vishay. Customers using or 
+selling Vishay products not expressly indicated for use in such applications do so at their own risk. Please contact authorized 
+Vishay personnel to obtain written terms and conditions regarding products designed for such applications.
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document or by 
+any conduct of Vishay. Product names and markings noted herein may be trademarks of their respective owners.
+© 2026 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED

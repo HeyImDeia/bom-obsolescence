@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "STM32W108CZU73TR",
+    "namespace": "STMicroelectronics"
+  },
+  "recorded_at": "2026-10-12T16:21:14.073289+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "STM32W108CZU73TR",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "STM32W108CZU73TR",
+          "Manufacturer": {
+            "Name": "STMicroelectronics"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STM32W108CZU73TR/3194762",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 783,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "497-12996-2-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "497-12996-2-ND"
+      ],
+      "answer_file": "STM32W108CZU73TR_pcns.json"
+    }
+  ]
+}

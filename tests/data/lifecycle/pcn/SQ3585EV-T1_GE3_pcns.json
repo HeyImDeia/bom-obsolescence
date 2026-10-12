@@ -1,0 +1,45 @@
+{
+  "DigiKeyPartNumber": "SQ3585EV-T1_GE3TR-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "SQ3585EV-T1_GE3TR-ND",
+      "PcnChangeDate": "2026-10-09T01:45:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Devs Cancel Capacity Expansion 28/Jul/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8961/PIN-SIL-055-2026-REV-0_Withdrawn.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "SQ3585EV-T1_GE3TR-ND",
+      "PcnChangeDate": "2026-10-05T00:28:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "SQ3585EV-T1_GE3 EOL/OBS 01/Apr/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8906/PTN-SIL-015-2026-REV-0.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "SQ3585EV-T1_GE3TR-ND",
+      "PcnChangeDate": "2026-04-01T15:43:20Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "SQ3585EV-T1_GE3TR-ND",
+      "PcnChangeDate": "2026-10-05T00:28:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "SQ3585EV-T1_GE3 01/Feb/2023",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4805/PIN-SIL-003-2023-REV-0.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "SQ3585EV-T1_GE3TR-ND",
+      "PcnChangeDate": "2026-10-09T01:45:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Devs Capacity Expansion 09/Jul/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8948/PIN-SIL-055-2026-REV-0.pdf"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "122-1261-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "122-1261-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "122-1261-ND",
+      "PcnChangeDate": "2026-06-12T13:50:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Spartan, XC9500, CoolRunner 26/Oct/2011",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/386/xcn11010.pdf"
+    }
+  ]
+}

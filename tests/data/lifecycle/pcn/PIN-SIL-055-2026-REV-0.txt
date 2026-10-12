@@ -1,0 +1,59 @@
+Product Group: SIL/Thursday July 9, 2026/PIN-SIL-055-2026-REV-0
+© 2021 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED.
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT ARE SUBJECT TO SPECIFIC DISCLAIMERS,
+SET FORTH AT www.vishay.com/doc?91000
+Plating Facility Addition - SSOT23 and TSOP Package Automotive Mosfets  
+For further information, please contact your regional Vishay office. 
+ 
+Description of Change: To meet business continuity planning goals and address increased demand for Automotive MOSFETs, Vishay Siliconix
+announces that Welnew-Shanghai, will be used for Matt Tin external package-pin plating for the SSOT23 and TSOP6 packages. The package
+assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung,
+Taiwan.
+ 
+Vishay Siliconix has been supported by Welnew-Shanghai for Matt Tin plating for other MOSFET products since 2023.
+ 
+Welnew-Shanghai was founded in 2006 as a leading provider of semiconductor process services, and equipment.
+ 
+Welnew-Shanghai is certified to IATF-16949, ISO-9001, and ISO-14001  
+Reason for Change: Manufacturing Capacity Expansion  
+Expected Influence on Quality/Reliability/Performance: none  
+Part Numbers/Series/Families Affected: Please see materials list on the succeeding page.  
+Vishay Brand(S): Vishay Siliconix  
+Time Schedule: 
+Start Shipment Date: Sunday June 28, 2026 
+Sample Availability: Please contact your regional Vishay Sales office for sample availability.  
+Product Identification: No change on top-marking and part number.  
+Qualification Data: Qualification data is available on request  
+Issued By: Lance Gurrola, automostechsupport@vishay.com 
+CONTACT INFORMATION
+Americas Europe Asia
+Vishay Siliconix Vishay Electronic GmbH Vishay Intertechnology Asia Pte. Ltd
+2565 Junction Ave Dr.-Felix-Zandman-Platz 1 37A Tampines Street 92 #07-01
+- - -
+San Jose CA United States 95134 Selb  Germany 95100 Singapore  Singapore 528886
+Phone: (408) 988-8000 Phone: 49-9287-71 0 Phone: 65 6788 6668
+Fax: Fax: 49-9287-70435 Fax: 65 6788 0988
+business-americas@vishay.com business-europe@vishay.com business-asia@vishay.com
+Product Group: SIL/Thursday July 9, 2026/PIN-SIL-055-2026-REV-0
+© 2021 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED.
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT ARE SUBJECT TO SPECIFIC DISCLAIMERS,
+SET FORTH AT www.vishay.com/doc?91000
+SQ2398ES-T1_GE3 SQ2364EES-T1_GE3 SQ2398ES-T1_BE3 SQ2319ADS-T1_BE3 SQ2364EES-T1_BE3
+SQ2348CES-T1_GE3 SQ2309CES-T1_GE3 SQ2310CES-T1_GE3 SQ2351CES-T1_GE3 SQ2361CEES-T1_GE3
+SQ2361CES-T1_GE3 SQ2310CES-T1_GE3-J SQ2389CES-T1_GE3 SQ2308FES-T1_GE3 SQ2318CES-T1_GE3
+SQ2362CES-T1_GE3 SQ2351CES-T1_GE3-J SQ2337CES-T1_GE3 SQ2319CES-T1_GE3 SQ2348CES-T1_BE3
+SQ2309CES-T1_BE3 SQ2315CES-T1_GE3 SQ2301CES-T1_GE3 SQ2303CES-T1_GE3 SQ2361CEES-T1_BE3
+SQ2361CES-T1_BE3 SQ2389CES-T1_BE3 SQ2325CES-T1_GE3 SQ2303CES-T1_BE3 SQ2337CES-T1_BE3
+SQ2318CES-T1_BE3 SQ2308FES-T1_BE3 SQ2309CES-T1_NE3 SQ2361CEES-T1_NE3 SQ2325ES-T1_GE3
+SQ2361ES-T1_GE3 SQ2318AES-T1_GE3 SQ2308CES-T1_GE3 SQ2337ES-T1_GE3 SQ2309ES-T1_GE3
+SQ2310ES-T1_GE3 SQ2301ES-T1_GE3 SQ2389ES-T1_GE3 SQ2361AEES-T1_GE3 SQ2303ES-T1_GE3
+SQ2315ES-T1_GE3 SQ2319ADS-T1_GE3 SQ2361AEES-T1_BE3 SQ2337ES-T1_BE3 SQ2301ES-T1_BE3
+SQ2303ES-T1_BE3 SQ2308CES-T1_BE3 SQ3460EV-T1_GE3 SQ3418AEEV-T1_GE3 SQ3985EV-T1_GE3
+SQ3418EV-T1_GE3 SQ3410EV-T1_GE3 SQ3987EV-T1_GE3 SQ3989EV-T1_GE3 SQ3418AEEV-T1_BE3
+SQ3985EV-T1_BE3 SQ3495EV-T1_GE3 SQ3493EV-T1_GE3 SQ3419AEEV-T1_BE3 SQ3418EV-T1_BE3
+SQ3410EV-T1_BE3 SQ3989EV-T1_BE3 SQ3426CEV-T1_GE3 SQ3456CEV-T1_GE3 SQ3426CEV-T1_BE3
+SQ3456CEV-T1_BE3 SQ3419CEV-T1_GE3 SQ3427CEV-T1_GE3 SQ3481CEV-T1_GE3 SQ3426CEEV-T1_GE3
+SQ3425CEV-T1_GE3 SQ3461CEV-T1_GE3 SQ3469CEV-T1_GE3 SQ3427CEEV-T1_GE3 SQ3583CEV-T1_GE3
+SQ3426CEEV-T1_BE3 SQ3585CEV-T1_GE3 SQ3457CEV-T1_GE3 SQ3469EV-T1_GE3 SQ3426AEEV-T1_GE3
+SQ3419AEEV-T1_GE3 SQ3427AEEV-T1_GE3 SQ3427AEEV-T1_BE3 SQ3426AEEV-T1_BE3 SQ3469EV-T1_BE3
+SQ3457EV-T1_GE3 SQ3585EV-T1_GE3 SQ3457EV-T1_BE3

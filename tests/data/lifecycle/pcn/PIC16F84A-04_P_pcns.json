@@ -3,15 +3,15 @@
   "ProductChangeNotifications": [
     {
       "DigiKeyPartNumber": "PIC16F84A-04/P-ND",
-      "PcnChangeDate": "2026-08-27T19:27:00Z",
-      "PcnTypeId": "39",
-      "PcnType": "PCN Assembly/Origin",
-      "PcnDescription": "Mult Dev Fab Location 11/Apr/2026",
-      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8926/DSNO-17TVWI575-Final.pdf"
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Dev Bag Label Changes 30/Jun/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf"
     },
     {
       "DigiKeyPartNumber": "PIC16F84A-04/P-ND",
-      "PcnChangeDate": "2026-08-27T19:27:00Z",
+      "PcnChangeDate": "2026-10-01T19:23:00Z",
       "PcnTypeId": "39",
       "PcnType": "PCN Assembly/Origin",
       "PcnDescription": "Mult Dev Fab Location 15/May/2026",
@@ -19,15 +19,7 @@
     },
     {
       "DigiKeyPartNumber": "PIC16F84A-04/P-ND",
-      "PcnChangeDate": "2026-08-27T19:27:00Z",
-      "PcnTypeId": "39",
-      "PcnType": "PCN Assembly/Origin",
-      "PcnDescription": "Mult Dev Fab Location 24/Feb/2025",
-      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6596/DSNO-17TVWI575.pdf"
-    },
-    {
-      "DigiKeyPartNumber": "PIC16F84A-04/P-ND",
-      "PcnChangeDate": "2026-09-16T22:30:00Z",
+      "PcnChangeDate": "2026-10-09T02:56:00Z",
       "PcnTypeId": "40",
       "PcnType": "PCN Packaging",
       "PcnDescription": "Label and Packing Changes 23/Sep/2015",
@@ -35,11 +27,19 @@
     },
     {
       "DigiKeyPartNumber": "PIC16F84A-04/P-ND",
-      "PcnChangeDate": "2026-09-17T18:39:00Z",
-      "PcnTypeId": "40",
-      "PcnType": "PCN Packaging",
-      "PcnDescription": "Mult Dev Bag Label Changes 30/Jun/2025",
-      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf"
+      "PcnChangeDate": "2026-10-01T19:23:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Fab Location 24/Feb/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6596/DSNO-17TVWI575.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "PIC16F84A-04/P-ND",
+      "PcnChangeDate": "2026-10-01T19:23:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mult Dev Fab Location 11/Apr/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8926/DSNO-17TVWI575-Final.pdf"
     }
   ]
 }

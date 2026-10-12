@@ -1,0 +1,72 @@
+ 
+Texas Instruments Incorporated  Notification# 20181002001.0 
+ 
+ 
+PCN Number: 20181002001.0 PCN Date: October 03, 2018 
+Title: Datasheet for LM158, LM158A, LM258, LM258A, LM358, LM358A, LM358B, LM2904, 
+LM2904B, LM2904V   
+Customer Contact: PCN Manager Dept: Quality Services 
+Change Type:  
+ Assembly Site  Design  Wafer Bump Site 
+ Assembly Process  Data Sheet  Wafer Bump Material 
+ Assembly Materials  Part number change  Wafer Bump Process 
+ Mechanical Specification  Test Site  Wafer Fab Site 
+ Packing/Shipping/Labeling  Test Process  Wafer Fab Materials 
+  Wafer Fab Process 
+Notification Details 
+Description of Change:  
+Texas Instruments Incorporated is announcing an information only notification. 
+The product datasheet(s) is being updated as summarized below. 
+The following change history provides further details. 
+ 
+ 
+ 
+ 
+The datasheet number will be changing. 
+Device Family Change From: Change To: 
+LM158 LM258 LM258A LM358 LM358A LM358B 
+LM2904 LM2904B LM2904V 
+SLOS068U SLOS068V 
+ 
+Texas Instruments Incorporated  Notification# 20181002001.0 
+ 
+These changes may be reviewed at the datasheet links provided. 
+http://www.ti.com/product/LM358B 
+Reason for Change: 
+To accurately reflect device characteristics. 
+Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): 
+No anticipated impact. This is a specification change announcement only. There are no changes to 
+the actual device. 
+Changes to product identification resulting from this PCN: 
+None. 
+Product Affected:  
+5962-87710012A LM258DRG3 LM2904PWRG3 LM358D 
+5962-8771001PA LM258DRG4 LM2904PWRG4-JF LM358DG4 
+5962-87710022A LM258P LM2904QDR LM358DGKR 
+5962-8771002PA LM258PE4 LM2904QDRG4 LM358DGKRG4 
+LM158AFKB LM2904AVQDR LM2904VQDR LM358DR 
+LM158AJG LM2904AVQDRG4 LM2904VQDRG4 LM358DRE4 
+LM158AJGB LM2904AVQPWR LM2904VQPWR LM358DRG3 
+LM158FKB LM2904AVQPWRG4 LM2904VQPWRG4 LM358DRG4 
+LM158JG LM2904D LM358AD LM358P 
+LM158JGB LM2904DE4 LM358ADE4 LM358PE3 
+LM258AD LM2904DG4 LM358ADG4 LM358PE4 
+LM258ADGKR LM2904DGKR LM358ADGKR LM358PSR 
+LM258ADR LM2904DGKRG4 LM358ADGKRG4 LM358PW 
+LM258ADRE4 LM2904DR LM358ADR LM358PWR 
+LM258ADRG4 LM2904DRE4 LM358ADRE4 LM358PWRG3 
+LM258AP LM2904DRG3 LM358ADRG4 LM358PWRG4 
+LM258APE4 LM2904DRG4 LM358AP LM358PWRG4-JF 
+LM258D LM2904P LM358APE4 PLM358BIDR 
+LM258DG4 LM2904PE4 LM358APW  
+LM258DGKR LM2904PSR LM358APWR  
+LM258DGKRG4 LM2904PW LM358APWRG4  
+LM258DR LM2904PWR LM358BIDR  
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below 
+or your local Field Sales Representative. 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com 
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+Japan PCNJapanContact@list.ti.com 
+ 

@@ -1,0 +1,53 @@
+{
+  "DigiKeyPartNumber": "497-6063-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "497-6063-ND",
+      "PcnChangeDate": "2026-10-09T01:45:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "STM8/STM32 10/Mar/2020",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/55/MDG-20-12050.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-6063-ND",
+      "PcnChangeDate": "2026-10-09T01:45:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Box Label Chg 28/Jul/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/853/CRP-16-9871.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-6063-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Bulk Label Chgs 18/Jul/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7160/CRP-25-15294.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-6063-ND",
+      "PcnChangeDate": "2026-10-09T14:21:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "2D Marking 18/Nov/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6462/PCN-15033.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-6063-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Devs Packaging 28/Jan/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8880/EMBEDDED%20PROCESSING_26_16043.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-6063-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Design 30/Jul/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6348/Microcontrollers-24-14718.pdf"
+    }
+  ]
+}

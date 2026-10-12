@@ -1,14 +1,290 @@
 {
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/10/PD16140.pdf": {
+    "file": "PD16140.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1014/PCN20141121003.pdf": {
+    "file": "PCN20141121003.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1025/PCN20151204003A.pdf": {
+    "file": "PCN20151204003A.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1059/PCN20150116000B.pdf": {
+    "file": "PCN20150116000B.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1069/IPG-14-9008.pdf": {
+    "file": "IPG-14-9008.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1116/WC142802.pdf": {
+    "file": "WC142802.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1288/MMS-MIC-14-8641.pdf": {
+    "file": "MMS-MIC-14-8641.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1810/PCN20150901004.pdf": {
+    "file": "PCN20150901004.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1883/Label_and_Packing_Changes_23_Sep_2015.pdf": {
+    "file": "Label_and_Packing_Changes_23_Sep_2015.txt"
+  },
   "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/203/PCN20250212004.1.pdf": {
     "file": "PCN20250212004.1.txt"
   },
   "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf": {
     "file": "PCN20170310000.txt"
   },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2304/989-DISTI42-C4002348.pdf": {
+    "file": "989-DISTI42-C4002348.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2317/GBNG-15KQFZ896.pdf": {
+    "file": "GBNG-15KQFZ896.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2432/Ceramic%20Capacitor%20Product%2007292016.pdf": {
+    "file": "Ceramic_Capacitor_Product_07292016.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2530/PCN20170711000.pdf": {
+    "file": "PCN20170711000.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2546/925-DISTI42-C4002348.pdf": {
+    "file": "925-DISTI42-C4002348.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2550/KSRA-07KYGY179.pdf": {
+    "file": "KSRA-07KYGY179.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2589/TDK%20-%20Ceramic%20Capacitor%20End%20of%20Life%20Notification%20to%20Distributors%20and%20Reps%20%2007172018%20%28002%29.pdf": {
+    "file": "TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2590/HEMCG2-2681b%203.26.2018.pdf": {
+    "file": "HEMCG2-2681b_3.26.2018.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2612/054-21.pdf": {
+    "file": "054-21.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/27/IPD-15-9234.pdf": {
+    "file": "IPD-15-9234.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/325/CRP-19-11478.pdf": {
+    "file": "CRP-19-11478.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/M000803-1.pdf": {
+    "unreadable": "document has more than 40 pages"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/PD_214_19.pdf": {
+    "file": "PD_214_19.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/PD_214_19_update.pdf": {
+    "file": "PD_214_19_update.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/339/078-19.pdf": {
+    "file": "078-19.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/3604/EOL_MLCCs_10-2-2020_.pdf": {
+    "unreadable": "document has more than 40 pages"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/386/xcn11010.pdf": {
+    "file": "xcn11010.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/428/JAON-13YWCO205.pdf": {
+    "file": "JAON-13YWCO205.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/43/PCN20171214001.pdf": {
+    "file": "PCN20171214001.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4307/202009031G.pdf": {
+    "file": "202009031G.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4805/PIN-SIL-003-2023-REV-0.pdf": {
+    "file": "PIN-SIL-003-2023-REV-0.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/483/JAON-07XOUF239.pdf": {
+    "unreadable": "document has more than 40 pages"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4831/PCN20221219008.0.pdf": {
+    "file": "PCN20221219008.0.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4844/PCN_445_Part_Number_Change.pdf": {
+    "file": "PCN_445_Part_Number_Change.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4887/PD24134X.pdf": {
+    "file": "PD24134X.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/503/PCN20120223003A_Copper-wire.pdf": {
+    "file": "PCN20120223003A_Copper-wire.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5046/PCN20221219006.1.pdf": {
+    "file": "PCN20221219006.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5334/PCN20200908000.1.pdf": {
+    "file": "PCN20200908000.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5339/PCN20210927002.1.pdf": {
+    "file": "PCN20210927002.1.txt"
+  },
   "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210114000.1.pdf": {
     "file": "PCN20210114000.1.txt"
   },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210720001.1.pdf": {
+    "file": "PCN20210720001.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/54/PCN20200304002.pdf": {
+    "file": "PCN20200304002.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5487/PCN20230721002.1.pdf": {
+    "file": "PCN20230721002.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/55/MDG-20-12050.pdf": {
+    "file": "MDG-20-12050.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5507/D06517-A-A2127.pdf": {
+    "file": "D06517-A-A2127.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5559/AMS-23-14285.pdf": {
+    "file": "AMS-23-14285.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5701/PCN20231031008.1.pdf": {
+    "file": "PCN20231031008.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5726/PCN20231114002.1.pdf": {
+    "file": "PCN20231114002.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5751/202312017DN.pdf": {
+    "file": "202312017DN.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5864/PCN20210816001.1.pdf": {
+    "file": "PCN20210816001.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/59/PCN_01102020.pdf": {
+    "file": "PCN_01102020.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6146/MFOL-18PVHH137-Final.pdf": {
+    "file": "MFOL-18PVHH137-Final.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6167/SYST-02AMFX809.pdf": {
+    "file": "SYST-02AMFX809.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6168/PCN24072A.pdf": {
+    "file": "PCN24072A.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6242/PCN20240529002.1.pdf": {
+    "file": "PCN20240529002.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6258/PCN20240613009.1.pdf": {
+    "file": "PCN20240613009.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6277/PCN20240613000.1.pdf": {
+    "file": "PCN20240613000.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6284/MAAN-18LNHT985-Cancel.pdf": {
+    "file": "MAAN-18LNHT985-Cancel.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6348/Microcontrollers-24-14718.pdf": {
+    "file": "Microcontrollers-24-14718.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6352/PCN20240806003.1.pdf": {
+    "file": "PCN20240806003.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6360/150_MAAN-12RYAO996.pdf": {
+    "file": "150_MAAN-12RYAO996.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6363/ADI_PDN_24_0077_Rev_-_Form.pdf": {
+    "file": "ADI_PDN_24_0077_Rev_-_Form.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6374/c07324.pdf": {
+    "file": "c07324.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6462/PCN-15033.pdf": {
+    "file": "PCN-15033.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6463/PCN20241119003.1.pdf": {
+    "file": "PCN20241119003.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6504/PDN_24_0077_Rev_A.pdf": {
+    "file": "PDN_24_0077_Rev_A.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/657/WC134103_Cu_Wire.pdf": {
+    "file": "WC134103_Cu_Wire.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6596/DSNO-17TVWI575.pdf": {
+    "file": "DSNO-17TVWI575.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/667/MMS-MIC-14-8294.pdf": {
+    "file": "MMS-MIC-14-8294.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6818/CAAN-21SZYF762.pdf": {
+    "file": "CAAN-21SZYF762.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7135/ADI_PCN_25_0091_Rev_-_Form.pdf": {
+    "file": "ADI_PCN_25_0091_Rev_-_Form.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/CAAN-29FIJC052.pdf": {
+    "file": "CAAN-29FIJC052.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7160/CRP-25-15294.pdf": {
+    "unreadable": "document has more than 40 pages"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/ADI_PCN_25_0091_Rev_A_Form.pdf": {
+    "file": "ADI_PCN_25_0091_Rev_A_Form.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/728/125-18.pdf": {
+    "file": "125-18.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/734/SYST-12UKED913.pdf": {
+    "file": "SYST-12UKED913.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7531/CAAN-21SZYF762-Final.pdf": {
+    "file": "CAAN-21SZYF762-Final.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/785/PCN20181002001.pdf": {
+    "file": "PCN20181002001.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8286/RAA-A-25-0001.pdf": {
+    "file": "RAA-A-25-0001.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/PA230003_R1.pdf": {
+    "file": "PA230003_R1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/853/CRP-16-9871.pdf": {
+    "unreadable": "document has more than 40 pages"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8880/EMBEDDED%20PROCESSING_26_16043.pdf": {
+    "file": "EMBEDDED_PROCESSING_26_16043.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8906/PTN-SIL-015-2026-REV-0.pdf": {
+    "file": "PTN-SIL-015-2026-REV-0.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8910/SAF-B-25-0004_EOL_Notice_e.pdf": {
+    "unreadable": "document has more than 40 pages"
+  },
   "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8924/PCN20260326003.1.pdf": {
     "file": "PCN20260326003.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8926/DSNO-17TVWI575-Final.pdf": {
+    "file": "DSNO-17TVWI575-Final.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8933/DSNO-17TVWI575-REV.pdf": {
+    "file": "DSNO-17TVWI575-REV.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8948/PIN-SIL-055-2026-REV-0.pdf": {
+    "file": "PIN-SIL-055-2026-REV-0.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8949/PCN20260429001.1.pdf": {
+    "file": "PCN20260429001.1.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8961/PIN-SIL-055-2026-REV-0_Withdrawn.pdf": {
+    "file": "PIN-SIL-055-2026-REV-0_Withdrawn.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9015/c07026.pdf": {
+    "file": "c07026.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/936/941-DISTI42-C4002348.pdf": {
+    "file": "941-DISTI42-C4002348.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/964/Wire_Chg_13_Jan_2016.pdf": {
+    "file": "Wire_Chg_13_Jan_2016.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/974/PD16004.pdf": {
+    "file": "PD16004.txt"
+  },
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/985/AMG-16-9855.pdf": {
+    "file": "AMG-16-9855.txt"
   }
 }
