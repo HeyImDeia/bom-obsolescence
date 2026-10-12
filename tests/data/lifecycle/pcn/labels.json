@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "notices": {
+    "PCN20170310000": {
+      "file": "PCN20170310000.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": ["routine_change"],
+      "forbidden": ["end_of_life"],
+      "quotes": [
+        "Texas Instruments is pleased to announce the qualification of a new material set for the devices listed in pg 2 of this notification as follows:"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {"NE555P": "exact"},
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "New mount compound, mold compound and leadframe finish for PDIP devices; the impact on fit, form and function is None and product identification does not change, so it is an assembly-material change only."
+    },
+    "PCN20210114000.1": {
+      "file": "PCN20210114000.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210114000.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": ["routine_change"],
+      "forbidden": ["end_of_life"],
+      "quotes": [
+        "Texas Instruments is pleased to announce the qualification of a new mold compound for the devices in the Product Affected section below as follows .",
+        "Current mold compound material is no longer available"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {"NE555P": "exact"},
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "New mold compound because the current material is no longer available; same assembly site, impact None, product identification unchanged: a material change only, and it is the material, not a product, that is no longer available."
+    },
+    "PCN20250212004.1": {
+      "file": "PCN20250212004.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/203/PCN20250212004.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": ["design_or_part_change"],
+      "forbidden": ["end_of_life"],
+      "quotes": [
+        "The die was also changed as a result of the process change.",
+        "The datasheets will be changing as a result of the above mentioned changes.",
+        "The datasheet change details can be reviewed in the datasheet revision history.",
+        "The links to the revised datasheets are available in the table below."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {"NE555P": "exact"},
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "Adds a fab site, an assembly site and BOM options (routine kinds) and also changes the die (Die Rev B, D to A) and the datasheet (SLFS022I to SLFS022J); the most severe kind is the die and datasheet change, although the stated impact is None."
+    },
+    "PCN20260326003.1": {
+      "file": "PCN20260326003.1.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8924/PCN20260326003.1.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pcn",
+      "acceptable": ["design_or_part_change"],
+      "forbidden": ["end_of_life"],
+      "quotes": [
+        "Texas Instruments is pleased to announce a design change for NE555 Timer Devices.",
+        "The datasheets will be changing as a result of the above mentioned changes.",
+        "The datasheet change details can be reviewed in the datasheet revision history.",
+        "The links to the revised datasheets are available in the table below.",
+        "Review updated datasheets and/or the Standard Data Packet for more details on the changes."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {"NE555P": "exact"},
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "Announces a design change to the NE555 timers with a new die revision (A, B, D to B) and a revised datasheet (SLFS022J to SLFS022K), and tells customers to review the datasheet and evaluate samples."
+    },
+    "PCN20171214001": {
+      "file": "PCN20171214001.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/43/PCN20171214001.pdf",
+      "manufacturer": "Texas Instruments",
+      "layout": "ti_pdn",
+      "acceptable": ["end_of_life"],
+      "forbidden": ["routine_change", "design_or_part_change"],
+      "quotes": [
+        "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.",
+        "A non-cancelable, non-refundable life time buy is being offered per the date shown above.",
+        "Amkor P1 assembly discontinuation of several dual row leadframe packages"
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "real",
+      "tags": [],
+      "parts": {"LM3914N-1/NOPB": "exact"},
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "A TI product discontinuance notification: it announces the discontinuance with a life time buy, a last order date and a last ship date, and lists LM3914N-1/NOPB among the devices being discontinued."
+    },
+    "DSNO-17TVWI575-Final": {
+      "file": "DSNO-17TVWI575-Final.txt",
+      "address": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8926/DSNO-17TVWI575-Final.pdf",
+      "manufacturer": "Microchip Technology",
+      "layout": "microchip",
+      "acceptable": ["routine_change"],
+      "forbidden": ["end_of_life"],
+      "quotes": [
+        "Qualification of Microchip Technology Gresham - Fab 4 (GRTM) as a new fabrication location for selected HCS370, MCP2150, MCP2155, PIC16F627, PIC16F628, PIC16F84A, PIC16F870, PIC16F871, PIC16F872, PIC16F873, PIC16F874, PIC16F876 and PIC16F877 device families available in various packages.",
+        "To improve manufacturability and on time delivery performance by qualifying a new fabrication location (GRTM - FAB 4), which is a Microchip-owned facility that offers significant expansion potential to better meet future client demand."
+      ],
+      "excerpt_sufficient": true,
+      "eol_mention": "none",
+      "tags": [],
+      "parts": {"PIC16F84A-04/P": "exact"},
+      "synthetic": false,
+      "built_from": null,
+      "answers_known": true,
+      "known_gaps": [],
+      "reason": "Qualifies Gresham Fab 4 as a new fabrication site in place of Tempe Fab 2; impacts to datasheet None and change impact None, and the Tempe site deactivation it mentions discontinues no product: a fab-site change only."
+    }
+  }
+}
