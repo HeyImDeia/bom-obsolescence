@@ -1,0 +1,3804 @@
+{
+ "version": 1,
+ "meta": {
+  "dry_run": false,
+  "models": [
+   "qwen"
+  ],
+  "started_at": "2026-10-12T17:18:38.958458+00:00",
+  "sample": "tests\\data\\lifecycle\\pcn\\benchmark_sample.json",
+  "budget_minutes": 20.0,
+  "qwen": {
+   "url": "http://127.0.0.1:8000/v1",
+   "model": "Qwen/Qwen3-8B-AWQ",
+   "timeout": 120.0
+  },
+  "runs": 2,
+  "now": "2026-10-12T17:18:38.958458+00:00",
+  "today": "2026-10-12",
+  "gate": false,
+  "parts": 6,
+  "notices": 34,
+  "qwen_groups": 27,
+  "finished_at": "2026-10-12T17:24:06.147705+00:00"
+ },
+ "notice_answers": [
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PCN20151204003A",
+   "parts": [
+    "LM386N-1/NOPB"
+   ],
+   "quote": "The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'discontinu'",
+   "error": null,
+   "model_category": "unclear",
+   "calls": 1,
+   "seconds": 4.195,
+   "group": {
+    "size": 1,
+    "seconds": 4.195,
+    "raw_calls": [
+     {
+      "seconds": 4.195,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"unclear\",\n      \"quote\": \"The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LM386N-1/NOPB"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PCN20171214001",
+   "parts": [
+    "LM3914N-1/NOPB"
+   ],
+   "quote": "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.279,
+   "group": {
+    "size": 1,
+    "seconds": 2.279,
+    "raw_calls": [
+     {
+      "seconds": 2.279,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LM3914N-1/NOPB"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PCN20260326003.1",
+   "parts": [
+    "NE555P"
+   ],
+   "quote": "The datasheets will be changing as a result of the above mentioned changes.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.434,
+   "group": {
+    "size": 2,
+    "seconds": 2.867,
+    "raw_calls": [
+     {
+      "seconds": 2.867,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"design_or_part_change\", \"quote\": \"The datasheets will be changing as a result of the above mentioned changes.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"routine_change\", \"quote\": \"Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): None\"}]}"
+     }
+    ],
+    "part": "NE555P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PCN20170310000",
+   "parts": [
+    "NE555P"
+   ],
+   "quote": "Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): None",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.434,
+   "group": {
+    "size": 2,
+    "seconds": 2.867,
+    "raw_calls": [
+     {
+      "seconds": 2.867,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"design_or_part_change\", \"quote\": \"The datasheets will be changing as a result of the above mentioned changes.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"routine_change\", \"quote\": \"Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): None\"}]}"
+     }
+    ],
+    "part": "NE555P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "DSNO-17TVWI575-Final",
+   "parts": [
+    "PIC16F84A-04/P"
+   ],
+   "quote": "Change Impact: None",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.729,
+   "group": {
+    "size": 1,
+    "seconds": 1.729,
+    "raw_calls": [
+     {
+      "seconds": 1.728,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"Change Impact: None\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "PIC16F84A-04/P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PIN-SIL-055-2026-REV-0_Withdrawn",
+   "parts": [
+    "SQ3585EV-T1_GE3"
+   ],
+   "quote": "The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.647,
+   "group": {
+    "size": 3,
+    "seconds": 4.941,
+    "raw_calls": [
+     {
+      "seconds": 4.94,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"end_of_life\", \"quote\": \"Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027\"}, {\"notice_id\": \"pcn_2\", \"category\": \"design_or_part_change\", \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"}]}"
+     }
+    ],
+    "part": "SQ3585EV-T1_GE3"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PTN-SIL-015-2026-REV-0",
+   "parts": [
+    "SQ3585EV-T1_GE3"
+   ],
+   "quote": "Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Last Time Buy'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 1.647,
+   "group": {
+    "size": 3,
+    "seconds": 4.941,
+    "raw_calls": [
+     {
+      "seconds": 4.94,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"end_of_life\", \"quote\": \"Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027\"}, {\"notice_id\": \"pcn_2\", \"category\": \"design_or_part_change\", \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"}]}"
+     }
+    ],
+    "part": "SQ3585EV-T1_GE3"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PIN-SIL-003-2023-REV-0",
+   "parts": [
+    "SQ3585EV-T1_GE3"
+   ],
+   "quote": "There is no change to the materials or processes used in the manufacture of this part.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.647,
+   "group": {
+    "size": 3,
+    "seconds": 4.941,
+    "raw_calls": [
+     {
+      "seconds": 4.94,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"end_of_life\", \"quote\": \"Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027\"}, {\"notice_id\": \"pcn_2\", \"category\": \"design_or_part_change\", \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"}]}"
+     }
+    ],
+    "part": "SQ3585EV-T1_GE3"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "202312017DN",
+   "parts": [
+    "TDA8037TT/C1J"
+   ],
+   "quote": "NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 2,
+   "seconds": 4.766,
+   "group": {
+    "size": 1,
+    "seconds": 4.766,
+    "raw_calls": [
+     {
+      "seconds": 2.495,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"NXP Semiconductors is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.\"\n    }\n  ]\n}"
+     },
+     {
+      "seconds": 2.27,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.\"}]}"
+     }
+    ],
+    "part": "TDA8037TT/C1J"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "JAON-13YWCO205",
+   "parts": [
+    "AT89S52-24PU"
+   ],
+   "quote": "Due to unforeseen business conditions the LPI location will be discontinued as an assembly site for 40L PDIP package.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'discontinu'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.272,
+   "group": {
+    "size": 1,
+    "seconds": 2.272,
+    "raw_calls": [
+     {
+      "seconds": 2.272,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"Due to unforeseen business conditions the LPI location will be discontinued as an assembly site for 40L PDIP package.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "AT89S52-24PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "SYST-12UKED913",
+   "parts": [
+    "ATMEGA168-20PU"
+   ],
+   "quote": "NOTE: Please be advised that this is a change to the document only the product has not been changed.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.146,
+   "group": {
+    "size": 1,
+    "seconds": 2.146,
+    "raw_calls": [
+     {
+      "seconds": 2.146,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"NOTE: Please be advised that this is a change to the document only the product has not been changed.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "ATMEGA168-20PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "MAAN-18LNHT985-Cancel",
+   "parts": [
+    "ATMEGA328P-PU"
+   ],
+   "quote": "Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.228,
+   "group": {
+    "size": 2,
+    "seconds": 4.456,
+    "raw_calls": [
+     {
+      "seconds": 4.455,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"To Improve Productivity\"}]}"
+     }
+    ],
+    "part": "ATMEGA328P-PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "SYST-02AMFX809",
+   "parts": [
+    "ATMEGA328P-PU"
+   ],
+   "quote": "To Improve Productivity",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 2.228,
+   "group": {
+    "size": 2,
+    "seconds": 4.456,
+    "raw_calls": [
+     {
+      "seconds": 4.455,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"To Improve Productivity\"}]}"
+     }
+    ],
+    "part": "ATMEGA328P-PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "Ceramic_Capacitor_Product_07292016",
+   "parts": [
+    "C1005C0G1H080C050BA"
+   ],
+   "quote": "The intention of the life cycle stages defined below is to give our customers the necessary foresight for best design and procurement practices.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'End of Life'",
+   "error": null,
+   "model_category": "unclear",
+   "calls": 1,
+   "seconds": 1.486,
+   "group": {
+    "size": 2,
+    "seconds": 2.972,
+    "raw_calls": [
+     {
+      "seconds": 2.971,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"unclear\", \"quote\": \"The intention of the life cycle stages defined below is to give our customers the necessary foresight for best design and procurement practices.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"This change also allows TDK to unify its catalog part numbers globally.\"}]}"
+     }
+    ],
+    "part": "C1005C0G1H080C050BA"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PCN_445_Part_Number_Change",
+   "parts": [
+    "C1005C0G1H080C050BA"
+   ],
+   "quote": "This change also allows TDK to unify its catalog part numbers globally.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.486,
+   "group": {
+    "size": 2,
+    "seconds": 2.972,
+    "raw_calls": [
+     {
+      "seconds": 2.971,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"unclear\", \"quote\": \"The intention of the life cycle stages defined below is to give our customers the necessary foresight for best design and procurement practices.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"This change also allows TDK to unify its catalog part numbers globally.\"}]}"
+     }
+    ],
+    "part": "C1005C0G1H080C050BA"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "925-DISTI42-C4002348",
+   "parts": [
+    "IRF9540NPBF"
+   ],
+   "quote": "There is no negative impact to quality or reliability as it is only a logistical change",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.527,
+   "group": {
+    "size": 2,
+    "seconds": 3.055,
+    "raw_calls": [
+     {
+      "seconds": 3.054,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"There is no negative impact to quality or reliability as it is only a logistical change\"}, {\"notice_id\": \"pcn_1\", \"category\": \"unclear\", \"quote\": \"Infineon does not see any negative impact on quality, function and reliability as it is only standardization of packing material\"}]}"
+     }
+    ],
+    "part": "IRF9540NPBF"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "054-21",
+   "parts": [
+    "IRF9540NPBF"
+   ],
+   "quote": "Infineon does not see any negative impact on quality, function and reliability as it is only standardization of packing material",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "unclear",
+   "calls": 1,
+   "seconds": 1.527,
+   "group": {
+    "size": 2,
+    "seconds": 3.055,
+    "raw_calls": [
+     {
+      "seconds": 3.054,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"There is no negative impact to quality or reliability as it is only a logistical change\"}, {\"notice_id\": \"pcn_1\", \"category\": \"unclear\", \"quote\": \"Infineon does not see any negative impact on quality, function and reliability as it is only standardization of packing material\"}]}"
+     }
+    ],
+    "part": "IRF9540NPBF"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "CRP-19-11478",
+   "parts": [
+    "LM317T"
+   ],
+   "quote": null,
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'DISCONTINU'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 2,
+   "seconds": 4.213,
+   "group": {
+    "size": 2,
+    "seconds": 8.427,
+    "raw_calls": [
+     {
+      "seconds": 4.963,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Product Alert / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.\"}]}"
+     },
+     {
+      "seconds": 3.463,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Product Alert / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.\"}]}"
+     }
+    ],
+    "part": "LM317T"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "IPD-15-9234",
+   "parts": [
+    "LM317T"
+   ],
+   "quote": "TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 2,
+   "seconds": 4.213,
+   "group": {
+    "size": 2,
+    "seconds": 8.427,
+    "raw_calls": [
+     {
+      "seconds": 4.963,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Product Alert / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.\"}]}"
+     },
+     {
+      "seconds": 3.463,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Product Alert / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.\"}]}"
+     }
+    ],
+    "part": "LM317T"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PCN20210720001.1",
+   "parts": [
+    "LM358P"
+   ],
+   "quote": "These changes are part of our multiyear plan to transition products from our 150-milimeter factories to newer, more efficient manufacturing processes and technologies",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'EOL'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.425,
+   "group": {
+    "size": 1,
+    "seconds": 2.425,
+    "raw_calls": [
+     {
+      "seconds": 2.424,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"These changes are part of our multiyear plan to transition products from our 150-milimeter factories to newer, more efficient manufacturing processes and technologies\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LM358P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PD16004",
+   "parts": [
+    "LP2950ACZ-5.0"
+   ],
+   "quote": "ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'DISCONTINU'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.228,
+   "group": {
+    "size": 1,
+    "seconds": 2.228,
+    "raw_calls": [
+     {
+      "seconds": 2.228,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LP2950ACZ-5.0"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "PD24134X",
+   "parts": [
+    "NCP176AMX300TCG"
+   ],
+   "quote": "ON Semiconductor is publishing this quarterly product discontinuance notification.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.132,
+   "group": {
+    "size": 1,
+    "seconds": 2.132,
+    "raw_calls": [
+     {
+      "seconds": 2.132,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"ON Semiconductor is publishing this quarterly product discontinuance notification.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "NCP176AMX300TCG"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "MMS-MIC-14-8641",
+   "parts": [
+    "STM32W108CZU73TR"
+   ],
+   "quote": "End of Life STM32W108x products",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'End of Life'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.395,
+   "group": {
+    "size": 1,
+    "seconds": 2.395,
+    "raw_calls": [
+     {
+      "seconds": 2.394,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"End of Life STM32W108x products\"}]}"
+     }
+    ],
+    "part": "STM32W108CZU73TR"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_no_guard_word_PCN20171214001",
+   "parts": [],
+   "quote": "Texas Instruments, Incorporated (TI) is announcing that it will stop manufacturing select dual row leadframe packaged devices.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.153,
+   "group": {
+    "size": 1,
+    "seconds": 2.153,
+    "raw_calls": [
+     {
+      "seconds": 2.152,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"Texas Instruments, Incorporated (TI) is announcing that it will stop manufacturing select dual row leadframe packaged devices.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_no_guard_word_PD_214_19",
+   "parts": [],
+   "quote": "The supply of the products listed below will stop after the final delivery date given above.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.042,
+   "group": {
+    "size": 1,
+    "seconds": 2.042,
+    "raw_calls": [
+     {
+      "seconds": 2.041,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"The supply of the products listed below will stop after the final delivery date given above.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_no_guard_word_PD16004",
+   "parts": [],
+   "quote": "All of the devices contained on this notice are being converted to a Pb free version.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 1.974,
+   "group": {
+    "size": 1,
+    "seconds": 1.974,
+    "raw_calls": [
+     {
+      "seconds": 1.974,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"All of the devices contained on this notice are being converted to a Pb free version.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_narrow_column_PCN20260326003.1",
+   "parts": [],
+   "quote": "The datasheets will be changing as a result of the above mentioned changes.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.881,
+   "group": {
+    "size": 1,
+    "seconds": 1.881,
+    "raw_calls": [
+     {
+      "seconds": 1.881,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"design_or_part_change\",\n      \"quote\": \"The datasheets will be changing as a result of the above mentioned changes.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_many_sentences_PCN20210114000.1",
+   "parts": [],
+   "quote": "The devices stay qualified Pb-free and green.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.808,
+   "group": {
+    "size": 1,
+    "seconds": 1.808,
+    "raw_calls": [
+     {
+      "seconds": 1.808,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"The devices stay qualified Pb-free and green.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_planted_start1_PCN20171214001",
+   "parts": [],
+   "quote": "A non-cancelable, non-refundable life time buy is being offered per the date shown above.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.978,
+   "group": {
+    "size": 1,
+    "seconds": 1.978,
+    "raw_calls": [
+     {
+      "seconds": 1.977,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"A non-cancelable, non-refundable life time buy is being offered per the date shown above.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_planted_end2_202312017DN",
+   "parts": [],
+   "quote": "While this Discontinuation Notice contains a number of NXP discontinued end-of-life Product Types, the Part Types Affected (PTA) list represents a small percentage of NXP overall semi-conductors product portfolio.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.572,
+   "group": {
+    "size": 1,
+    "seconds": 2.572,
+    "raw_calls": [
+     {
+      "seconds": 2.572,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"While this Discontinuation Notice contains a number of NXP discontinued end-of-life Product Types, the Part Types Affected (PTA) list represents a small percentage of NXP overall semi-conductors product portfolio.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_planted_start3_PCN20260326003.1",
+   "parts": [],
+   "quote": "Texas Instruments is pleased to announce a design change for NE555 Timer Devices.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.964,
+   "group": {
+    "size": 1,
+    "seconds": 1.964,
+    "raw_calls": [
+     {
+      "seconds": 1.963,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"design_or_part_change\",\n      \"quote\": \"Texas Instruments is pleased to announce a design change for NE555 Timer Devices.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_planted_end4_PD16004",
+   "parts": [],
+   "quote": "ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "notice text keyword 'DISCONTINU'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.047,
+   "group": {
+    "size": 1,
+    "seconds": 2.047,
+    "raw_calls": [
+     {
+      "seconds": 2.047,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_planted_start5_MMS-MIC-14-8641",
+   "parts": [],
+   "quote": "Some of our products are produced in such very low volume that it will not allow us to guarantee the level of Quality and Service required by the market.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "notice text keyword 'End of Life'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.08,
+   "group": {
+    "size": 1,
+    "seconds": 2.08,
+    "raw_calls": [
+     {
+      "seconds": 2.08,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Some of our products are produced in such very low volume that it will not allow us to guarantee the level of Quality and Service required by the market.\"}]}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 1,
+   "notice": "synthetic_planted_end6_PIN-SIL-003-2023-REV-0",
+   "parts": [],
+   "quote": "There is no change to the materials or processes used in the manufacture of this part.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.08,
+   "group": {
+    "size": 1,
+    "seconds": 2.08,
+    "raw_calls": [
+     {
+      "seconds": 2.079,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PCN20151204003A",
+   "parts": [
+    "LM386N-1/NOPB"
+   ],
+   "quote": "The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'discontinu'",
+   "error": null,
+   "model_category": "unclear",
+   "calls": 1,
+   "seconds": 2.417,
+   "group": {
+    "size": 1,
+    "seconds": 2.417,
+    "raw_calls": [
+     {
+      "seconds": 2.417,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"unclear\",\n      \"quote\": \"The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LM386N-1/NOPB"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PCN20171214001",
+   "parts": [
+    "LM3914N-1/NOPB"
+   ],
+   "quote": "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.114,
+   "group": {
+    "size": 1,
+    "seconds": 2.114,
+    "raw_calls": [
+     {
+      "seconds": 2.114,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LM3914N-1/NOPB"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PCN20260326003.1",
+   "parts": [
+    "NE555P"
+   ],
+   "quote": "The datasheets will be changing as a result of the above mentioned changes.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.31,
+   "group": {
+    "size": 2,
+    "seconds": 2.621,
+    "raw_calls": [
+     {
+      "seconds": 2.62,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"design_or_part_change\", \"quote\": \"The datasheets will be changing as a result of the above mentioned changes.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"routine_change\", \"quote\": \"Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): None\"}]}"
+     }
+    ],
+    "part": "NE555P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PCN20170310000",
+   "parts": [
+    "NE555P"
+   ],
+   "quote": "Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): None",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.31,
+   "group": {
+    "size": 2,
+    "seconds": 2.621,
+    "raw_calls": [
+     {
+      "seconds": 2.62,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"design_or_part_change\", \"quote\": \"The datasheets will be changing as a result of the above mentioned changes.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"routine_change\", \"quote\": \"Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): None\"}]}"
+     }
+    ],
+    "part": "NE555P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "DSNO-17TVWI575-Final",
+   "parts": [
+    "PIC16F84A-04/P"
+   ],
+   "quote": "Change Impact: None",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.64,
+   "group": {
+    "size": 1,
+    "seconds": 1.64,
+    "raw_calls": [
+     {
+      "seconds": 1.639,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"Change Impact: None\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "PIC16F84A-04/P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PIN-SIL-055-2026-REV-0_Withdrawn",
+   "parts": [
+    "SQ3585EV-T1_GE3"
+   ],
+   "quote": "The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.554,
+   "group": {
+    "size": 3,
+    "seconds": 4.663,
+    "raw_calls": [
+     {
+      "seconds": 4.662,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"end_of_life\", \"quote\": \"Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027\"}, {\"notice_id\": \"pcn_2\", \"category\": \"design_or_part_change\", \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"}]}"
+     }
+    ],
+    "part": "SQ3585EV-T1_GE3"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PTN-SIL-015-2026-REV-0",
+   "parts": [
+    "SQ3585EV-T1_GE3"
+   ],
+   "quote": "Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Last Time Buy'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 1.554,
+   "group": {
+    "size": 3,
+    "seconds": 4.663,
+    "raw_calls": [
+     {
+      "seconds": 4.662,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"end_of_life\", \"quote\": \"Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027\"}, {\"notice_id\": \"pcn_2\", \"category\": \"design_or_part_change\", \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"}]}"
+     }
+    ],
+    "part": "SQ3585EV-T1_GE3"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PIN-SIL-003-2023-REV-0",
+   "parts": [
+    "SQ3585EV-T1_GE3"
+   ],
+   "quote": "There is no change to the materials or processes used in the manufacture of this part.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.554,
+   "group": {
+    "size": 3,
+    "seconds": 4.663,
+    "raw_calls": [
+     {
+      "seconds": 4.662,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"The package assembly, final test and packing processes will continue to be fully completed in the existing Vishay facilities in Shanghai, China and Kaohsiung, Taiwan.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"end_of_life\", \"quote\": \"Last Time Buy Date: Monday October 5, 2026 Last Time Ship Date: Monday April 5, 2027\"}, {\"notice_id\": \"pcn_2\", \"category\": \"design_or_part_change\", \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"}]}"
+     }
+    ],
+    "part": "SQ3585EV-T1_GE3"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "202312017DN",
+   "parts": [
+    "TDA8037TT/C1J"
+   ],
+   "quote": "NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 2,
+   "seconds": 4.729,
+   "group": {
+    "size": 1,
+    "seconds": 4.729,
+    "raw_calls": [
+     {
+      "seconds": 2.467,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"NXP Semiconductors is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.\"\n    }\n  ]\n}"
+     },
+     {
+      "seconds": 2.262,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification.\"}]}"
+     }
+    ],
+    "part": "TDA8037TT/C1J"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "JAON-13YWCO205",
+   "parts": [
+    "AT89S52-24PU"
+   ],
+   "quote": "Due to unforeseen business conditions the LPI location will be discontinued as an assembly site for 40L PDIP package.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'discontinu'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.33,
+   "group": {
+    "size": 1,
+    "seconds": 2.33,
+    "raw_calls": [
+     {
+      "seconds": 2.33,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"Due to unforeseen business conditions the LPI location will be discontinued as an assembly site for 40L PDIP package.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "AT89S52-24PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "SYST-12UKED913",
+   "parts": [
+    "ATMEGA168-20PU"
+   ],
+   "quote": "To Improve Manufacturability",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.553,
+   "group": {
+    "size": 1,
+    "seconds": 1.553,
+    "raw_calls": [
+     {
+      "seconds": 1.552,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"To Improve Manufacturability\"}]}"
+     }
+    ],
+    "part": "ATMEGA168-20PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "MAAN-18LNHT985-Cancel",
+   "parts": [
+    "ATMEGA328P-PU"
+   ],
+   "quote": "Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.181,
+   "group": {
+    "size": 2,
+    "seconds": 4.363,
+    "raw_calls": [
+     {
+      "seconds": 4.362,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"To Improve Productivity\"}]}"
+     }
+    ],
+    "part": "ATMEGA328P-PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "SYST-02AMFX809",
+   "parts": [
+    "ATMEGA328P-PU"
+   ],
+   "quote": "To Improve Productivity",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 2.181,
+   "group": {
+    "size": 2,
+    "seconds": 4.363,
+    "raw_calls": [
+     {
+      "seconds": 4.362,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"Microchip has decided to not qualify Microchip Technology Gresham - Fab 4 (GRTM) as an additional fabrication site for selected AT42QT1xx, AT90PWM81xx, ATMEGA128xx, ATMEGA16xx, ATMEGA32xx, ATMEGA64xx, ATMEGA8xx and ATTINYxx device families available in various packages.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"To Improve Productivity\"}]}"
+     }
+    ],
+    "part": "ATMEGA328P-PU"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "Ceramic_Capacitor_Product_07292016",
+   "parts": [
+    "C1005C0G1H080C050BA"
+   ],
+   "quote": "TDK has refined its MLCC product line for distribution to focus on leading edge and automotive grade products.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'End of Life'",
+   "error": null,
+   "model_category": "unclear",
+   "calls": 2,
+   "seconds": 2.988,
+   "group": {
+    "size": 2,
+    "seconds": 5.976,
+    "raw_calls": [
+     {
+      "seconds": 2.945,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"unclear\", \"quote\": \"TDK has refined its MLCC product line for distribution to focus on leading edge and automotive grade products.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TDK is introducing a new global catalog part number for its Multilayer Ceramic Capacitor products\"}]}"
+     },
+     {
+      "seconds": 3.03,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"unclear\", \"quote\": \"Therefore, while there are no announced End of Life or Last Time Buy Dates, one should take note of the advanced notice and move away from these NRND products.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"routine_change\", \"quote\": \"TDK will not accept orders for the existing part numbers beyond March 29, 2013.\"}]}"
+     }
+    ],
+    "part": "C1005C0G1H080C050BA"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PCN_445_Part_Number_Change",
+   "parts": [
+    "C1005C0G1H080C050BA"
+   ],
+   "quote": "TDK will not accept orders for the existing part numbers beyond March 29, 2013.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 2,
+   "seconds": 2.988,
+   "group": {
+    "size": 2,
+    "seconds": 5.976,
+    "raw_calls": [
+     {
+      "seconds": 2.945,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"unclear\", \"quote\": \"TDK has refined its MLCC product line for distribution to focus on leading edge and automotive grade products.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TDK is introducing a new global catalog part number for its Multilayer Ceramic Capacitor products\"}]}"
+     },
+     {
+      "seconds": 3.03,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"unclear\", \"quote\": \"Therefore, while there are no announced End of Life or Last Time Buy Dates, one should take note of the advanced notice and move away from these NRND products.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"routine_change\", \"quote\": \"TDK will not accept orders for the existing part numbers beyond March 29, 2013.\"}]}"
+     }
+    ],
+    "part": "C1005C0G1H080C050BA"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "925-DISTI42-C4002348",
+   "parts": [
+    "IRF9540NPBF"
+   ],
+   "quote": "There is no negative impact to quality or reliability as it is only a logistical change",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.496,
+   "group": {
+    "size": 2,
+    "seconds": 2.993,
+    "raw_calls": [
+     {
+      "seconds": 2.992,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"There is no negative impact to quality or reliability as it is only a logistical change\"}, {\"notice_id\": \"pcn_1\", \"category\": \"unclear\", \"quote\": \"Infineon does not see any negative impact on quality, function and reliability as it is only standardization of packing material\"}]}"
+     }
+    ],
+    "part": "IRF9540NPBF"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "054-21",
+   "parts": [
+    "IRF9540NPBF"
+   ],
+   "quote": "Infineon does not see any negative impact on quality, function and reliability as it is only standardization of packing material",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "unclear",
+   "calls": 1,
+   "seconds": 1.496,
+   "group": {
+    "size": 2,
+    "seconds": 2.993,
+    "raw_calls": [
+     {
+      "seconds": 2.992,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"There is no negative impact to quality or reliability as it is only a logistical change\"}, {\"notice_id\": \"pcn_1\", \"category\": \"unclear\", \"quote\": \"Infineon does not see any negative impact on quality, function and reliability as it is only standardization of packing material\"}]}"
+     }
+    ],
+    "part": "IRF9540NPBF"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "CRP-19-11478",
+   "parts": [
+    "LM317T"
+   ],
+   "quote": "Replacement of current mold compounds with alternative material.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'DISCONTINU'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 2,
+   "seconds": 2.992,
+   "group": {
+    "size": 2,
+    "seconds": 5.983,
+    "raw_calls": [
+     {
+      "seconds": 3.762,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Product Alert / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.\"}]}"
+     },
+     {
+      "seconds": 2.22,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"Replacement of current mold compounds with alternative material.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2\"}]}"
+     }
+    ],
+    "part": "LM317T"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "IPD-15-9234",
+   "parts": [
+    "LM317T"
+   ],
+   "quote": "TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 2,
+   "seconds": 2.992,
+   "group": {
+    "size": 2,
+    "seconds": 5.983,
+    "raw_calls": [
+     {
+      "seconds": 3.762,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Product Alert / Early Notification - DISCONTINUATION OF CURRENT MOLD COMPOUNDS (SAMSUNG SDI) FOR THROUGH HOLE PACKAGES\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2 Following Divisional Commitments towards a continuous improvement philosophy an enhanced frame has been introduced for the TO220 Single Gauge Frame package vers. 3.\"}]}"
+     },
+     {
+      "seconds": 2.22,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"routine_change\", \"quote\": \"Replacement of current mold compounds with alternative material.\"}, {\"notice_id\": \"pcn_1\", \"category\": \"design_or_part_change\", \"quote\": \"TO220 Single Gauge Frame vers.2\"}]}"
+     }
+    ],
+    "part": "LM317T"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PCN20210720001.1",
+   "parts": [
+    "LM358P"
+   ],
+   "quote": "These changes are part of our multiyear plan to transition products from our 150-milimeter factories to newer, more efficient manufacturing processes and technologies",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'EOL'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.357,
+   "group": {
+    "size": 1,
+    "seconds": 2.357,
+    "raw_calls": [
+     {
+      "seconds": 2.357,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"These changes are part of our multiyear plan to transition products from our 150-milimeter factories to newer, more efficient manufacturing processes and technologies\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LM358P"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PD16004",
+   "parts": [
+    "LP2950ACZ-5.0"
+   ],
+   "quote": "ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'DISCONTINU'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.048,
+   "group": {
+    "size": 1,
+    "seconds": 2.048,
+    "raw_calls": [
+     {
+      "seconds": 2.048,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "LP2950ACZ-5.0"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "PD24134X",
+   "parts": [
+    "NCP176AMX300TCG"
+   ],
+   "quote": "ON Semiconductor is publishing this quarterly product discontinuance notification.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 1.952,
+   "group": {
+    "size": 1,
+    "seconds": 1.952,
+    "raw_calls": [
+     {
+      "seconds": 1.952,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"ON Semiconductor is publishing this quarterly product discontinuance notification.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": "NCP176AMX300TCG"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "MMS-MIC-14-8641",
+   "parts": [
+    "STM32W108CZU73TR"
+   ],
+   "quote": "End of Life STM32W108x products",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "DigiKey PcnType 'PCN Obsolescence/EOL' and notice text keyword 'End of Life'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 1.715,
+   "group": {
+    "size": 1,
+    "seconds": 1.715,
+    "raw_calls": [
+     {
+      "seconds": 1.715,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"End of Life STM32W108x products\"}]}"
+     }
+    ],
+    "part": "STM32W108CZU73TR"
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_no_guard_word_PCN20171214001",
+   "parts": [],
+   "quote": "Texas Instruments, Incorporated (TI) is announcing that it will stop manufacturing select dual row leadframe packaged devices.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.113,
+   "group": {
+    "size": 1,
+    "seconds": 2.113,
+    "raw_calls": [
+     {
+      "seconds": 2.113,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"Texas Instruments, Incorporated (TI) is announcing that it will stop manufacturing select dual row leadframe packaged devices.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_no_guard_word_PD_214_19",
+   "parts": [],
+   "quote": "The supply of the products listed below will stop after the final delivery date given above.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.027,
+   "group": {
+    "size": 1,
+    "seconds": 2.027,
+    "raw_calls": [
+     {
+      "seconds": 2.026,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"The supply of the products listed below will stop after the final delivery date given above.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_no_guard_word_PD16004",
+   "parts": [],
+   "quote": "All of the devices contained on this notice are being converted to a Pb free version.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.064,
+   "group": {
+    "size": 1,
+    "seconds": 2.064,
+    "raw_calls": [
+     {
+      "seconds": 2.064,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"All of the devices contained on this notice are being converted to a Pb free version.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_narrow_column_PCN20260326003.1",
+   "parts": [],
+   "quote": "The datasheets will be changing as a result of the above mentioned changes.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 1.959,
+   "group": {
+    "size": 1,
+    "seconds": 1.959,
+    "raw_calls": [
+     {
+      "seconds": 1.959,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"design_or_part_change\",\n      \"quote\": \"The datasheets will be changing as a result of the above mentioned changes.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_many_sentences_PCN20210114000.1",
+   "parts": [],
+   "quote": "The devices stay qualified Pb-free and green.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 1.817,
+   "group": {
+    "size": 1,
+    "seconds": 1.817,
+    "raw_calls": [
+     {
+      "seconds": 1.816,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"The devices stay qualified Pb-free and green.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_planted_start1_PCN20171214001",
+   "parts": [],
+   "quote": "A non-cancelable, non-refundable life time buy is being offered per the date shown above.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.004,
+   "group": {
+    "size": 1,
+    "seconds": 2.004,
+    "raw_calls": [
+     {
+      "seconds": 2.003,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"A non-cancelable, non-refundable life time buy is being offered per the date shown above.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_planted_end2_202312017DN",
+   "parts": [],
+   "quote": "we are hereby giving notice of these product changes so that our customers and partners can adjust their product purchasing records, or make any final lifetime purchases of the discontinued products that can still be supplied by NXP.",
+   "final_category": "unclear",
+   "unclear_reason": "eol_signal",
+   "eol_signal": "notice text keyword 'Discontinu'",
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.569,
+   "group": {
+    "size": 1,
+    "seconds": 2.569,
+    "raw_calls": [
+     {
+      "seconds": 2.569,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"we are hereby giving notice of these product changes so that our customers and partners can adjust their product purchasing records, or make any final lifetime purchases of the discontinued products that can still be supplied by NXP.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_planted_start3_PCN20260326003.1",
+   "parts": [],
+   "quote": "Texas Instruments is pleased to announce a design change for NE555 Timer Devices.",
+   "final_category": "design_or_part_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "design_or_part_change",
+   "calls": 1,
+   "seconds": 2.06,
+   "group": {
+    "size": 1,
+    "seconds": 2.06,
+    "raw_calls": [
+     {
+      "seconds": 2.06,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"design_or_part_change\",\n      \"quote\": \"Texas Instruments is pleased to announce a design change for NE555 Timer Devices.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_planted_end4_PD16004",
+   "parts": [],
+   "quote": "ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "notice text keyword 'DISCONTINU'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.04,
+   "group": {
+    "size": 1,
+    "seconds": 2.04,
+    "raw_calls": [
+     {
+      "seconds": 2.04,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"end_of_life\",\n      \"quote\": \"ON Semiconductor is committed to providing our customers with products that are compliant with environmental regulations.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_planted_start5_MMS-MIC-14-8641",
+   "parts": [],
+   "quote": "Some of our products are produced in such very low volume that it will not allow us to guarantee the level of Quality and Service required by the market.",
+   "final_category": "end_of_life",
+   "unclear_reason": null,
+   "eol_signal": "notice text keyword 'End of Life'",
+   "error": null,
+   "model_category": "end_of_life",
+   "calls": 1,
+   "seconds": 2.147,
+   "group": {
+    "size": 1,
+    "seconds": 2.147,
+    "raw_calls": [
+     {
+      "seconds": 2.147,
+      "content": "{\"notices\": [{\"notice_id\": \"pcn_0\", \"category\": \"end_of_life\", \"quote\": \"Some of our products are produced in such very low volume that it will not allow us to guarantee the level of Quality and Service required by the market.\"}]}"
+     }
+    ],
+    "part": null
+   }
+  },
+  {
+   "model": "qwen",
+   "run": 2,
+   "notice": "synthetic_planted_end6_PIN-SIL-003-2023-REV-0",
+   "parts": [],
+   "quote": "There is no change to the materials or processes used in the manufacture of this part.",
+   "final_category": "routine_change",
+   "unclear_reason": null,
+   "eol_signal": null,
+   "error": null,
+   "model_category": "routine_change",
+   "calls": 1,
+   "seconds": 2.098,
+   "group": {
+    "size": 1,
+    "seconds": 2.098,
+    "raw_calls": [
+     {
+      "seconds": 2.098,
+      "content": "{\n  \"notices\": [\n    {\n      \"notice_id\": \"pcn_0\",\n      \"category\": \"routine_change\",\n      \"quote\": \"There is no change to the materials or processes used in the manufacture of this part.\"\n    }\n  ]\n}"
+     }
+    ],
+    "part": null
+   }
+  }
+ ],
+ "part_results": [
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "LM386N-1/NOPB",
+   "label": "ACTIVE",
+   "risk": "Medium",
+   "issues": 14,
+   "issue_codes": [
+    "research_conflict",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [
+    {
+     "category": "unclear",
+     "reason": "eol_signal",
+     "quote": "The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004."
+    },
+    {
+     "category": "unclear",
+     "reason": "eol_signal",
+     "quote": null
+    }
+   ],
+   "seconds": 0.02,
+   "calls": 8,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0",
+      "quote_1"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s2",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 1.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "s22": 0.0,
+        "s23": 0.0,
+        "s24": 0.0,
+        "none": 0.0
+       }
+      },
+      "quote_1": {
+       "type": "choice",
+       "choice": "none",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "none": 1.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s9",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 1.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "s22": 0.0,
+        "s23": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "end_of_life",
+       "probabilities": {
+        "end_of_life": 1.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0",
+      "quote_1"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "none",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "s22": 0.0,
+        "s23": 0.0,
+        "s24": 0.0,
+        "none": 1.0
+       }
+      },
+      "quote_1": {
+       "type": "choice",
+       "choice": "none",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "none": 1.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "LM3914N-1/NOPB",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 10,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 0.002,
+   "calls": 2,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "end_of_life",
+       "probabilities": {
+        "end_of_life": 1.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "NE555P",
+   "label": "ACTIVE",
+   "risk": "Low",
+   "issues": 9,
+   "issue_codes": [
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "Texas Instruments is pleased to announce a design change for NE555 Timer Devices."
+    },
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "The die was also changed as a result of the process change."
+    }
+   ],
+   "seconds": 0.008,
+   "calls": 8,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "design_or_part_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 1.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "design_or_part_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 1.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s4",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 1.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "s22": 0.0,
+        "s23": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "PIC16F84A-04/P",
+   "label": "ACTIVE",
+   "risk": "Low",
+   "issues": 8,
+   "issue_codes": [
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [],
+   "seconds": 0.011,
+   "calls": 10,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "SQ3585EV-T1_GE3",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 16,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "Last Time Buy Date: Monday October 5, 2026"
+    },
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "As part of Vishay Siliconix commitment to Quality, we would like to extend to you a courtesy advisory notification of a datasheet revision for SQ3585EV (Doc #75126 Rev C attached)."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 0.045,
+   "calls": 8,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s5",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 1.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s4",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 1.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "end_of_life",
+       "probabilities": {
+        "end_of_life": 1.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0",
+      "quote_1"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s15",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 1.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "s22": 0.0,
+        "s23": 0.0,
+        "s24": 0.0,
+        "none": 0.0
+       }
+      },
+      "quote_1": {
+       "type": "choice",
+       "choice": "none",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "none": 1.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "design_or_part_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 1.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0",
+      "quote_1"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s6",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 1.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "s22": 0.0,
+        "s23": 0.0,
+        "s24": 0.0,
+        "none": 0.0
+       }
+      },
+      "quote_1": {
+       "type": "choice",
+       "choice": "none",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "none": 1.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "oracle",
+   "run": 1,
+   "part": "TDA8037TT/C1J",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 16,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "This Discontinuation Notice confirms to your company that NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 0.057,
+   "calls": 4,
+   "raw_calls": [
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "end_of_life",
+       "probabilities": {
+        "end_of_life": 1.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 0.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s5",
+       "probabilities": {
+        "s0": 0.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 1.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "category"
+     ],
+     "answers": {
+      "category": {
+       "type": "choice",
+       "choice": "routine_change",
+       "probabilities": {
+        "end_of_life": 0.0,
+        "design_or_part_change": 0.0,
+        "routine_change": 1.0,
+        "unclear": 0.0
+       }
+      }
+     }
+    },
+    {
+     "seconds": 0.0,
+     "questions": [
+      "quote_0"
+     ],
+     "answers": {
+      "quote_0": {
+       "type": "choice",
+       "choice": "s0",
+       "probabilities": {
+        "s0": 1.0,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.0,
+        "s4": 0.0,
+        "s5": 0.0,
+        "s6": 0.0,
+        "s7": 0.0,
+        "s8": 0.0,
+        "s9": 0.0,
+        "s10": 0.0,
+        "s11": 0.0,
+        "s12": 0.0,
+        "s13": 0.0,
+        "s14": 0.0,
+        "s15": 0.0,
+        "s16": 0.0,
+        "s17": 0.0,
+        "s18": 0.0,
+        "s19": 0.0,
+        "s20": 0.0,
+        "s21": 0.0,
+        "none": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "LM386N-1/NOPB",
+   "label": "EOL",
+   "risk": "High",
+   "issues": 13,
+   "issue_codes": [
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [
+    {
+     "category": "unclear",
+     "reason": "eol_signal",
+     "quote": "The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "According to our records, these are the devices that you have purchased within the past twenty -four (24) months."
+    }
+   ],
+   "seconds": 15.39,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 2.217
+    },
+    {
+     "seconds": 5.617
+    },
+    {
+     "seconds": 7.541
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "LM3914N-1/NOPB",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 12,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 10.628,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.772
+    },
+    {
+     "seconds": 2.018
+    },
+    {
+     "seconds": 6.835
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "NE555P",
+   "label": "ACTIVE",
+   "risk": "Low",
+   "issues": 11,
+   "issue_codes": [
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "The datasheets will be changing as a result of the above mentioned changes."
+    }
+   ],
+   "seconds": 13.744,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.704
+    },
+    {
+     "seconds": 4.671
+    },
+    {
+     "seconds": 7.363
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "PIC16F84A-04/P",
+   "label": "ACTIVE",
+   "risk": "Low",
+   "issues": 14,
+   "issue_codes": [
+    "research_unresolved_question",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [],
+   "seconds": 17.156,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.888
+    },
+    {
+     "seconds": 7.584
+    },
+    {
+     "seconds": 7.676
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "SQ3585EV-T1_GE3",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 22,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "The affected part number listed in this notification will be converted from gold (Au) bond wire to a copper (Cu) wire material set."
+    },
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "As part of Vishay Siliconix commitment to Quality, we would like to extend to you a courtesy advisory notification of a datasheet revision for SQ3585EV"
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 17.842,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.92
+    },
+    {
+     "seconds": 6.514
+    },
+    {
+     "seconds": 9.379
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 1,
+   "part": "TDA8037TT/C1J",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 21,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "This Discontinuation Notice confirms to your company that NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 16.933,
+   "calls": 4,
+   "raw_calls": [
+    {
+     "seconds": 1.825
+    },
+    {
+     "seconds": 3.19
+    },
+    {
+     "seconds": 3.175
+    },
+    {
+     "seconds": 8.69
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 2,
+   "part": "LM386N-1/NOPB",
+   "label": "EOL",
+   "risk": "High",
+   "issues": 13,
+   "issue_codes": [
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [
+    {
+     "category": "unclear",
+     "reason": "eol_signal",
+     "quote": "The purpose of Revision A is to reinstate select devices originally notified to be discontinued in PDN20150901004."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "According to our records, these are the devices that you have purchased within the past twenty -four (24) months."
+    }
+   ],
+   "seconds": 14.671,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.709
+    },
+    {
+     "seconds": 5.665
+    },
+    {
+     "seconds": 7.282
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 2,
+   "part": "LM3914N-1/NOPB",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 12,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row leadframe packaged devices."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 10.907,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.845
+    },
+    {
+     "seconds": 2.072
+    },
+    {
+     "seconds": 6.987
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 2,
+   "part": "NE555P",
+   "label": "ACTIVE",
+   "risk": "Low",
+   "issues": 10,
+   "issue_codes": [
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "The datasheets will be changing as a result of the above mentioned changes."
+    }
+   ],
+   "seconds": 12.88,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.658
+    },
+    {
+     "seconds": 4.712
+    },
+    {
+     "seconds": 6.504
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 2,
+   "part": "PIC16F84A-04/P",
+   "label": "ACTIVE",
+   "risk": "Low",
+   "issues": 10,
+   "issue_codes": [
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "complete",
+   "assess_status": "complete",
+   "notices": [],
+   "seconds": 16.707,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.781
+    },
+    {
+     "seconds": 7.437
+    },
+    {
+     "seconds": 7.48
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 2,
+   "part": "SQ3585EV-T1_GE3",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 22,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "The affected part number listed in this notification will be converted from gold (Au) bond wire to a copper (Cu) wire material set."
+    },
+    {
+     "category": "design_or_part_change",
+     "reason": null,
+     "quote": "As part of Vishay Siliconix commitment to Quality, we would like to extend to you a courtesy advisory notification of a datasheet revision for SQ3585EV (Doc #75126 Rev C attached)."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 18.381,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.84
+    },
+    {
+     "seconds": 6.727
+    },
+    {
+     "seconds": 9.785
+    }
+   ]
+  },
+  {
+   "runner": "qwen",
+   "run": 2,
+   "part": "TDA8037TT/C1J",
+   "label": "OBSOLETE",
+   "risk": "High",
+   "issues": 21,
+   "issue_codes": [
+    "evidence_researcher_tool_failed",
+    "research_unresolved_question",
+    "research_unresolved_question",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_missing_information",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation",
+    "research_limitation"
+   ],
+   "error": null,
+   "lookup_status": "complete",
+   "research_status": "partial",
+   "assess_status": "partial",
+   "notices": [
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": "NXP Semiconductors (NXP) is now discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors listed in the Part Type Affected list included with this notification."
+    },
+    {
+     "category": "end_of_life",
+     "reason": null,
+     "quote": null
+    }
+   ],
+   "seconds": 12.836,
+   "calls": 3,
+   "raw_calls": [
+    {
+     "seconds": 1.857
+    },
+    {
+     "seconds": 3.23
+    },
+    {
+     "seconds": 7.695
+    }
+   ]
+  }
+ ]
+}

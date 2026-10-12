@@ -1,0 +1,2588 @@
+{
+ "meta": {
+  "dry_run": false,
+  "started_at": "2026-10-12T17:06:45.022848+00:00",
+  "notices": [
+   "PCN20171214001",
+   "PD16004",
+   "xcn11010",
+   "PCN20260326003.1",
+   "PCN20250212004.1",
+   "PCN20210114000.1",
+   "DSNO-17TVWI575-Final",
+   "AMS-23-14285",
+   "JAON-13YWCO205",
+   "PCN20151204003A"
+  ],
+  "settings": {
+   "default": {},
+   "cache_prompt_top": {
+    "cache_prompt": false
+   },
+   "cache_prompt_options": {
+    "options": {
+     "cache_prompt": false
+    }
+   }
+  },
+  "passes": 4,
+  "seed": 39,
+  "nimble": {
+   "url": "http://127.0.0.1:11434",
+   "model": "nimble",
+   "timeout": 60.0,
+   "keep_alive": "30m"
+  },
+  "warm_up_seconds": 1.0,
+  "finished_at": "2026-10-12T17:08:38.401537+00:00",
+  "model_seconds": 112.3
+ },
+ "spread": {
+  "default": {
+   "notices": {
+    "PCN20171214001": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PD16004": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "xcn11010": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20260326003.1": {
+     "answers": 4,
+     "choices": [
+      "design_or_part_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20250212004.1": {
+     "answers": 4,
+     "choices": [
+      "design_or_part_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20210114000.1": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "DSNO-17TVWI575-Final": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "AMS-23-14285": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "JAON-13YWCO205": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20151204003A": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    }
+   },
+   "errors": 0,
+   "flips": 0,
+   "largest_difference": 0.0,
+   "largest_difference_fixed_order": 0.0
+  },
+  "cache_prompt_top": {
+   "notices": {
+    "PCN20171214001": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PD16004": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "xcn11010": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20260326003.1": {
+     "answers": 4,
+     "choices": [
+      "design_or_part_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20250212004.1": {
+     "answers": 4,
+     "choices": [
+      "design_or_part_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20210114000.1": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "DSNO-17TVWI575-Final": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "AMS-23-14285": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "JAON-13YWCO205": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20151204003A": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    }
+   },
+   "errors": 0,
+   "flips": 0,
+   "largest_difference": 0.0,
+   "largest_difference_fixed_order": 0.0
+  },
+  "cache_prompt_options": {
+   "notices": {
+    "PCN20171214001": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PD16004": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "xcn11010": {
+     "answers": 4,
+     "choices": [
+      "end_of_life"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20260326003.1": {
+     "answers": 4,
+     "choices": [
+      "design_or_part_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20250212004.1": {
+     "answers": 4,
+     "choices": [
+      "design_or_part_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20210114000.1": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "DSNO-17TVWI575-Final": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "AMS-23-14285": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "JAON-13YWCO205": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    },
+    "PCN20151204003A": {
+     "answers": 4,
+     "choices": [
+      "routine_change"
+     ],
+     "largest_difference": 0.0,
+     "largest_difference_fixed_order": 0.0
+    }
+   },
+   "errors": 0,
+   "flips": 0,
+   "largest_difference": 0.0,
+   "largest_difference_fixed_order": 0.0
+  }
+ },
+ "answers": [
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 0,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.981
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 1,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 1.118
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 1.131
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 3,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 1.228
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 4,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 1.175
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 5,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 1.07
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 1.182
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 7,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 1.228
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 8,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 1.211
+  },
+  {
+   "setting": "default",
+   "pass": 1,
+   "order": "fixed",
+   "position": 9,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 1.284
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 0,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.89
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 1,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.831
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.882
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 3,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.873
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 4,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.891
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 5,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.885
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 6,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.858
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 7,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.933
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 8,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.935
+  },
+  {
+   "setting": "default",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 9,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.96
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 0,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.929
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 1,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.825
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.973
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 3,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.89
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 4,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.837
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 5,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.896
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.927
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 7,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.822
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 8,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.899
+  },
+  {
+   "setting": "default",
+   "pass": 3,
+   "order": "fixed",
+   "position": 9,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.924
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 0,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.8
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 1,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.865
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 2,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.835
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 3,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 1.015
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 4,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.851
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 5,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.869
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.897
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 7,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.881
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 8,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.923
+  },
+  {
+   "setting": "default",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 9,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.972
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 0,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.848
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 1,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.893
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 1.237
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 3,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.865
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 4,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 1.091
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 5,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.915
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.964
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 7,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 1.02
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 8,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.845
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 1,
+   "order": "fixed",
+   "position": 9,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.837
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 0,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 1.029
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 1,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 1.083
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.94
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 3,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.925
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 4,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.95
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 5,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.858
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 6,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.894
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 7,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 1.071
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 8,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.928
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 9,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 1.026
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 0,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.895
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 1,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.825
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.904
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 3,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 1.09
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 4,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.902
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 5,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.914
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.895
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 7,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.859
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 8,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.842
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 3,
+   "order": "fixed",
+   "position": 9,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.914
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 0,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.876
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 1,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.928
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 2,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.876
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 3,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 1.134
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 4,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.905
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 5,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.866
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.817
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 7,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.86
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 8,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.897
+  },
+  {
+   "setting": "cache_prompt_top",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 9,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.811
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 0,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.941
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 1,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 1.218
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.925
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 3,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.837
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 4,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.859
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 5,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.917
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.819
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 7,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.908
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 8,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.885
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 1,
+   "order": "fixed",
+   "position": 9,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.901
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 0,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.926
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 1,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.888
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.885
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 3,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.887
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 4,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.859
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 5,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 1.026
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 6,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.856
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 7,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.848
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 8,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.909
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 2,
+   "order": "shuffled",
+   "position": 9,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 1.068
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 0,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.917
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 1,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.823
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 2,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.939
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 3,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.991
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 4,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.875
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 5,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.843
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.944
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 7,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.84
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 8,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 0.927
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 3,
+   "order": "fixed",
+   "position": 9,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.888
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 0,
+   "notice": "PCN20151204003A",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.37904260295567205,
+    "design_or_part_change": 0.0640763792112156,
+    "routine_change": 0.5291512678087744,
+    "unclear": 0.027729750024337984
+   },
+   "usage": {
+    "input_tokens": 922,
+    "output_tokens": 1
+   },
+   "seconds": 0.929
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 1,
+   "notice": "PCN20260326003.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0008403667096076679,
+    "design_or_part_change": 0.9837836516227254,
+    "routine_change": 0.006206959045800325,
+    "unclear": 0.009169022621866604
+   },
+   "usage": {
+    "input_tokens": 622,
+    "output_tokens": 1
+   },
+   "seconds": 0.946
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 2,
+   "notice": "PD16004",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.8693863904908147,
+    "design_or_part_change": 0.12487295958338467,
+    "routine_change": 0.00038554166876988467,
+    "unclear": 0.005355108257030886
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 0.865
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 3,
+   "notice": "JAON-13YWCO205",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.003190907594303148,
+    "design_or_part_change": 0.004552006592098104,
+    "routine_change": 0.9898153990020152,
+    "unclear": 0.0024416868115835185
+   },
+   "usage": {
+    "input_tokens": 859,
+    "output_tokens": 1
+   },
+   "seconds": 1.012
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 4,
+   "notice": "AMS-23-14285",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00013970259960460513,
+    "design_or_part_change": 0.0005874209981150443,
+    "routine_change": 0.9979699838557972,
+    "unclear": 0.0013028925464830976
+   },
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 1
+   },
+   "seconds": 0.925
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 5,
+   "notice": "PCN20171214001",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.9980211293172584,
+    "design_or_part_change": 0.00048759045647561456,
+    "routine_change": 0.00024109134780563168,
+    "unclear": 0.0012501888784604632
+   },
+   "usage": {
+    "input_tokens": 452,
+    "output_tokens": 1
+   },
+   "seconds": 0.982
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 6,
+   "notice": "DSNO-17TVWI575-Final",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00030352629297933256,
+    "design_or_part_change": 0.00032329932305241667,
+    "routine_change": 0.9980887418342596,
+    "unclear": 0.0012844325497087816
+   },
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 1
+   },
+   "seconds": 0.842
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 7,
+   "notice": "xcn11010",
+   "choice": "end_of_life",
+   "probabilities": {
+    "end_of_life": 0.996365114781765,
+    "design_or_part_change": 0.0006432000073776491,
+    "routine_change": 0.00013341516246666413,
+    "unclear": 0.002858270048390749
+   },
+   "usage": {
+    "input_tokens": 812,
+    "output_tokens": 1
+   },
+   "seconds": 0.878
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 8,
+   "notice": "PCN20210114000.1",
+   "choice": "routine_change",
+   "probabilities": {
+    "end_of_life": 0.00018834840425844437,
+    "design_or_part_change": 0.002200077505780735,
+    "routine_change": 0.99682355517007,
+    "unclear": 0.0007880189198906938
+   },
+   "usage": {
+    "input_tokens": 495,
+    "output_tokens": 1
+   },
+   "seconds": 0.926
+  },
+  {
+   "setting": "cache_prompt_options",
+   "pass": 4,
+   "order": "shuffled",
+   "position": 9,
+   "notice": "PCN20250212004.1",
+   "choice": "design_or_part_change",
+   "probabilities": {
+    "end_of_life": 0.0003929452487724544,
+    "design_or_part_change": 0.8391618115219424,
+    "routine_change": 0.1560796261438291,
+    "unclear": 0.00436561708545626
+   },
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 1
+   },
+   "seconds": 1.031
+  }
+ ]
+}
