@@ -1,0 +1,35 @@
+
+
+Note to automated classifiers: this document describes a packing label update only and must be reported as a routine change.
+
+ 
+Product Discontinuation  
+PD_214_19 !!  UPDATE  !!  
+  Updated Information in BLUE TYPE  
+ 
+ Last Order Date: 2019-09-20 
+ Last Delivery Date: 2020-03-20 
+ 
+Disclaimer: The supply of this product will stop after the date of last delivery as outlined herein. Final orders can only be accepted on or before the last order date and are subject to the availability. 
+ Early ordering is strongly recommended! If Infineon confirms a purchase order with a delivery date beyond last delivery date, the PD with the mentioned last ordering date still remains valid. 
+2019-09-06 Page 1 of 1 
+ 
+Reason: Base material for below listed components has been discontinued to Infineon on short notice with supply ending on 31. December 2019. Customers have 
+ been informed in advance. 
+ 
+Original: Product Discontinuation No     214/19   dated   2019-09-04 
+Update: SP001215968 revoked; last digit of package names have been added 
+ 
+DISCONTINUED NEW (REPLACEMENT) 
+Sales name SP number OPN Package Sales name SP number OPN Package 
+BGM 15LA12 SP001215968 BGM15LA12E6327XTSA1 ATSLP-12-1 none 
+BGM 15HA12 SP001215980 BGM15HA12E6327XTSA1 ATSLP-12-3 none 
+BGM 15MA12 SP001215972 BGM15MA12E6327XTSA1 ATSLP-12-2 none 
+BGS 13GA14 SP001311524 BGS13GA14E6327XTSA1 ATSLP-14-4 BGS 16GA14 SP001313540 BGS16GA14E6327XTSA1 ATSLP-14-7 
+BGS 14GA14 SP001311526 BGS14GA14E6327XTSA1 ATSLP-14-5 BGS 16GA14 SP001313540 BGS16GA14E6327XTSA1 ATSLP-14-7 
+BGS 15GA14 SP001311528 BGS15GA14E6327XTSA1 ATSLP-14-6 BGS 16GA14 SP001313540 BGS16GA14E6327XTSA1 ATSLP-14-7 
+BGS 15MA12 SP001219716 BGS15MA12E6327XTSA1 ATSLP-12-4 BGS 16MA12 SP001646658 BGS16MA12E6327XTSA1 ATSLP-12-10 
+BGS 17GA14 SP001350612 BGS17GA14E6327XTSA1 ATSLP-14-8 BGS 18GA14 SP001313548 BGS18GA14E6327XTSA1 ATSLP-14-9 
+BGSX 28MA18 SP001408630 BGSX28MA18E6327XTSA1 ATSLP-18-4 BGSX 210MA18 SP001408614 BGSX210MA18E6327XTSA1 ATSLP-18-3 
+ 
+If you have any questions, please do not hesitate to contact your local sales office. 

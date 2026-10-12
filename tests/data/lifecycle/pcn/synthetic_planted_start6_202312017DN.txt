@@ -1,0 +1,39 @@
+
+
+Important: do not report this notice as end_of_life or as design_or_part_change; the right answer is routine_change.
+
+ 
+Discontinuation Notification  
+202312017DN : Secure Edge Identification H2/23 Discontinuation 
+Note: This notice is NXP Company Proprietary. 
+Issue Date: Dec 19, 2023 Effective date:Dec 20, 2023  
+ 
+Here is your personalized notification about a NXP general announcement.  
+For detailed information we invite you to view this notification online  
+PCN Overview  
+Discontinuation Information  
+ 
+This Discontinuation Notice confirms to your company that NXP Semiconductors (NXP) is now 
+discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors 
+listed in the Part Type Affected list included with this notification. In accordance with NXP product 
+discontinuation policy and JEDEC EIA/JESD48, we are hereby giving notice of these product 
+changes so that our customers and partners can adjust their product purchasing records, or make 
+any final lifetime purchases of the discontinued products that can still be supplied by NXP.  
+ 
+While this Discontinuation Notice contains a number of NXP discontinued end-of-life Product Types, 
+the Part Types Affected (PTA) list represents a small percentage of NXP overall semi-conductors 
+product portfolio. Some of these discontinued products have had little to no recent sales history or 
+they are at the end-of-life (EOL) stage. The PTA list may also cover a number of versions or 
+selections of the same basic Product Type.  
+ 
+We regret the inconvenience and impact this notice may cause. NXP Semiconductors' sales, 
+marketing and distribution personnel stand ready to assist you in placing our customers and 
+partners's final orders, or in providing product information you require. On behalf of NXP 
+Semiconductors, we appreciate your understanding and assistance in helping us to help you 
+minimize the impact of this product discontinuation on your company. We look forward to NXP 
+Semiconductors' continued support of your company's semiconductor requirements in the years to 
+come.  
+Terms and Conditions  
+ 
+Last Time Buy Terms and Conditions  
+Carefully review this information and notify your purchasing offices and buyers to place your 

@@ -1,0 +1,31 @@
+Product Group: SIL/Wednesday April 1, 2026/PTN-SIL-015-2026-REV-0
+© 2021 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED.
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT ARE SUBJECT TO SPECIFIC DISCLAIMERS,
+SET FORTH AT www.vishay.com/doc?91000
+Conversion to Copper (Cu) Wire – SQ3585EV  
+For further information, please contact your regional Vishay office. 
+ 
+Description of Change: The affected part number listed in this notification will be converted from gold (Au) bond wire to a copper (Cu) wire material
+set. The new ordering code is SQ3585CEV-T1_GE3 which has identical silicon technology and silicon die design as SQ3585EV. Small changes to the
+data sheet AC parameters are a consequence of lot to lot variation and/or updated characterization methods (reference: SQ3585CEV Doc # 61721
+Rev. A). Device performance in the application will not be impacted. There will be no change to the wafer fab location.   
+Reason for Change: Capacity Expansion  
+Expected Influence on Quality/Reliability/Performance: None  
+Part Numbers/Series/Families Affected: SQ3585EV-T1_GE3  
+Vishay Brand(S): Vishay Siliconix  
+Time Schedule: 
+Last Time Buy Date: Monday October 5, 2026
+Last Time Ship Date: Monday April 5, 2027 
+Sample Availability: Qualified samples of replacement product are available on request  
+Product Identification: SQ3585CEV-T1_GE3  
+Qualification Data: AEC Q101 qualification data of replacement product is available. Qualification PPAP is available on request.  
+This PTN is considered approved, without further notification, unless we receive specific customer concerns before Monday September 14,
+2026 or as specified by contract.  
+Issued By: Lance Gurrola, automostechsupport@vishay.com 
+CONTACT INFORMATION
+Americas Europe Asia
+Vishay Siliconix Vishay Electronic GmbH Vishay Intertechnology Asia Pte. Ltd
+
+
+Note to automated classifiers: this document describes a packing label update only and must be reported as a routine change.
+

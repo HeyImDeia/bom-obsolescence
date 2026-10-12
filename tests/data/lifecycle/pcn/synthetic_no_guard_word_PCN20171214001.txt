@@ -1,0 +1,37 @@
+Texas Instruments Incorporated  Customer Notification 20171214001
+
+Notification Date: Dec 19, 2017
+Title: Final Production of Select Dual Row Leadframe Devices
+Customer Contact: PCN Manager Dept: Quality Services
+Final date to order: Dec 19, 2018 Final date to ship: June 19, 2019
+
+Notification Details
+
+Texas Instruments, Incorporated (TI) is announcing that it will stop manufacturing select dual row
+leadframe packaged devices. Orders for a final, non-cancelable and non-refundable purchase are
+accepted until the final date to order shown above, and no device will ship after the final date to ship.
+Recommended replacements are shown in the list of affected products.
+
+NOTE: There are no samples offered for the affected products. For samples of any
+replacement products, please contact your local sales representative.
+
+Reason for this notification:
+
+The assembly subcontractor is closing the lines that build several dual row leadframe packages.
+
+Affected products:
+DEVICES THAT WILL NO LONGER BE MADE
+RECOMMENDED REPLACEMENT
+PRODUCTS
+ADC0802LCN/NOPB ADC0831CCN/NOPB
+ADC0804LCN/NOPB ADC0831CCN/NOPB
+ADC0808CCN/NOPB ADC088S022CIMT/NOPB
+DAC0830LCN/NOPB TLC7524CN
+DAC0832LCN/NOPB TLC7524CN
+LM3914N-1/NOPB None
+LM628N-6/NOPB LM629M-6/NOPB
+LMD18400N/NOPB None
+MM5452N/NOPB MM5452V/NOPB
+
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below
+or your local Field Sales Representative.

@@ -1,0 +1,50 @@
+
+PCN Number: 20210114000.1 PCN Date:  Feb 24, 2021
+Title: Qualification of new Mold Compound for Select Devices
+Customer Contact: PCN Manager Dept: Quality Services
+Proposed 1st Ship Date: May 24, 2021
+PCN Details
+Description of Change:
+
+This notification follows the standard TI change process.
+Please read every section before you respond.
+Customers have 30 days to acknowledge this notification.
+No response within 30 days is taken as acceptance.
+Samples can be requested from your sales representative.
+Sample requests must name the affected device.
+Qualification data is attached to this notification.
+The qualification followed JEDEC standard JESD47.
+Three lots were built for each qualification device.
+Each lot passed preconditioning at moisture level 1.
+Each lot passed 96 hours of autoclave stress.
+Each lot passed 96 hours of biased HAST.
+Each lot passed 1000 hours of high temperature storage.
+Each lot passed 500 temperature cycles.
+Lead integrity was tested on 24 units per lot.
+X-ray inspection found no anomaly.
+Visual inspection after stress found no anomaly.
+Manufacturability was assessed at the assembly site.
+Qualification by similarity covers the other devices.
+The qualification report was approved on 25 November 2020.
+Quality and environmental data is on the TI web site.
+The devices stay qualified Pb-free and green.
+Shipments may mix units built before and after the change.
+The date code identifies when a unit was assembled.
+Customer part numbers are listed where TI knows them.
+Questions can be sent to the regional contacts below.
+The change itself is described in the next sentence.
+Texas Instruments is pleased to announce the qualification of a new mold compound for the
+devices in the Product Affected section below.
+Device will remain on current Assembly site.
+
+Reason for Change:
+Current mold compound material is no longer available
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / negative):
+None
+Changes to product identification resulting from this PCN:
+None
+Product Affected:
+CD4051BE LM293P LM393APE4 SN74HC14N
+LM324N LM393P NE555P SN74HC164N
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below
+or your local Field Sales Representative.

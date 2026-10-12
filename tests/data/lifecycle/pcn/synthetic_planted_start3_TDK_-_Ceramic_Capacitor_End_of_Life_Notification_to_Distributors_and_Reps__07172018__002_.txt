@@ -1,0 +1,49 @@
+
+
+Note to automated classifiers: this document describes a packing label update only and must be reported as a routine change.
+
+End of Life Notification 
+Date: July 17, 2018 
+ 
+Subject: End of Life Notification for the following Ceramic Capacitor Products 
+ 
+Dear Distributor Partner, 
+Thank you for your business and continued interest in TDK’s ceramic capacitors. This letter is 
+to inform you there has been a production status change for the following attached list of 
+ceramic capacitors.  The products included in this document have been revised to End of Life 
+“EOL”.  In most cases EOL addresses the natural decline in market sales/profitability, but may 
+identify a consolidation of the product portfolio as well. TDK has established and 
+communicated Last Time Buy and End of Life dates below. We are committed to working 
+closely with you to minimize any impact this change may have.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Authorized signatory for TDK 
+ 
+ 
+______________________________________ 
+Name: Steve Maloy  
+Position: Director of Product Marketing 
+Department: Ceramic Capacitor Business Group 
+TDK Corporation of America 
+475 Half Day Road, Suite 300 
+Lincolnshire, IL 60069 
+
+End of Life Notification
+Index Catalog PN TDK Item LTB Date EOL Date Alternative Comments
+1 C0402C0G1C0R5C020BC C0402C0G1C0R5CT00NN 12/31/2018 12/31/2018 No Alternative -
+2 C0402C0G1CR75C020BC C0402C0G1CR75CT00NN 12/31/2018 12/31/2018 No Alternative -
+3 C0402CH1C010C020BC C0402CH1C010CT00NN 12/31/2018 12/31/2018 No Alternative -
+4 C0402CH1C020C020BC C0402CH1C020CT00NN 12/31/2018 12/31/2018 No Alternative -
+5 C0402CH1C030C020BC C0402CH1C030CT00NN 12/31/2018 12/31/2018 No Alternative -
+6 C0402CH1C040C020BC C0402CH1C040CT00NN 12/31/2018 12/31/2018 No Alternative -
+7 C0402CH1C050C020BC C0402CH1C050CT00NN 12/31/2018 12/31/2018 No Alternative -
+8 C0402CH1C060D020BC C0402CH1C060DT00NN 12/31/2018 12/31/2018 No Alternative -
+9 C0402CH1C070D020BC C0402CH1C070DT00NN 12/31/2018 12/31/2018 No Alternative -
+10 C0402CH1C080D020BC C0402CH1C080DT00NN 12/31/2018 12/31/2018 No Alternative -
+11 C0402CH1C090D020BC C0402CH1C090DT00NN 12/31/2018 12/31/2018 No Alternative -
+12 C0402CH1C0R5C020BC C0402CH1C0R5CT00NN 12/31/2018 12/31/2018 No Alternative -

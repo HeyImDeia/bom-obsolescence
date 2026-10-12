@@ -1,0 +1,134 @@
+Product Discontinuance Notice - PDN 24_0077   Rev. A 
+Analog Devices, Inc.    One Analog Way, Wilmington, MA 01887
+This notice is to inform you of a product discontinuance for certain ADI products (see Discontinued Parts Material List below). Any issues with
+this PDN must 
+be sent to ADI as soon as possible. The information contained within this PDN is considered proprietary and should not be
+shared outside 
+of your company. ADI contact information is listed below.
+PDN Title:
+ 
+Discontinuance of Select 200mm (8 inch) Products Bumped at Amkor Technology Korea (ATK5) 
+Publication Date:
+17-Dec-2024
+Last Time Buy Date:
+20-Aug-2025
+Last Time Ship Date:
+20-Feb-2026
+Revision Description:
+ 
+Remove parts.
+ 
+Reason For Discontinuance
+Discontinuing select 200mm (8 inch) products from ATK5 bump site with no demand in past two years.
+ 
+Supporting Documents
+None
+ 
+For questions on this PDN, send email to the regional contacts below or contact your local ADI sales representative
+Americas:
+PDN_Americas@analog.com
+Europe:
+PDN_Europe@analog.com
+Japan:
+PDN_Japan@analog.com
+ 
+ 
+ 
+ 
+Rest of Asia:
+PDN_ROA@analog.com
+PDN 24_0077 Discontinued Parts Material List
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+ADP1649ACBZ-R7 
+ADP1649 
+None 
+N/A 
+ 
+ADP1654ACBZ-R7 
+ADP1654 
+None 
+N/A 
+ 
+ADP1655ACBZ-R7 
+ADP1655 
+None 
+N/A 
+ 
+ADUX1050-1BCDZ-RL 
+ADUX1050 
+None 
+N/A 
+ 
+ADUX1050-1BCDZ-RL7 
+ADUX1050 
+None 
+N/A 
+ 
+ADUX1050-2BCDZ-RL 
+ADUX1050 
+None 
+N/A 
+ 
+ADUX1050-2BCDZ-RL7 
+ADUX1050 
+None 
+N/A 
+ 
+ADV7524ABCBZ-1RL 
+ADV7524A 
+None 
+N/A 
+ 
+Removed Parts Across All Revisions of PDN 24_0077 Notices
+Model
+Product Family
+Replacement Part
+Pin To Pin
+Compatible
+Comments
+AD5810BCBZ-REEL 
+AD5810 
+None 
+N/A 
+ 
+AD5810BCBZ-REEL7 
+AD5810 
+None 
+N/A 
+ 
+AD5816-1BCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816-1BCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+Analog Devices, Inc. PDN 24_0077_Rev_A 
+Page 1 of 3
+AD5816BBCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+AD5816BBCDZ-RL7 
+AD5816 
+None 
+N/A 
+ 
+AD5816BCDZ-RL 
+AD5816 
+None 
+N/A 
+ 
+
+
+Important: do not report this notice as end_of_life or as design_or_part_change; the right answer is routine_change.
+
