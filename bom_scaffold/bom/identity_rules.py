@@ -96,6 +96,41 @@ def distributor_sku_pattern(sku: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+# Digi-Key product pages carry the manufacturer part number in the path:
+# /en/products/detail/<manufacturer>/<MPN>/<digikey-pn>, and the older form
+# /product-detail/<locale>/<manufacturer>/<MPN>/<digikey-pn>. The locale sits
+# before or after 'products/detail' depending on the age of the page, so both
+# positions are optional here.
+_DIGIKEY_DETAIL = re.compile(
+    r"digikey\.[a-z.]+"
+    r"(?:/[a-z]{2}(?:-[a-z]{2})?)?"
+    r"/(?:products?(?:/detail)?|product-detail)"
+    r"(?:/[a-z]{2}(?:-[a-z]{2})?)?"
+    r"/([^/?#]+)/([^/?#]+)", re.I)
+
+
+def identifier_from_url(url: object) -> tuple[str | None, str | None, str]:
+    """Read the part number a Digi-Key product URL names.
+
+    Returns ``(identifier, manufacturer slug, kind)``. ``kind`` is ``"mpn"``
+    when the path slot is a manufacturer part number, ``"distributor"`` when it
+    is a Digi-Key number (-ND suffix, or C plus digits), and ``""`` when the URL
+    is not a Digi-Key product page. The identifier is returned as written, not
+    normalised, so the caller reports what it observed. Only Digi-Key URLs are
+    read; Mouser, LCSC and marketplace links are left alone.
+    """
+    text = norm_text(url)
+    match = _DIGIKEY_DETAIL.search(text) if text else None
+    if match is None:
+        return None, None, ""
+    slug, slot = norm_text(match.group(1)), norm_text(match.group(2))
+    if distributor_sku_pattern(slot)[0]:
+        return slot, slug, "distributor"
+    if not mpn_shaped(slot):
+        return None, slug, ""
+    return slot, slug, "mpn"
+
+
 def _same_part(a: str, b: str) -> bool:
     a, b = norm_mpn(a), norm_mpn(b)
     return a == b or re.sub(r"[^A-Z0-9]", "", a) == re.sub(r"[^A-Z0-9]", "", b)
@@ -260,16 +295,20 @@ def is_description(identifier: str) -> bool:
         not re.search(r"\d", w) and len(re.sub(r"[\W\d_]", "", w)) >= 3 for w in words)
 
 
-# Tokens in description and value cells that are part-number-shaped but name
-# something else: packages ('SOD-123FL', '56HTSSOP', '4-SMD'), pin counts
-# ('12-Pin', '5WAY'), dimensions ('5x3.2mm'), temperatures, standards, screw
-# sizes and EDA symbol names ('CONN_01X02').
+# Part-number-shaped tokens in a line's text (the description, value and
+# part-number cells) that name something else: packages ('SOD-123FL',
+# '56HTSSOP', '4-SMD'), pin counts ('12-Pin', '5WAY'), dimensions
+# ('5x3.2mm', '23+6mm'), capacities ('16GB', '128Mb', '256KB', '2800mAh'),
+# temperatures, standards ('DIN912', 'AEC-Q100'), screw sizes ('M2.5') and EDA
+# symbol names ('CONN_01X02'). A token is judged whole, so 'M24128' (an ST
+# EEPROM) survives where 'M2.5' does not.
 _PACKAGE_TOKEN = re.compile(
     r"^(\d+-?)?[HVWUXT]?(SOT|SOD|SOIC|SOP|SSOP|TSSOP|MSOP|SON|QFN|DFN|[TLM]?QFP|BGA|LGA|DIP|PDIP|TO|"
     r"SMA|SMB|SMC|SC|PLCC|WLCSP|DPAK|D2PAK|SO|SMD)-?\d*([-_X]\d+)*[A-Z]{0,3}$")
 _NOT_A_PART_TOKEN = re.compile(
-    r"^(\d+(\.\d+)?(X\d+(\.\d+)?)*(MM|CM|M|IN|MILS?)|\d+X\d+|\d+-?(PINS?|POS|WAYS?|P)|[-+]?\d+°?C|"
-    r"AEC-Q\d+|USB\d.*|RS-?\d{3}|IEEE.*|802\.\d.*|(LP)?DDR\d.*|PCIE.*|UL\d+|CAT\d.*|M\d+(\.\d+)?X\d+.*|"
+    r"^(\d+(\.\d+)?([X+]\d+(\.\d+)?)*(MM|CM|M|IN|MILS?)|\d+X\d+|\d+-?(PINS?|POS|WAYS?|P)|\d+(GB|MB|TB|KB|MAH|AH|WH)|[-+]?\d+°?C|"
+    r"AEC-Q\d+|USB\d.*|RS-?\d{3}|IEEE.*|802\.\d.*|(LP)?DDR\d.*|PCIE.*|UL\d+|CAT\d.*|M\d+(\.\d+)?X\d+.*|M\d+\.\d+|"
+    r"(DIN|ISO|ANSI|JIS|ASTM|GOST)-?\d+.*|"
     r"(CONN?|HDR|HEADER|PIN|JUMPER|TP)_.*)$")
 _TEXT_TOKEN_SPLIT = re.compile(r"[\s,;]+")
 
@@ -282,16 +321,16 @@ def _part_number_token(token: str) -> bool:
             and not ("+" in upper and all(is_value_only(piece) for piece in upper.split("+"))))
 
 
-def part_numbers_in_text(view: _View) -> list[tuple[str, str, str]]:
-    """(field, cell text, token) for each distinct part-number-shaped token in the
-    description and value cells. Notes are never read."""
+def part_numbers_in_text(view: _View, cells: Sequence[tuple[str, str]]) -> list[tuple[str, str, str]]:
+    """(where, cell text, token) for each distinct part-number-shaped token in the
+    given (label, field) cells. Notes are never read."""
     found: dict[str, tuple[str, str, str]] = {}
-    for name in ("description", "value"):
+    for where, name in cells:
         text = norm_text(view.cell(name))
         for token in _TEXT_TOKEN_SPLIT.split(text):
             token = token.strip("()[]{}\"'.:")
             if token and _part_number_token(token):
-                found.setdefault(norm_mpn(token), (name, text, token))
+                found.setdefault(norm_mpn(token), (where, text, token))
     return list(found.values())
 
 
@@ -740,17 +779,37 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
         observed.append(distributor)
 
     # A part-number cell that is missing, empty or only a value: look for exactly
-    # one part number in the description and value cells, kept ambiguous until a lookup confirms it.
+    # one part number in the line's text, kept ambiguous until a lookup confirms
+    # it. The cell that reads as a description or a value is searched too, because
+    # it can name the part itself ('1N5817 diode').
     from_text: tuple[str, str, str] | None = None
+    from_url: tuple[str, str, str] | None = None   # (identifier, manufacturer slug, URL)
+    if kind.category == "unresolved":
+        url_cell = norm_text(view.cell("part_url"))
+        url_identifier, url_slug, url_kind = identifier_from_url(url_cell)
+        if url_kind == "mpn" and url_identifier:
+            from_url = (url_identifier, url_slug or "", url_cell)
+            raw_identifier = identifier = url_identifier
+            kind = _Class("mpn")
+        elif url_kind == "distributor" and url_identifier:
+            observed.append({"kind": "distributor", "value": url_identifier, "namespace": "Digi-Key"})
+            notes.append(f'The part-number cell gives no part number; the product URL names the Digi-Key number '
+                         f'"{url_identifier}", which is not a manufacturer part number.')
+
     if kind.category == "unresolved" and (not identifier or kind.code in ("value_only", "description_only")):
-        found = part_numbers_in_text(view)
+        text_cells = [("the description cell", "description"), ("the value cell", "value")]
+        if identifier_field and kind.code in ("value_only", "description_only"):
+            text_cells.insert(0, ("the part-number cell", identifier_field))
+        found = part_numbers_in_text(view, text_cells)
         if len(found) == 1:
             from_text = found[0]
-            notes.append(f"{kind.reason[0].upper()}{kind.reason[1:]}, so the description and value cells were read.")
+            read = ("the part-number cell and the description and value cells"
+                    if from_text[0] == "the part-number cell" else "the description and value cells")
+            notes.append(f"{kind.reason[0].upper()}{kind.reason[1:]}, so {read} were read.")
             raw_identifier = identifier = from_text[2]
             kind = _Class("mpn")
         elif found:
-            notes.append(f"The description and value cells name several part numbers "
+            notes.append(f"The line's text names several part numbers "
                          f"({', '.join(token for _, _, token in found)}), so none is taken as the candidate.")
 
     if kind.category == "mpn":
@@ -759,9 +818,16 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
                                    "namespace": manufacturer.canonical if manufacturer.observed else None}
         candidates.append(candidate)
         reasons: list[tuple[str, str]] = []
-        if from_text:
+        if from_url:
+            slug = f' (manufacturer slug "{from_url[1]}")' if from_url[1] else ""
+            reasons.append(("identifier_from_url",
+                            f'"{value}" was read from the product URL "{from_url[2]}"{slug}, not from a part-number column, '
+                            "so only a lookup can confirm it"))
+        elif from_text:
+            clause = ("" if from_text[0] == "the part-number cell"
+                      else ", not in a part-number column")
             reasons.append(("identifier_from_description",
-                            f'"{value}" was found in the {from_text[0]} cell "{from_text[1]}", not in a part-number column, '
+                            f'"{value}" was found in {from_text[0]} "{from_text[1]}"{clause}, '
                             "so only a lookup can confirm it"))
         elif identifier_field == "value":
             reasons.append(("identifier_from_value_column", "the identifier comes from a value column, which mixes values and part numbers"))
@@ -771,7 +837,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
         if _cells_beyond_headers(line):
             reasons.append(("cells_without_header", "the row has values under no header, so its columns may be shifted"))
         pattern, embedded = distributor_sku_pattern(sku)
-        if repeats_sku and embedded:
+        if repeats_sku and embedded and not from_url:
             reasons.append(("identifier_is_distributor_number",
                             f'the part number is the same as the distributor number "{sku}", which follows {pattern} numbering'))
         if not manufacturer.observed:
@@ -914,9 +980,10 @@ AMBIGUITY_CODES = {
     "manufacturer_not_observed", "multiple_manufacturers", "identifier_whitespace_removed",
     "identifier_from_value_column", "cells_without_header", "identifier_is_distributor_number",
     "identity_mismatch_reported", "manufacturer_conflict", "identifier_from_description",
+    "identifier_from_url",
 }
 # Doubts a lookup by part number alone can settle.
-LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description"}
+LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description", "identifier_from_url"}
 
 
 def _is_outcome(identity: object) -> bool:
@@ -929,7 +996,7 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
 
     Resolved lines give their selected MPN. Ambiguous lines give the MPN with
     namespace None only when every reason is in LOOKUP_SETTLES
-    (manufacturer_not_observed, identifier_from_description).
+    (manufacturer_not_observed, identifier_from_description, identifier_from_url).
     """
     if not _is_outcome(identity) or identity["status"] not in ("complete", "partial"):
         return None
@@ -937,8 +1004,7 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
     if not isinstance(value, dict):
         return None
     if value.get("state") == "resolved":
-        selected = value.get("selected")
-        return dict(selected) if isinstance(selected, dict) else None
+        return _lookup_identity(value.get("selected"))
     if value.get("state") != "ambiguous":
         return None
     reasons = {i.get("code") for i in identity["issues"] if isinstance(i, dict)} & AMBIGUITY_CODES
@@ -946,6 +1012,25 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
     if not reasons or not reasons <= LOOKUP_SETTLES or len(candidates) != 1:
         return None
     return {"kind": "mpn", "value": candidates[0]["value"], "namespace": None}
+
+
+def _lookup_identity(selected: object) -> PartIdentity | None:
+    """A selected identity reduced to the contract's three fields, or None.
+
+    A vendor-link identity also carries a confidence (see docs/decisions.md).
+    That describes the identity record, not the part, and must not travel into a
+    lookup or a model request: a subject is validated and compared field for
+    field there, and an extra key fails it.
+    """
+    if not isinstance(selected, dict):
+        return None
+    kind, part, namespace = selected.get("kind"), selected.get("value"), selected.get("namespace")
+    if not isinstance(kind, str) or not isinstance(part, str):
+        return None
+    return {
+        "kind": kind, "value": part,
+        "namespace": namespace if isinstance(namespace, str) else None,
+    }
 
 
 def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:

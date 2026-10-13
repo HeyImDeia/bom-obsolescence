@@ -1,18 +1,20 @@
 # Public BOM corpus
 
-Nineteen real BOMs from open-source hardware projects, copied unchanged and kept
-here so the flexible-ingestion measures (`.scratch/flexible-ingestion/spec.md`)
-run on realistic files. `scripts/corpus_measures.py` prints the measures and
-`tests/test_public_corpus.py` guards them. Each file was downloaded on
-2026-10-10 from the commit shown; every licence allows redistribution, and the
-share-alike and attribution licences are met by this table and by keeping the
-files unchanged.
+Nineteen real BOMs from open-source hardware projects, plus the AMSAT CubeSatSim
+assembly BOM, copied unchanged and kept here so the flexible-ingestion measures
+(`.scratch/flexible-ingestion/spec.md`) run on realistic files.
+`scripts/corpus_measures.py` prints the measures and `tests/test_public_corpus.py`
+guards them. Each file was downloaded from the commit shown (2026-10-10, except
+the CubeSatSim assembly BOM on 2026-10-12); every licence allows redistribution,
+and the share-alike and attribution licences are met by this table and by keeping
+the files unchanged.
 
 | File | Project | Source (repository @ commit, path) | Licence | What it shows |
 |---|---|---|---|---|
 | `buspirate5-flash-sop-bom.csv` | Bus Pirate 5 flash adapter | [DangerousPrototypes/BusPirate5-hardware](https://github.com/DangerousPrototypes/BusPirate5-hardware) @ `acb9cd667ce6`, `adapter-flash-sop-1REV3/flash-sop-rev3.csv` | MIT | KiCad export with values only, no part numbers |
 | `buspirate5-ir-toy-v3-bom.csv` | Bus Pirate 5 IR Toy adapter | same repository and commit, `adapter-ir-toy-3REV3/bp5-ir-toy-v3-rev3.csv` | MIT | KiCad export, values only |
 | `chipwhisperer-openadc-bom.xlsx` | ChipWhisperer OpenADC | [newaetech/chipwhisperer](https://github.com/newaetech/chipwhisperer) @ `02d13361f9b9`, `openadc/pcb/bom/bom-openadc-nov28.xlsx` | Apache-2.0 | Two sheets; `Part No.` / `Manuf.` headers; Digi-Key numbers in the part-number column |
+| `cubesatsim-main-v2.1.0-bom.xls` | AMSAT CubeSatSim Main v2.1.0 | [alanbjohnston/CubeSatSim](https://github.com/alanbjohnston/CubeSatSim) @ `483b5ddc4ba6`, `hardware/v2.1/CubeSatSim Main v2.1.0 BOM.xls` | GPL-3.0 | The only file with a real `Manufacturer` + `*Mfg Part #` pair; its 7 lines resolve with no lookup |
 | `glasgow-revc2-bom.csv` | Glasgow Interface Explorer revC2 | [GlasgowEmbedded/glasgow](https://github.com/GlasgowEmbedded/glasgow) @ `e3e4bc46b29a`, `hardware/boards/glasgow/revC2/output/bom.csv` | 0BSD | KiCad export with `MPN` / `Mfg` fields |
 | `hackrf-jellybean-bom.ods` | HackRF Jellybean | [greatscottgadgets/hackrf](https://github.com/greatscottgadgets/hackrf) @ `468c5d93b660`, `hardware/jellybean/jellybean_BOM.ods` | GPL-2.0 | Part numbers under an unnamed column; `DigiKey PN` |
 | `libresolar-bms-8s50-ic-bom.csv` | LibreSolar BMS 8S50 IC | [LibreSolar/bms-8s50-ic](https://github.com/LibreSolar/bms-8s50-ic) @ `390485867320`, `build/bms-8s50-ic_bom.csv` | CC-BY-SA-4.0 | KiCad export, `Manufacturer` / `PartNumber`, half-filled |

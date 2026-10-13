@@ -97,6 +97,11 @@ SYNONYMS: dict[str, list[str]] = {
     "source_file": ["source file", "original file", "origin file"],
     "field_provenance": ["field provenance", "provenance"],
     "datasheet_url": ["datasheet", "datasheet url", "datasheet link", "data sheet"],
+    # A distributor purchasing BOM puts the part number in the product link
+    # ('Source URL', 'Product Link'). Read as its own field, never as a part
+    # number: Alternate Source URL is a second link for the same row, not a
+    # second part, so it gets no alternate field.
+    "part_url": ["source url", "product url", "part url", "source link", "product link"],
     "populate_flag": [
         "dnp", "dni", "dnf", "do not populate", "do not place", "no stuff",
         "populate", "populated", "fitted", "fit", "mount", "mounted",
@@ -178,8 +183,8 @@ CONFUSABLE = [
 # provenance JSON look like part numbers or free text by value alone.
 HEADER_ONLY = {
     "line_id", "line_no", "source_file", "field_provenance", "datasheet_url",
-    "populate_flag", "notes", "lifecycle_phase", "parent_assembly", "level",
-    "currency", "unit_of_measure", "procurement_type",
+    "part_url", "populate_flag", "notes", "lifecycle_phase", "parent_assembly",
+    "level", "currency", "unit_of_measure", "procurement_type",
 }
 
 

@@ -26,6 +26,11 @@ class PartIdentity(TypedDict):
     kind: Literal["mpn", "distributor", "other"]
     value: str
     namespace: str | None
+    # Vendor-link identities (see docs/decisions.md): a retail listing's name was
+    # matched against a catalogue, so the part number is proposed rather than
+    # observed, and carries how sure that match was. Absent for every other
+    # identity, which is how a consumer tells the two apart.
+    confidence: NotRequired[float]
 
 
 class Issue(TypedDict):

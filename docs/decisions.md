@@ -157,3 +157,41 @@ who it affects, and what was decided. Contract changes also update
 - **Status:** added on `main` (flexible-ingestion ticket 04); W1 to confirm.
   `prepare_identity` fills it from alternate columns; `render_report` and the
   UI show it.
+
+## Reading a retail product link for an identity (W1, experimental)
+
+- **Finding:** a BOM whose rows are retail listings (`Pi Zero 2 W`, `USB Sound
+  Card`, a bare Amazon or AliExpress link) has no manufacturer part number
+  anywhere, so `prepare_identity` leaves the line unresolved and lifecycle
+  lookup never runs. On the CubeSatSim "By Board" BOM, 0 of 112 lines resolve
+  from the BOM's own data.
+- **Decision:** the pipeline reads the product link in three Python layers, not
+  with an LLM scraper: fetch the page (`sources/fetch.py`), read the product
+  name out of the page's own metadata (`sources/identify.py`), then match that
+  name against DigiKey's catalogue (`sources/resolve.py`). An LLM scraper would
+  make the model the extractor, which is the one thing this codebase avoids.
+- **Retail pages supply a name and never a part number.** `identify.py` has no
+  MPN field to put one in, deliberately: an Amazon ASIN is ten characters of
+  letters and digits and passes `mpn_shaped`, so it would otherwise arrive at
+  lifecycle lookup dressed as a distributor-confirmed part number. The
+  marketplace's own identifier travels as evidence with `kind: "other"`.
+- **Proposal:** one optional field on `PartIdentity`:
+
+  ```python
+  confidence: NotRequired[float]   # set only by the vendor-link path
+  ```
+
+  A name match sets `state: "resolved"` with a confidence of 0.3-0.6, so the
+  line resolves and lifecycle runs, but the identity reads as *proposed*: the
+  report and the run carry a `vendor_name_match` issue saying so. Absent means
+  the identity came from the BOM or from a DigiKey lookup, which is how a
+  consumer tells a proposal from an established identity.
+- **Constraint found while wiring:** `confidence` must not leave the identity
+  record. `lookup_subject_for` projects a selected identity down to the
+  contract's three fields, because a subject is validated with
+  `additionalProperties: False` and compared by exact dict equality on the way
+  to the Evidence Researcher (`lifecycle/evidence_records.py`). Passing the
+  confidence through would fail `--full-checks` for every vendor-resolved line.
+- **Status:** experimental, on `feat/flexible-ingestion`, not merged. Live
+  fetching of Amazon and AliExpress per run is a terms-of-service decision that
+  has not been made; the operator accepts it for the experiment.

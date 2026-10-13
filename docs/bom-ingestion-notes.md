@@ -68,9 +68,13 @@ The code ports parts of `more/bom_pipeline.py` and fixes bugs found there, e.g. 
 
 One field gets one column. A header that also names other information (`Mfr Part Description`, `Supplier Part Price`) gets no word rule, nor does one with both a maker and a distributor word. A content-verified column is skipped when a header word belongs to a confusable field (`Supplier Co.` stays out of manufacturer). Values never override headers that are easily confused (manufacturer vs distributor, part number vs value vs package).
 
+`Source URL`, `Product URL`, `Part URL`, `Source Link` and `Product Link` name a `part_url` column, which the identity rules read a part number out of (section 5). It is header-only: values never make a column a `part_url`. `Alternate Source URL` is a second link for the same row, not a second part, so it gets no role.
+
 ## 5. Identity rules
 
 Checked on the part-number cell in this order; the first match wins. If there is no part-number column, the value column is read, but its identifiers never resolve.
+
+**Where the part number comes from, in order:** the part-number cell (or the value column, when no column is a part-number column), then a Digi-Key product URL in a `part_url` column, then the description and value cells. The first source that names one wins, so the BOM's own cell outranks a link, and a link outranks free text: the five By Board rows where the text token and the link disagree (`M2.5` against `970110151`) are right in the link every time. A part number from the URL or from the text is kept ambiguous (`identifier_from_url`, `identifier_from_description`), so only a lookup confirms it.
 
 | # | Rule | Result | Examples |
 |---|---|---|---|
@@ -85,9 +89,11 @@ Checked on the part-number cell in this order; the first match wins. If there is
 | 9 | Electrical value | unresolved · `value_only` | `22R`, `4k7`, `100nF 50V X7R`, `12.1k/1%/R0603` |
 | 10 | Description text | unresolved · `description_only` | `Vertical jack connector` |
 | 11 | Part-number shape | resolved or ambiguous (section 6) | `PMEG2005CT,215`, `MT3608(SOT23-6)` |
+| 12 | Anything else | unresolved · `unrecognized_identifier` | `C1` |
 
 Before these rules, a part-number cell holding several part numbers (`LM358DR / LM358DT`, `A; B`, `A, B`) is split when every piece is MPN-shaped and not a value: the first is read as the identifier, the rest go to `approved_alternates`, with issue `alternates_in_cell`. An unspaced `/` (`APTD1608SECK/J4-PF`), a comma inside a token (`PMEG2005CT,215`), brackets and values (`10k / 1%`) never split.
-| 12 | Anything else | unresolved · `unrecognized_identifier` | `C1` |
+
+**Digi-Key product URLs.** `.../products/detail/<manufacturer>/<MPN>/<id>` and the older `.../product-detail/<locale>/<manufacturer>/<MPN>/<id>` name an MPN in the path, with the manufacturer's slug beside it. A slot that is itself a Digi-Key number (an `-ND` suffix, or `C` plus four digits) becomes an observed `distributor` identity, never a candidate, so the line stays unresolved; five of the By Board sheet's rows are this shape. Mouser, LCSC and marketplace links are not parsed.
 
 ## 6. When a part number resolves
 
@@ -100,13 +106,14 @@ It is **resolved** only if none of these apply; otherwise it is **ambiguous** wi
 - `cells_without_header`: the row may be shifted.
 - `identifier_is_distributor_number`: same as the distributor number (`301-330-RC`).
 - `identity_mismatch_reported`: Student 3 reported a mismatch.
-- `identifier_from_description`: the part-number cell is missing, empty or only a value, and exactly one part number was found in the description or value cell (`IC MCU STM32F103C8T6 LQFP48`). Values, packages (`SOD-123FL`), pin counts (`12-Pin`), dimensions, designators and EDA symbol names are skipped; notes are never read. Several part numbers give no candidate, and the explanation names them.
+- `identifier_from_description`: the part-number cell is missing, empty or only a value, and exactly one part number was found in the description or value cell (`IC MCU STM32F103C8T6 LQFP48`). Values, packages (`SOD-123FL`), pin counts (`12-Pin`), dimensions, designators and EDA symbol names are skipped; notes are never read. Several part numbers give no candidate, and the explanation names them. The part-number cell is read the same way when it reads as a description (`1N5817 diode` → `1N5817`).
+- `identifier_from_url`: the part-number cell gives no part number and a Digi-Key product URL names an MPN (`.../on-semiconductor/1N5817RLG/...`). Only a lookup confirms it.
 
 **Manufacturer.** A manufacturer from the PX4 parts database (`joined:px4_master`) counts as observed. That source was checked on 2026-09-16, and the line gets an `Evidence` record. Names are canonicalised for the namespace (`TDK Corporation` → `TDK`, `Micrel Inc` → `Microchip`); the raw name stays in `observed`. Prefix rules only add a hint to the explanation.
 
 **Distributor numbers.** Listed as kind `distributor`, with the distributor from its column or header (`Ref Mouser`). If a Mouser number contains a different part number, the line gets `distributor_pn_mismatch`, and the MPN is kept.
 
-**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed` and/or `identifier_from_description`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`. Several resolve it the same way only when exactly one matches a hint: a manufacturer named in the line's manufacturer, description or value cell (when the line is passed), or the prefix rule for the MPN. Otherwise several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
+**Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed`, `identifier_from_description` and/or `identifier_from_url`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`. Several resolve it the same way only when exactly one matches a hint: a manufacturer named in the line's manufacturer, description or value cell (when the line is passed), or the prefix rule for the MPN. Otherwise several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
 
 ## 7. Results on `sami_bom.csv`
 
@@ -115,11 +122,11 @@ All 2,511 rows are read exactly, and their line IDs are kept.
 | State | Lines | Mostly |
 |---|---|---|
 | resolved | 168 | observed manufacturer |
-| ambiguous | 1,232 | manufacturer only guessed from the prefix |
-| unresolved | 732 | values, descriptions, distributor numbers only |
+| ambiguous | 1,233 | manufacturer only guessed from the prefix |
+| unresolved | 731 | values, descriptions, distributor numbers only |
 | unsupported | 379 | not fitted, board features, printed parts |
 
-Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,222 of the ambiguous lines (512 distinct part numbers, 21 of the lines read from their description) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 512 by MPN alone.
+Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,223 of the ambiguous lines (513 distinct part numbers, 22 of them read from the line's own text, 20 of those from the part-number cell) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 513 by MPN alone.
 
 ## 8. Known limits
 
@@ -127,6 +134,9 @@ Only 177 corpus rows have an observed or checked manufacturer, so most lines are
 - PDF BOMs are not read. `.xls`, `.xlsb` and `.ods` are tested with one Excel-made workbook only. Arabic-header files are untested.
 - Workbook formulas without saved values read as empty; merged cells keep only the top-left value.
 - One column per field: extra part-number and manufacturer columns (`MPN 2`, `Manufacturer 2`, `Alt MPN`, or a repeated header) become `alternate_part_identifier` / `alternate_manufacturer`. They are paired by the header digit, or else with the nearest manufacturer column before them, and reported in `approved_alternates`, never as candidates.
+- Part numbers read from a product URL: Digi-Key only. Mouser and LCSC links are not parsed, and the CubeSatSim assembly BOM's LCSC links sit under a `Your Instructions / Notes` header, which earns no `part_url` role, so there is still no real file to test an LCSC parser against. A link that names no part number (Amazon, Adafruit, Octopart, rpilocator, Digi-Key keyword-search pages) gives nothing: 44 of the By Board sheet's 112 rows. That sheet's outcome: 49 rows with a lookup subject and 5 more that are Digi-Key numbers.
+- EDA symbol and footprint columns (`Device`, `Designation`, `Component`) are read as part numbers and yield candidates DigiKey cannot confirm: 139 of the corpus's 863 lookup subjects (olimex-a20-lime2 101, olimex-esp32-poe 28, chipwhisperer-openadc 10). Removing those headers was measured to cost real part numbers (`BAT54C(SOT23-3)`, `CH340T(SSOP20W)` and `AD8331` sit in the same columns) and was rejected. DigiKey's lookup requires an exact `ManufacturerProductNumber` match, so such a candidate never resolves to a wrong part; it wastes one lookup and appears in the explanation.
+- Text read from a cell can still name a non-part: on the By Board sheet `FIABv3` in the `Alt 5b` row becomes a candidate. Capacities (`16GB`, `128Mb`, `256KB`, `2800mAh`), screw sizes (`M2.5`, `23+6mm`) and standards (`DIN912`, `ISO4762`) are rejected as text tokens, but a bare one in a part-number column is not.
 - Multi-level BOMs are not interpreted.
 - A single filled cell in a wide table is treated as a section title.
 - Canonical manufacturer names may not match every lookup source; the raw name stays in `observed`.

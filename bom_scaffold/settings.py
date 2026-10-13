@@ -33,6 +33,7 @@ ENV_KEYS = frozenset(
         "NEXAR_LIVE_CALLS",
         "NEXAR_SCOPE",
         "NEXAR_TIMEOUT_SECONDS",
+        "SOURCES_CACHE_PATH",
         "VLLM_API_KEY",
         "VLLM_BASE_URL",
         "VLLM_MODEL",

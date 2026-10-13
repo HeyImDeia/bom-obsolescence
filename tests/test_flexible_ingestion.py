@@ -285,6 +285,152 @@ class PartNumberFromDescriptionTests(BomFileTests):
         self.assertEqual((identity["value"]["state"], identity["value"]["candidates"]), ("unresolved", []))
 
 
+class PartNumberFromUrlTests(BomFileTests):
+    """A purchasing BOM keeps the part number in a Digi-Key product link (spec D11)."""
+
+    NEW_URL = ("https://www.digikey.com/en/products/detail/on-semiconductor/1N5817RLG/"
+               "1N5817RLGOSCT-ND/807254")
+    OLD_URL = ("https://www.digikey.com/product-detail/en/on-semiconductor/1N5817RLG/"
+               "1N5817RLGOSCT-ND/807254")
+
+    def identity(self, url):
+        [identity] = self.identities([["Source URL", "Qty"], [url, "1"]])
+        return identity
+
+    def test_the_source_url_column_is_its_own_role_and_alternates_are_left_unroled(self):
+        fields = self.accepted_fields([
+            ["Source URL", "Alternate Source URL", "Qty"],
+            [self.NEW_URL, "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/1", "1"],
+            [self.OLD_URL, "https://www.digikey.com/en/products/detail/murata/GRM155/2", "2"],
+            ["https://www.digikey.com/en/products/detail/onsemi/1N4148/3", "", "3"]])
+        self.assertEqual(fields["Source URL"], "part_url")
+        self.assertIsNone(fields["Alternate Source URL"])
+
+    def test_a_part_number_in_either_products_detail_form(self):
+        from bom_scaffold.bom.ingestion import lookup_subject
+        for url in (self.NEW_URL, self.OLD_URL):
+            with self.subTest(url=url):
+                identity = self.identity(url)
+                result = identity["value"]
+                self.assertEqual((result["state"], result["selected"]), ("ambiguous", None), result["explanation"])
+                self.assertEqual([c["value"] for c in result["candidates"]], ["1N5817RLG"])
+                self.assertIn("identifier_from_url", issue_codes(identity))
+                self.assertEqual(lookup_subject(identity), mpn("1N5817RLG", None))
+
+    def test_a_digikey_number_in_the_url_is_a_distributor_never_a_candidate(self):
+        from bom_scaffold.bom.ingestion import lookup_subject
+        identity = self.identity(
+            "https://www.digikey.com/en/products/detail/essentra-components/S1012E-20-ND/12345")
+        result = identity["value"]
+        self.assertEqual((result["state"], result["candidates"]), ("unresolved", []))
+        self.assertEqual(result["observed"][-1],
+                         {"kind": "distributor", "value": "S1012E-20-ND", "namespace": "Digi-Key"})
+        self.assertNotIn("identifier_from_url", issue_codes(identity))
+        self.assertIsNone(lookup_subject(identity))
+
+    def test_marketplace_mouser_and_lcsc_urls_are_left_alone(self):
+        for url in ("https://www.amazon.com/dp/B08XYZ1234",
+                    "https://www.adafruit.com/product/1234",
+                    "https://www.mouser.com/ProductDetail/Texas-Instruments/LM358DR?qs=abc",
+                    "https://www.lcsc.com/product-detail/C1234.html"):
+            with self.subTest(url=url):
+                identity = self.identity(url)
+                self.assertEqual((identity["value"]["state"], identity["value"]["candidates"]), ("unresolved", []))
+                self.assertNotIn("identifier_from_url", issue_codes(identity))
+
+    def test_the_part_number_cell_outranks_the_url(self):
+        [identity] = self.identities([
+            ["MPN", "Source URL"], ["LM358DR", self.NEW_URL]])
+        self.assertEqual([c["value"] for c in identity["value"]["candidates"]], ["LM358DR"])
+        self.assertNotIn("identifier_from_url", issue_codes(identity))
+
+    def test_the_url_outranks_a_description_cell_and_description_column_text(self):
+        [cell_loses] = self.identities([
+            ["MPN", "Source URL", "Qty"],
+            ["1N5817 diode", "https://www.digikey.com/en/products/detail/on-semiconductor/1N4148/1N4148FS-ND/1", "1"]])
+        self.assertEqual([c["value"] for c in cell_loses["value"]["candidates"]], ["1N4148"])
+        self.assertIn("identifier_from_url", issue_codes(cell_loses))
+        self.assertNotIn("identifier_from_description", issue_codes(cell_loses))
+
+        url_row = ["https://www.digikey.com/en/products/detail/on-semiconductor/1N4148/1N4148FS-ND/1", "1"]
+        [column_loses] = self.identities([["Description", "Source URL", "Qty"], ["Rectifier diode 1N5817", *url_row]])
+        self.assertEqual([c["value"] for c in column_loses["value"]["candidates"]], ["1N4148"])
+        self.assertNotIn("identifier_from_description", issue_codes(column_loses))
+        # Without the link the text path is what would have been used.
+        [text_wins] = self.identities([["Description", "Qty"], ["Rectifier diode 1N5817", "1"]])
+        self.assertIn("identifier_from_description", issue_codes(text_wins))
+
+    def test_a_url_identifier_is_a_subject_only_while_the_manufacturer_is_the_other_doubt(self):
+        from bom_scaffold.bom.ingestion import lookup_subject
+        [only_manufacturer] = self.identities([["Source URL", "Qty"], [self.NEW_URL, "1"]])
+        self.assertEqual(lookup_subject(only_manufacturer), mpn("1N5817RLG", None))
+        # A value under no header adds a doubt a lookup cannot settle.
+        [other_doubt] = self.identities([["Source URL", "Qty"], [self.NEW_URL, "1", "shifted"]])
+        self.assertIn("cells_without_header", issue_codes(other_doubt))
+        self.assertIsNone(lookup_subject(other_doubt))
+
+
+    def test_a_cell_repeating_the_distributor_number_is_not_blamed_when_the_url_names_the_mpn(self):
+        # The part-number cell repeats a Mouser number; the URL names the real MPN.
+        [identity] = self.identities([
+            ["MPN", "Supplier Part Number", "Source URL", "Qty"],
+            ["710-1N5817RLG", "710-1N5817RLG",
+             "https://www.digikey.com/en/products/detail/on-semiconductor/1N5817RLG/807254", "1"]])
+        self.assertEqual([c["value"] for c in identity["value"]["candidates"]], ["1N5817RLG"])
+        self.assertIn("identifier_from_url", issue_codes(identity))
+        self.assertNotIn("identifier_is_distributor_number", issue_codes(identity))
+
+
+class PartNumberInTheIdentifierCellTests(BomFileTests):
+    """A cell that reads as a description is searched for the part number itself."""
+
+    def test_a_part_number_in_the_identifier_cell_that_reads_as_a_description(self):
+        from bom_scaffold.bom.ingestion import lookup_subject
+        [identity] = self.identities([["Item", "Qty"], ["1N5817 diode", "1"]])
+        result = identity["value"]
+        self.assertEqual((result["state"], result["selected"]), ("ambiguous", None), result["explanation"])
+        self.assertEqual([c["value"] for c in result["candidates"]], ["1N5817"])
+        self.assertIn("identifier_from_description", issue_codes(identity))
+        self.assertIn("part-number cell", result["explanation"])
+        self.assertEqual(lookup_subject(identity), mpn("1N5817", None))
+
+    def test_values_standards_and_footprint_text_in_the_cell_give_no_candidate(self):
+        # Fastener standards (DIN, ISO) are part-number-shaped but name no part.
+        for cell in ("M3x8 screw DIN912", "ISO4762 Screw M3x16", "100nF capacitor", "RES 10K 1% 0402"):
+            with self.subTest(cell=cell):
+                [identity] = self.identities([["Item", "Qty"], [cell, "1"]])
+                self.assertEqual(
+                    (identity["value"]["state"], identity["value"]["candidates"]),
+                    ("unresolved", []), identity["value"]["explanation"])
+
+
+class CapacityAndThreadSizeTokenTests(BomFileTests):
+    """Part-number-shaped tokens that name a capacity or a screw size, not a part."""
+
+    def assertNoCandidate(self, cell, header):
+        [identity] = self.identities([[header, "Qty"], [cell, "1"]])
+        self.assertEqual(
+            (identity["value"]["state"], identity["value"]["candidates"]),
+            ("unresolved", []), identity["value"]["explanation"])
+
+    def test_rejected_in_the_identifier_cell_and_in_a_description(self):
+        for cell in ("16GB micro SD Card with cubesatsim image",
+                     "M2.5 23+6mm standoff",
+                     "M2.5 6+6mm standoff",
+                     "M2.5 screws",
+                     "Tenergy AA 2800mAh NiMH Rechargeable Battery 4 pack",
+                     "FLASH 256KB SPI 8-SOP",
+                     "FLASH - NOR Memory IC 16Mb (2M x 8) SPI 104MHz 8-SOP"):
+            with self.subTest(cell=cell):
+                for header in ("Item", "Description"):
+                    self.assertNoCandidate(cell, header)
+
+    def test_a_thread_size_shaped_part_number_from_the_corpus_is_kept(self):
+        # ST M24128 EEPROM (limesdr mini/usb): 'M' plus digits is not a screw size.
+        [identity] = self.identities([["MPN", "Manufacturer"], ["M24128", "STMicroelectronics"]])
+        self.assertEqual(identity["value"]["selected"], mpn("M24128", "STMicroelectronics"))
+
+
 def lookup_naming(mpn_value, *manufacturers):
     from tests.support import evidence_record
     records = [evidence_record(f"ev-{i}", "mpn", mpn_value, name) for i, name in enumerate(manufacturers, 1)]

@@ -12,6 +12,19 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
   `lookup_lifecycle(..., include_notices=False)` → `research_if_needed` →
   `assess_lifecycle` → `assemble_run`. The context scope is fixed to
   `replacement`; requirements and the user's source notes are retained.
+- **Vendor product links (experimental):** a line that did not resolve but
+  carries a product-URL cell goes to `_resolve_from_vendor_url` first. The page
+  is fetched (`sources/fetch.py`: browser headers, robots, a per-host delay and
+  a SQLite cache), the product name is read from its metadata
+  (`sources/identify.py`), and the name is matched against DigiKey
+  (`sources/resolve.py`), narrowing the search until something matches. A match
+  sets `state: "resolved"` with a low `confidence` on the selected identity and
+  a `vendor_name_match` issue, so the line is looked up but reads as proposed.
+  No match leaves the line unresolved with the page's name and URL as evidence
+  and a `vendor_page_no_mpn` issue. The keyword `vendor_sources` replaces the
+  page reader and the catalogue client, for tests; by default one fetcher and
+  W3's own DigiKey client are built on first use, so a run with no links builds
+  neither.
 - **Alternatives (#20):** a line whose identity is resolved, has no reported
   identity mismatch and whose `risk_level` is High or Medium goes to
   `invoke_alternative_finder`; at most 3 candidates are kept (more give
@@ -38,12 +51,14 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
   needed it gets a `service_unavailable` issue naming the service and its last
   error, and the run gets a `service_stopped` issue and ends `partial`. The
   services are DigiKey, DigiKey change notices (a failing PCN call turns later
-  full checks into light checks, product lookups continue), Nexar and the
-  model. Without DigiKey a line gets no lookup (`not_attempted`) and no
-  replacement search; without the model research is skipped (the lifecycle
-  becomes `partial`) and the Alternative Finder is not called. The default
-  finder is still called without Nexar; an injected `alternative_finder` cannot
-  have a source withheld. The next run starts with no failures.
+  full checks into light checks, product lookups continue), Nexar, the model,
+  and each retail host read for a product link -- a host that refuses us stops
+  being asked without stopping the other hosts. Without DigiKey a line gets no
+  lookup (`not_attempted`) and no replacement search; without the model research
+  is skipped (the lifecycle becomes `partial`) and the Alternative Finder is not
+  called. The default finder is still called without Nexar; an injected
+  `alternative_finder` cannot have a source withheld. The next run starts with
+  no failures.
 - **Must preserve:** every handoff, evidence and partial result; validate agent output and control tool/API calls.
 - **Can fail when:** a component/tool/AI reply is unusable.
 - **Owner:** 1, application and integration.
@@ -79,7 +94,7 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
 ## lookup_subject — [ingestion.py](../bom_scaffold/bom/ingestion.py)
 - **Purpose:** say what Student 3 may look up for a line.
 - **Receives:** Outcome[IdentityResult].
-- **Returns:** PartIdentity or None: the selected MPN for resolved lines; the MPN with namespace None for lines ambiguous only because the manufacturer is not observed.
+- **Returns:** PartIdentity or None: the selected MPN for resolved lines; the MPN with namespace None for lines ambiguous only because the manufacturer is not observed, or the part number was found in the description, value or product-URL cell.
 - **Owner:** 2; used by 1. MPN-only lookup is proposed by Student 2, pending Student 3's agreement.
 
 ## confirm_manufacturer — [ingestion.py](../bom_scaffold/bom/ingestion.py)
