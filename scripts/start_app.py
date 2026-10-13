@@ -246,8 +246,12 @@ def check_model() -> None:
     target = os.getenv("LIGHTNING_SSH_TARGET", "").strip() or "s_xxxxxxxx@ssh.lightning.ai"
     say("!!", "Model", found, f"""
 1. Start the Lightning Studio and run in its terminal:
-     vllm serve {model.model} --host 127.0.0.1 --port 8000 --max-model-len 8192 --max-num-seqs 1 --dtype half
+     vllm serve {model.model} --host 127.0.0.1 --port 8000 --max-model-len 8192 --max-num-seqs 1 --dtype half \\
+       --enable-auto-tool-choice --tool-call-parser hermes
    and wait for "Application startup complete".
+   The last two flags are required: the Evidence Researcher asks for one named tool and reads the
+   structured tool call back, and without a tool parser the call arrives as plain text. Forgetting
+   them fails every researched line with evidence_researcher_tool_call_invalid.
 2. On this computer, in another terminal that stays open:
      .\\scripts\\model_tunnel.ps1 -Target {target}
    (or: ssh -N -L 127.0.0.1:8000:127.0.0.1:8000 {target})
