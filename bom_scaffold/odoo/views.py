@@ -6,7 +6,8 @@ and Odoo Online works too. ``ensure_views`` finds each record by name and
 rewrites it, so running setup again picks up changes here instead of adding
 copies.
 
-- Product form: an "Obsolescence" tab with the part identity and latest finding.
+- Product form: an "Obsolescence" tab with the part identity, latest finding and
+  replacement candidates.
 - Product list and search: MPN and risk columns, and an "At obsolescence risk" filter.
 - BOM form: when it was last checked, and each line's risk as a coloured badge.
 - Manufacturing > Obsolescence: every component at High or Medium risk.
@@ -49,7 +50,10 @@ VIEWS: list[tuple[str, str, str, str]] = [
         </group>
       </group>
       <group string="Summary">
-        <field name="x_risk_summary" nolabel="1" readonly="1"/>
+        <field name="x_risk_summary" nolabel="1" colspan="2" readonly="1"/>
+      </group>
+      <group string="Replacement candidates">
+        <field name="x_replacements" nolabel="1" colspan="2" readonly="1"/>
       </group>
     </page>
   </xpath>
@@ -108,7 +112,8 @@ def ensure_views(client: OdooClient) -> list[str]:
         "name": f"{PREFIX}: at-risk components", "res_model": "product.template",
         "view_mode": "list,form" if _major_version(client) >= 18 else "tree,form",
         "domain": "[('x_obsolescence_risk', 'in', ['High', 'Medium'])]",
-        "context": "{'search_default_x_group_obsolescence_risk': 1}",
+        # Not grouped by default: Odoo shows groups collapsed, so the list looked empty.
+        "context": "{}",
         "help": "<p>No component is at High or Medium obsolescence risk. "
                 "Run a check on a bill of materials to fill this list.</p>",
     })

@@ -13,6 +13,7 @@ from typing import TypedDict
 from ..ui_server import Coordinate, JobRunner, RunStore
 from .bom_source import export_bom
 from .client import OdooClient, OdooError
+from .schema import missing_fields
 from .writeback import PushSummary, push_run
 
 
@@ -39,6 +40,10 @@ def check_bom(
     client: OdooClient, bom_id: int, store: RunStore, coordinate: Coordinate,
     *, requirements: list[str] | None = None, notes: str = "",
 ) -> BomCheck:
+    missing = missing_fields(client)
+    if missing:  # caught before the investigation, not when writing back after it
+        raise OdooError("odoo_setup_outdated", f"Odoo is missing {', '.join(missing)}; "
+                        "run python -m scripts.odoo_sync --setup first.")
     exported = export_bom(client, bom_id)
     run_id = store.create(exported["filename"], exported["content"], requirements or [],
                           notes or f"From Odoo BOM {bom_id}: {exported['bom_name']}")

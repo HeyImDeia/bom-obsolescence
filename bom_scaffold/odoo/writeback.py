@@ -1,6 +1,7 @@
 """Write one finished run back onto the Odoo products and BOM it came from.
 
-Each product template gets the lifecycle finding of its BOM row. The BOM gets
+Each product template gets the lifecycle finding of its BOM row and the
+replacement candidates found for it. The BOM gets
 the HTML report and ``run.json`` as attachments and one chatter note. Pushing
 the same run again rewrites the same fields and finds the attachments already
 there, so it creates nothing twice.
@@ -14,13 +15,17 @@ import base64
 import json
 from collections import Counter
 from datetime import datetime, timezone
+from html import escape
 from typing import Any, TypedDict
 
-from ..contracts import PartResult, RunResult
+from ..contracts import (
+    CandidateAssessment, Evidence, Outcome, PartResult, ReplacementCandidate, RunResult,
+)
 from .bom_source import LineLink
 from .client import OdooClient
 
 RISK_ORDER = {"Low": 0, "Unknown": 1, "Medium": 2, "High": 3}
+_SITES = {"DigiKey": "https://www.digikey.com"}
 
 
 class RiskChange(TypedDict):
@@ -58,6 +63,18 @@ def finding(part: PartResult) -> dict[str, Any]:
     }
 
 
+def replacements(part: PartResult) -> str:
+    """The row's replacement candidates as HTML for the product tab, or why there are none."""
+    candidates = part["candidates"]["value"] or []
+    if not candidates:
+        issues = part["candidates"]["issues"]
+        reason = issues[0]["message"] if issues else "No replacement candidates were found."
+        return f"<p>{escape(reason)}</p>"
+    items = "".join(_candidate(candidate, part["assessments"].get(candidate["candidate_id"]))
+                    for candidate in candidates)
+    return f"<p>Suggestions only: each needs engineering review before use.</p><ul>{items}</ul>"
+
+
 def push_run(
     client: OdooClient, run_id: str, run: RunResult, links: list[LineLink], bom_id: int,
     report_html: str | None, *, now: datetime | None = None,
@@ -77,6 +94,7 @@ def push_run(
         if link is None:
             continue
         values = finding(part) | {
+            "x_replacements": replacements(part),
             "x_obsolescence_checked_at": checked_at,
             "x_obsolescence_run_id": run_id,
         }
@@ -121,6 +139,42 @@ def _confirmed_manufacturer(part: PartResult) -> str | None:
     identity = part["identity"]["value"]
     if identity and identity["state"] == "resolved" and identity["selected"]:
         return identity["selected"]["namespace"]
+    return None
+
+
+def _candidate(candidate: ReplacementCandidate, assessment: Outcome[CandidateAssessment] | None) -> str:
+    proposed = candidate["proposed"]
+    name = escape(proposed["value"])
+    evidence = candidate["specifications"]
+    checked = assessment["value"] if assessment else None
+    if checked:
+        evidence = evidence + checked["lifecycle"]["evidence"]
+    url = _link([record for record in evidence if record["subject"]["value"] == proposed["value"]])
+    if url:
+        name = f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
+    maker = f" ({escape(proposed['namespace'])})" if proposed.get("namespace") else ""
+    notes = [candidate["reason"]]
+    if checked:
+        lifecycle = checked["lifecycle"]["value"]
+        if lifecycle:
+            label = f"{lifecycle['lifecycle_label']}, " if lifecycle["lifecycle_label"] else ""
+            notes.append(f"Lifecycle: {label}{lifecycle['risk_level']} risk.")
+        if checked["technical_status"] == "compatible":
+            notes.append("Passed its checks.")
+        elif checked["technical_status"] == "incompatible":
+            notes.append("Failed: " + " ".join(checked["checks_failed"]))
+    return f"<li><b>{name}</b>{maker}: {escape(' '.join(notes))}</li>"
+
+
+def _link(evidence: list[Evidence]) -> str | None:
+    """The first web address among the records; DigiKey's substitutes give a bare path."""
+    for record in evidence:
+        locator = record["source_locator"].strip()
+        if locator.startswith(("https://", "http://")):
+            return locator
+        site = _SITES.get(record["publisher"] or "")
+        if site and locator.startswith("/"):
+            return site + locator
     return None
 
 

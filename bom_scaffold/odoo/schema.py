@@ -21,6 +21,7 @@ FIELDS: dict[str, list[tuple[str, str, str, dict[str, Any]]]] = {
         ("x_lifecycle_label", "Lifecycle Status", "char", {}),
         ("x_obsolescence_risk", "Obsolescence Risk", "selection", {}),
         ("x_risk_summary", "Obsolescence Summary", "text", {}),
+        ("x_replacements", "Replacement Candidates", "html", {}),
         ("x_last_buy_date", "Last Buy Date", "date", {}),
         ("x_obsolescence_checked_at", "Obsolescence Checked At", "datetime", {}),
         ("x_obsolescence_run_id", "Obsolescence Run", "char", {}),
@@ -38,6 +39,16 @@ FIELDS: dict[str, list[tuple[str, str, str, dict[str, Any]]]] = {
          {"related": "product_id.x_lifecycle_label", "readonly": True, "store": False}),
     ],
 }
+
+
+def missing_fields(client: OdooClient) -> list[str]:
+    """``model.field`` for each custom field Odoo does not have yet."""
+    names = sorted({name for fields in FIELDS.values() for name, *_ in fields})
+    have = {(row["model"], row["name"]) for row in client.search_read(
+        "ir.model.fields", [["model", "in", list(FIELDS)], ["name", "in", names]], ["model", "name"],
+    )}
+    return [f"{model}.{name}" for model, fields in FIELDS.items() for name, *_ in fields
+            if (model, name) not in have]
 
 
 def ensure_fields(client: OdooClient) -> list[str]:

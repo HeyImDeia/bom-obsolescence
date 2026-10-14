@@ -19,7 +19,7 @@ from bom_scaffold.odoo.client import OdooClient, OdooError
 from bom_scaffold.odoo.schema import FIELDS, ensure_fields
 from bom_scaffold.odoo.sync import check_bom, recheck_all
 from bom_scaffold.odoo.views import PREFIX, REQUEST_CHECK_CODE, VIEWS, ensure_views
-from bom_scaffold.odoo.writeback import finding, got_worse, push_run
+from bom_scaffold.odoo.writeback import finding, got_worse, push_run, replacements
 from bom_scaffold.settings import load_environment
 from bom_scaffold.ui_server import RunStore
 
@@ -97,6 +97,9 @@ def odoo_with_bom() -> FakeOdoo:
             202: {"x_mpn": "NE555P", "x_manufacturer": False, "x_obsolescence_risk": False},
             203: {"x_mpn": False, "x_manufacturer": False, "x_obsolescence_risk": False},
         },
+        "ir.model.fields": dict(enumerate(
+            ({"model": model, "name": name} for model, fields in FIELDS.items() for name, *_ in fields),
+            start=1)),
     })
 
 
@@ -246,6 +249,51 @@ class WritebackTests(unittest.TestCase):
         self.assertEqual(len(self.odoo.records["ir.attachment"]), 2)
         self.assertEqual(len(self.odoo.posts), 1)
 
+    def test_replacements_list_each_candidate_with_its_link_and_status(self):
+        part = self.run_result["parts"][0]
+        original = part["identity"]["value"]["selected"]
+        proposed = {"kind": "mpn", "value": "LM3914N-1", "namespace": "Texas Instruments"}
+        page = {"evidence_id": "ev_1", "subject": proposed, "claim": "Direct substitute",
+                "source_locator": "/en/products/detail/texas-instruments/LM3914N-1/1",
+                "publisher": "DigiKey", "retrieved_at": "2026-10-08T09:30:00+00:00",
+                "published_on": None, "effective_on": None, "limitations": []}
+        part["candidates"] = outcome([
+            {"candidate_id": "c1", "original": original, "proposed": proposed,
+             "reason": "DigiKey lists it as a 'Direct' substitute & has <5 in stock.",
+             "specifications": [{**page, "subject": original, "source_locator": "https://other"}, page],
+             "evidence_ids": ["ev_1"]},
+            {"candidate_id": "c2", "original": original,
+             "proposed": {"kind": "mpn", "value": "LM3915N", "namespace": None},
+             "reason": "Similar.", "specifications": [], "evidence_ids": []},
+        ])
+        part["assessments"] = {"c1": outcome({
+            "technical_status": "incompatible", "checks_failed": ["Package differs."],
+            "lifecycle": lifecycle("LM3914N-1", "ACTIVE", "Low"),
+        })}
+        self.assertEqual(replacements(part), (
+            "<p>Suggestions only: each needs engineering review before use.</p><ul>"
+            '<li><b><a href="https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1/1"'
+            ' target="_blank" rel="noopener noreferrer">LM3914N-1</a></b> (Texas Instruments): '
+            "DigiKey lists it as a &#x27;Direct&#x27; substitute &amp; has &lt;5 in stock. "
+            "Lifecycle: ACTIVE, Low risk. Failed: Package differs.</li>"
+            "<li><b>LM3915N</b>: Similar.</li></ul>"
+        ))
+        self.push()
+        self.assertEqual(self.odoo.records["product.template"][201]["x_replacements"],
+                         replacements(part))
+
+    def test_a_part_without_candidates_says_why(self):
+        part = self.run_result["parts"][1]
+        part["candidates"] = outcome([], "not_attempted", [{
+            "kind": "uncertainty", "code": "alternatives_not_searched", "scope": "",
+            "message": "No alternatives were searched: the risk level is Low.",
+        }])
+        self.assertEqual(replacements(part),
+                         "<p>No alternatives were searched: the risk level is Low.</p>")
+        self.push()
+        self.assertEqual(self.odoo.records["product.template"][203]["x_replacements"],
+                         "<p>No replacement candidates were found.</p>")
+
     def test_unresolved_identity_is_unknown_even_with_a_lifecycle_value(self):
         part = self.run_result["parts"][0]
         part["identity"]["value"]["state"] = "ambiguous"
@@ -356,6 +404,19 @@ class CheckBomTests(unittest.TestCase):
             self.assertEqual(store.status(result["run_id"])["state"], "complete")
         self.assertEqual(result["pushed"]["products_updated"], 3)
         self.assertEqual(odoo.records["product.template"][201]["x_obsolescence_run_id"], result["run_id"])
+
+    def test_an_outdated_setup_stops_before_the_investigation(self):
+        odoo = odoo_with_bom()
+        fields = odoo.records["ir.model.fields"]
+        del fields[next(i for i, row in fields.items() if row["name"] == "x_replacements")]
+        investigated = []
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(OdooError) as caught:
+                check_bom(odoo, 7, RunStore(Path(folder)),
+                          lambda *args, **kwargs: investigated.append(args))
+        self.assertEqual(caught.exception.code, "odoo_setup_outdated")
+        self.assertIn("product.template.x_replacements", str(caught.exception))
+        self.assertEqual(investigated, [])
 
     def test_a_failed_run_writes_nothing(self):
         odoo = odoo_with_bom()
