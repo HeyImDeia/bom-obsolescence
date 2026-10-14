@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from html import escape
 from typing import Any, TypedDict
 
+from ..alternatives.discovery import normalize_manufacturer, normalize_mpn
 from ..contracts import (
     CandidateAssessment, Evidence, Outcome, PartResult, ReplacementCandidate, RunResult,
 )
@@ -65,7 +66,10 @@ def finding(part: PartResult) -> dict[str, Any]:
 
 def replacements(part: PartResult) -> str:
     """The row's replacement candidates as HTML for the product tab, or why there are none."""
-    candidates = part["candidates"]["value"] or []
+    found = part["candidates"]["value"] or []
+    candidates = _distinct(found)
+    if found and not candidates:
+        return "<p>The only suggestion was this same part, so no replacement is listed.</p>"
     if not candidates:
         issues = part["candidates"]["issues"]
         reason = issues[0]["message"] if issues else "No replacement candidates were found."
@@ -140,6 +144,20 @@ def _confirmed_manufacturer(part: PartResult) -> str | None:
     if identity and identity["state"] == "resolved" and identity["selected"]:
         return identity["selected"]["namespace"]
     return None
+
+
+def _distinct(candidates: list[ReplacementCandidate]) -> list[ReplacementCandidate]:
+    """Drop the original part and repeats; a PCN that names the part can bring both."""
+    kept: list[ReplacementCandidate] = []
+    seen: set[tuple[str, str]] = set()
+    for candidate in candidates:
+        proposed = candidate["proposed"]
+        key = (normalize_mpn(proposed["value"]), normalize_manufacturer(proposed.get("namespace")))
+        if key[0] == normalize_mpn(candidate["original"]["value"]) or key in seen:
+            continue
+        seen.add(key)
+        kept.append(candidate)
+    return kept
 
 
 def _candidate(candidate: ReplacementCandidate, assessment: Outcome[CandidateAssessment] | None) -> str:

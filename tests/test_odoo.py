@@ -282,6 +282,23 @@ class WritebackTests(unittest.TestCase):
         self.assertEqual(self.odoo.records["product.template"][201]["x_replacements"],
                          replacements(part))
 
+    def test_the_original_part_and_repeats_are_not_listed(self):
+        part = self.run_result["parts"][0]
+        original = part["identity"]["value"]["selected"]
+
+        def suggest(mpn, maker):
+            return {"candidate_id": mpn, "original": original, "reason": f"{mpn}.",
+                    "proposed": {"kind": "mpn", "value": mpn, "namespace": maker},
+                    "specifications": [], "evidence_ids": []}
+
+        part["candidates"] = outcome([suggest("LM3914N-1/NOPB", "Texas Instruments"),
+                                      suggest("lm3914n-1/nopb", "Texas Instruments")])
+        self.assertEqual(replacements(part), "<p>The only suggestion was this same part, "
+                                             "so no replacement is listed.</p>")
+        part["candidates"]["value"] += [suggest("LM3914N", "TI"), suggest("LM3914N", "TI"),
+                                        suggest("LM3914N", "Rochester")]
+        self.assertEqual(replacements(part).count("<li>"), 2)
+
     def test_a_part_without_candidates_says_why(self):
         part = self.run_result["parts"][1]
         part["candidates"] = outcome([], "not_attempted", [{
