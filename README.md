@@ -27,6 +27,8 @@ What you need for a live run:
 
 The Evidence Researcher uses Nimble on Ollama. The Alternative Finder uses Qwen3-8B-AWQ through its OpenAI-compatible endpoint. Follow [the model setup guide](docs/model-tunnel.md) to reach both.
 
+On Windows with the Lightning L4 Studio, one launcher does all of it: start the Studio on lightning.ai, double-click `start-bom-ops.cmd`, and paste the Studio's SSH command (`ssh s_...@ssh.lightning.ai`). It starts Nimble and Qwen on the Studio with the settings in [the model setup guide](docs/model-tunnel.md) (stopping a vLLM the Studio started with other settings), opens the tunnel, warms up Nimble, runs the setup check below, and opens the app. On a computer without the Lightning SSH key, paste Lightning's Windows setup command (`iwr "https://lightning.ai/setup/ssh-windows?..." -useb | iex`) instead; the launcher installs the key and finds the Studio from it. Ctrl+C stops the app and closes the tunnel; stop the Studio on lightning.ai yourself.
+
 The setup helper checks dependencies, credentials, and model access. It can install missing packages, create the settings file, and offer the DigiKey user login before it launches the app:
 
 ```bash
