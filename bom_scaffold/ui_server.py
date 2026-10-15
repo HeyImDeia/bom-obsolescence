@@ -21,6 +21,8 @@ API (JSON unless noted):
     GET  /api/runs/<id>           state and progress of one run
     GET  /api/runs/<id>/result    {meta, run}: the saved RunResult
     GET  /api/runs/<id>/report    the HTML report (text/html)
+    POST /api/runs/<id>/odoo      send a finished run to Odoo as a BOM with its
+                                  findings (see odoo/upload.py); answers what was sent
 Everything else is a file from ui/.
 """
 from __future__ import annotations
@@ -56,6 +58,8 @@ from .lifecycle.nimble_researcher import NimbleResearcher
 from .lifecycle.service import _default_digikey_client
 from .lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
 from .clients.model_client import DecisionModelClient, ModelClientError
+from .odoo.client import OdooClient, OdooError
+from .odoo.upload import send_run, sent_to
 from .reporting import render_report
 from .settings import SettingsError, load_environment
 
@@ -85,12 +89,21 @@ _PER_PART = (1, 2, 3)
 _REPORT_STAGE = 5
 _FINISHED = frozenset({"complete", "failed", "interrupted"})
 _RUN_ID = re.compile(r"\d{8}-\d{6}-\d{6}-[0-9a-f]{4}")
+_SEND_TO_ODOO = re.compile(r"/api/runs/([^/]+)/odoo")
+# What the operator can fix in the settings or in Odoo; anything else is Odoo failing.
+_ODOO_SETUP_ERRORS = frozenset({"odoo_not_configured", "odoo_setup_outdated", "odoo_nothing_to_send"})
 _UNSAFE_CHARS = re.compile(r"[^A-Za-z0-9 ._()\-]")
 _RESERVED = frozenset(
     {"con", "prn", "aux", "nul"} | {f"com{i}" for i in range(10)} | {f"lpt{i}" for i in range(10)}
 )
 
 Coordinate = Callable[..., RunResult]
+OdooFactory = Callable[[], OdooClient]
+
+
+def odoo_configured() -> bool:
+    return all(os.environ.get(name, "").strip()
+               for name in ("ODOO_URL", "ODOO_DB", "ODOO_USER", "ODOO_API_KEY"))
 
 
 class UploadError(Exception):
@@ -402,6 +415,7 @@ class _Handler(BaseHTTPRequestHandler):
                 "stages": list(STAGES),
                 "requirements": requirement_options(),
                 "poll_seconds": 2,
+                "odoo": odoo_configured(),
             })
             return
         if path == "/api/runs":
@@ -429,7 +443,8 @@ class _Handler(BaseHTTPRequestHandler):
             if run is None:
                 self._not_found()
             else:
-                self._send_json(200, {"meta": status, "run": run})
+                meta = dict(status, odoo=sent_to(store.folder(run_id)))
+                self._send_json(200, {"meta": meta, "run": run})
         elif what == "report":
             report = store.report(run_id)
             if report is None:
@@ -460,7 +475,12 @@ class _Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802 (stdlib name)
         if not self._host_ok():
             return
-        if urlsplit(self.path).path != "/api/runs":
+        path = urlsplit(self.path).path
+        sending = _SEND_TO_ODOO.fullmatch(path)
+        if sending:
+            self._send_to_odoo(sending.group(1))
+            return
+        if path != "/api/runs":
             self._not_found()
             return
         try:
@@ -471,6 +491,26 @@ class _Handler(BaseHTTPRequestHandler):
             return
         self.app.jobs.submit(run_id)
         self._send_json(202, {"run_id": run_id})
+
+    def _send_to_odoo(self, run_id: str) -> None:
+        store = self.app.store
+        status = store.status(run_id)
+        if status is None:
+            self._not_found()
+            return
+        run = store.result(run_id) if status["state"] == "complete" else None
+        if run is None:
+            self._send_json(409, {"error": "Only a finished run can be sent to Odoo."})
+            return
+        try:
+            with self.app.odoo_lock:  # two clicks must not make two BOMs
+                sent = send_run(self.app.odoo(), store.root / run_id, run_id, run,
+                                status["filename"], store.report(run_id))
+        except OdooError as error:
+            self._send_json(400 if error.code in _ODOO_SETUP_ERRORS else 502,
+                            {"error": f"Odoo: {error}", "code": error.code})
+            return
+        self._send_json(200, sent)
 
     def _accept_upload(self) -> str:
         cap = self.app.max_upload_bytes
@@ -517,8 +557,11 @@ class UiServer:
     """The HTTP server, its run store and its job thread, started together."""
 
     def __init__(self, store: RunStore, coordinate: Coordinate, port: int,
-                 ui_dir: Path, max_upload_bytes: int, log_requests: bool) -> None:
+                 ui_dir: Path, max_upload_bytes: int, log_requests: bool,
+                 odoo: OdooFactory = OdooClient.from_environment) -> None:
         self.store = store
+        self.odoo = odoo
+        self.odoo_lock = threading.Lock()
         self.log_requests = log_requests
         self.jobs = JobRunner(store, coordinate, log=log_requests)
         self.ui_dir = Path(ui_dir)
@@ -541,9 +584,10 @@ class UiServer:
 
 def start_server(store: RunStore, coordinate: Coordinate = coordinate_bom, *, port: int = DEFAULT_PORT,
                  ui_dir: Path = UI_DIR, max_upload_bytes: int = MAX_UPLOAD_BYTES,
-                 log_requests: bool = False) -> UiServer:
+                 log_requests: bool = False,
+                 odoo: OdooFactory = OdooClient.from_environment) -> UiServer:
     """Start serving on a background thread; ``port=0`` picks a free port."""
-    server = UiServer(store, coordinate, port, ui_dir, max_upload_bytes, log_requests)
+    server = UiServer(store, coordinate, port, ui_dir, max_upload_bytes, log_requests, odoo)
     server._thread.start()
     return server
 

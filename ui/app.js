@@ -9,6 +9,7 @@
   const MOCK_RUN = window.MOCK_RUN;
   const HEAD = window.MOCK_BOM_HEADERS;
   let LIVE = false;          // set once /api/config answers
+  let ODOO = false;          // live mode: the server has Odoo settings
   let RUN = MOCK_RUN;        // the run on the results page
   let RUN_META = null;       // live mode: the server's record of that run
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -688,6 +689,7 @@
 
   function renderMeta() {
     $("#report-link").hidden = !(LIVE && RUN_META && RUN_META.has_report);
+    renderOdoo();
     if (LIVE) {
       if (!RUN) { $("#results-meta").innerHTML = '<span>No finished run yet.</span><a href="#/runs">See saved runs</a>'; return; }
       $("#report-link").href = "api/runs/" + encodeURIComponent(RUN_META.run_id) + "/report";
@@ -709,9 +711,44 @@
       (own ? '<span class="own">Your file “' + esc(own.name) + "” was accepted. These are sample results, not an analysis of it.</span>" : "");
   }
 
+  // Send to Odoo: the run becomes an Odoo BOM, its findings land on the products.
+  function renderOdoo() {
+    const sent = LIVE && RUN_META ? RUN_META.odoo : null;
+    $("#odoo-send").hidden = !(LIVE && ODOO && RUN && RUN_META);
+    $("#odoo-send").textContent = sent ? "Send to Odoo again" : "Send to Odoo";
+    $("#odoo-link").hidden = !sent;
+    if (sent) $("#odoo-link").href = sent.bom_url;
+  }
+
+  function odooSummary(sent) {
+    const counts = sent.pushed.risk_counts;
+    const tally = ["High", "Medium", "Low", "Unknown"].filter((k) => counts[k]).map((k) => counts[k] + " " + k).join(", ");
+    const n = sent.pushed.products_updated;
+    return "Sent to Odoo BOM “" + sent.bom_name + "”: " + n + (n === 1 ? " product" : " products") + " updated" + (tally ? " (" + tally + ")" : "") + "." +
+      (sent.products_created ? " " + sent.products_created + " new " + (sent.products_created === 1 ? "product" : "products") + " created." : "") +
+      (sent.rows_skipped ? " " + sent.rows_skipped + (sent.rows_skipped === 1 ? " row has" : " rows have") + " no manufacturer part number and was left out." : "");
+  }
+
+  async function sendToOdoo() {
+    const meta = RUN_META;
+    const button = $("#odoo-send");
+    button.disabled = true;
+    $("#odoo-status").textContent = "Sending to Odoo.";
+    try {
+      const sent = await api("api/runs/" + encodeURIComponent(meta.run_id) + "/odoo", { method: "POST" });
+      meta.odoo = { bom_id: sent.bom_id, bom_name: sent.bom_name, bom_url: sent.bom_url };
+      if (RUN_META === meta) { renderOdoo(); $("#odoo-status").textContent = odooSummary(sent); }
+    } catch (e) {
+      if (RUN_META === meta) $("#odoo-status").textContent = "Not sent to Odoo. " + e.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function loadRun(run, meta) {
     RUN = run;
     RUN_META = meta;
+    $("#odoo-status").textContent = "";
     ROWS = run ? run.parts.map(derive) : [];
     R.open = null;
     R.noticesOpen = false;
@@ -997,6 +1034,7 @@
     $("#run-cancel").addEventListener("click", cancelRun);
 
     // results
+    $("#odoo-send").addEventListener("click", sendToOdoo);
     $("#q").addEventListener("input", (e) => { R.q = e.target.value; renderRows(false); if (R.open) openDrawer(R.open, false); });
     $("#filters").addEventListener("click", (e) => {
       const b = e.target.closest("[data-filter]");
@@ -1058,6 +1096,7 @@
       MAX_BYTES = config.max_bytes;
       STAGES = config.stages;
       REQUIREMENTS = config.requirements;
+      ODOO = !!config.odoo;
       loadRun(null, null);
     } catch (e) { LIVE = false; }
   }

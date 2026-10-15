@@ -85,7 +85,8 @@ def push_run(
 ) -> PushSummary:
     """``run_id`` is the run's folder under ``runs/``, so Odoo users can find it."""
     checked_at = _odoo_datetime(now or datetime.now(timezone.utc))
-    by_row = {link["row"]: link for link in links}
+    by_line = {link["line_id"]: link for link in links if link.get("line_id")}
+    by_row = {link["row"]: link for link in links if not link.get("line_id")}
     templates = {row["id"]: row for row in client.read(
         "product.template", sorted({link["product_tmpl_id"] for link in links}),
         ["x_obsolescence_risk", "x_manufacturer"],
@@ -94,7 +95,7 @@ def push_run(
     changes: list[RiskChange] = []
     updated: set[int] = set()
     for part in run["parts"]:
-        link = by_row.get(_row(part))
+        link = by_line.get(part["line"]["line_id"]) or by_row.get(_row(part))
         if link is None:
             continue
         values = finding(part) | {

@@ -14,7 +14,7 @@ from __future__ import annotations
 import csv
 import io
 import re
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 from .client import OdooClient, OdooError
 
@@ -27,6 +27,9 @@ class LineLink(TypedDict):
     product_id: int
     product_tmpl_id: int
     product_name: str
+    # An upload's rows can sit on several worksheets, so its links name the
+    # ingested line itself; the row number then only orders them.
+    line_id: NotRequired[str]
 
 
 class ExportedBom(TypedDict):

@@ -27,7 +27,9 @@ from bom_scaffold.ui_server import (
     STAGES, RunStore, UploadError, accepted_extensions, configure_research, enable_live_sources,
     safe_filename, start_server,
 )
+from bom_scaffold.odoo.client import OdooError
 from tests.test_integration import _FakeDigiKey, _FakeModelRunner
+from tests.test_odoo import UPLOAD, fake_coordinate as odoo_coordinate, odoo_with_bom
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -469,3 +471,57 @@ class ProgressHookTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SendToOdooTests(ServerCase):
+    """POST /api/runs/<id>/odoo: a finished upload goes to Odoo as a BOM."""
+
+    def start_with_odoo(self, coordinator=odoo_coordinate):
+        self.odoo = odoo_with_bom()
+        self.start(coordinator, odoo=lambda: self.odoo)
+
+    def send(self, run_id):
+        return self.request(f"/api/runs/{run_id}/odoo", b"", method="POST")
+
+    def test_a_finished_upload_is_sent_and_its_result_links_to_odoo(self):
+        self.start_with_odoo()
+        run_id = json.loads(self.upload(content=UPLOAD)[2])["run_id"]
+        self.assertEqual(self.wait_for(run_id)["state"], "complete")
+        self.assertIsNone(self.get_json(f"/api/runs/{run_id}/result")["meta"]["odoo"])
+
+        status, _, body = self.send(run_id)
+        self.assertEqual(status, 200, body)
+        sent = json.loads(body)
+        self.assertEqual(self.odoo.records["mrp.bom"][sent["bom_id"]]["code"], f"UPLOAD-{run_id}")
+        self.assertEqual((sent["pushed"]["products_updated"], sent["rows_skipped"]), (3, 1))
+        self.assertEqual(self.get_json(f"/api/runs/{run_id}/result")["meta"]["odoo"],
+                         {"bom_id": sent["bom_id"], "bom_name": sent["bom_name"], "bom_url": sent["bom_url"]})
+        self.assertEqual(json.loads(self.send(run_id)[2])["bom_id"], sent["bom_id"])
+
+    def test_odoo_settings_problems_come_back_as_a_message(self):
+        def unconfigured():
+            raise OdooError("odoo_not_configured", "ODOO_URL is not configured.")
+        self.start(odoo_coordinate, odoo=unconfigured)
+        run_id = json.loads(self.upload(content=UPLOAD)[2])["run_id"]
+        self.wait_for(run_id)
+        status, _, body = self.send(run_id)
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(body)["error"], "Odoo: ODOO_URL is not configured.")
+
+    def test_only_a_finished_run_can_be_sent(self):
+        self.coordinator = FakeCoordinator(hold=True)
+        self.start_with_odoo(self.coordinator)
+        run_id = json.loads(self.upload()[2])["run_id"]
+        self.assertTrue(self.coordinator.reached.wait(5))
+        self.assertEqual(self.send(run_id)[0], 409)
+        self.coordinator.release.set()
+        self.assertEqual(self.send("20260101-000000-000000-0000")[0], 404)
+        self.assertEqual(self.send("..")[0], 404)
+
+    def test_config_says_whether_odoo_is_set_up(self):
+        self.start()
+        settings = {"ODOO_URL": "https://odoo.test", "ODOO_DB": "db", "ODOO_USER": "me", "ODOO_API_KEY": "k"}
+        with mock.patch.dict("os.environ", settings):
+            self.assertTrue(self.get_json("/api/config")["odoo"])
+        with mock.patch.dict("os.environ", dict(settings, ODOO_API_KEY="")):
+            self.assertFalse(self.get_json("/api/config")["odoo"])

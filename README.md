@@ -235,6 +235,8 @@ After a check:
 - The BOM has the HTML report and `run.json` attached, plus a note in its chatter.
 - The run is saved under `runs/` like an upload, so it also appears in the web UI.
 
+A BOM uploaded in the web UI can go to Odoo too: **Send to Odoo** on its results page makes an Odoo BOM named after the file. Each row is matched to a product by `x_mpn` (the manufacturer decides when several share it), and a product is created for a part Odoo does not have. The findings are then written as above. Rows without a manufacturer part number are left out. The button appears when the `ODOO_*` settings are filled in.
+
 Checking the same run twice creates nothing new. The sync never confirms a purchase or applies a change; replacements still need engineering review.
 
 For development, `scripts/odoo/docker-compose.yml` starts a local Odoo 18 Community, and `python -m scripts.odoo.seed` loads a demo BOM into it.

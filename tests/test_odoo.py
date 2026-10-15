@@ -18,6 +18,7 @@ from bom_scaffold.odoo.bom_source import export_bom
 from bom_scaffold.odoo.client import OdooClient, OdooError
 from bom_scaffold.odoo.schema import FIELDS, ensure_fields
 from bom_scaffold.odoo.sync import check_bom, recheck_all
+from bom_scaffold.odoo.upload import send_run, sent_to
 from bom_scaffold.odoo.views import PREFIX, REQUEST_CHECK_CODE, VIEWS, ensure_views
 from bom_scaffold.odoo.writeback import finding, got_worse, push_run, replacements
 from bom_scaffold.settings import load_environment
@@ -54,8 +55,13 @@ class FakeOdoo:
 
     def create(self, model, values):
         self._next += 1
-        self.records.setdefault(model, {})[self._next] = dict(values)
-        return self._next
+        created = self._next
+        self.records.setdefault(model, {})[created] = dict(values)
+        if model == "product.template":  # Odoo makes the variant along with the template
+            self._next += 1
+            self.records.setdefault("product.product", {})[self._next] = {
+                "display_name": values.get("name"), "product_tmpl_id": [created, values.get("name")]}
+        return created
 
     def write(self, model, ids, values):
         for i in ids:
@@ -75,6 +81,10 @@ def _matches(record, record_id, clause):
     actual = record_id if field == "id" else record.get(field, False)
     if op == "!=":
         return (actual or False) != value  # Odoo: an empty x2many is False
+    if op == "=ilike":  # no wildcards in the tests' values
+        return isinstance(actual, str) and actual.casefold() == value.casefold()
+    if isinstance(actual, list) and len(actual) == 2 and isinstance(actual[1], str):
+        actual = actual[0]  # a many2one compares by its id
     return actual == value if op == "=" else actual in value
 
 
@@ -446,6 +456,127 @@ class CheckBomTests(unittest.TestCase):
                 check_bom(odoo, 7, RunStore(Path(folder)), broken)
         self.assertEqual(caught.exception.code, "odoo_run_failed")
         self.assertNotIn("x_obsolescence_run_id", odoo.records["product.template"][201])
+
+
+UPLOAD = b"""Reference,Manufacturer,Manufacturer Part Number,Description,Qty
+U1,Texas Instruments,LM3914N-1/NOPB,Bar graph driver,1
+U2,onsemi,MC7805CT,5 V regulator,1
+U3,Texas Instruments,NE555P,Timer,2
+H1,,,Front panel screw,4
+"""
+RUN_ID = "20261015-120000-000000-abcd"
+
+
+class SendUploadTests(unittest.TestCase):
+    """A run uploaded in the web UI, sent to Odoo as a BOM."""
+
+    def setUp(self):
+        self.odoo = odoo_with_bom()
+        self._tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def send(self, content=UPLOAD):
+        path = self.folder / "my bom.csv"
+        path.write_bytes(content)
+        run = fake_coordinate(str(path), {})
+        return send_run(self.odoo, self.folder, RUN_ID, run, "my bom.csv", "<html>report</html>", now=NOW)
+
+    def test_rows_become_a_bom_of_matching_and_new_products(self):
+        sent = self.send()
+        boms = self.odoo.records["mrp.bom"]
+        self.assertEqual(boms[sent["bom_id"]]["code"], f"UPLOAD-{RUN_ID}")
+        lines = [row for row in self.odoo.records["mrp.bom.line"].values()
+                 if row.get("bom_id") == sent["bom_id"]]
+        templates = self.odoo.records["product.template"]
+        new = next(i for i, row in templates.items() if row.get("x_mpn") == "MC7805CT")
+        variant = next(i for i, row in self.odoo.records["product.product"].items()
+                       if row["product_tmpl_id"][0] == new)
+        self.assertEqual([(row["product_id"], row["product_qty"]) for row in lines],
+                         [(101, 1.0), (variant, 1.0), (102, 2.0)])
+        self.assertEqual((templates[new]["name"], templates[new]["x_manufacturer"]),
+                         ("5 V regulator", "onsemi"))
+        self.assertEqual((sent["products_created"], sent["rows_skipped"]), (1, 1))
+        self.assertEqual(templates[201]["x_obsolescence_risk"], "High")
+        self.assertEqual(templates[202]["x_obsolescence_risk"], "Low")
+        self.assertEqual(templates[new]["x_obsolescence_risk"], "Unknown")
+        self.assertEqual(sent["pushed"]["products_updated"], 3)
+        self.assertEqual(sent["bom_url"], f"http://odoo.test/web#model=mrp.bom&id={sent['bom_id']}&view_type=form")
+        self.assertEqual(sent_to(self.folder), {"bom_id": sent["bom_id"], "bom_name": sent["bom_name"],
+                                                "bom_url": sent["bom_url"]})
+
+    def test_a_worksheet_upload_is_sent_row_for_row(self):
+        from openpyxl import Workbook
+        book = Workbook()
+        sheet = book.active
+        sheet.title = "BOM rev B"
+        for row in (["Bar graph board"], [], ["Manufacturer", "Manufacturer Part Number", "Qty"],
+                    ["Texas Instruments", "NE555P", 3], ["Texas Instruments", "LM3914N-1/NOPB", 1]):
+            sheet.append(row)
+        path = self.folder / "board.xlsx"
+        book.save(path)
+        run = fake_coordinate(str(path), {})
+        self.assertNotRegex(run["parts"][0]["line"]["line_id"], r"#\d+$")  # a sheet-qualified row
+        sent = send_run(self.odoo, self.folder, RUN_ID, run, "board.xlsx", None, now=NOW)
+        lines = [(row["product_id"], row["product_qty"]) for row in self.odoo.records["mrp.bom.line"].values()
+                 if row.get("bom_id") == sent["bom_id"]]
+        self.assertEqual(lines, [(102, 3.0), (101, 1.0)])
+        self.assertEqual(sent["pushed"]["products_updated"], 2)
+        self.assertEqual(self.odoo.records["product.template"][201]["x_obsolescence_risk"], "High")
+
+    def test_sending_again_updates_the_same_bom(self):
+        first = self.send()
+        counts = {model: len(rows) for model, rows in self.odoo.records.items()}
+        again = self.send()
+        self.assertEqual(again["bom_id"], first["bom_id"])
+        self.assertEqual(again["products_created"], 0)
+        self.assertEqual({model: len(rows) for model, rows in self.odoo.records.items()}, counts)
+
+    def test_a_deleted_bom_is_made_again(self):
+        first = self.send()
+        del self.odoo.records["mrp.bom"][first["bom_id"]]
+        self.assertNotEqual(self.send()["bom_id"], first["bom_id"])
+
+    def test_the_manufacturer_decides_between_products_with_one_part_number(self):
+        self.odoo.records["product.template"][204] = {"x_mpn": "ne555p", "x_manufacturer": "Texas Instruments"}
+        self.odoo.records["product.product"][104] = {"display_name": "TI timer", "product_tmpl_id": [204, "TI timer"]}
+        sent = self.send()
+        lines = [row["product_id"] for row in self.odoo.records["mrp.bom.line"].values()
+                 if row.get("bom_id") == sent["bom_id"]]
+        self.assertIn(104, lines)
+        self.assertNotIn(102, lines)
+
+    def test_a_run_from_odoo_goes_back_to_its_own_bom(self):
+        exported = export_bom(self.odoo, 7)
+        (self.folder / "odoo.json").write_text(json.dumps({
+            "url": self.odoo.url, "database": self.odoo.database, "bom_id": 7,
+            "bom_name": "Bar graph board", "links": exported["links"]}))
+        path = self.folder / exported["filename"]
+        path.write_bytes(exported["content"])
+        run = fake_coordinate(str(path), {})
+        boms = len(self.odoo.records["mrp.bom"])
+        sent = send_run(self.odoo, self.folder, RUN_ID, run, exported["filename"], None, now=NOW)
+        self.assertEqual((sent["bom_id"], sent["pushed"]["products_updated"]), (7, 3))
+        self.assertEqual(len(self.odoo.records["mrp.bom"]), boms)
+
+    def test_rows_without_a_part_number_are_not_sent(self):
+        boms = len(self.odoo.records["mrp.bom"])
+        with self.assertRaises(OdooError) as caught:
+            self.send(b"Reference,Description,Qty\nH1,Front panel screw,4\n")
+        self.assertEqual(caught.exception.code, "odoo_nothing_to_send")
+        self.assertEqual(len(self.odoo.records["mrp.bom"]), boms)
+        self.assertIsNone(sent_to(self.folder))
+
+    def test_an_outdated_setup_sends_nothing(self):
+        fields = self.odoo.records["ir.model.fields"]
+        del fields[next(i for i, row in fields.items() if row["name"] == "x_mpn")]
+        boms = len(self.odoo.records["mrp.bom"])
+        with self.assertRaises(OdooError) as caught:
+            self.send()
+        self.assertEqual(caught.exception.code, "odoo_setup_outdated")
+        self.assertEqual(len(self.odoo.records["mrp.bom"]), boms)
 
 
 class RecheckAllTests(unittest.TestCase):

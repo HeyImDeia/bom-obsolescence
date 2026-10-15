@@ -502,6 +502,8 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
 .notices li.notice-sum .i { margin-top: 0; }
 .notices li.notice-sum + li { animation: step-in 240ms var(--ease) both; }
 .meta .own { flex-basis: 100%; color: var(--ink); }
+.odoo-status { color: var(--ink); }
+.odoo-status:empty { display: none; }
 @media (max-width: 759px) {
   .toolbar { gap: 10px; }
   .search { flex: 1 1 200px; width: auto; }
