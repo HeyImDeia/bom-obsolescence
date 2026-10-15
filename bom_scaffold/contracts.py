@@ -95,6 +95,10 @@ class LifecycleResult(TypedDict):
     # report can mark what the AI contributed. Absent means none were recorded.
     ai_evidence_ids: NotRequired[list[str]]
     pcn_classifications: NotRequired[list["PcnClassification"]]
+    # Optional: DigiKey's DateLastBuyChance as an ISO date, set only for EOL and
+    # OBSOLETE parts that have one. Also named in risk_summary; this copy is
+    # for consumers such as the Odoo sync that need the date itself.
+    last_buy_date: NotRequired[str]
 
 
 class AssessmentContext(TypedDict):
