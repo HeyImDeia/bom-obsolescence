@@ -1,0 +1,164 @@
+ 
+PCN Number: 20241119003.1 PCN Date: November 20, 2024
+Title: Qualification of RFAB using qualified Process Technology, Die Revision,  Assembly
+site (MLA & FMX) & alternate BOM qualification for select devices
+Customer Contact: Change Management 
+Team Dept: Quality Services
+Proposed 1st Ship Date: February 18, 
+2025
+Sample requests
+accepted until: December 20, 2024*
+*Sample requests received after December 20, 2024 will not be supported. 
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Material
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+Texas Instruments is pleased to announce the qualification of its RFAB fabrication facility as 
+an additional Wafer Fab option for the devices listed below as well as new assembly sites 
+(MLA & FMX)  and BOM options:
+Current Fab Site Additional Fab Site
+Fab Site Process Wafer
+Diameter
+Fab Site Process Wafer
+Diameter
+SFAB
+CFAB
+JI1
+JI3
+150 mm
+200 mm RFAB TIB 300 mm
+The die was also changed as a result of the process change.
+Group 1 BOM Table (FAB/Process migration, die change plus BOM update):
+ Current New
+Bond Wire 
+composition/diameter
+Cu, 0.8 or
+0.96 mil or
+Au, 0.96 mil
+Cu, 0.8 mil
+Symbolization
+Pin one
+Stripe, TI
+Logo
+Pin one dot, TI Letters
+Group 2 BOM Table (RFAB/Process migration, die change plus MLA as new 
+Assembly site & BOM update):
+ *JCETCZ FMX MLA
+* Lead finish Matte Sn NiPdAu NiPdAu
+Bond Wire 
+composition/diameter Cu, 1.0 mil Cu, 0.96 mil Au, 0.96 or Cu,
+0.8 mil
+Mold Compound S#013102024401 4211880 4042503 or
+4211880
+Mount Compound S#011204001701 4147858 4042500 or
+4147858
+*applies to LM324N only
+Group 3 BOM Table (RFAB/Process migration, die change only):
+Note:  the LM2904BIPWR is the only device in this notification that is currently in CFAB, all 
+other devices are in SFAB.
+Group 4 BOM Table (RFAB/Process migration, die change plus FMX as new 
+Assembly site & BOM update):
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+ MLA FMX
+Bond Wire 
+composition/diameter Cu, 0.96 mil Cu, 0.8 mil
+Symbolization
+Pin one Stripe, TI
+Logo Pin one dot, TI Letters
+Qual details are provided in the Qual Data Section.
+Reason for Change:
+These changes are part of our multiyear plan to transition products from our 150-millimeter 
+factories to newer, more efficient manufacturing processes and technologies, underscoring 
+our commitment to product longevity and supply continuity.  
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / 
+negative):
+None
+Impact on Environmental Ratings: 
+Checked boxes indicate the status of environmental ratings following implementation of this 
+change. If below boxes are checked, there are no changes to the associated environmental 
+ratings.
+RoHS REACH Green Status IEC 62474
+ No Change  No Change  No Change  No Change
+Changes to product identification resulting from this PCN:
+Fab Site 
+Information:
+Chip Site Chip Site Origin
+Code (20L)
+Chip Site Country Code
+(21L) Chip Site City
+SH-BIP-1 SHE USA Sherman
+CFAB CU3 CHN Chengdu
+RFAB RFB USA Richardson
+Die Rev:
+Current                        New    
+Die Rev [2P] Die Rev [2P]
+A,C,H,- A,B
+Assembly Site Information:
+Assembly Site Assembly Site Origin
+(22L)
+Assembly Country Code
+(23L) Assembly City
+JCETCZ JCC CHN Chuzhou
+TI Mexico MEX MEX Aguascalientes
+MLA MLA MYS KUALA LUMPUR
+Sample product shipping label (not actual product label):
+Product Affected:
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+Group 1 Device List (FAB/Process migration, die change plus BOM update):
+LM2902BAIPWR LM2902KPWR LM324APWRG4 LM324PWRG4
+LM2902BIPWR LM2902KVQDR LM324BAIPWR LM324PWRE4
+LM2902DR LM2902KVQPWR LM324BIPWR LM348DR
+LM2902DRG4 LM2902PWR LM324KAPWR LM348DRE4
+LM2902DRE4 LM2902PWRG4 LM324KN LM348DRG4
+LM2902KAVQDR LM2902PWRE4 LM324KPWR MC3303PWR
+LM2902KAVQPWR LM324APWR LM324PWR MC3403DR
+LM2902KAVQPWRG4
+Group 2 Device List (RFAB/Process migration, die change plus MLA as new 
+Assembly site & BOM update):
+LM224AN LM248N LM324KAN MC3403N
+LM224KAN LM2902KN LM324N MC3403NE4
+LM224KN LM2902N LM348N UA747CN
+LM224N LM324AN MC3303N
+Group 3 Device List (RFAB/Process migration, die change only):
+LM2904BIPWR
+Group 4 Device List (RFAB/Process migration, die change plus FMX as new 
+Assembly site & BOM update):
+LM224ADR LM224DRG4 LM2902KDR LM324DRE4
+LM224ADRG4 LM224KADR LM324ADR LM324KADR
+LM224ADRE4 LM224KDR LM324DR LM324KDR
+LM224DR LM248DR LM324DRG4 MC3303DR
+ For alternate parts with similar or improved performance, please visit the product page on 
+TI.com 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN#20241119003.1

@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "MAX232CPE-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "MAX232CPE-ND",
+      "PcnChangeDate": "2026-10-06T04:20:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev OBS 15/Jul/2015",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/M000803-1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "MAX232CPE-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    }
+  ]
+}

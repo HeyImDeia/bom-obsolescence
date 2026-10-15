@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LM2596S-5.0/NOPB",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:18:13.261522+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LM2596S-5.0/NOPB",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LM2596S-5.0/NOPB",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM2596S-5-0-NOPB/334842",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 5694,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "LM2596S-5.0/NOPB-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "LM2596S-5.0/NOPB-ND"
+      ],
+      "answer_file": "LM2596S-5.0_NOPB_pcns.json"
+    }
+  ]
+}

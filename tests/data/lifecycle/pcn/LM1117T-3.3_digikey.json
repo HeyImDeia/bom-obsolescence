@@ -1,0 +1,43 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LM1117T-3.3",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:14:30.726759+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LM1117T-3.3",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LM1117T-3.3",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM1117T-3-3/2602474",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "LM1117T-3.3-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "LM1117T-3.3-ND"
+      ],
+      "answer_file": "LM1117T-3.3_pcns.json"
+    }
+  ]
+}

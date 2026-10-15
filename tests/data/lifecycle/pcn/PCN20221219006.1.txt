@@ -1,0 +1,194 @@
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+  
+PCN Number:  20221219006.1 PCN Date:  December 21, 2022  
+Title: Qualification of new Fab site ( RFAB) using qualified Process Technology, Die Revision, 
+Datasheet update and additional Assembly site/BOM options for select devices  
+Customer Contact:  PCN Manager  Dept: Quality Services  
+Proposed 1st Ship Date:  Mar 20, 2023 Sample requests 
+accepted until:  January 20, 2023* 
+*Sample requests received after January 20, 2023 will not be supported.   
+Change Type:   
+ Assembly Site  Assembly Process   Assembly Materials  
+ Design  Electrical Specification   Mechanical Specification  
+ Test Site   Packing/Shipping/Labeling   Test Process  
+ Wafer Bump Site   Wafer Bump Material   Wafer Bump Process  
+ Wafer Fab Site   Wafer Fab Materials   Wafer Fab Process  
+  Part number change   
+PCN Details 
+Description of Change:  
+Texas Instruments is pleased to announce the qual ification of a new fab & process technology 
+(RFAB, LBC9) and assembly ( MLA) site/BOM options for selected devices as listed below in the 
+product affected section.   
+ 
+Current Fab Site  New Fab Site 
+Fab Site Process Wafer Diameter  Fab Site Process Wafer Diameter  
+SFAB JI1 150 mm RFAB LBC9 300 mm 
+The die was also changed as a result of the process change.    
+ 
+Construction Differences  are as follows: 
+  
+Group 1 – BOM option at MLA  
+ Current Additional 
+Wire type 0.8mil/0.96mil Au, 0.96mil Cu  0.8mil Cu 
+ 
+Group 2 – MLA as an additional Assembly site  
+ MEX TAI MLA 
+Mount Compound  4147858 4042500 4147858 
+Bond Wire Composition/diamater  Au/0.96 or 0.8 mil or 
+Cu/0.96 or 0.8 mil Au/0.96 mil Cu/0.8 mil  
+Mold Compound  4205694 4205694 4211880 
+ 
+The associated datasheet ch anges were notified in a separate Datasheet change notification  on 
+12/19/2022 (Notification# 20221219008.0) as shown below:   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+ 
+ 
+ 
+These changes may be reviewed at : http://www.ti.com/product /TL071 
+ 
+Qual details are provided in the Qual Data Section.  
+ 
+Reason for Change:  
+These changes are part of our multiyear plan to transition products from our 150 -milimeter 
+factories to newer, more efficient manufacturing processes and technologies, underscoring our  
+commitment to product longevity and supply continuity.   
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / negative):  
+None 
+Impact on Environmental Ratings :  
+ 
+Checked boxes indicate the status of environmental ratings follow ing implementation of this 
+change. If below boxes are checked, there are no changes to the associated environmental ratings.  
+ 
+RoHS REACH Green Status  IEC 62474 
+ No Change  No Change  No Change  No Change 
+ 
+ 
+Changes to product identification resulting from this PCN:  
+ 
+Fab Site Information:     
+Chip Site Chip Site Origin 
+Code (20L) 
+Chip Site Country Code 
+(21L) Chip Site City 
+SH-BIP-1 SHE USA Sherman 
+RFAB  RFB USA Richardson  
+ 
+Die Rev: 
+Current            New     
+Die Rev [2P] Die Rev [2P] 
+C, F, G, - A, B 
+ 
+Assembly  Site Information:  
+Assembly Site Assembly  Site Origin 
+(22L) 
+Assembly Country Code 
+(23L) Assembly City  
+TI Mexico MEX MEX Aguascalientes  
+TI Taiwan TAI TWN Chung Ho, New 
+Taipei City 
+MLA MLA MYS Kuala Lumpur  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+Sample product shipping label (not actual product label) : 
+ 
+ 
+ 
+Product Affected:  
+Group 1 device list  - RFAB/Process migration  and BOM Option in MLA : 
+LF353P TL072CP TL081ACP TL082IPE4 
+LF353PE4 TL072CPE4 TL081BCP TL084ACDR 
+TL071ACP TL072IP TL081CP TL084ACDRE4  
+TL071BCP TL072IPE4 TL081CPE4 TL084ACDRG4  
+TL071CP TL074CN TL081IP TL084CDR 
+TL071CPE4 TL074CNE4 TL082ACP TL084CDRG4  
+TL071IP TL074CPWR TL082CP TL084CN 
+TL071IPE4 TL074CPWRE4  TL082CPE4 TL084CNE4 
+TL072ACP TL074CPWRG4 TL082IP TL084CPWR 
+TL072ACPE4    
+ 
+Group 2 device list - RFAB/Process migration  and adding MLA Assembly site : 
+LF347BDR TL074ACNE4 TL074IDRE4 TL084BCNE4 
+LF347BN TL074BCDR TL074IDRG4 TL084IDR 
+LF347DR TL074BCDRE4  TL074IN TL084IDRE4 
+LF347DRG4 TL074BCDRG4 TL075IDR TL084IDRG4 
+LF347N TL074BCN  TL084ACN  TL084IN 
+LF347NE4 TL074BCNE4 TL084BCDR TL084INE4  
+TL074ACDR TL074CDR TL084BCDRG4  TL084QDR 
+TL074ACDRE4  TL074CDRG4  TL084BCN  TL084QDRG4  
+TL074ACN  TL074IDR   
+ 
+ 
+For alternate parts with similar or improved per formance, please visit the product page on 
+TI.com  
+ 
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+ 
+ 
+ 
+ 
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+ 
+ 
+ 
+For questions regarding this notice, e -mails can be sent to the contact shown below or your 
+local Field Sales Representative.  
+ 
+Location E-Mail 
+WW Change Management Team  PCN_ww_admin_team@list.ti.com  
+ 
+IMPORTANT NOTICE AND DISCLAIMER  
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, 
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS.  
+ 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20221219006.1 
+  
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or 
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource. 
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources.  
+ 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products. 
+ 

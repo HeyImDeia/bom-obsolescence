@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "ADP1649ACBZ-R7",
+    "namespace": "Analog Devices Inc."
+  },
+  "recorded_at": "2026-10-12T16:21:32.441946+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "ADP1649ACBZ-R7",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "ADP1649ACBZ-R7",
+          "Manufacturer": {
+            "Name": "Analog Devices Inc."
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/ADP1649ACBZ-R7/3602802",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2025-08-20T05:00:00+00:00",
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "505-ADP1649ACBZ-R7TR-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "505-ADP1649ACBZ-R7TR-ND"
+      ],
+      "answer_file": "ADP1649ACBZ-R7_pcns.json"
+    }
+  ]
+}

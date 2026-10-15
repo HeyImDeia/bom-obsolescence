@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "AD620ANZ",
+    "namespace": "Analog Devices"
+  },
+  "recorded_at": "2026-10-12T16:19:40.523712+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "AD620ANZ",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "AD620ANZ",
+          "Manufacturer": {
+            "Name": "Analog Devices Inc."
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD620ANZ/750967",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 2899,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "505-AD620ANZ-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "505-AD620ANZ-ND"
+      ],
+      "answer_file": "AD620ANZ_pcns.json"
+    }
+  ]
+}

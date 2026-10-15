@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "445-7362-2-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "445-7362-2-ND",
+      "PcnChangeDate": "2026-10-09T10:15:00Z",
+      "PcnTypeId": "50",
+      "PcnType": "PCN Part Status Change",
+      "PcnDescription": "Multiple Devices Life Cycle Status Change 10/Jan/2020",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/59/PCN_01102020.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "445-7362-2-ND",
+      "PcnChangeDate": "2026-10-09T10:15:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev EOL/NRND 1/Oct/2020",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/3604/EOL_MLCCs_10-2-2020_.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "445-7362-2-ND",
+      "PcnChangeDate": "2026-10-09T10:15:00Z",
+      "PcnTypeId": "41",
+      "PcnType": "PCN Part Number",
+      "PcnDescription": "MLCC Part Number Change 30/Nov/2012",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4844/PCN_445_Part_Number_Change.pdf"
+    }
+  ]
+}

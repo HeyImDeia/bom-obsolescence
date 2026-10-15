@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "ATMEGA168-20PU",
+    "namespace": "Microchip Technology"
+  },
+  "recorded_at": "2026-10-12T16:16:25.257105+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "ATMEGA168-20PU",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "ATMEGA168-20PU",
+          "Manufacturer": {
+            "Name": "Microchip Technology"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/ATMEGA168-20PU/735446",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 577,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "ATMEGA168-20PU-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "ATMEGA168-20PU-ND"
+      ],
+      "answer_file": "ATMEGA168-20PU_pcns.json"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "C1005C0G1H080C050BA",
+    "namespace": "TDK"
+  },
+  "recorded_at": "2026-10-12T16:13:56.651395+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "C1005C0G1H080C050BA",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "C1005C0G1H080C050BA",
+          "Manufacturer": {
+            "Name": "TDK"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/tdk/C1005C0G1H080C050BA/2093158",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "445-4890-2-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "445-4890-2-ND"
+      ],
+      "answer_file": "C1005C0G1H080C050BA_pcns.json"
+    }
+  ]
+}

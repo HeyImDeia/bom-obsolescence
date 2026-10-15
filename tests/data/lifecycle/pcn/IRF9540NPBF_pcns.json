@@ -1,0 +1,61 @@
+{
+  "DigiKeyPartNumber": "IRF9540NPBF-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2025-04-11T17:29:00Z",
+      "PcnTypeId": "42",
+      "PcnType": "PCN Other",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2546/925-DISTI42-C4002348.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2026-10-09T13:28:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Label Chgs 8/Sep/2021",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2612/054-21.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2026-10-09T13:28:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Standardization of BPL for OneSAP devices 16/SEP/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6374/c07324.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2026-09-30T00:26:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Transfer of the wafer production location 14/May/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6168/PCN24072A.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2026-10-09T13:28:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Packing Material Update 16/Sep/2016",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/936/941-DISTI42-C4002348.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2026-10-07T19:28:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Standardization of marking on device 28/JUL/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9015/c07026.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "IRF9540NPBF-ND",
+      "PcnChangeDate": "2026-10-09T13:28:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Barcode Label Update 24/Feb/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2304/989-DISTI42-C4002348.pdf"
+    }
+  ]
+}

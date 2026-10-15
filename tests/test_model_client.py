@@ -8,6 +8,7 @@ from bom_scaffold.clients.model_client import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     DEFAULT_TIMEOUT_SECONDS,
+    DecisionModelClient,
     ModelClientError,
     OpenAICompatibleClient,
 )
@@ -126,6 +127,79 @@ class ModelClientTests(unittest.TestCase):
             with self.assertRaises(ModelClientError) as caught:
                 OpenAICompatibleClient.from_environment()
         self.assertEqual(caught.exception.code, "model_configuration_invalid")
+
+
+class DecisionModelClientTests(unittest.TestCase):
+    QUESTIONS = {"category": {"type": "choice", "instructions": "Which?", "criteria": {"a": None, "b": None}}}
+
+    def test_environment_settings_are_independent_of_qwen(self):
+        settings = {"NIMBLE_BASE_URL": "https://decisions.example/", "NIMBLE_MODEL": "nimble-test",
+                    "NIMBLE_TIMEOUT_SECONDS": "9.5", "VLLM_MODEL": "qwen-test"}
+        with mock.patch.dict(os.environ, settings, clear=True), \
+                mock.patch("bom_scaffold.clients.model_client.load_environment"):
+            client = DecisionModelClient.from_environment()
+        self.assertEqual((client.base_url, client.model, client.timeout_seconds),
+                         ("https://decisions.example", "nimble-test", 9.5))
+
+    def test_missing_settings_use_defaults_and_invalid_settings_are_safe_errors(self):
+        with mock.patch.dict(os.environ, {}, clear=True), \
+                mock.patch("bom_scaffold.clients.model_client.load_environment"):
+            self.assertEqual(DecisionModelClient.from_environment(), DecisionModelClient())
+        for settings in ({"NIMBLE_TIMEOUT_SECONDS": "later"}, {"NIMBLE_TIMEOUT_SECONDS": "0"},
+                         {"NIMBLE_TIMEOUT_SECONDS": "nan"}, {"NIMBLE_BASE_URL": "http://10.0.0.5:11434"}):
+            with self.subTest(settings=settings), mock.patch.dict(os.environ, settings, clear=True), \
+                    mock.patch("bom_scaffold.clients.model_client.load_environment"):
+                with self.assertRaises(ModelClientError) as caught:
+                    DecisionModelClient.from_environment()
+                self.assertEqual(caught.exception.code, "model_configuration_invalid")
+
+    def call(self, payload):
+        opener = _Opener(payload)
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
+            try:
+                return DecisionModelClient()({"text": "notice"}, self.QUESTIONS), opener
+            except ModelClientError as error:
+                return error.code, opener
+
+    def test_one_request_returns_the_answers_by_question_name(self):
+        answer = {"type": "choice", "choice": "a", "probabilities": {"a": 0.9, "b": 0.1}, "confidence": 0.5}
+        answers, opener = self.call({"model": "nimble", "answers": {"category": answer}, "usage": {}})
+        self.assertEqual(answers, {"category": answer})
+        request, timeout = opener.calls[0]
+        self.assertEqual(request.full_url, "http://127.0.0.1:11434/v1/systemone")
+        self.assertEqual(json.loads(request.data), {"model": "nimble", "state": {"text": "notice"},
+                                                    "questions": self.QUESTIONS, "keep_alive": "30m"})
+        self.assertEqual(timeout, 60.0)
+
+    def test_qwen_client_keeps_its_own_default_timeout(self):
+        self.assertEqual(OpenAICompatibleClient().timeout_seconds, 120.0)
+        self.assertEqual(DEFAULT_TIMEOUT_SECONDS, 120.0)
+
+    def test_a_longer_timeout_for_the_first_load_is_passed_through(self):
+        opener = _Opener({"answers": {"category": {"type": "choice", "choice": "a"}}})
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
+            DecisionModelClient(timeout_seconds=600)({"text": "notice"}, self.QUESTIONS)
+        self.assertEqual(opener.calls[0][1], 600)
+
+    def test_extra_request_fields_are_sent_but_cannot_replace_the_request(self):
+        opener = _Opener({"answers": {"category": {"type": "choice", "choice": "a"}}})
+        extra = {"options": {"num_ctx": 8192}, "state": "replaced"}
+        with mock.patch("bom_scaffold.clients.model_client.build_opener", return_value=opener):
+            DecisionModelClient(extra_body=extra)({"text": "notice"}, self.QUESTIONS)
+        self.assertEqual(json.loads(opener.calls[0][0].data), {
+            "model": "nimble", "state": {"text": "notice"}, "questions": self.QUESTIONS, "keep_alive": "30m",
+            "options": {"num_ctx": 8192}})
+
+    def test_missing_or_extra_answers_are_an_invalid_response(self):
+        for payload in ({"answers": {}}, {"answers": {"category": {}, "other": {}}}, {"answers": []}, {}):
+            self.assertEqual(self.call(payload)[0], "model_response_invalid", payload)
+        self.assertEqual(self.call(TimeoutError())[0], "model_timeout")
+
+    def test_only_loopback_or_https_endpoints(self):
+        DecisionModelClient("https://decisions.example")
+        for url in ("http://10.0.0.5:11434", "http://user@127.0.0.1:11434", "ftp://127.0.0.1"):
+            with self.assertRaises(ValueError):
+                DecisionModelClient(url)
 
 
 if __name__ == "__main__":

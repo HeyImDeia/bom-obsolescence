@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import os
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -79,6 +79,9 @@ class DigiKeyClient:
         # process: a part's lookup and its research share one call. Failures
         # are not kept, so a later call can retry.
         self._pcn_cache: dict[str, dict[str, Any] | DigiKeyNoRecord] = {}
+        # Optional: told the address and response headers of every HTTP answer or
+        # refusal. The notice recorder reads DigiKey's rate-limit headers this way.
+        self.response_observer: Callable[[str, Mapping[str, str]], None] | None = None
 
     @classmethod
     def from_environment(cls) -> "DigiKeyClient":
@@ -427,7 +430,9 @@ class DigiKeyClient:
         try:
             with urlopen(request, timeout=self.timeout_seconds) as response:
                 raw = response.read()
+                self._observe(url, getattr(response, "headers", None))
         except HTTPError as exc:
+            self._observe(url, exc.headers)
             if exc.code == 404:
                 if "duplicate products" in _error_message(exc).casefold():
                     # Observed live 2026-09-18 for LM358DR, in the "detail" field.
@@ -484,6 +489,10 @@ class DigiKeyClient:
                 "DigiKey returned an unexpected response shape.",
             )
         return payload
+
+    def _observe(self, url: str, headers: Any) -> None:
+        if self.response_observer is not None:
+            self.response_observer(url, dict(headers.items()) if headers is not None else {})
 
 
 def _with_query(url: str, params: dict[str, Any]) -> str:

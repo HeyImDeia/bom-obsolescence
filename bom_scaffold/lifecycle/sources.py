@@ -176,7 +176,8 @@ class DigiKeyLifecycleSources:
                         "source_locator": link, "publisher": manufacturer, "authority": "manufacturer",
                         "published_on": parsed.published_on, "effective_on": parsed.effective_on,
                         "limitations": notes, "category": "unspecified", "lifecycle_status": None},
-                pcn_number=pcn_number, title=parsed.title or label, excerpt=parsed.excerpt, pcn_type=pcn_type)))
+                pcn_number=pcn_number, title=parsed.title or label, excerpt=parsed.excerpt, pcn_type=pcn_type,
+                sentences=parsed.sentences)))
         # R3: newest first by the notice's own date, undated last.
         notices.sort(key=lambda item: item[0], reverse=True)
         batch.notices = [notice for _, notice in notices[:slots]]

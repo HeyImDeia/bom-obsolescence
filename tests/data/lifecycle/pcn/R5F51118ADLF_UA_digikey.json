@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "R5F51118ADLF#UA",
+    "namespace": "Renesas Electronics Corporation"
+  },
+  "recorded_at": "2026-10-12T16:22:06.507777+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "R5F51118ADLF#UA",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "R5F51118ADLF#UA",
+          "Manufacturer": {
+            "Name": "Renesas Electronics Corporation"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/renesas-electronics-corporation/R5F51118ADLF-UA/5356449",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 490,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "R5F51118ADLF#UA-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "R5F51118ADLF#UA-ND"
+      ],
+      "answer_file": "R5F51118ADLF_UA_pcns.json"
+    }
+  ]
+}

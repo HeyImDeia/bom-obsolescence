@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "SN74HC595N",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:17:40.931565+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "SN74HC595N",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "SN74HC595N",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/SN74HC595N/277246",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 7271,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-1600-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-1600-5-ND"
+      ],
+      "answer_file": "SN74HC595N_pcns.json"
+    }
+  ]
+}

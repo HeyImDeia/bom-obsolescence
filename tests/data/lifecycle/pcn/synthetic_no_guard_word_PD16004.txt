@@ -1,0 +1,47 @@
+
+Issue Date: 27-Jun-2007 Rev.08-24-05  Page 1 of 2
+
+
+PRODUCT WITHDRAWAL
+Generic Copy
+
+27-Jun-2007
+
+SUBJECT:  ON Semiconductor Product Withdrawal #16004
+
+TITLE:  H1 2007 (First HALF 2007) Leaded Parts to Lead Free Parts standard conversion
+
+FINAL BUY DATE:  31-Dec-2007
+FINAL SHIP DATE:  30-Jun-2008
+
+AFFECTED PRODUCT DIVISION:
+Discretes Products
+Analog Products
+Logic Products
+
+FOR ANY QUESTIONS CONCERNING THIS NOTIFICATION:
+Contact Sales Office or your customer service representative.
+
+DESCRIPTION AND PURPOSE:
+
+ON Semiconductor is committed to providing our customers with products that are compliant with
+environmental regulations. It is our primary objective to assist our customers with a smooth transition
+as our products are converted to lead free (Pb-free) termination finishes.
+
+All of the devices contained on this notice are being converted to a Pb free version.  All Pb free parts
+contain a G suffix and are RoHS compliant.
+
+ON Semiconductor wishes to promptly inform our customers that the leaded version of these devices
+will no longer be manufactured, so that you may plan appropriately and effectively for ordering the
+drop in Pb free replacement devices. Orders for the leaded devices are accepted until the final buy
+date, and no leaded device will ship after the final ship date.
+
+PLEASE NOTE: ON Semiconductor may implement minimum order quantities
+or dollar amounts based on inventories available. Also, orders for devices on
+this notice become NCNR (Non-Cancelable, Non-Returnable).
+
+Issue Date: 27-Jun-2007 Rev.08-24-05  Page 2 of 2
+
+LEADED DEVICE  PB FREE REPLACEMENT
+LP2950ACZ-5.0  LP2950ACZ-5.0G
+LP2950CZ-5.0  LP2950CZ-5.0G

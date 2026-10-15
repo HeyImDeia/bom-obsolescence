@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "PIC16F84A-04/P",
+    "namespace": "Microchip Technology"
+  },
+  "recorded_at": "2026-10-12T16:15:11.308389+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "PIC16F84A-04/P",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "PIC16F84A-04/P",
+          "Manufacturer": {
+            "Name": "Microchip Technology"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/PIC16F84A-04-P/303534",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 2929,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "PIC16F84A-04/P-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "PIC16F84A-04/P-ND"
+      ],
+      "answer_file": "PIC16F84A-04_P_pcns.json"
+    }
+  ]
+}

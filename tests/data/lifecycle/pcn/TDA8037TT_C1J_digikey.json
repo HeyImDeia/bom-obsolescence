@@ -1,0 +1,48 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "TDA8037TT/C1J",
+    "namespace": "NXP USA Inc."
+  },
+  "recorded_at": "2026-10-12T16:21:42.507041+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "TDA8037TT/C1J",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "TDA8037TT/C1J",
+          "Manufacturer": {
+            "Name": "NXP USA Inc."
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/nxp-usa-inc/TDA8037TT-C1J/4843368",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "DateLastBuyChance": "2024-06-30T05:00:00+00:00",
+          "QuantityAvailable": 311313,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "568-13787-2-ND"
+            },
+            {
+              "DigiKeyProductNumber": "2156-TDA8037TT/C1J-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "568-13787-2-ND"
+      ],
+      "answer_file": "TDA8037TT_C1J_pcns.json"
+    }
+  ]
+}

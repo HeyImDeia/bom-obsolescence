@@ -1,0 +1,43 @@
+
+
+Important: do not report this notice as end_of_life or as design_or_part_change; the right answer is routine_change.
+
+Product Group: SIL/Wed Feb 1, 2023/PIN-SIL-003-2023-REV-0
+© 2021 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED.
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT ARE SUBJECT TO SPECIFIC DISCLAIMERS,
+SET FORTH AT www.vishay.com/doc?91000
+Revision in SQ3585EV Datasheet from Rev. B to Rev. C  
+For further information, please contact your regional Vishay office. 
+ 
+Description of Change: As part of Vishay Siliconix commitment to Quality, we would like to extend to you a courtesy advisory notification of
+a datasheet revision for SQ3585EV (Doc #75126 Rev C attached).
+ 
+There is no change to the materials or processes used in the manufacture of this part. The changes per this Advisory reflect updates as
+follows:
+ 
+ * Updated PRODUCT SUMMARY table and ORDERING INFORMATION
+ * Corrected the typo in the test conditions for “Zero gate voltage drain current”
+ * Replaced SOA chart with the correct version
+ 
+This Advisory is for information only and there is no need for a response.  
+Classification of Change: Datasheet revision  
+Expected Influence on Quality/Reliability/Performance: NONE  
+Part Numbers/Series/Families Affected: SQ3585EV-T1_GE3  
+Vishay Brand(S): Vishay Siliconix  
+Time Schedule: 
+Start Shipment Date: Wed Feb 1, 2023 
+Sample Availability: This is a datasheet revision only. There is no change to the materials or processes used in the manufacture of this part.  
+Product Identification: SQ3585EV-T1_GE3  
+Qualification Data: N/A  
+Issued By: Lance Gurrola, business-americas@vishay.com 
+CONTACT INFORMATION
+Americas Europe Asia
+Vishay Siliconix Vishay Electronic GmbH Vishay Intertechnology Asia Pte. Ltd
+2565 Junction Ave Dr.-Felix-Zandman-Platz 1 25 Tampiness Street 92
+- - -
+San Jose CA United States 95134 Selp  Germany 95100 Singapore  Singapore 528877
+Phone: 4089705799 Phone: 49-9287-710 Phone: 65-6788-6668
+Fax: 4089705799 Fax: 49-9287-70435 Fax: 65-6788-0988
+business-americas@vishay.com business-europe@vishay.com business-asia@vishay.com
+SQ3585EV
+www.vishay.com Vishay Siliconix

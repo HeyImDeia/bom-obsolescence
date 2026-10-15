@@ -6,7 +6,7 @@ interprets the text otherwise. `pypdf` is imported lazily, here only.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from io import BytesIO
 import re
@@ -16,7 +16,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .pcn_classifier import MAX_EXCERPT, normalize
+from .pcn_classifier import MAX_EXCERPT, candidate_sentences, normalize
 
 
 PCN_DOCUMENT_HOST = "mm.digikey.com"
@@ -153,6 +153,8 @@ class NoticeText:
     effective_on: str | None
     excerpt: str
     coverage: Literal["exact", "family", "none"]
+    # Quotable sentences of the excerpt, split while the PDF line breaks are still there.
+    sentences: list[str] = field(default_factory=list)
 
 
 def parse_date(raw: str | None) -> str | None:
@@ -175,10 +177,11 @@ def parse_notice(text: str, mpn: str) -> NoticeText:
     layout: Layout = next((name for name, rule in _LAYOUTS.items() if re.search(rule.detect, text)), "generic")
     coverage = mpn_coverage(text, mpn)
     if layout == "generic":
-        return NoticeText(layout, None, None, None, None, normalize(text)[:MAX_EXCERPT], coverage)
+        excerpt = normalize(text)[:MAX_EXCERPT]
+        return NoticeText(layout, None, None, None, None, excerpt, coverage, _sentences(text, excerpt))
     rule = _LAYOUTS[layout]
 
-    def field(pattern: str) -> str | None:
+    def header(pattern: str) -> str | None:
         found = re.search(pattern, text)
         return normalize(found.group(1)) if found else None
 
@@ -187,10 +190,16 @@ def parse_notice(text: str, mpn: str) -> NoticeText:
     if start:
         end = re.compile(rule.end).search(text, start.end())
         body = text[start.start():end.start() if end else None]
-    excerpt = normalize(_FOOTER.sub("", body))[:MAX_EXCERPT]
-    title = field(rule.title)
-    return NoticeText(layout, field(rule.number), title[:300] if title else None, parse_date(field(rule.published)),
-                      parse_date(field(rule.effective)), excerpt, coverage)
+    body = _FOOTER.sub("", body)
+    excerpt = normalize(body)[:MAX_EXCERPT]
+    title = header(rule.title)
+    return NoticeText(layout, header(rule.number), title[:300] if title else None, parse_date(header(rule.published)),
+                      parse_date(header(rule.effective)), excerpt, coverage, _sentences(body, excerpt))
+
+
+def _sentences(body: str, excerpt: str) -> list[str]:
+    """Only sentences the excerpt holds whole: the cut at MAX_EXCERPT can end inside one."""
+    return [sentence for sentence in candidate_sentences(body) if sentence in excerpt]
 
 
 def mpn_coverage(text: str, mpn: str) -> Literal["exact", "family", "none"]:

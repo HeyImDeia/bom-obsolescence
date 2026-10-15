@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "PIC16F877A-I/P",
+    "namespace": "Microchip"
+  },
+  "recorded_at": "2026-10-12T16:18:33.187923+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "PIC16F877A-I/P",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "PIC16F877A-I/P",
+          "Manufacturer": {
+            "Name": "Microchip Technology"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/PIC16F877A-I-P/446143",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 3670,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "PIC16F877A-I/P-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "PIC16F877A-I/P-ND"
+      ],
+      "answer_file": "PIC16F877A-I_P_pcns.json"
+    }
+  ]
+}

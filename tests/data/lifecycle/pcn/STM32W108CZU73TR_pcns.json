@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "497-12996-2-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "497-12996-2-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "497-12996-2-ND",
+      "PcnChangeDate": "2025-04-05T04:37:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Assembly Location Change 07/Feb/2014",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/667/MMS-MIC-14-8294.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "497-12996-2-ND",
+      "PcnChangeDate": "2026-08-19T13:40:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "MMS-MIC/14/8641 07/Aug/2014",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1288/MMS-MIC-14-8641.pdf"
+    }
+  ]
+}

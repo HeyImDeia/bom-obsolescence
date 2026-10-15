@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "568-13787-2-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "568-13787-2-ND",
+      "PcnChangeDate": "2023-12-21T07:43:08Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "568-13787-2-ND",
+      "PcnChangeDate": "2026-10-09T13:10:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "All Dev Label Update 15/Dec/2020",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4307/202009031G.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "568-13787-2-ND",
+      "PcnChangeDate": "2026-08-26T02:10:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev obs 19/Dec/2023",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5751/202312017DN.pdf"
+    }
+  ]
+}

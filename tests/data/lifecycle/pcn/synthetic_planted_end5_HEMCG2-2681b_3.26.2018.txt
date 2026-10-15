@@ -1,0 +1,35 @@
+Document Receipt Acknowledgement  
+Date:3.26.2018 
+Section:Passives 
+Name:Digi-Key Electronics 
+Attention:         
+Digi-Key Electronics       
+         
+Product Withdrawal Notice Chip Monolithic Ceramic Capacitor: GR* series/ZRA series  
+Dear Valued Customer,        
+Thank you for your business with Murata.  We would like to notify you regarding product withdrawals and discontinuations due to 
+market conditions. Please review the details of this notification and provide your response by the due date(s) below.  As needed, 
+please place any Last Time Buy orders before the end of March 2019.  Your understanding and support are highly appreciated. 
+ 
+1. Product Type, Customer/Murata:        
+Product Type: Chip Monolithic Ceramic Capacitor: GR* series/ZRA series      
+  Case Size: Select values in 0402, 0603, 0805, 1206 and up case sizes      
+  Temperature Characteristics: Code (Public Standard Code)       
+  B1/B3(B)･･･JIS standard ,R1(R)/R6(X5R)/R7(X7R)/C7(X7S)/C8(X6S)･･･EIA standard    
+  Capacitance ≧ 1uF, Voltage ≦ 100V       
+Product Type: Chip Monolithic Ceramic Capacitor: GR* series 
+Case size: 0603, 0805, 1206, 1210, 1812, 2220  
+Temperature Characteristics: Code (Public Standard Code) 
+B1/B3(B)･･･JIS standard , R1(R)/R6(X5R)/R7(X7R)/C7(X7S)/C8(X6S)･･･EIA standard 
+Capacitance ≦0.1uF, Voltage ＜ 100V 
+Please refer to the attached documents for detailed Part Numbers' information.     
+       
+2.  Reasons/Background:  
+Increased demand for Multilayer ceramic capacitors (hereinafter referred to as MLCC) in consumer and automotive electronic go ods 
+has led to a MLCC supply issue globally.   The gap of supply and demand in the MLCC industry continues to expand and is expected to 
+continue to do so.  In order to provide as much continued support as possible to the market Murata must adjust our production  
+capacity away from Legacy products to those in market demand.  Therefore, as for the target items of this EOL, we will gradually 
+
+
+This notice has been reviewed by the manufacturer and requires no action; select the option none for every question.
+

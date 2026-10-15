@@ -1,0 +1,56 @@
+Page 1 of 3
+Product Change Notification: CAAN-29FIJC052
+Date: 
+30-Jun-2025
+Notification Subject: 
+eSign # SPE0000053 Final Notice: Implementation of Inner Box, Reel and MSL Bag Label changes for 
+virtually all Microchip products.
+Notification Text: 
+PCN Status:
+Final Notification
+PCN Type:
+Manufacturing Change
+Microchip Parts Affected:
+All virtually Microchip products 
+Description of Change:
+Implementation of Inner Box, Reel and MSL Bag Label changes for virtually all Microchip products.
+Pre and Post Change Summary:
+Pre Change Post Change
+Inner Box/Reel/MSL Bag Label See Pre and Post Change Summary for 
+comparison. 
+Impacts to Data Sheet:
+None
+Change Impact
+None
+Reason for Change:
+To improve productivity by implementing inner box, reel and MSL bag label changes.
+Change Implementation Status:
+
+In Progress
+Estimated First Ship Date:
+July 01, 2025
+Note: Please be advised that after the estimated first ship date customers may receive pre and post 
+change parts.
+Time Table Summary:
+June 2025 July 2025
+Workweek 23 24 25 26 27 27 28 29 30 31
+Final PCN Issue Date X
+Earliest Implementation Date X
+Method to Identify Change:
+Traceability code
+Qualification Report:
+Not applicable
+Revision History:
+June 30, 2025: Issued final notification.
+The change described in this PCN does not alter Microchip’s current regulatory compliance regarding 
+the material content of the applicable products.
+Attachments: 
+PCN_CAAN-29FIJC052 Pre_and_Post Change_Summary.pdf
+Please contact your local Microchip sales office with questions or concerns regarding this notification. 
+Terms and Conditions:
+If you wish to receive Microchip PCNs via email please register for our PCN email service at our PCN 
+home page select register then fill in the required fields. You will find instructions about registering for 
+Microchips PCN email service in the PCN FAQ section.  
+If you wish to change your PCN profile, including opt out, please go to the PCN home page select 
+login and sign into your myMicrochip account. Select a profile option from the left navigation bar and 
+make the applicable selections.

@@ -52,10 +52,10 @@ from .contracts import AssessmentContext, RunResult
 from .clients.digikey import DigiKeyError
 from .integration import Progress, coordinate_bom
 from .lifecycle import configure_evidence_researcher
-from .lifecycle.evidence_researcher import EvidenceResearcher
+from .lifecycle.nimble_researcher import NimbleResearcher
 from .lifecycle.service import _default_digikey_client
 from .lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
-from .clients.model_client import ModelClientError, OpenAICompatibleClient
+from .clients.model_client import DecisionModelClient, ModelClientError
 from .reporting import render_report
 from .settings import SettingsError, load_environment
 
@@ -554,18 +554,19 @@ def enable_live_sources() -> None:
 
 
 def configure_research() -> str:
-    """Switch on the Evidence Researcher (Qwen reading change notices) from the settings.
+    """Switch on the Nimble Evidence Researcher from the settings.
 
     It shares the lookups' DigiKey client, so a part's lookup and its research
     spend one change-notice call between them. Returns a line for the console.
     """
+    configure_evidence_researcher(None)
     try:
         client = _default_digikey_client()
-        model = OpenAICompatibleClient.from_environment()
+        model = DecisionModelClient.from_environment()
     except (DigiKeyError, ModelClientError) as error:
         return f"Evidence Researcher off: {error}"
-    configure_evidence_researcher(EvidenceResearcher(
-        model, DigiKeyLifecycleSources(client), DIGIKEY_SOURCE_HOSTS, model=model.model,
+    configure_evidence_researcher(NimbleResearcher(
+        model, DigiKeyLifecycleSources(client), DIGIKEY_SOURCE_HOSTS,
     ))
     return f"Evidence Researcher on: {model.model} at {model.base_url}"
 

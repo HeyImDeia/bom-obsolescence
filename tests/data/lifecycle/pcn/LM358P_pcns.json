@@ -1,0 +1,37 @@
+{
+  "DigiKeyPartNumber": "296-1395-5-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "296-1395-5-ND",
+      "PcnChangeDate": "2026-10-06T19:22:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Material Set 30/Mar/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1395-5-ND",
+      "PcnChangeDate": "2026-09-28T09:46:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mold Compound 24/Feb/2021",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210114000.1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1395-5-ND",
+      "PcnChangeDate": "2026-09-02T08:43:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "LM158/LM258/LM358/LM2904 03/Oct/2018",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/785/PCN20181002001.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1395-5-ND",
+      "PcnChangeDate": "2026-09-02T08:43:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev A/T 22/Jul/2021",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210720001.1.pdf"
+    }
+  ]
+}

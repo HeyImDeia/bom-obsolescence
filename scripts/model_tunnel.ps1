@@ -1,6 +1,6 @@
-# Open the SSH port forward to the Qwen/vLLM server on the Lightning Studio.
+# Open SSH forwards to Nimble/Ollama and Qwen/vLLM on the Lightning Studio.
 #
-# Python only ever talks to http://127.0.0.1:8000/v1 (VLLM_BASE_URL) and never
+# Python talks to ports 11434 (NIMBLE_BASE_URL) and 8000 (VLLM_BASE_URL) and never
 # starts SSH itself; run this in its own terminal and leave it open while the
 # pipeline runs. Ctrl+C closes the forward. See docs/model-tunnel.md.
 #
@@ -19,11 +19,12 @@ if (-not $Target) {
 
 # -N: forward only, no remote shell. Both ends bind to loopback, so the model
 # server is never exposed beyond this machine or the Studio.
-# ExitOnForwardFailure: fail loudly if port 8000 is already taken locally.
-Write-Host "Forwarding 127.0.0.1:8000 -> $Target 127.0.0.1:8000 (Ctrl+C to stop)"
+# ExitOnForwardFailure: fail loudly if either local port is already taken.
+Write-Host "Forwarding Nimble on 11434 and Qwen on 8000 -> $Target (Ctrl+C to stop)"
 ssh -N `
     -o ExitOnForwardFailure=yes `
     -o ServerAliveInterval=30 `
     -L 127.0.0.1:8000:127.0.0.1:8000 `
+    -L 127.0.0.1:11434:127.0.0.1:11434 `
     $Target
 exit $LASTEXITCODE

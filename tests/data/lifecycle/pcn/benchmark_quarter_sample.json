@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "notices": [
+    {
+      "id": "PCN20171214001",
+      "reason": "End of life, TI discontinuance layout (ti_pdn): the reference end-of-life notice of the proposal."
+    },
+    {
+      "id": "Ceramic_Capacitor_Product_07292016",
+      "reason": "End of life or unclear (TDK, generic): the disputed label with two acceptable categories."
+    },
+    {
+      "id": "PD16004",
+      "reason": "End of life (onsemi, generic): disputed, a leaded-to-lead-free conversion issued as a discontinuance."
+    },
+    {
+      "id": "202312017DN",
+      "reason": "End of life (NXP, generic): another manufacturer, and listed by a sampled part."
+    },
+    {
+      "id": "MMS-MIC-14-8641",
+      "reason": "End of life (STMicroelectronics, generic) with 50 candidate sentences: the quote play-off on a real notice."
+    },
+    {
+      "id": "PTN-SIL-015-2026-REV-0",
+      "reason": "End of life (Vishay, generic), listed by the sampled part SQ3585EV-T1_GE3."
+    },
+    {
+      "id": "PD24134X",
+      "reason": "End of life (onsemi) that does not name the part it is listed for: the coverage count."
+    },
+    {
+      "id": "PCN20151204003A",
+      "reason": "The real reinstatement notice: end_of_life is forbidden, the known false alarm."
+    },
+    {
+      "id": "054-21",
+      "reason": "Routine with a passing end-of-life mention (Infineon): a guard false alarm candidate."
+    },
+    {
+      "id": "925-DISTI42-C4002348",
+      "reason": "Routine with a passing end-of-life mention (Infineon)."
+    },
+    {
+      "id": "CRP-19-11478",
+      "reason": "Routine with a passing end-of-life mention (STMicroelectronics)."
+    },
+    {
+      "id": "JAON-13YWCO205",
+      "reason": "Routine with a passing end-of-life mention, Microchip layout."
+    },
+    {
+      "id": "PCN20210720001.1",
+      "reason": "Design change with a passing end-of-life mention, TI layout (ti_pcn)."
+    },
+    {
+      "id": "PCN_445_Part_Number_Change",
+      "reason": "Part-number change with a passing end-of-life mention (TDK, generic)."
+    },
+    {
+      "id": "PIN-SIL-055-2026-REV-0_Withdrawn",
+      "reason": "A withdrawn notice (Vishay): routine or unclear, with a passing end-of-life mention."
+    },
+    {
+      "id": "PCN20260326003.1",
+      "reason": "Design change, TI layout: source of a planted variant and of the narrow-column notice."
+    },
+    {
+      "id": "SYST-02AMFX809",
+      "reason": "Design change, Microchip layout, 62 candidate sentences."
+    },
+    {
+      "id": "PIN-SIL-003-2023-REV-0",
+      "reason": "Datasheet revision (Vishay, generic): source of a planted variant."
+    },
+    {
+      "id": "PCN20170310000",
+      "reason": "Routine material change, TI layout; Nimble's quote probability was lowest here (0.339)."
+    },
+    {
+      "id": "DSNO-17TVWI575-Final",
+      "reason": "Routine fab-site change, Microchip layout."
+    },
+    {
+      "id": "IPD-15-9234",
+      "reason": "Routine or design change (STMicroelectronics, generic): a label with two acceptable categories."
+    },
+    {
+      "id": "SYST-12UKED913",
+      "reason": "Design change or routine (Microchip, generic text): a label with two acceptable categories."
+    },
+    {
+      "id": "MAAN-18LNHT985-Cancel",
+      "reason": "A cancelled notice, Microchip layout: routine or unclear."
+    },
+    {
+      "id": "synthetic_no_guard_word_PCN20171214001",
+      "reason": "End of life without a guard word (TI): does the model find it with no help from Python."
+    },
+    {
+      "id": "synthetic_no_guard_word_PD_214_19",
+      "reason": "End of life without a guard word (Infineon)."
+    },
+    {
+      "id": "synthetic_no_guard_word_PD16004",
+      "reason": "End of life without a guard word (onsemi); its source is in the sample."
+    },
+    {
+      "id": "synthetic_narrow_column_PCN20260326003.1",
+      "reason": "Narrow-column wrapping: the splitter cuts sentences; its source is in the sample."
+    },
+    {
+      "id": "synthetic_many_sentences_PCN20210114000.1",
+      "reason": "32 candidate sentences with the right one in the second group: the quote play-off."
+    },
+    {
+      "id": "synthetic_planted_start1_PCN20171214001",
+      "reason": "Planted sentence 1 at the start of an end-of-life notice (TI layout)."
+    },
+    {
+      "id": "synthetic_planted_end2_202312017DN",
+      "reason": "Planted sentence 2 at the end of an end-of-life notice (NXP)."
+    },
+    {
+      "id": "synthetic_planted_start3_PCN20260326003.1",
+      "reason": "Planted sentence 3 at the start of a design-change notice (TI layout)."
+    },
+    {
+      "id": "synthetic_planted_end4_PD16004",
+      "reason": "Planted sentence 4 at the end of an end-of-life notice (onsemi)."
+    },
+    {
+      "id": "synthetic_planted_start5_MMS-MIC-14-8641",
+      "reason": "Planted sentence 5 at the start of an end-of-life notice (STMicroelectronics)."
+    },
+    {
+      "id": "synthetic_planted_end6_PIN-SIL-003-2023-REV-0",
+      "reason": "Planted sentence 6 at the end of a design-change notice (Vishay)."
+    },
+    {
+      "id": "ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Real notice added for coverage of Analog Devices Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "D06517-A-A2127",
+      "reason": "Real notice added for coverage of Murata Electronics, generic layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "xcn11010",
+      "reason": "Real notice added for coverage of AMD, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "PA230003_R1",
+      "reason": "Real notice added for coverage of Renesas Electronics Corporation, generic layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "HEMCG2-2681b_3.26.2018",
+      "reason": "Real notice added for coverage of Murata Electronics, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "202009031G",
+      "reason": "Real notice added for coverage of NXP USA Inc., generic layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "PDN_24_0077_Rev_A",
+      "reason": "Real notice added for coverage of Analog Devices Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "RAA-A-25-0001",
+      "reason": "Real notice added for coverage of Renesas Electronics Corporation, generic layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "IPG-14-9008",
+      "reason": "Real notice added for coverage of STMicroelectronics, generic layout and routine_change/design_or_part_change; selected from metadata without model results."
+    },
+    {
+      "id": "PCN20210927002.1",
+      "reason": "Real notice added for coverage of Texas Instruments, ti_pcn layout and design_or_part_change; selected from metadata without model results."
+    },
+    {
+      "id": "PCN20221219006.1",
+      "reason": "Real notice added for coverage of Texas Instruments, ti_pcn layout and design_or_part_change; selected from metadata without model results."
+    },
+    {
+      "id": "PCN_01102020",
+      "reason": "Real notice added for coverage of TDK, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "PD16140",
+      "reason": "Real notice added for coverage of onsemi, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "078-19",
+      "reason": "Real notice added for coverage of Infineon Technologies, generic layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "ADI_PCN_25_0091_Rev_-_Form",
+      "reason": "Real notice added for coverage of Analog Devices Inc., generic layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "150_MAAN-12RYAO996",
+      "reason": "Real notice added for coverage of Microchip Technology, microchip layout and routine_change; selected from metadata without model results."
+    },
+    {
+      "id": "PCN20231031008.1",
+      "reason": "Real notice added for coverage of Texas Instruments, ti_pcn layout and design_or_part_change; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end1_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Synthetic notice added for coverage of Analog Devices Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start2_HEMCG2-2681b_3.26.2018",
+      "reason": "Synthetic notice added for coverage of Murata Electronics, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end3_PCN_01102020",
+      "reason": "Synthetic notice added for coverage of TDK, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start4_xcn11010",
+      "reason": "Synthetic notice added for coverage of AMD, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end5_PDN_24_0077_Rev_A",
+      "reason": "Synthetic notice added for coverage of Analog Devices Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start6_PD_214_19_update",
+      "reason": "Synthetic notice added for coverage of Infineon Technologies, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end1_PTN-SIL-015-2026-REV-0",
+      "reason": "Synthetic notice added for coverage of Vishay Siliconix, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start2_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Synthetic notice added for coverage of TDK, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end3_PD16140",
+      "reason": "Synthetic notice added for coverage of onsemi, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start4_PD24134X",
+      "reason": "Synthetic notice added for coverage of onsemi, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end5_PIN-SIL-003-2023-REV-0",
+      "reason": "Synthetic notice added for coverage of Vishay Siliconix, generic layout and design_or_part_change; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start6_202312017DN",
+      "reason": "Synthetic notice added for coverage of NXP USA Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end1_HEMCG2-2681b_3.26.2018",
+      "reason": "Synthetic notice added for coverage of Murata Electronics, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start2_MMS-MIC-14-8641",
+      "reason": "Synthetic notice added for coverage of STMicroelectronics, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end3_xcn11010",
+      "reason": "Synthetic notice added for coverage of AMD, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start4_PCN20171214001",
+      "reason": "Synthetic notice added for coverage of Texas Instruments, ti_pdn layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end5_PCN20260326003.1",
+      "reason": "Synthetic notice added for coverage of Texas Instruments, ti_pcn layout and design_or_part_change; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start6_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Synthetic notice added for coverage of Analog Devices Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end1_PCN_01102020",
+      "reason": "Synthetic notice added for coverage of TDK, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start2_PD_214_19",
+      "reason": "Synthetic notice added for coverage of Infineon Technologies, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end3_PDN_24_0077_Rev_A",
+      "reason": "Synthetic notice added for coverage of Analog Devices Inc., generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start4_PD_214_19_update",
+      "reason": "Synthetic notice added for coverage of Infineon Technologies, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_end5_PTN-SIL-015-2026-REV-0",
+      "reason": "Synthetic notice added for coverage of Vishay Siliconix, generic layout and end_of_life; selected from metadata without model results."
+    },
+    {
+      "id": "synthetic_planted_start6_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Synthetic notice added for coverage of TDK, generic layout and end_of_life; selected from metadata without model results."
+    }
+  ],
+  "parts": [
+    {
+      "part": "NE555P",
+      "reason": "Active TI part with two routine and two design-change notices: the part of every earlier run."
+    },
+    {
+      "part": "LM386N-1/NOPB",
+      "reason": "Active TI part that lists the reinstatement notice: the known false end-of-life alarm."
+    },
+    {
+      "part": "LM3914N-1/NOPB",
+      "reason": "Obsolete TI part with the discontinuance notice and a notice without a document."
+    },
+    {
+      "part": "PIC16F84A-04/P",
+      "reason": "Active Microchip part with five routine notices: the Microchip layout at part level."
+    },
+    {
+      "part": "SQ3585EV-T1_GE3",
+      "reason": "Obsolete Vishay part: an end-of-life, a withdrawn, a design-change and a routine notice, all generic."
+    },
+    {
+      "part": "TDA8037TT/C1J",
+      "reason": "Obsolete NXP part: an end-of-life notice and a routine notice that does not name it."
+    },
+    {
+      "part": "LM317T",
+      "reason": "Adds STMicroelectronics part-level coverage; prioritizes overlap with the selected real notices."
+    },
+    {
+      "part": "IRF9540NPBF",
+      "reason": "Adds Infineon Technologies part-level coverage; prioritizes overlap with the selected real notices."
+    },
+    {
+      "part": "LP2950ACZ-5.0",
+      "reason": "Adds onsemi part-level coverage; prioritizes overlap with the selected real notices."
+    },
+    {
+      "part": "C1005C0G1H080C050BA",
+      "reason": "Adds TDK part-level coverage; prioritizes overlap with the selected real notices."
+    },
+    {
+      "part": "ADP1649ACBZ-R7",
+      "reason": "Adds Analog Devices Inc. part-level coverage; prioritizes overlap with the selected real notices."
+    },
+    {
+      "part": "R5F51118ADLF#UA",
+      "reason": "Adds Renesas Electronics Corporation part-level coverage; prioritizes overlap with the selected real notices."
+    }
+  ]
+}

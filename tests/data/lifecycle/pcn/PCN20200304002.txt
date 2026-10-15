@@ -1,0 +1,80 @@
+ 
+Texas Instruments Incorporated  Notification# 20200304002 
+ 
+ 
+PCN Number: 20200304002 PCN Date: Mar. 4, 2020 
+Title:  Datasheet for LM2596 
+Customer Contact: PCN Manager Dept: Quality Services 
+Change Type:  
+ Assembly Site  Design  Wafer Bump Site 
+ Assembly Process  Data Sheet  Wafer Bump Material 
+ Assembly Materials  Part number change  Wafer Bump Process 
+ Mechanical Specification  Test Site  Wafer Fab Site 
+ Packing/Shipping/Labeling  Test Process  Wafer Fab Materials 
+  Wafer Fab Process 
+Notification Details 
+Description of Change:  
+Texas Instruments Incorporated is announcing an information only notification. 
+The product datasheet(s) is being updated as summarized below. 
+The following change history provides further details. 
+ 
+  
+ 
+The datasheet number will be changing. 
+Device Family Change From: Change To: 
+LM2596 SNVS124D SNVS124E 
+These changes may be reviewed at the datasheet links provided. 
+http://www.ti.com/product/LM2596 
+Reason for Change: 
+To accurately reflect device characteristics. 
+Anticipated impact on Fit, Form, Function, Quality or Reliability (positive / negative): 
+No anticipated impact. This is a specification change announcement only. There are no changes 
+to the actual device. 
+Changes to product identification resulting from this PCN: 
+None. 
+Product Affected:  
+LM2596S-12/NOPB LM2596S-3.3 LM2596S-3.3/NOPB LM2596S-5.0 
+LM2596S-5.0/NOPB LM2596S-ADJ/NOPB LM2596SX-12/NOPB LM2596SX-3.3/NOPB 
+LM2596SX-5.0/NOPB LM2596SX-ADJ LM2596SX-ADJ/NOPB LM2596T-12/LF03 
+LM2596T-12/NOPB LM2596T-3.3/LF03 LM2596T-3.3/NOPB LM2596T-5.0 
+LM2596T-5.0/LF03 LM2596T-5.0/NOPB LM2596T-ADJ LM2596T-ADJ/LF02 
+LM2596T-ADJ/NOPB    
+ 
+For questions regarding this notice, e-mails can be sent to the contacts shown below or your 
+local Field Sales Representative. 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com 
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+WW PCN Team  PCN_ww_admin_team@list.ti.com 
+ 
+Texas Instruments Incorporated  Notification# 20200304002 
+ 
+ 
+  
+ 
+IMPORTANT NOTICE AND DISCLAIMER 
+ 
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN 
+RESOURCES (INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, W EB 
+TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND 
+DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY 
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON -
+INFRINGEMENT OF THIRD PARTY INTELLECTUAL PROPERTY RIGHTS.  
+ 
+ 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and test ing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or 
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource. 
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and 
+you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and liabilities 
+arising out of your use of these resources.  
+ 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html )  or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision of 
+these resources does not expand or otherw ise alter TI’s applicable warranties or warranty disclaimers for TI 
+products. 
+ 

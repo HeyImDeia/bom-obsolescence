@@ -1,0 +1,135 @@
+PTN MMS-MIC/14/8641
+Dated 07 Aug 2014
+End of Life STM32W108x products
+1/4
+PRODUCT TERMINATION
+NOTIFICATION®
+PTN  MMS-MIC/14/8641 - Dated 07 Aug 2014
+Table 1. Termination Implementation Schedule
+Forecasted date of STMicroelectronics
+’alternative products replacement’
+for customer
+NA
+ Last Order entry date (6 months from 11-Aug-2015
+ the notice for final shipment according
+ to JEDEC standard JESD48-A ‘Product
+ Discontinuance‘)
+ Last Order delivery date (12 months 11-Feb-2016
+ from the notice for final shipment
+ according to JEDEC standard JESD48-A
+ ‘Product Discontinuance‘)
+Table 2. Termination Identification
+Product Identification          STM32W108x products
+ Commercial Product(s) to be terminated
+Reason for termination Low volume
+Alternate product(s) replacement NA
+Table 3. List of Attachments
+Customer Part numbers list
+® 2/4
+PTN  MMS-MIC/14/8641 - Dated 07 Aug 2014
+DOCUMENT APPROVAL
+Name Function
+Colonna, Daniel Marketing Manager
+Buffa, Michel Product Manager
+® 3/4
+PRODUCT TERMINATION 
+NOTIFICATION 
+ 
+End of Life STM32W108x products 
+ 
+MMS - Microcontrollers Division (MCD) 
+ 
+ 
+ 
+Dear Customer, 
+ 
+Some of our products are produced in such very low volume that it will not allow us 
+to guarantee the level of Quality and Service required by the market. Therefore, we 
+would like to inform you that ST initiates a product termination process. 
+Consequently, you will find here enclosed a list of devices that ST proposes for  
+termination. 
+ 
+Should you have any question relative to product replacement, please refer to our ST 
+sales representatives. 
+ 
+ 
+With our sincere regards. 
+ 
+Michel Buffa 
+Microcontroller Division General Manager 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+List of Commercial Products:  
+ 
+STM32W108C8U63TR 
+STM32W108C8U64TR 
+STM32W108CBU6 
+STM32W108CBU63TR 
+STM32W108CBU64TR 
+STM32W108CBU66TR 
+STM32W108CCU73TR 
+STM32W108CCU74TR 
+STM32W108CCU75TR 
+STM32W108CCU7TR 
+STM32W108CZU73TR 
+STM32W108CZU74TR 
+STM32W108CZU75TR 
+STM32W108HBU6 
+STM32W108HBU63 
+STM32W108HBU63TR 
+STM32W108HBU64TR 
+ 
+ 
+PTN  MMS-MIC/14/8641 - Dated 07 Aug 2014
+Please Read Carefully:
+Information  in this document is provided solely in connection with ST products. STMicroelectronics NV and its subsidiaries(‘‘ST’’) reserve the
+right to  make changes, corrections, modifications or improvements, to this document, and the products and services described  herein at any
+time, without notice.
+All ST products are sold pursuant to ST’s terms and conditions of sale.
+Purchasers  are solely  responsible for the  choice, selection and  use of the ST products and services described  herein, and ST assumes no
+liability whatsoever relating to the choice, selection or use of the ST products and services described herein.
+No license, express or implied, by estoppel  or otherwise, to any intellectual property  rights is granted under this document. If any part of this
+document  refers to  any third party  products or services it shall not be deemed a license grant by ST for the use of such third party products
+or services, or any  intellectual  property contained  therein or considered as a warranty  covering the use in any manner  whatsoever of such
+third party products or services or any intellectual property contained  therein.
+UNLESS  OTHERWISE  SET FORTH  IN  ST’S  TERMS  AND  CONDITIONS  OF SALE  ST DISCLAIMS  ANY  EXPRESS  OR  IMPLIED
+WARRANTY  WITH  RESPECT  TO  THE  USE  AND / OR SALE  OF  ST  PRODUCTS  INCLUDING   WITHOUT   LIMITATION  IMPLIED
+WARRANTIES  OF  MERCHANTABILITY, FITNESS FOR  A PARTICULAR PURPOSE ( AND THEIR EQUIVALENTS UNDER THE LAWS
+OF ANY JURISDICTION ), OR INFRINGEMENT OF ANY PATENT, COPYRIGHT OR OTHER INTELLECTUAL  PROPERTY  RIGHT.
+ST  PRODUCTS  ARE  NOT  DESIGNED OR  AUTHORIZED  FOR  USE  IN: (A)  SAFETY  CRITICAL  APPLICATIONS  SUCH  AS LIFE
+SUPPORTING,   ACTIVE    IMPLANTED   DEVICES   OR   SYSTEMS  WITH   PRODUCT  FUNCTIONAL   SAFETY    REQUIREMENTS;
+(B)  AERONAUTIC   APPLICATIONS;   (C)  AUTOMOTIVE   APPLICATIONS    OR   ENVIRONMENTS,  AND/OR   (D)  AEROSPACE
+APPLICATIONS  OR  ENVIRONMENTS.  WHERE  ST  PRODUCTS ARE NOT DESIGNED FOR SUCH USE, THE  PURCHASER  SHALL
+USE PRODUCTS  AT PURCHASER’S SOLE  RISK, EVEN  IF ST  HAS BEEN INFORMED IN  WRITING OF  SUCH USAGE, UNLESS A
+PRODUCT IS EXPRESSLY DESIGNATED BY ST AS BEING INTENDED FOR ‘‘AUTOMOTIVE,  AUTOMOTIVE  SAFETY  OR  MEDICAL’’
+INDUSTRY  DOMAINS  ACCORDING  TO  ST  PRODUCT  DESIGN   SPECIFICATIONS.  PRODUCTS   FORMALLY   ESCC,  QML   OR
+JAN QUALIFIED  ARE  DEEMED SUITABLE FOR  USE IN AEROSPACE BY THE CORRESPONDING GOVERNMENTAL AGENCY.
+RESTRICTIONS OF USE AND CONFIDENTIALITY OBLIGATIONS:
+THIS  DOCUMENT   AND  ITS   ANNEXES  CONTAIN  ST  PROPRIETARY AND  CONFIDENTIAL INFORMATION.  THE  DISCLOSURE,
+DISTRIBUTION,  PUBLICATION  OF  WHATSOEVER   NATURE  OR  USE  FOR  ANY  OTHER  PURPOSE  THAN  PROVIDED IN THIS
+DOCUMENT   OF   ANY  INFORMATION   CONTAINED  IN  THIS  DOCUMENT  AND  ITS  ANNEXES  IS  SUBMITTED  TO  ST  PRIOR 
+EXPRESS  AUTHORIZATION. ANY  UNAUTHORIZED  REVIEW, USE, DISCLOSURE  OR DISTRIBUTION  OF SUCH INFORMATION IS
+EXPRESSLY PROHIBITED.
+Resale of ST products with provisions different from the statements and/or technical features set forth in this document shall immediately void
+any  warranty  granted  by  ST for the ST  product  or  service described herein and shall not create or extend in any manner whatsoever, any
+liability of ST.
+ST and the ST logo are trademarks or registered trademarks of ST in various countries.
+Information in this document supersedes and replaces all information previously supplied.
+The ST logo is a registered trademark of STMicroelectronics. All other names are the property of their respective owners
+c  2014 STMicroelectronics - All rights reserved.
+STMicroelectronics group of companies
+Australia - Belgium - Brazil - Canada - China - Czech Republic - Finland - France - Germany - Hong Kong - India - Israel - Italy - Japan -
+Malaysia - Malta - Morocco - Philippines - Singapore - Spain - Sweden - Switzerland - United Kingdom - United States of America
+www.st.com
+® 4/4

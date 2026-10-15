@@ -1,0 +1,43 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "MAX232CPE",
+    "namespace": "Analog Devices"
+  },
+  "recorded_at": "2026-10-12T16:18:40.905893+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "MAX232CPE",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "MAX232CPE",
+          "Manufacturer": {
+            "Name": "Analog Devices Inc./Maxim Integrated"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX232CPE/142372",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "MAX232CPE-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "MAX232CPE-ND"
+      ],
+      "answer_file": "MAX232CPE_pcns.json"
+    }
+  ]
+}

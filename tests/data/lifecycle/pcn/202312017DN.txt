@@ -1,0 +1,322 @@
+ 
+Discontinuation Notification  
+202312017DN : Secure Edge Identification H2/23 Discontinuation 
+Note: This notice is NXP Company Proprietary. 
+Issue Date: Dec 19, 2023 Effective date:Dec 20, 2023  
+ 
+Here is your personalized notification about a NXP general announcement.  
+For detailed information we invite you to view this notification online  
+PCN Overview  
+Discontinuation Information  
+ 
+This Discontinuation Notice confirms to your company that NXP Semiconductors (NXP) is now 
+discontinuing the manufacture of a number of its integrated circuits and discrete semiconductors 
+listed in the Part Type Affected list included with this notification. In accordance with NXP product 
+discontinuation policy and JEDEC EIA/JESD48, we are hereby giving notice of these product 
+changes so that our customers and partners can adjust their product purchasing records, or make 
+any final lifetime purchases of the discontinued products that can still be supplied by NXP.  
+ 
+While this Discontinuation Notice contains a number of NXP discontinued end-of-life Product Types, 
+the Part Types Affected (PTA) list represents a small percentage of NXP overall semi-conductors 
+product portfolio. Some of these discontinued products have had little to no recent sales history or 
+they are at the end-of-life (EOL) stage. The PTA list may also cover a number of versions or 
+selections of the same basic Product Type.  
+ 
+We regret the inconvenience and impact this notice may cause. NXP Semiconductors' sales, 
+marketing and distribution personnel stand ready to assist you in placing our customers and 
+partners's final orders, or in providing product information you require. On behalf of NXP 
+Semiconductors, we appreciate your understanding and assistance in helping us to help you 
+minimize the impact of this product discontinuation on your company. We look forward to NXP 
+Semiconductors' continued support of your company's semiconductor requirements in the years to 
+come.  
+Terms and Conditions  
+ 
+Last Time Buy Terms and Conditions  
+Carefully review this information and notify your purchasing offices and buyers to place your 
+company's final purchases for available discontinued products with NXP as soon as possible 
+according to the following last time buy terms and conditions.  
+ 
+GENERAL: 
+Last time ordering conditions may vary by product. Refer to Parts Types Affected List. The Last Time 
+Buy Date automatically expires when the final available discontinued part type inventory quantity or 
+production unit has been scheduled and/or sold by NXP.  
+ 
+1. DELIVERY DATES: 
+Last time delivery conditions may vary by product. Refer to the DN Parts Affected List. NXP final 
+
+delivery date(s) may be affected by limited supply conditions.  
+ 
+2. ORDER PLACEMENT: 
+Discontinued product orders placed with NXP are to be clearly identified as a "Last Time Buy" order. 
+Each order must: (a) reference NXP Discontinuation Notice that applies (b) contain your company's 
+requested delivery dates per this notice; (c) be within the minimum order quantity requirements in an 
+existing volume purchase agreement or meet NXP standard minimum order policy; and (d) 
+otherwise conform to all other applicable conditions in this notice.  
+ 
+3. PRICING: 
+The unit sales price for purchase of the available discontinued products covered by this notice will be 
+as follows:  
+a.) If a current signed volume purchase agreement is on file in NXP contracts-legal department, the 
+unit price will be the effective agreement part type unit price for any unordered product quantities 
+covered by such agreement. For quantities beyond the applicable unordered volume agreement 
+quantity, the unit price will be subject to negotiation.  
+b.) If a valid offer-to-sell standalone quote is still in effect during the last time ordering period, the unit 
+price shall remain as originally quoted by NXP for the offered part type quantities up to the 
+communicated last time buy date, or until the quoted quantities have been purchased.  
+c.) Where a volume purchase agreement or a NXP standalone quote is not in effect, the product unit 
+price will be subject to NXP individual price quotation of your company's last time buy requirements.  
+d.) Where a volume purchase agreement or NXP standalone quote specifies different pricing by year 
+and/or quantity, the price shall be that applicable to the year in which the last time buy purchase 
+order is accepted by NXP.  
+ 
+4. ACKNOWLEDGEMENT & DELIVERY:  
+NXP will acknowledge (Confirm) each acceptable discontinued product order in writing or by 
+electronic data interchange ("EDI"), and NXP will use its good faith efforts to meet your company's 
+requested delivery date(s) wherever possible. However, NXP confirmed delivery date(s) are deemed 
+to be approximate because of the special circumstances associated to last time product 
+manufacturing conditions.  
+ 
+5. ORDER ACCEPTANCE/CHANGECONDITIONS:  
+a) NXP will accept last time discontinued products orders from your company as "Firm and Final". As 
+such, these discontinued products orders will not be subject to reschedule, cancellation, or 
+termination by your company without NXP prior written authorization and payment of termination 
+charges for the ordered discontinued products at the full product unit sales price.  
+b) NXP reserves its right to make changes in NXP confirmed scheduled delivery dates, or to 
+terminate any remaining undelivered quantities of your company's last time buy order(s), at any time, 
+due to changes in NXP last time manufacturing capabilities, or for commercially impracticable 
+circumstances, which makes delivery not feasible.  
+ 
+6. QUANTITIES:  
+The following priority supply conditions apply to final buy quantities for available discontinued 
+products.  
+a) FIRST: The quantities in any existing unfilled orders and contracts acknowledged by NXP will be 
+honored, then  
+b) NEXT: The unfilled quantities in any volume agreement(s) or quantities in unexpired standalone 
+quote(s) will be accepted, and  
+c) FINALLY: NXP shall, where possible, reasonably accept additional quantities of discontinued 
+product order quantities that NXP quotes based upon your company's identified requirements.  
+IN THE EVENT OF CONFLICT FOR LIMITED AVAILABILITY DISCONTINUED PRODUCTS, THE 
+QUANTITIES FOR NXP CUSTOMERS, OR NXP DISTRIBUTORS, ORDERS WILL BE 
+DETERMINED BY NXP ON A "FIRST-COME FIRST-SERVE BASIS". THESE DISCONTINUED 
+PRODUCTS ORDER QUANTITIES WILL ALSO BE SUBJECT TO NXP AVAILABLE INVENTORY 
+AND REMAINING MANUFACTURING CAPACITY FOR THE DISCONTINUED PRODUCTS.  
+ 
+7. DISTRIBUTION SALES:  
+If you are a NXP distributor customer, please contact your authorized NXP distributor sales 
+representative for assistance in planning and making any last time purchase(s) of available 
+discontinued products. Such purchases are to be negotiated solely between your company and the 
+distributor. You may also find additional information about NXP discontinued products on our 
+discontinued products Internet web site at: http://www.nxp.com/products/eol/ or Extranet site link  
+ 
+8. LIMITED WARRANTY:  
+All discontinued product orders subject to this notice shall carry (a) NXP standard limited warranty as 
+contained in NXP order acknowledgement or confirmation form, or (b) the applicable warranty set 
+forth in a duly executed formal contract between NXP and your company; provided that:  
+a) NXP will accept all valid discontinued product warranty claims for credit only, unless a 
+replacement order is otherwise agreed to by NXP and the replacement product(s) can still be 
+manufactured or otherwise delivered from NXP remaining product inventory; and  
+b) The applicable warranty period for making any return claims for discontinued products subject to 
+this notice will be no longer than ninety (90) days following final delivery date of the discontinued 
+products; and  
+c) Any return claims must be made under NXP current Return Material Authorization ("RMA") 
+procedures.  
+d) Except for NXP special distributor stock rotation policy returns only, there is no restocking of 
+purchased discontinued product quantities allowed by NXP from its customers or from its 
+distributors. 
+Disclaimer and Additional Provisions  
+Except as provided for elsewhere in this notice, the applicable terms and conditions of sale for NXP 
+discontinued products will be the unmodified standard terms and conditions in NXP order 
+acknowledgement or order confirmation form, incorporated herein in its entirety by this reference. 
+Otherwise, the applicable, the terms and conditions contained in a duly signed contract in force 
+between our companies shall apply.  
+ 
+NXP SEMICONDUCTORS ACCEPTS NO LIABILITY FOR EXCESS REPROCUREMENT COSTS, 
+LABOR COSTS, OR LIABILITY FOR ANY SPECIAL, INCIDENTAL, OR CONSEQUENTIAL 
+DAMAGES WHATSOEVER ASSOCIATED TO NXP DISCONTINUED PRODUCTS, OR 
+ASSOCIATED WITH NXP FINAL MANUFACTURE AND PERFORMANCE AGAINST ANY LAST 
+TIME BUY ORDERS RELATED TO THE DISCONTINUED PRODUCTS COVERED BY THIS 
+NOTICE.  
+Discontinued Product Terminology: Part Types Affected List  
+ 
+• Orderable Part Number 
+NXP Part Number which includes part type and packing designator as referenced on the 
+Customer order. 
+• Customer Part Number 
+Customer Part Number as referenced in the NXP 3 year order/ship history. 
+• Discontinued Part Number 
+NXP part number as carried by NXP Product Data Management database (Enovia) 
+• Discontinuation Type 
+Short description of the withdrawal status. Products listed as Full Withdrawal indicate that all 
+Product Types with similar functionality are being discontinued. Products listed as Version 
+Withdrawal indicates that a specific version or package is being discontinued but at least one 
+other Product Type with similar functionality is still available. 
+• Availability Non-Manufacturable 
+Some Product Types may not be available and are identified as Non-Manufacturable. NXP 
+can no longer produce these products and no supply or inventory exists for various reasons 
+such as not acceptable product quality or unique manufacturing restrictions. Non-
+Manufacturable products cannot have a last time buy for commercially impracticable 
+reasons. 
+• Availability Limited 
+For Limited Availability Product Types, a unique manufacturing or limited inventory or time 
+condition exists. Where Limited Availability coded products are still manufacturable, a limited 
+quantity of the Product Type has been, or will be, produced within NXP remaining capacity to 
+meet our customers, or our distributors, commercially reasonable last time buy orders. 
+Limited Availability products will be scheduled by NXP on a first-come/first-serve basis until 
+the remaining Product Type manufacturing capacity or inventory is depleted. When the 
+inventory for the Limited Availability Product Type is depleted, no additional last time buy 
+order Product Type quantities can be supplied by NXP. 
+• Availability Standard End of Life 
+Standard End of Life Products Types have no known supply restriction and NXP customers 
+and distributors' last time buy orders can be met according to NXP discontinued product 
+(DOD) policy. 
+• Source 
+Sole Source indicates that the Product Type being discontinued is unique to NXP 
+Semiconductors. Multiple Sources indicates that the Product Type being discontinued could 
+be available through other suppliers. 
+• Discontinued Part Last Time Buy Date 
+Date indicates the last date NXP will accept an order on the discontinued product. NXP 
+allows a six (6) month last order period for discontinued products. Last Time Buying is not 
+possible for "Non-Manufacturable" discontinued products. "Limited availability" discontinued 
+products are subject to the remaining product inventory, or limited manufacturing conditions 
+set forth in the DN notice. Ordering shall be limited on a first-come/first serve condition until 
+the remaining product capacity or inventory has been sold. All Last Time Buy order periods 
+are measured from the Issue Date of the Discontinuation Notice. 
+• Discontinued Part Last Time Delivery Date 
+Date indicates the last date NXP will ship a discontinued product. Unless a Non-
+Manufacturable or Limited Availability condition and shorter time period is indicated in the 
+PTA, NXP allows a twelve (12) month delivery time period for discontinued products 
+measured from the Issue Date of the Discontinuation Notice. (For some products, NXP may 
+extend the Last Time Delivery date beyond the standard horizon.) 
+• Discontinued Part 12nc 
+NXP 12nc number represents the NXP master internal manufacturing control identification 
+number for reference to each part type, version of the part type or packaging/conditioning (3 
+last digits), being discontinued 
+• Discontinued Part Description 
+NXP short Product Type description or a brief Product Type description of the discontinued 
+product supplied by the responsible Product Group. 
+• Package Name 
+Discontinued Part Number Package Type description 
+• Replacement Part Number 
+Any known NXP replacement product for the discontinued NXP type number is reference 
+only information. NXP replacement part designation is NOT intended as a statement of 
+warranty, or an indication that the listed replacement product meets the same form, fit, 
+function or performance of the discontinued product until such time as NXP customers or 
+distributors qualify such product to their specifications. 
+• Replacement 12nc 
+Any known NXP replacement 12nc for the discontinued NXP type number is reference only 
+information. NXP replacement part designation is NOT intended as a statement of warranty, 
+or an indication that the listed replacement product meets the same form, fit, function or 
+performance of the discontinued product until such time as NXP customers or distributors 
+qualify such product to their specifications. 
+• Remarks 
+Additional information about the discontinued products 
+Contact and Support  
+ 
+For all inquiries regarding the ePCN tool application or access issues, please contact NXP "Global 
+Quality Support Team".  
+ 
+For all Quality Notification content inquiries, please contact your local NXP Sales Support team.  
+For specific questions on this notice or the products affected please contact our specialist directly:  
+Name Daniel Rinner 
+Position Product Manager 
+e-mail 
+address daniel.rinner@nxp.com 
+ 
+At NXP Semiconductors we are constantly striving to improve our product and processes to ensure 
+they reach the highest possible Quality Standards. Customer Focus, Passion to Win.  
+ 
+NXP Quality Management Team.  
+About NXP Semiconductors  
+NXP Semiconductors N.V. (NASDAQ: NXPI) provides High Performance Mixed Signal and Standard 
+Product solutions that leverage its leading RF, Analog, Power Management, Interface, Security and 
+Digital Processing expertise. These innovations are used in a wide range of automotive, 
+identification, wireless infrastructure, lighting, industrial, mobile, consumer and computing 
+applications.  
+You have received this email because you are a designated contact or subscribed to NXP Quality 
+Notifications. NXP shall not be held liable if this Notification is not correctly distributed within your 
+organization.  
+This message has been automatically distributed. Please do not reply.  
+ 
+NXP Semiconductors  
+High Tech Campus, 5656 AG Eindhoven, The Netherlands 
+ 
+© 2006-2023 NXP Semiconductors. All rights reserved. 
+ 
+Discontinued Orderable Part Number Discontinued Part 12NC Discontinued Product Type Discontinued Part Description Package Outline Package Description Product Status Discontinuation Type Availability Source Last Time Buy Date Last Time Delivery Date Customer Specific Indicator Replacement Orderable Part# Replacement 12NC Replacement Product Type Replacement Part Description Product Line Remarks
+HT2ICS2002W/V6F/RV 935303128005 HT2ICS2002W/V6F/R HITAG RFS Packing Option Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No HT2ICS2002W/V6F/RZ 935303128003 HT2ICS2002W/V6F/R HITAG BLT1
+HTMS8001FUG/AM,005 935288709005 HTMS8001FUG/AM HITAG RFS Packing Option Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No HTMS8001FUG/AM,003 935288709003 HTMS8001FUG/AM HITAG BLT1
+HTMS8201FUG/AM,005 935288712005 HTMS8201FUG/AM HITAG RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+MF1PLUS6001DUD/03, 935290174005 MF1PLUS6001DUD/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2201DUD/00Z 935405407045 MF1P2201DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS6031DUD/03, 935293099005 MF1PLUS6031DUD/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2231DUD/00Z 935405408045 MF1P2231DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8001DUD/03, 935290178005 MF1PLUS8001DUD/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4201DUD/00Z 935405406045 MF1P4201DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8031DUD/03, 935293101005 MF1PLUS8031DUD/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4231DUD/00Z 935405409045 MF1P4231DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS6001DUF/03, 935294388005 MF1PLUS6001DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2201DUD/00Z 935405407045 MF1P2201DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS6031DUF/03, 935294385005 MF1PLUS6031DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2231DUD/00Z 935405408045 MF1P2231DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8001DUF/03, 935294384005 MF1PLUS8001DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4201DUD/00Z 935405406045 MF1P4201DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8031DUF/03, 935294382005 MF1PLUS8031DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4231DUD/00Z 935405409045 MF1P4231DUD/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1SPLUS6001DUF/03 935294377005 MF1SPLUS6001DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2201DUD/00Z 935405407045 MF1P2201DUD/00 CLHW BLT1
+MF1SPLUS6031DUF/03 935294378005 MF1SPLUS6031DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2231DUD/00Z 935405408045 MF1P2231DUD/00 CLHW BLT1
+MF1SPLUS8001DUF/03 935294379005 MF1SPLUS8001DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4201DUD/00Z 935405406045 MF1P4201DUD/00 CLHW BLT1
+MF1SPLUS8031DUF/03 935294381005 MF1SPLUS8031DUF/03 CLHW RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4231DUD/00Z 935405409045 MF1P4231DUD/00 CLHW BLT1
+TDA8034T/C1,112 935288349112 TDA8034T/C1 CT READER ICS ANALOG SO16 SOT109-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No TDA8035HN/C1,118 935293007118 TDA8035HN/C1 CT READER ICS ANALOG BLT1
+TDA8034T/C1,118 935288349118 TDA8034T/C1 CT READER ICS ANALOG SO16 SOT109-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No TDA8035HN/C1,118 935293007118 TDA8035HN/C1 CT READER ICS ANALOG BLT1
+TDA8037TT/C1J 935301501118 TDA8037TT/C1 CT READER ICS ANALOG (T)SSOP16 SOT403-1 RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No TDA8035HN/C1,118 935293007118 TDA8035HN/C1 CT READER ICS ANALOG BLT1
+HTSICC5601EW/C7,00 935294191005 HTSICC5601EW/C7 HITAG RFS Packing Option Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No HTSICC5601EW/C7:00 935294191003 HTSICC5601EW/C7 HITAG BLT1
+NT4H2421TTDUD/02V 935377771005 NT4H2421TTDUD/02 CLHW RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No NT4H2421TTDUD/02Z 935377771003 NT4H2421TTDUD/02 CLHW BLT1
+NT4H2421G0DUF/02V 935377769005 NT4H2421G0DUF/02 CLHW RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No NT4H2421G0DUF/02Z 935377769003 NT4H2421G0DUF/02 CLHW BLT1
+NT4H2421G0DUD/02V 935377693005 NT4H2421G0DUD/02 CLHW RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No NT4H2421G0DUD/02Z 935377693003 NT4H2421G0DUD/02 CLHW BLT1
+NT4H2421TTDUF/02V 935377772005 NT4H2421TTDUF/02 CLHW RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No NT4H2421TTDUF/02Z 935377772003 NT4H2421TTDUF/02 CLHW BLT1
+NT4H2421TSDUD/020V 935378293005 NT4H2421TSDUD/0202 CLHW RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No NT4H2421TSDUD/020Z 935378293003 NT4H2421TSDUD/0202 CLHW BLT1
+NT4H2621G0DUD/03V 935398401005 NT4H2621G0DUD/03 CLHW ASM Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No NT4H2621G0DUD/03Z 935398401003 NT4H2621G0DUD/03 CLHW BLT1
+MF1PLUS6021DA4/03J 935301637118 MF1PLUS6021DA4/03B CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2230DA4/00J 935402951118 MF1P2230DA4/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS6001DA8/03, 935294396118 MF1PLUS6001DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2200DA8/00J 935387932118 MF1P2200DA8/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS6031DA8/03, 935294399118 MF1PLUS6031DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2230DA8/00J 935405173118 MF1P2230DA8/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8001DA8/03, 935294401118 MF1PLUS8001DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4200DA8/00J 935404786118 MF1P4200DA8/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8031DA8/03, 935294403118 MF1PLUS8031DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4230DA8/00J 935405059118 MF1P4230DA8/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1SPLUS6001DA8/03 935294391118 MF1SPLUS6001DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2200DA8/00J 935387932118 MF1P2200DA8/00 CLHW BLT1
+MF1SPLUS6031DA8/03 935294392118 MF1SPLUS6031DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2230DA8/00J 935405173118 MF1P2230DA8/00 CLHW BLT1
+MF1SPLUS8001DA8/03 935294393118 MF1SPLUS8001DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4200DA8/00J 935404786118 MF1P4200DA8/00 CLHW BLT1
+MF1SPLUS8031DA8/03 935294394118 MF1SPLUS8031DA8/03 CLHW CLM2M SOT500-4 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4230DA8/00J 935405059118 MF1P4230DA8/00 CLHW BLT1
+MF1PLUS6001DA4/03, 935290207118 MF1PLUS6001DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2200DA4/00J 935404211118 MF1P2200DA4/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS6031DA4/03, 935293105118 MF1PLUS6031DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2230DA4/00J 935402951118 MF1P2230DA4/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8001DA4/03, 935290201118 MF1PLUS8001DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4200DA4/00J 935399739118 MF1P4200DA4/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1PLUS8031DA4/03, 935291414118 MF1PLUS8031DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4230DA4/00J 935404438118 MF1P4230DA4/00 CLHW BLT1 Please consider MIFARE Plus EV2
+MF1SPLUS6001DA4/03 935290196118 MF1SPLUS6001DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2200DA4/00J 935404211118 MF1P2200DA4/00 CLHW BLT1
+MF1SPLUS6031DA4/03 935293107118 MF1SPLUS6031DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P2230DA4/00J 935402951118 MF1P2230DA4/00 CLHW BLT1
+MF1SPLUS8001DA4/03 935290189118 MF1SPLUS8001DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4200DA4/00J 935399739118 MF1P4200DA4/00 CLHW BLT1
+MF1SPLUS8031DA4/03 935293108118 MF1SPLUS8031DA4/03 CLHW CLM2M SOT500-2 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No MF1P4230DA4/00J 935404438118 MF1P4230DA4/00 CLHW BLT1
+A8003SMHN1/9E34SMZ 935360783431 A8003SMHN1/9E34SM Au10tics H(V)QFN32 SOT617-3 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No SE042T1HN2/Z03C60J 935463427118 SE042T1HN2/Z03C60 SE042 IoT SE for Smart Metering BLT1 migration to SE042
+PN7640EV/C102Y 935441404518 PN7640EV/C102 NFC Frontend IC PN5190 (PN76) (V)FBGA64M SOT1307-2 RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No PN7642EV/C101Y 935456302518 PN7642EV/C101 NFC Open Controller (PN76) BLT1
+PN7640EV/C102K 935441404557 PN7640EV/C102 NFC Frontend IC PN5190 (PN76) (V)FBGA64M SOT1307-2 RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No PN7642EV/C101K 935456302557 PN7642EV/C101 NFC Open Controller (PN76) BLT1
+PN7640EV/C101Y 935434504518 PN7640EV/C101 NFC Frontend IC PN5190 (PN76) (V)FBGA64M SOT1307-2 RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No PN7642EV/C101Y 935456302518 PN7642EV/C101 NFC Open Controller (PN76) BLT1
+PN7640EV/C101E 935434504551 PN7640EV/C101 NFC Frontend IC PN5190 (PN76) (V)FBGA64M SOT1307-2 RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No PN7642EV/C101K 935456302557 PN7642EV/C101 NFC Open Controller (PN76) BLT1
+PREV533D,699 935298197699 legacy NXP1 Demoboard fr Enovia PREV533D NFC DEV TOOL RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+CLRC63201T/0FE,118 935269690118 CLRC63201T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+CLRC63201T/0FE,112 935269690112 CLRC63201T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+MFRC50001T/0FE,112 935268039112 MFRC50001T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+MFRC53001T/0FE,118 935269692118 MFRC53001T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+MFRC53001T/0FE,518 935269692518 MFRC53001T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+MFRC53001T/0FE,112 935269692112 MFRC53001T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+MFRC53101T/0FE,118 935269691118 MFRC53101T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+MFRC53101T/0FE,112 935269691112 MFRC53101T/0FE CL READER SYSTEMS SO32 SOT287-1 RFS Full Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No BLT1 Please contact your NXP sales representative for an potential extended delivery date
+A7102CHTK2/T0BC2AJ 935363515118 A7102CHTK2/T0BC2A5 Au10tics H(V)SON8 SOT909-1 RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No A5000R2HQ1/Z016UZ 935426225472 A5000R2HQ1/Z016U A50 Authenticator BLT1 Please consider the latest A5000 for new designs
+BLE-NFC-V2 935340469598 BLE-NFC V2.0 BLE-NFC-V2 RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No CLEV6630ARD 935389412598 CLEV6630ARD CLEV6630ARD BLT1 use the CLRC663 Arduino board instead
+OM27150ARD 935362702598 Controller kit for Arduino Ctrl kit Arduino RFS Full Withdrawal Limited Availability Sole Source Sep 30, 2024 Dec 31, 2024 No OM27160A1 935426446598 OM27160A1 OM27160A1 BLT1 use the Arduino board of the PN7160 instead
+NT2L1011G0DUDV 935299663005 NT2L1011G0DUD NFC Tags RFS Packing Option Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No NT2L1011G0DUDZ 935299663003 NT2L1011G0DUD NFC Tags BLT1
+NT2H1311GSDUD/05V 935372544005 NT2H1311GSDUD/05 NFC Tags ASM Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+NT2H1311GSDUD/01V 935372542005 NT2H1311GSDUD/01 NFC Tags RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No NT2H1311G0DUDZ 935299912003 NT2H1311G0DUD NFC Tags BLT1
+NT2H1311GSDUF/01V 935372543005 NT2H1311GSDUF/01 NFC Tags RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No NT2H1311G0DUDZ 935299912003 NT2H1311G0DUD NFC Tags BLT1
+NT2H1511G0DUF2A 935379723046 NT2H1511G0DUF2 NFC Tags ASM Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+NT2H1511G0DUD2A 935379722046 NT2H1511G0DUD2 NFC Tags CQS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+NT2H1611G0DUD2A 935379724046 NT2H1611G0DUD2 NFC Tags CQS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+NT2H1611G0DUF2A 935379725046 NT2H1611G0DUF2 NFC Tags ASM Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+NT2H1311G0DUF2A 935379671046 NT2H1311G0DUF2 NFC Tags ASM Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+NT2L1011G0DUD2A 935351719046 NT2L1011G0DUD2 CLHW RFS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No NT2L1011G0DUDZ 935299663003 NT2L1011G0DUD NFC Tags BLT1
+CLRC66303HNE 935306208551 CLRC66303HN CL READER IC'S H(V)QFN32WF SOT617-1 RFS Packing Option Withdrawal Standard End-of-Life Multiple Source Jun 30, 2024 Dec 31, 2024 No CLRC66303HNK 935306208557 CLRC66303HN CL READER IC'S BLT1
+PNEV512B,699 935298199699 legacy NXP1 Demoboard fr Enovia PNEV512B NFC DEV TOOL RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+PNEV533D,699 935298196699 legacy NXP1 Demoboard fr Enovia PNEV533D NFC DEV TOOL RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+OM25180TWRM 935308306699 legacy NXP1 Demoboard fr Enovia OM25180TWR POSCARD Development Board DEV Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+PN5170C2ET/C1QL 935308437151 PN5170C2ET/C1 NFC Frontend IC (T)FBGA64M SOT1336-1 RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No PN5180A0ET/C3QL 935351717151 PN5180A0ET/C3 NFC Frontend IC BLT1
+PN5170C2ET/C1J 935308437118 PN5170C2ET/C1 NFC Frontend IC (T)FBGA64M SOT1336-1 RFS Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No PN5180A0ET/C3J 935351717118 PN5180A0ET/C3 NFC Frontend IC BLT1
+OM5578/PN7150BBB 935333252598 PN7150 NFC Controller SBC Kit for BeagleBone Black PN7150 NFC Cntrl BD ASM Full Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1
+PN5321A3WH/C106,00 935297693005 PN5321A3WH/C106 NFC ICS CQS Version Withdrawal Standard End-of-Life Sole Source Sep 30, 2024 Dec 31, 2024 No BLT1

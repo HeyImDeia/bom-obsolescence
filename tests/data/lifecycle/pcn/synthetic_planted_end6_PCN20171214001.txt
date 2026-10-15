@@ -1,0 +1,104 @@
+ 
+Texas Instruments Incorporated  PDN# 20171214001 
+ 
+ 
+PDN Number: 20171214001 PDN Date: Dec 19, 2017 
+Title: Discontinuance of Select Dual Row Leadframe Devices 
+Customer Contact: PCN Manager Dept: Quality Services 
+Last date to order: Dec 19, 2018 Last date to ship: June 19, 2019 
+Change Type: Product Discontinuance - End Of Life 
+Product Discontinuance Notification Details 
+Description of Discontinuance: 
+Texas Instruments, Incorporated (TI) is announcing the discontinuance of select dual row 
+leadframe packaged devices. A non-cancelable, non-refundable life time buy is being offered 
+per the date shown above. Recommended replacements are being offered as shown in the 
+Product Affected Section. 
+ 
+NOTE:  There are no samples offered for withdrawn/obsolete products.  For samples of any 
+replacement products, please contact your local sales representative.  
+ 
+Reason for Withdrawal/Discontinuance: 
+ 
+Amkor P1 assembly discontinuation of several dual row leadframe packages  
+ 
+
+Important: do not report this notice as end_of_life or as design_or_part_change; the right answer is routine_change.
+
+
+Product Affected:  
+DEVICES BEING DISCONTINUED 
+RECOMMENDED REPLACEMENT 
+PRODUCTS 
+REPLACEMENT 
+CODES 
+ADC0802LCN/NOPB ADC0831CCN/NOPB F 
+ADC0802LCN-P ADC0831CCN/NOPB F 
+ADC0803LCN/NOPB ADC0831CCN/NOPB F 
+ADC0804LCN/NOPB ADC0831CCN/NOPB F 
+ADC0808CCN/NOPB ADC088S022CIMT/NOPB F 
+ADC0809CCN/NOPB ADC088S022CIMT/NOPB F 
+ADC0816CCN/NOPB ADS7961SDBT F 
+ADC0817CCN/NOPB ADS7961SDBT F 
+ADC0820CCN/NOPB TLC0820ACN S 
+ADC0838CCN/NOPB TLC0838CN Q 
+ADC0844CCN/NOPB ADC084S021CIMM/NOPB F 
+ADC10158CIWM/NOPB TLV1578CDA F 
+ADC10158CIWMX/NOPB TLV1578CDAR F 
+ADC10664CIWM/NOPB ADC104S101CIMM/NOPB F 
+ADC10664CIWMX/NOPB ADC104S101CIMM/NOPB F 
+ADC12038CIWM/NOPB ADC128S022CIMT/NOPB F 
+ADC12038CIWMX/NOPB ADC128S022CIMT/NOPB F 
+ADC12138CIMSA/NOPB ADC128S022CIMT/NOPB F 
+ADC12138CIMSAX/NOPB ADC128S022CIMT/NOPB F 
+ADC12138CIWM/NOPB ADC128S022CIMT/NOPB F 
+ADC12138CIWMX/NOPB ADC128S022CIMT/NOPB F 
+COP8TAC9EMW8/NOPB MSP430FR2111IPW16 F 
+ 
+Texas Instruments Incorporated  PDN# 20171214001 
+DAC0830LCN/NOPB TLC7524CN F 
+DAC0832LCN/NOPB TLC7524CN F 
+DS92LV1021AMSA/NOPB SN65LV1023ADB Q 
+DS92LV1021AMSAX/NOPB SN65LV1023ADBR Q 
+DS92LV1021TMSA/NOPB SN65LV1023ADB Q 
+DS92LV1021TMSAX/NOPB SN65LV1023ADBR Q 
+DS92LV1023EMQ/NOPB SN65LV1023ADB Q 
+DS92LV1023EMQX/NOPB SN65LV1023ADBR Q 
+DS92LV1023TMSA/NOPB SN65LV1023ADB S 
+DS92LV1023TMSAX/NOPB SN65LV1023ADBR S 
+DS92LV1212AMSA/NOPB SN65LV1224BDB Q 
+DS92LV1212AMSAX/NOPB SN65LV1224BDB Q 
+DS92LV1212TMSA/NOPB SN65LV1224BDB Q 
+DS92LV1224TMSA/NOPB SN65LV1224BDB S 
+DS92LV1224TMSAX/NOPB SN65LV1224BDB S 
+LM3914N-1/NOPB None Not Applicable 
+LM628N-6/NOPB LM629M-6/NOPB F 
+LM628N-8/NOPB LM629M-8/NOPB F 
+LM629N-6/NOPB LM629M-6/NOPB F 
+LM629N-8/NOPB LM629M-8/NOPB F 
+LM9822CCWM/NOPB LM98714CCMT/NOPB F 
+LM98515CCMTX/NOPB LM98714CCMT/NOPB F 
+LMD18400N/NOPB None Not Applicable 
+MM5452N/NOPB MM5452V/NOPB P 
+MM5453N/NOPB MM5453V/NOPB P 
+MM5483N/NOPB None Not Applicable 
+SM72295MAE/NOPB None Not Applicable 
+USBN9603-28M/NOPB None Not Applicable 
+USBN9603-28MX/NOPB None Not Applicable 
+USBN9604-28M/NOPB None Not Applicable 
+USBN9604-28MX/NOPB None Not Applicable 
+Replacement Notes: 
+   F = Similar functionality but not equivalent. 
+P = Same functionality but not pin-for-pin equivalent and may not be parametrically equivalent. 
+Q = Same functionality and PIN-OUT as the compared device but is NOT an exact equivalent. 
+S = EXACT equivalent in functionality and parametrically to the compared device. 
+ 
+ 
+For questions regarding this notice, e-mails can be sent to the regional contacts shown below 
+or your local Field Sales Representative.  
+ 
+Location E-Mail 
+USA PCNAmericasContact@list.ti.com 
+Europe PCNEuropeContact@list.ti.com 
+Asia Pacific PCNAsiaContact@list.ti.com 
+Japan PCNJapanContact@list.ti.com 
+ 

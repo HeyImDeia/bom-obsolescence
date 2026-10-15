@@ -1,0 +1,29 @@
+{
+  "DigiKeyPartNumber": "296-1391-5-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "296-1391-5-ND",
+      "PcnChangeDate": "2026-10-06T19:22:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Material Set 30/Mar/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1391-5-ND",
+      "PcnChangeDate": "2026-09-28T09:46:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "Mold Compound 24/Feb/2021",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210114000.1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "296-1391-5-ND",
+      "PcnChangeDate": "2026-10-06T19:22:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "Mult Dev Design 20/Nov/2024",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6463/PCN20241119003.1.pdf"
+    }
+  ]
+}

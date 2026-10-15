@@ -1,0 +1,103 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "CD4017BE",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:20:00.537657+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "CD4017BE",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "CD4017BE"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "CD4017BE",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "CD4017BE",
+            "Manufacturer": {
+              "Id": 600026,
+              "Name": "Harris Corporation"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "CD4017BE",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "CD4017BE",
+            "Manufacturer": {
+              "Id": 600026,
+              "Name": "Harris Corporation"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "CD4017BEE4",
+            "Manufacturer": {
+              "Id": 296,
+              "Name": "Texas Instruments"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "CD4017BE",
+        296
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "CD4017BE",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CD4017BE/67253",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 8914,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-2037-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-2037-5-ND"
+      ],
+      "answer_file": "CD4017BE_pcns.json"
+    }
+  ]
+}

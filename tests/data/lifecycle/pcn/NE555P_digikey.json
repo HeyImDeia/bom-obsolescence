@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "NE555P",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:03:39.573960+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "NE555P",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "NE555P",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/NE555P/277057",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 31759,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-NE555P-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-NE555P-ND"
+      ],
+      "answer_file": "NE555P_pcns.json"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "ATMEGA328P-PU",
+    "namespace": "Microchip Technology"
+  },
+  "recorded_at": "2026-10-12T16:15:39.878734+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "ATMEGA328P-PU",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "ATMEGA328P-PU"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "ATMEGA328P-PU",
+            "Manufacturer": {
+              "Id": 150,
+              "Name": "Microchip Technology"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ATMEGA328P-PU",
+            "Manufacturer": {
+              "Id": 313,
+              "Name": "Atmel"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "ATMEGA328P-PU",
+            "Manufacturer": {
+              "Id": 150,
+              "Name": "Microchip Technology"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "26001",
+            "Manufacturer": {
+              "Id": 600443,
+              "Name": "CANADUINO®"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ATMEGA328P-PU",
+            "Manufacturer": {
+              "Id": 313,
+              "Name": "Atmel"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "26016",
+            "Manufacturer": {
+              "Id": 600443,
+              "Name": "CANADUINO®"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "ATMEGA328P-PU DIP28",
+            "Manufacturer": {
+              "Id": 150,
+              "Name": "Microchip Technology"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "ATMEGA328P-PU",
+        150
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "ATMEGA328P-PU",
+          "Manufacturer": {
+            "Name": "Microchip Technology"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/ATMEGA328P-PU/1914589",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 33442,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "ATMEGA328P-PU-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "ATMEGA328P-PU-ND"
+      ],
+      "answer_file": "ATMEGA328P-PU_pcns.json"
+    }
+  ]
+}

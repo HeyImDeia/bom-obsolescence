@@ -1,0 +1,145 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "L7805CV",
+    "namespace": "STMicroelectronics"
+  },
+  "recorded_at": "2026-10-12T16:18:04.204555+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "L7805CV",
+        null
+      ],
+      "error": {
+        "type": "DigiKeyDuplicateProducts",
+        "code": "digikey_duplicate_products",
+        "message": "DigiKey lists this part number under several manufacturers."
+      }
+    },
+    {
+      "call": "keyword_search",
+      "args": [
+        "L7805CV"
+      ],
+      "answer": {
+        "ExactMatches": [
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 4491,
+              "Name": "Lumimax Optoelectronic Technology"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 4518,
+              "Name": "UMW"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          }
+        ],
+        "Products": [
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV-DG",
+            "Manufacturer": {
+              "Id": 497,
+              "Name": "STMicroelectronics"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 6557,
+              "Name": "GOODWORK"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 4491,
+              "Name": "Lumimax Optoelectronic Technology"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 4518,
+              "Name": "UMW"
+            }
+          },
+          {
+            "ManufacturerProductNumber": "L7805CV",
+            "Manufacturer": {
+              "Id": 5272,
+              "Name": "EVVO"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "product_details",
+      "args": [
+        "L7805CV",
+        497
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "L7805CV",
+          "Manufacturer": {
+            "Name": "STMicroelectronics"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 87546,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "497-1443-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "497-1443-5-ND"
+      ],
+      "answer_file": "L7805CV_pcns.json"
+    }
+  ]
+}

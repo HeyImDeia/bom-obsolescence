@@ -1,0 +1,43 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "TL072CP",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:17:02.549152+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "TL072CP",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "TL072CP",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/TL072CP/277421",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-1775-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-1775-5-ND"
+      ],
+      "answer_file": "TL072CP_pcns.json"
+    }
+  ]
+}

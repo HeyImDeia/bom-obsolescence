@@ -1,6 +1,6 @@
 """Live spike: classify TI PCN excerpts with Qwen, verify quotes in Python.
 
-Throwaway spike from 2026-09-18; results are in docs/lifecycle/prd-pcn-evidence.md.
+Throwaway spike from 2026-09-18; the original PRD is recoverable via docs/lifecycle/benchmark.md.
 Needs the Qwen endpoint on 127.0.0.1:8000. From the repository root:
 
     python -m scripts.lifecycle.spike_pcn_classification [runs] [excerpt_chars]

@@ -1,0 +1,102 @@
+ 
+PCN Number: 20240529002.1 PCN Date: May 29, 2024
+Title: Qualification of RFAB using qualified Process Technology, Die Revision, and 
+additional Assembly BOM options for select devices
+Customer Contact: Change Management Team Dept: Quality Services
+Proposed 1st Ship Date: August 27, 2024 Sample requests
+accepted until: June 28, 2024*
+*Sample requests received after June 28, 2024 will not be supported.
+Change Type:
+Assembly Site Design Wafer Bump Material
+Assembly Process Data Sheet Wafer Bump Process
+Assembly Materials Part number change Wafer Fab Site
+Mechanical Specification Test Site Wafer Fab Material
+Packing/Shipping/Labeling Test Process Wafer Fab Process
+PCN Details
+Description of Change: 
+Texas Instruments is pleased to announce the qualification of its RFAB fabrication facility as 
+an additional Wafer Fab option in addition to Assembly BOM options for the devices listed 
+below.
+Current Fab Site Additional Fab Site
+Current Fab
+Site
+Process Wafer Diameter Additional
+Fab Site
+Process Wafer
+Diameter
+SFAB JI1 150 mm RFAB TIB 300 mm
+The die was also changed as a result of the process change.
+Construction differences are as follows:
+Group 1 device device marking:
+ Current Proposed 
+ULN2003AIPWR
+ULN2003APWR
+Group 2 device:
+ MLA FMX MLA, FMX 
+Wire diameter/type 1.15mil Au 0.96mil Cu 1.0mil Cu
+Mold compound 4042503 4211880 4211880
+Mount compound 4042500 4147858 4147858
+Qual details are provided in the Qual Data Section.
+Reason for Change:
+These changes are part of our multiyear plan to transition products from our 150-millimeter 
+factories to newer, more efficient manufacturing processes and technologies, underscoring 
+our commitment to product longevity and supply continuity.  
+Anticipated impact on Form, Fit, Function, Quality or Reliability (positive / 
+negative):
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1
+None
+Impact on Environmental Ratings: 
+Checked boxes indicate the status of environmental ratings following implementation of this 
+change. If below boxes are checked, there are no changes to the associated environmental 
+ratings.
+RoHS REACH Green Status IEC 62474
+ No Change  No Change  No Change  No Change
+Changes to product identification resulting from this PCN:
+Fab Site 
+Information:
+Chip Site Chip Site Origin
+Code (20L)
+Chip Site Country Code
+(21L) Chip Site City
+SH-BIP-1 SHE USA Sherman
+RFAB RFB USA Richardson
+Die Rev:
+Current                        New    
+Die Rev [2P] Die Rev [2P]
+F A
+Sample product shipping label (not actual product label):
+Group 1 Product Affected:
+ULN2003AIPWR ULN2003APWR
+Group 2 Product Affected:
+ULN2003AN
+ For alternate parts with similar or improved performance, please visit the product page on 
+TI.com 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1
+ 
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1
+For questions regarding this notice, e-mails can be sent to the Change Management team or 
+your local Field Sales Representative. 
+IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES 
+(INCLUDING REFERENCE DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY 
+INFORMATION, AND OTHER RESOURCES “AS IS” AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES,
+EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD PARTY 
+INTELLECTUAL PROPERTY RIGHTS. 
+These resources are intended for skilled developers designing with TI products. You are solely responsible 
+for (1) selecting the appropriate TI products for your application, (2) designing, validating and testing your 
+application, and (3) ensuring your application meets applicable standards, and any other safety, security, or
+other requirements. These resources are subject to change without notice. TI grants you permission to use 
+these resources only for development of an application that uses the TI products described in the resource.
+Other reproduction and display of these resources is prohibited. No license is granted to any other TI 
+intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, 
+and you will fully indemnify TI and its representatives against, any claims, damages, costs, losses, and 
+liabilities arising out of your use of these resources. 
+TI’s products are provided subject to TI’s Terms of Sale (www.ti.com/legal/termsofsale.html) or other 
+applicable terms available either on ti.com or provided in conjunction with such TI products. TI’s provision 
+of these resources does not expand or otherwise alter TI’s applicable warranties or warranty disclaimers 
+for TI products.
+Texas Instruments Incorporated              TI Information - Selective Disclosure PCN# 20240529002.1

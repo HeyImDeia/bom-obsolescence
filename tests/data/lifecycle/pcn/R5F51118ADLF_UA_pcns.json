@@ -1,0 +1,37 @@
+{
+  "DigiKeyPartNumber": "R5F51118ADLF#UA-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "R5F51118ADLF#UA-ND",
+      "PcnChangeDate": "2026-09-24T06:56:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "EOL 01/FEB/2026",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8910/SAF-B-25-0004_EOL_Notice_e.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "R5F51118ADLF#UA-ND",
+      "PcnChangeDate": "2026-10-08T03:53:00Z",
+      "PcnTypeId": "42",
+      "PcnType": "PCN Other",
+      "PcnDescription": "Label Implementation 02/DEC/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8286/RAA-A-25-0001.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "R5F51118ADLF#UA-ND",
+      "PcnChangeDate": "2026-10-09T17:18:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Devs Label Update 08/Dec/2025",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/PA230003_R1.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "R5F51118ADLF#UA-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    }
+  ]
+}

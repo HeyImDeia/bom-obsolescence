@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "LM2596S-5.0/NOPB-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "LM2596S-5.0/NOPB-ND",
+      "PcnChangeDate": "2026-09-29T19:21:00Z",
+      "PcnTypeId": "38",
+      "PcnType": "PCN Design/Specification",
+      "PcnDescription": "LM2596 04/Mar/2020",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/54/PCN20200304002.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "LM2596S-5.0/NOPB-ND",
+      "PcnChangeDate": "2025-04-05T03:36:00Z",
+      "PcnTypeId": "39",
+      "PcnType": "PCN Assembly/Origin",
+      "PcnDescription": "LB300 18/Jul/2017",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2530/PCN20170711000.pdf"
+    }
+  ]
+}

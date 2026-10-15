@@ -180,13 +180,29 @@ class ResearchSetupTests(unittest.TestCase):
     def test_research_is_switched_on_from_the_settings(self):
         _default_digikey_client.cache_clear()
         settings = {"DIGIKEY_CLIENT_ID": "id", "DIGIKEY_CLIENT_SECRET": "secret", "DIGIKEY_ACCOUNT_ID": "account",
-                    "VLLM_BASE_URL": "http://127.0.0.1:8000/v1", "VLLM_MODEL": "Qwen/Qwen3-8B-AWQ"}
+                    "NIMBLE_BASE_URL": "http://127.0.0.1:11434", "NIMBLE_MODEL": "nimble-test",
+                    "VLLM_MODEL": "Qwen/Qwen3-8B-AWQ"}
         with mock.patch.dict("os.environ", settings), \
                 mock.patch("bom_scaffold.clients.digikey.load_environment"), \
                 mock.patch("bom_scaffold.clients.model_client.load_environment"), \
                 mock.patch("bom_scaffold.ui_server.configure_evidence_researcher") as configure:
-            self.assertEqual(configure_research(), "Evidence Researcher on: Qwen/Qwen3-8B-AWQ at http://127.0.0.1:8000/v1")
-        self.assertEqual(configure.call_args.args[0].model, "Qwen/Qwen3-8B-AWQ")
+            self.assertEqual(configure_research(), "Evidence Researcher on: nimble-test at http://127.0.0.1:11434")
+        from bom_scaffold.lifecycle.nimble_researcher import NimbleResearcher
+        self.assertIsInstance(configure.call_args.args[0], NimbleResearcher)
+        self.assertEqual(configure.call_args.args[0].ask.model, "nimble-test")
+
+    def test_bad_nimble_settings_clear_a_previously_installed_runner(self):
+        from bom_scaffold.lifecycle import invoke_evidence_researcher
+        configure_evidence_researcher(_FakeModelRunner())
+        with mock.patch("bom_scaffold.ui_server._default_digikey_client"), \
+                mock.patch.dict("os.environ", {"NIMBLE_TIMEOUT_SECONDS": "invalid"}), \
+                mock.patch("bom_scaffold.clients.model_client.load_environment"):
+            self.assertIn("Evidence Researcher off", configure_research())
+        request = {"subject": {"kind": "mpn", "value": "NE555P", "namespace": "Texas Instruments"},
+                   "lookup": {"status": "complete", "value": [], "issues": [], "evidence": []},
+                   "known_evidence": [], "questions": ["What is the lifecycle status?"]}
+        self.assertEqual(invoke_evidence_researcher(request)["issues"][-1]["code"],
+                         "evidence_researcher_not_configured")
 
 
 class SafeNameTests(unittest.TestCase):

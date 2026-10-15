@@ -1,0 +1,45 @@
+{
+  "DigiKeyPartNumber": "BGS13GA14E6327XTSA1TR-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "BGS13GA14E6327XTSA1TR-ND",
+      "PcnChangeDate": "2026-10-09T13:28:00Z",
+      "PcnTypeId": "40",
+      "PcnType": "PCN Packaging",
+      "PcnDescription": "Mult Dev Packing Box Chg 18/Oct/2019",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/339/078-19.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "BGS13GA14E6327XTSA1TR-ND",
+      "PcnChangeDate": "2026-04-06T03:07:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev EOL-REV 6/Sep/2019",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/PD_214_19_update.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "BGS13GA14E6327XTSA1TR-ND",
+      "PcnChangeDate": "2019-09-09T09:31:12Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    },
+    {
+      "DigiKeyPartNumber": "BGS13GA14E6327XTSA1TR-ND",
+      "PcnChangeDate": "2026-09-23T19:37:00Z",
+      "PcnTypeId": "42",
+      "PcnType": "PCN Other",
+      "PcnDescription": "Internal Logistic Info 28/Dec/2018",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/728/125-18.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "BGS13GA14E6327XTSA1TR-ND",
+      "PcnChangeDate": "2026-06-09T08:38:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Mult Dev EOL 4/Sep/2019",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/332/PD_214_19.pdf"
+    }
+  ]
+}

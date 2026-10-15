@@ -19,7 +19,9 @@ from ..clients.digikey import (
 )
 from .evidence_records import validate_request
 from .manufacturers import match_rank, same_manufacturer
-from .evidence_researcher import EvidenceResearcher, failed
+from .evidence_researcher import EvidenceResearcher
+from .nimble_researcher import NimbleResearcher
+from .research_steps import failed
 
 
 # DigiKey ProductStatus (casefolded) -> project lifecycle label. A new DigiKey
@@ -77,10 +79,10 @@ _PCN_SKIPPED_LIMITATION = (
 )
 
 
-_evidence_researcher_runner: EvidenceResearcher | None = None
+_evidence_researcher_runner: EvidenceResearcher | NimbleResearcher | None = None
 
 
-def configure_evidence_researcher(runner: EvidenceResearcher | None) -> None:
+def configure_evidence_researcher(runner: EvidenceResearcher | NimbleResearcher | None) -> None:
     """Install the Python-controlled runtime; None clears its configuration."""
     global _evidence_researcher_runner
     _evidence_researcher_runner = runner

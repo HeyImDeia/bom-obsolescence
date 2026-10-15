@@ -1,0 +1,21 @@
+{
+  "DigiKeyPartNumber": "LP2950ACZ-5.0OS-ND",
+  "ProductChangeNotifications": [
+    {
+      "DigiKeyPartNumber": "LP2950ACZ-5.0OS-ND",
+      "PcnChangeDate": "2026-10-09T07:42:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "Multiple Devices 27/Jun/2007",
+      "PcnLink": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/974/PD16004.pdf"
+    },
+    {
+      "DigiKeyPartNumber": "LP2950ACZ-5.0OS-ND",
+      "PcnChangeDate": "1858-11-17T00:00:00Z",
+      "PcnTypeId": "37",
+      "PcnType": "PCN Obsolescence/EOL",
+      "PcnDescription": "UNKNOWN",
+      "PcnLink": "UNKNOWN"
+    }
+  ]
+}

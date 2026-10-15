@@ -1,0 +1,43 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "LP2950ACZ-5.0",
+    "namespace": "onsemi"
+  },
+  "recorded_at": "2026-10-12T16:14:54.672834+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "LP2950ACZ-5.0",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "LP2950ACZ-5.0",
+          "Manufacturer": {
+            "Name": "onsemi"
+          },
+          "ProductStatus": {
+            "Status": "Obsolete"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/LP2950ACZ-5-0/597732",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "LP2950ACZ-5.0OS-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "LP2950ACZ-5.0OS-ND"
+      ],
+      "answer_file": "LP2950ACZ-5.0_pcns.json"
+    }
+  ]
+}

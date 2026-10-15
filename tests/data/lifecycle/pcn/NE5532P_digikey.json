@@ -1,0 +1,44 @@
+{
+  "subject": {
+    "kind": "mpn",
+    "value": "NE5532P",
+    "namespace": "Texas Instruments"
+  },
+  "recorded_at": "2026-10-12T16:17:29.431019+00:00",
+  "calls": [
+    {
+      "call": "product_details",
+      "args": [
+        "NE5532P",
+        null
+      ],
+      "answer": {
+        "Product": {
+          "ManufacturerProductNumber": "NE5532P",
+          "Manufacturer": {
+            "Name": "Texas Instruments"
+          },
+          "ProductStatus": {
+            "Status": "Active"
+          },
+          "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/NE5532P/277056",
+          "EndOfLife": false,
+          "Discontinued": false,
+          "QuantityAvailable": 11531,
+          "ProductVariations": [
+            {
+              "DigiKeyProductNumber": "296-1410-5-ND"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call": "product_change_notifications",
+      "args": [
+        "296-1410-5-ND"
+      ],
+      "answer_file": "NE5532P_pcns.json"
+    }
+  ]
+}

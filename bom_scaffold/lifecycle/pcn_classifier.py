@@ -1,4 +1,4 @@
-"""PCN classification: one Qwen call per part, then Python checks and reporting.
+"""PCN classification on Nimble or the historical Qwen runner, then Python checks.
 
 The source adapter hands over `PcnNotice`s with Python-owned metadata (links,
 dates, publisher) and a details excerpt. Here the model sorts each notice into a
@@ -40,7 +40,31 @@ _HEADINGS = frozenset({
     "anticipated impact on material declaration", "product affected", "products affected",
     "qual data section", "change type", "impacts to data sheet", "change implementation status",
     "estimated first ship date", "note below efsd", "notification subject", "notification text",
+    "description of changes", "impacts to datasheet", "change impact", "pre and post summary changes",
+    "impact on environmental ratings", "changes to product identification resulting from this pcn",
 })
+# Headings that only introduce the body. Every other heading stays in front of its value
+# ("Reason for Change: Continuity of Supply"): the value alone is often too short to quote.
+_INTRO_HEADINGS = frozenset({
+    "pcn details", "product discontinuance notification details", "description of change",
+    "description of changes", "description of discontinuance", "notification text",
+})
+# Printed without a colon. All other headings count only with one: "the Product Affected
+# Section" is prose.
+_BARE_HEADINGS = ("Product Discontinuance Notification Details", "PCN Details",
+                  "Anticipated impact on Material Declaration")
+
+
+def _alternatives(names: Any) -> str:
+    return "|".join(r"\s+".join(re.escape(word) for word in name.split())
+                    for name in sorted(names, key=len, reverse=True))
+
+
+_HEADING = re.compile(rf"(?<![\w/-])(?:(?i:{_alternatives(_HEADINGS)})\s*:|(?:{_alternatives(_BARE_HEADINGS)})(?![\w:]))")
+_HEADING_AT_END = re.compile(_HEADING.pattern + r"$")
+# A PDF line this long that stops without punctuation is wrapped prose; a shorter one followed
+# by a capital is a table cell or row.
+_WRAP_MIN = 60
 
 
 @dataclass
@@ -56,6 +80,9 @@ class PcnNotice:
     title: str
     excerpt: str | None
     pcn_type: str | None = field(default=None, repr=False)
+    # The excerpt's quotable sentences, split while the PDF line breaks were still there.
+    # None: split the excerpt itself.
+    sentences: list[str] | None = field(default=None, repr=False)
 
 
 @dataclass
@@ -109,16 +136,64 @@ inside, or join sentences.
 """
 
 
+def _fold(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text)
+    return text.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2013: "-", 0x2014: "-"})
+
+
 def normalize(text: str) -> str:
     """R4: the same normalization for excerpts and quotes."""
-    text = unicodedata.normalize("NFKC", text)
-    text = text.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2013: "-", 0x2014: "-"})
-    text = re.sub(r"(\w)-[ \t]*\r?\n\s*(\w)", r"\1\2", text)
+    text = re.sub(r"(\w)-[ \t]*\r?\n\s*(\w)", r"\1\2", _fold(text))
     return " ".join(text.split())
 
 
 def _heading_key(text: str) -> str:
     return " ".join(text.casefold().split()).rstrip(" :.")
+
+
+def candidate_sentences(text: str) -> list[str]:
+    """The sentences of a notice that may be quoted, in order, each as `normalize` writes it.
+
+    Give it the text with its PDF line breaks: they are what separates a table from the
+    sentence after it. Without line breaks (an excerpt) only headings and sentence ends split.
+    Every result passes `quote_problem` against the same text.
+    """
+    blocks: list[str] = []
+    current, last = "", 0
+    for raw in _fold(text).splitlines():
+        line = " ".join(raw.split())
+        heading_open = bool(current) and _HEADING_AT_END.search(current) is not None
+        if not line:
+            if current and not heading_open:
+                blocks.append(current)
+                current = ""
+            continue
+        if current and not heading_open and current[-1] not in ".!?" and line[0].isupper() \
+                and (current[-1] == ":" or last < _WRAP_MIN):
+            blocks.append(current)
+            current = ""
+        if current and re.search(r"\w-$", current) and re.match(r"\w", line):
+            current = current[:-1] + line  # A word hyphenated over the line break, as in normalize.
+        else:
+            current = f"{current} {line}".strip()
+        last = len(line)
+    blocks.append(current)
+    found: list[str] = []
+    for block in blocks:
+        starts = [0] + [m.start() for m in _HEADING.finditer(block)] + [len(block)]
+        for begin, end in zip(starts, starts[1:]):
+            piece = block[begin:end].strip()
+            heading = _HEADING.match(piece)
+            if heading and _heading_key(heading.group()) in _INTRO_HEADINGS:
+                piece, heading = piece[heading.end():].strip(), None
+            for sentence in re.split(r"(?<=[.!?])\s+", piece):
+                # Text that stops at a colon is a label or a table caption, unless it is a full
+                # sentence leading into a table ("... a new material set ... as follows:").
+                label = sentence.endswith(":") and (heading is not None or len(sentence.split()) < 8)
+                if (QUOTE_MIN <= len(sentence) <= QUOTE_MAX and _heading_key(sentence) not in _HEADINGS
+                        and not label and sentence not in found):
+                    found.append(sentence)
+    return found
 
 
 def eol_signal(notice: PcnNotice) -> str | None:
@@ -184,7 +259,7 @@ def classify_notices(complete: Callable[..., dict[str, Any]], notices: list[PcnN
     """
     validate_notices(notices)
     readable = [n for n in notices if n.excerpt is not None]
-    answers: dict[str, tuple[Category, str]] = {}
+    answers: dict[str, tuple[Category, str | None]] = {}
     notes: dict[str, str] = {}
     if readable:
         context = {"notices": [{"notice_id": n.record["record_id"], "title": n.title, "text": n.excerpt}
@@ -230,6 +305,103 @@ def classify_notices(complete: Callable[..., dict[str, Any]], notices: list[PcnN
             error = " ".join(reasons)
         for nid in pending:
             notes[nid] = "The model's supporting quote could not be verified in the notice text, so it is unclear."
+    return _decide(notices, answers, notes)
+
+
+# ------------------------------------------------------------------ Nimble (decision model)
+# Nimble picks from the answers it is given and cannot copy text, so Python supplies the
+# sentences and the model picks one. Wording as measured on the T4 on 2026-10-10
+# (docs/lifecycle/benchmark.md).
+NIMBLE_CRITERIA: dict[Category, str] = {
+    "end_of_life": "the notice discontinues the part, announces last-time-buy, or obsolescence",
+    "design_or_part_change": "die/design change, datasheet/specification change, or part-number/marking change "
+                             "that an engineer must re-evaluate",
+    "routine_change": "material, assembly/test site, fab site or packing change with no stated "
+                      "form/fit/function impact",
+    "unclear": "the text does not let you decide",
+}
+NIMBLE_CATEGORY_QUESTION = (
+    "Which category does this manufacturer product change notice fall into? A notice that reinstates devices "
+    "earlier announced as discontinued is not end_of_life. If the notice describes more than one kind of "
+    "change, choose the most severe: end_of_life first, then design_or_part_change, then routine_change.")
+_QUOTE_SUBJECT: dict[str, str] = {
+    "end_of_life": "the product is being discontinued, made obsolete, or offered for a last-time buy",
+    "design_or_part_change": "a die, design, datasheet, specification or part-number change",
+    "routine_change": "a material, assembly or test site, fab site or packing change with no impact on "
+                      "form, fit or function",
+}
+MAX_QUOTE_OPTIONS = 25  # A choice question takes 26 options; one of them is "none".
+_NO_QUOTE = "none"
+
+
+def classify_notices_nimble(ask: Callable[[Any, dict[str, Any]], dict[str, Any]],
+                            notices: list[PcnNotice]) -> list[PcnDecision]:
+    """Choose a category, then a supporting sentence in groups of at most 25.
+
+    `ask(state, questions)` returns the answers by question name; transport failures
+    propagate. The quote is one of Python's candidate sentences, so it is verbatim by
+    construction and nothing is repaired. A category with no sentence behind it is `unclear`.
+    """
+    validate_notices(notices)
+    answers: dict[str, tuple[Category, str | None]] = {}
+    notes: dict[str, str] = {}
+    for n in notices:
+        if n.excerpt is None:
+            continue
+        nid = n.record["record_id"]
+        state = {"title": n.title, "text": n.excerpt}
+        category = _picked(ask(state, {"category": {"type": "choice", "instructions": NIMBLE_CATEGORY_QUESTION,
+                                                    "criteria": dict(NIMBLE_CRITERIA)}}), "category", CATEGORIES)
+        if category is None:
+            notes[nid] = "The model did not answer with one of the categories, so it is unclear."
+        elif category == "unclear":
+            answers[nid] = ("unclear", None)
+        else:
+            quote = _pick_quote(ask, state, category, n)
+            if quote is None:
+                notes[nid] = "No sentence in the notice text states the model's category, so it is unclear."
+            else:
+                answers[nid] = (category, quote)
+    return _decide(notices, answers, notes)
+
+
+def _picked(answers: Any, name: str, allowed: list[Any]) -> Any:
+    try:
+        choice = answers[name]["choice"]
+    except (KeyError, TypeError):
+        return None
+    return choice if choice in allowed else None
+
+
+def _pick_quote(ask: Callable[[Any, dict[str, Any]], dict[str, Any]], state: dict[str, str], category: str,
+                notice: PcnNotice) -> str | None:
+    excerpt = notice.excerpt or ""
+    options = [s for s in (candidate_sentences(excerpt) if notice.sentences is None else notice.sentences)
+               if quote_problem(s, excerpt) is None]
+    while options:
+        # More than 25 sentences: one question per group, then the group winners play off.
+        groups = [options[i:i + MAX_QUOTE_OPTIONS] for i in range(0, len(options), MAX_QUOTE_OPTIONS)]
+        options = []
+        for g, group in enumerate(groups):
+            # Each field sees the whole schema. Separate groups keep other groups'
+            # sentences out of this request instead of enlarging every field's prompt.
+            answers = ask(state, {f"quote_{g}": {
+                "type": "choice",
+                "instructions": f"Which one sentence of the notice most directly states {_QUOTE_SUBJECT[category]}?",
+                "criteria": {**{f"s{i}": s for i, s in enumerate(group)},
+                             _NO_QUOTE: "no sentence in the notice states this"},
+            }})
+            pick = _picked(answers, f"quote_{g}", [f"s{i}" for i in range(len(group))])
+            if pick is not None:
+                options.append(group[int(pick[1:])])
+        if len(options) == 1:
+            return options[0]
+    return None
+
+
+def _decide(notices: list[PcnNotice], answers: dict[str, tuple[Category, str | None]],
+            notes: dict[str, str]) -> list[PcnDecision]:
+    """Step 10 for both models: the end-of-life guard over the model's answers."""
     decisions: list[PcnDecision] = []
     for n in notices:
         nid = n.record["record_id"]
@@ -260,7 +432,7 @@ def unclear_reason(d: PcnDecision) -> Literal["eol_signal", "quote_unverified", 
         return None
     if d.eol_signal:
         return "eol_signal"
-    if d.quote is None:
+    if d.model_category is None:  # No verified answer: Qwen's quote failed, or no sentence fits.
         return "quote_unverified"
     return "model_unclear"
 
