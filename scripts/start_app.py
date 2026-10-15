@@ -10,7 +10,7 @@ In order, it checks:
   1. Python 3.11 or newer.
   2. The packages in requirements.txt, and installs them with pip if any are missing.
   3. The settings file ~/.bom-obsolescence.env, and creates it from the example if it is missing.
-  4. The DigiKey credentials, by signing in and looking up one part (NE555P).
+  4. The DigiKey credentials, by signing in and looking up one part (STM32F103C8T6).
   5. The DigiKey user login that change notices (PCNs) need, and offers to do it here.
   6. Nimble for the Evidence Researcher and Qwen for the Alternative Finder, through SSH. This script never opens SSH itself;
      it tells you the commands and can wait while you run them.
@@ -37,7 +37,9 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = {"openpyxl": "openpyxl", "python_calamine": "python-calamine", "pypdf": "pypdf"}
 CALLBACK = "https://localhost"   # must match the OAuth Callback on the DigiKey app
-TEST_PART = "NE555P"
+# One manufacturer only: DigiKey answers 404 "duplicate products" for part numbers
+# several makers share (NE555P, TL072CDR since 2026-10), which fails this check.
+TEST_PART = "STM32F103C8T6"
 
 failures: list[str] = []
 
