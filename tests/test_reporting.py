@@ -323,5 +323,34 @@ class RiskLevelReportTests(unittest.TestCase):
         self.assertNotIn('href="javascript', text)
 
 
+class ApprovedAlternateReportTests(unittest.TestCase):
+    def part(self, **identity_fields) -> PartResult:
+        part = _part(with_candidate=False)
+        identity = {"line_id": "L-1", "observed": [], "candidates": [ORIGINAL], "selected": ORIGINAL,
+                    "state": "resolved", "explanation": "ok", "evidence_ids": [], **identity_fields}
+        part["identity"] = Outcome(status="complete", value=identity, issues=[], evidence=[])
+        return part
+
+    def markdown(self, part: PartResult) -> str:
+        return render_report(_run([part]), "markdown")["value"]
+
+    def test_alternates_listed_in_the_bom_show_as_one_line_under_the_part(self):
+        text = self.markdown(self.part(approved_alternates=[
+            PartIdentity(kind="mpn", value="OPA2350UA/2K5", namespace="Texas Instruments"),
+            PartIdentity(kind="mpn", value="OPA2350EA", namespace=None)]))
+        lines = [line for line in text.splitlines() if "alternates" in line.lower()]
+        self.assertEqual(lines, ["- Approved alternates in BOM: OPA2350UA/2K5 (Texas Instruments), OPA2350EA"
+                                 " — listed by the BOM, not assessed"])
+
+    def test_parts_without_alternates_show_no_alternates_line(self):
+        for part in (self.part(), self.part(approved_alternates=[])):
+            self.assertNotIn("alternates in BOM", self.markdown(part))
+
+    def test_html_shows_the_alternates_line(self):
+        html = render_report(_run([self.part(approved_alternates=[
+            PartIdentity(kind="mpn", value="OPA2350EA", namespace="TI")])]), "html")["value"]
+        self.assertIn("Approved alternates in BOM: OPA2350EA (TI)", html)
+
+
 if __name__ == "__main__":
     unittest.main()

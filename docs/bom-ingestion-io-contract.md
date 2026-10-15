@@ -51,9 +51,9 @@ Student 1's coordinator calls these functions. Student 2 decides nothing about l
  "evidence": [...]}
 ```
 
-**Key field: `selected`.** When `state` is `"resolved"`, Student 3 receives it as `lookup_lifecycle(subject=selected)`. Otherwise it is `None`, and `issues` explains why. Ambiguous lines whose only doubt is the missing manufacturer can still be looked up by part number alone ([section 5](#5-helpers)).
+**Key field: `selected`.** When `state` is `"resolved"`, Student 3 receives it as `lookup_lifecycle(subject=selected)`. Otherwise it is `None`, and `issues` explains why. Ambiguous lines whose only doubts are the missing manufacturer and/or a part number found in the description, value or product-URL cell can still be looked up by part number alone ([section 5](#5-helpers)).
 
-Student 1 stores Output 1 as `RunResult.ingestion`, and each line with its Output 2 as `PartResult.line` and `PartResult.identity`. A 2,511-row BOM gives one list of 2,511 lines and 2,511 identity outcomes; on the corpus, 168 are resolved and 1,201 more can be looked up by part number alone.
+Student 1 stores Output 1 as `RunResult.ingestion`, and each line with its Output 2 as `PartResult.line` and `PartResult.identity`. A 2,511-row BOM gives one list of 2,511 lines and 2,511 identity outcomes; on the corpus, 168 are resolved and 1,223 more can be looked up by part number alone.
 
 ## 3. `ingest_bom` — read the file
 
@@ -102,13 +102,14 @@ Every skipped row or weak column is an issue with `source_location`, e.g. `Issue
 | State | `selected` | Meaning | Typical issue codes |
 |---|---|---|---|
 | `resolved` | the MPN | MPN with an observed manufacturer (or one confirmed by a lookup). Goes to Student 3. | none (maybe `distributor_pn_mismatch`, or `manufacturer_from_lookup` after confirmation) |
-| `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If the only reason is `manufacturer_not_observed`, Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
+| `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If every reason is in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`), Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
 | `unresolved` | `None` | No manufacturer part number can be read. | `value_only`, `description_only`, `distributor_only`, `missing_identifier` |
 | `unsupported` | `None` | Not a purchased part. | `not_populated`, `board_feature`, `make_part`, `document_row` |
 
 - **`observed`:** the cell text as written (kind `mpn`, `other` or `distributor`).
 - **`candidates` / `selected`:** normalised MPN (upper case, spaces removed, suffixes and brackets kept) with a canonical manufacturer name, e.g. `Micrel Inc` → `Microchip`.
 - **`explanation`:** the reason in words; `maybe` column roles are listed at the end.
+- **`approved_alternates`** (optional, proposed): part numbers the BOM lists as accepted substitutes, from extra columns (`MPN 2` / `Manufacturer 2`, `Alt MPN`) or a cell holding several part numbers. Each is `{"kind": "mpn", "value": <normalised MPN>, "namespace": <canonical paired manufacturer or None>}`. They never change `state` or `selected`, are never returned by `lookup_subject`, and the key is absent when the BOM lists none.
 - **`evidence`:** new `Evidence` only when a checked source (the PX4 parts database) supplied the manufacturer.
 
 Example of an ambiguous line:
@@ -152,10 +153,10 @@ Candidate mismatches go to Student 4, not here.
 | Identity | Returns |
 |---|---|
 | `resolved` | `selected`, e.g. `{"kind": "mpn", "value": "STM32F405RGT6", "namespace": "STMicroelectronics"}` |
-| `ambiguous`, only reason `manufacturer_not_observed` | the MPN alone: `{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}` |
+| `ambiguous`, every reason in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`) | the MPN alone: `{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}` |
 | anything else (other doubts, unresolved, unsupported, failed) | `None`: no lookup |
 
-On the corpus this gives 168 + 1,201 lookups (1,201 lines by MPN alone, 501 distinct part numbers).
+On the corpus this gives 168 + 1,223 lookups (1,223 lines by MPN alone, 513 distinct part numbers).
 
 ### `confirm_manufacturer(identity, lookup)` — after an MPN-alone lookup
 
@@ -166,7 +167,8 @@ On the corpus this gives 168 + 1,201 lookups (1,201 lines by MPN alone, 501 dist
 | Lookup result | New identity |
 |---|---|
 | Exactly one manufacturer named | `resolved` with that manufacturer; issue `manufacturer_from_lookup` (the BOM itself does not state it); the records are added to `evidence` and `evidence_ids` |
-| Several manufacturers | still `ambiguous`, one candidate per manufacturer; issue `manufacturer_conflict` |
+| Several manufacturers, exactly one matching a hint | `resolved` with that manufacturer; issue `manufacturer_from_lookup`, naming the hint. A hint is a manufacturer named in the line's manufacturer, description or value cell (when the `BomLine` is passed as the third argument), or the one an MPN prefix rule gives |
+| Several manufacturers, otherwise | still `ambiguous`, one candidate per manufacturer; issue `manufacturer_conflict` |
 | No usable record, or the lookup `failed` / `unsupported` / `not_attempted` | still `ambiguous`; issue `manufacturer_not_confirmed` |
 | Line not eligible (already resolved, or other doubts) | returned unchanged |
 

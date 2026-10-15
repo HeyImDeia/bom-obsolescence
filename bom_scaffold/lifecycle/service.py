@@ -145,6 +145,16 @@ def _default_digikey_client() -> DigiKeyClient:
     return DigiKeyClient.from_environment()
 
 
+def digikey_client() -> DigiKeyClient:
+    """The one DigiKey client this process uses.
+
+    Exposed so a caller outside W3 -- the vendor-link path, which searches by
+    product name before a lifecycle lookup exists -- shares its login and quota
+    instead of authenticating a second time.
+    """
+    return _default_digikey_client()
+
+
 def _lookup_manufacturers_digikey(
     subject: PartIdentity,
     client: DigiKeyClient,

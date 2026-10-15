@@ -36,6 +36,7 @@ ENV_KEYS = frozenset(
         "NIMBLE_BASE_URL",
         "NIMBLE_MODEL",
         "NIMBLE_TIMEOUT_SECONDS",
+        "SOURCES_CACHE_PATH",
         "VLLM_API_KEY",
         "VLLM_BASE_URL",
         "VLLM_MODEL",

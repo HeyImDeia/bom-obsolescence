@@ -31,8 +31,9 @@ class MapColumnsTests(unittest.TestCase):
         self.assertEqual((roles["Qty"]["field"], roles["Qty"]["status"]), ("quantity", "accepted"))
 
     def test_unknown_header_recognised_by_values_is_only_maybe(self):
+        # Part-number shape alone; values matching the prefix rules are content-verified instead.
         role = self.roles(["Thing", "Qty"],
-                          [["LM358DR", "1"], ["TPS62130RGTR", "2"], ["BSS138", "1"], ["STM32F405RGT6", "1"]])["Thing"]
+                          [["AMS1117-3.3", "1"], ["NE555DR", "2"], ["CH340G", "1"], ["74HC595D", "1"]])["Thing"]
         self.assertEqual((role["field"], role["status"], role["method"]), ("part_identifier", "maybe", "content"))
         self.assertTrue(MAYBE_AT <= role["confidence"] < ACCEPT_AT)
 

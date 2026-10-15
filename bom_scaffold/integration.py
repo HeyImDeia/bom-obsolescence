@@ -1,24 +1,31 @@
 """Application coordination that keeps each BOM handoff visible."""
 from collections.abc import Callable
 from copy import deepcopy
-from typing import Any, Literal
+from functools import lru_cache
+from typing import Any, Literal, NamedTuple
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from .alternatives.finder import build_sources, invoke_alternative_finder
 from .assessment import check_candidate
+from .clients.digikey import DigiKeyClient, DigiKeyError
 from .contracts import (
     AlternativeSearchRequest, AlternativeSearchResult, AssessmentContext, BomLine,
     CandidateAssessment, Evidence, EvidenceResearchResult, IdentityResult, Issue,
     LifecycleResult, Outcome, PartIdentity, PartResult, ReplacementCandidate, RunResult,
 )
 from .bom.ingestion import (
-    apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_subject,
-    prepare_identity,
+    apply_identity_mismatches, confirm_manufacturer, declared_fields, ingest_bom,
+    lookup_subject, prepare_identity,
 )
 from .lifecycle import (
-    assess_lifecycle, lookup_lifecycle, lookup_manufacturers, needs_research,
-    research_if_needed,
+    assess_lifecycle, digikey_client, lookup_lifecycle, lookup_manufacturers,
+    needs_research, research_if_needed,
 )
+from .sources.cache import SourcesCache
+from .sources.fetch import VendorFetchError, VendorFetcher
+from .sources.identify import VendorIdentity, identify_page
+from .sources.resolve import ProposedPart, resolve_name
 from .alternatives.cache import W4Cache
 
 AlternativeFinder = Callable[
@@ -195,6 +202,7 @@ Progress = Callable[[str, int, int], None]
 def coordinate_bom(
     source_locator: str, context: AssessmentContext,
     *, alternative_finder: AlternativeFinder | None = None,
+    vendor_sources: VendorSources | None = None,
     progress: Progress | None = None,
     full_lines: bool = False,
 ) -> RunResult:
@@ -204,13 +212,19 @@ def coordinate_bom(
     each line also reads its change notices (one call per line, 50 per DigiKey
     window) and gets the Evidence Researcher when the lookup leaves questions.
 
+    A line with no identity but a product link goes through the vendor path
+    first (``_resolve_from_vendor_url``): the page names the product and a
+    keyword search proposes a part number.
+
     High and Medium risk parts then get replacement candidates found and
     checked (``_alternatives_for_part``). ``alternative_finder`` replaces the
     Alternative Finder, for tests; by default W4 builds its own sources and model.
-    A service that fails twice is not called again in this run (``ServiceGuard``).
+    ``vendor_sources`` does the same for the vendor path. A service that fails
+    twice is not called again in this run (``ServiceGuard``).
     """
     guard = ServiceGuard()
     base_finder = alternative_finder or _default_finder(guard)
+    vendor = _VendorRuntime(vendor_sources)
     report = progress or (lambda step, done, total: None)
     report("reading", 0, 0)
     ingestion = ingest_bom(source_locator)
@@ -233,6 +247,8 @@ def coordinate_bom(
 
         report("identity", number, len(lines))
         identity = prepare_identity(line, [])
+        if _needs_vendor_lookup(identity):
+            identity = _resolve_from_vendor_url(identity, line, vendor, guard)
         subject = lookup_subject(identity)
         if subject is not None and subject["namespace"] is None:
             identity = _confirmed_manufacturer(identity, subject, line, guard)
@@ -518,6 +534,10 @@ DIGIKEY = "DigiKey"
 DIGIKEY_NOTICES = "DigiKey change notices"
 NEXAR = "Nexar"
 MODEL = "the model"
+# Retail pages, read for the product link on a line that resolved no other way.
+# A host that blocks or throttles us is a reason to stop asking it, not a reason
+# to stop the run.
+VENDOR_SOURCES = "vendor sources"
 _FAILURES_BEFORE_SKIP = 2
 
 # Issue codes that mean the service itself failed: it could not be reached,
@@ -540,6 +560,11 @@ _OUTAGE_CODES = {
     "model_unavailable": MODEL,
     "evidence_researcher_timeout": MODEL,
     "evidence_researcher_transport_failed": MODEL,
+    # Retail pages. A listing we cannot read, a host that refuses us or one that
+    # is throttling us all mean "stop asking this site this run".
+    "vendor_fetch_failed": VENDOR_SOURCES,
+    "vendor_host_blocked": VENDOR_SOURCES,
+    "vendor_rate_limited": VENDOR_SOURCES,
 }
 
 
@@ -558,22 +583,32 @@ class ServiceGuard:
         self._failures: dict[str, int] = {}
         self._last: dict[str, Issue] = {}
 
-    def record(self, outcome: Outcome[Any], *, lookup: bool = False) -> None:
+    def record(self, outcome: Outcome[Any], *, lookup: bool = False,
+               service: str | None = None) -> None:
         """Count the service failures among one call's issues.
 
         ``lookup`` marks a W3 DigiKey lookup: unless it failed, the product
         details answered, so a DigiKey failure in it came from the change notices.
+
+        ``service`` names the service these issues belong to when the code alone
+        cannot. Retail hosts share three codes but fail one at a time, so the
+        vendor path passes "vendor sources (<host>)": a host that refuses us
+        stops being asked without stopping every other host.
         """
         found: dict[str, Issue] = {}
         for issue in outcome["issues"]:
-            service = _OUTAGE_CODES.get(issue["code"])
-            if service == DIGIKEY and lookup and outcome["status"] != "failed":
-                service = DIGIKEY_NOTICES
-            if service:
-                found.setdefault(service, issue)
-        for service, issue in found.items():
-            self._failures[service] = self._failures.get(service, 0) + 1
-            self._last[service] = issue
+            if service is not None:
+                if issue["code"] in _OUTAGE_CODES:
+                    found.setdefault(service, issue)
+                continue
+            named = _OUTAGE_CODES.get(issue["code"])
+            if named == DIGIKEY and lookup and outcome["status"] != "failed":
+                named = DIGIKEY_NOTICES
+            if named:
+                found.setdefault(named, issue)
+        for service_name, issue in found.items():
+            self._failures[service_name] = self._failures.get(service_name, 0) + 1
+            self._last[service_name] = issue
 
     def down(self, *services: str) -> list[str]:
         """The given services that are no longer called in this run."""
@@ -581,6 +616,18 @@ class ServiceGuard:
             service for service in services
             if self._failures.get(service, 0) >= _FAILURES_BEFORE_SKIP
         ]
+
+    def stopped_services(self) -> list[str]:
+        """Every service that failed twice, the shared ones first.
+
+        Retail hosts are counted one at a time, so they are found by name rather
+        than enumerated: the run does not know which hosts a BOM will name.
+        """
+        named = self.down(DIGIKEY, DIGIKEY_NOTICES, NEXAR, MODEL, VENDOR_SOURCES)
+        return [*named, *sorted(
+            service for service in self._failures
+            if service.startswith(VENDOR_SOURCES) and service not in named
+        )]
 
     def skipped(self, service: str, line: BomLine) -> Issue:
         """The issue a line gets for a call it did not make."""
@@ -603,7 +650,7 @@ class ServiceGuard:
                        f"({self._reason(service)}); it was not called again, so "
                        "the lines that needed it are incomplete.",
             "scope": f"run:{run_id}",
-        } for service in self.down(DIGIKEY, DIGIKEY_NOTICES, NEXAR, MODEL)]
+        } for service in self.stopped_services()]
 
     def _reason(self, service: str) -> str:
         last = self._last[service]
@@ -626,6 +673,299 @@ def _confirmed_manufacturer(
     found = lookup_manufacturers(subject)
     guard.record(found, lookup=True)
     return confirm_manufacturer(identity, found)
+
+
+# --------------------------------------------------------------------------
+# A product link instead of a part number
+# --------------------------------------------------------------------------
+
+
+class VendorSources(NamedTuple):
+    """What a vendor lookup needs: a page reader and the catalogue client.
+
+    The client is W3's, so a proposed identity and the lifecycle lookup that
+    follows it share one login and one quota.
+    """
+
+    fetcher: VendorFetcher
+    client: DigiKeyClient
+
+
+@lru_cache(maxsize=1)
+def _default_vendor_sources() -> VendorSources:
+    """One page fetcher and its cache per process, so a link is read once."""
+    return VendorSources(VendorFetcher(SourcesCache()), digikey_client())
+
+
+class _VendorRuntime:
+    """Builds the vendor sources on first need, and remembers failing to.
+
+    Most runs have no product links at all, and building the sources eagerly
+    would create a cache file and log in for nothing. A missing credential is
+    remembered rather than retried on every later line.
+    """
+
+    def __init__(self, sources: VendorSources | None = None) -> None:
+        self._sources = sources
+        self._failure: DigiKeyError | None = None
+
+    def sources(self) -> VendorSources | None:
+        if self._sources is None and self._failure is None:
+            try:
+                self._sources = _default_vendor_sources()
+            except DigiKeyError as exc:
+                self._failure = exc
+        return self._sources
+
+    @property
+    def failure(self) -> DigiKeyError | None:
+        return self._failure
+
+
+def _needs_vendor_lookup(identity: Outcome[IdentityResult]) -> bool:
+    """Whether to try the line's product link.
+
+    Only when nothing else can settle the line. An identity that already
+    resolved, or one ``lookup_subject`` can look up, has no need of a page --
+    and reading one anyway spends a request and can trip a host that will never
+    cooperate, which is exactly what DigiKey's own product pages do.
+    """
+    if lookup_subject(identity) is not None:
+        return False
+    value = identity.get("value")
+    if not isinstance(value, dict):
+        return True
+    return value.get("state") != "resolved"
+
+
+def _product_url(line: BomLine) -> str | None:
+    """The line's product or source link, when a column role identified one.
+
+    A cell with no host is not a link. Treating one as a link would spend a
+    request and, worse, count a bad cell against the vendor service as though
+    the site had failed.
+    """
+    value = declared_fields(line).get("part_url")
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    return text if urlsplit(text).hostname else None
+
+
+def _resolve_from_vendor_url(
+    identity: Outcome[IdentityResult], line: BomLine, vendor: _VendorRuntime,
+    guard: ServiceGuard,
+) -> Outcome[IdentityResult]:
+    """Propose a part number from the line's retail product link.
+
+    Three honest endings. A name match proposes a part at low confidence and
+    resolves the line, tagged so it reads as a proposal rather than a confirmed
+    identity. A page that names nothing, or a name no catalogue entry fits,
+    leaves the line unresolved and records what the page said -- "we know what
+    it is and there is no part number" is a result. A page or a search that
+    failed is recorded against the service guard and the line is left alone.
+
+    The page supplies a name and only a name. The marketplace's own identifier
+    is evidence, never an MPN, so an ASIN cannot arrive at the lifecycle lookup
+    dressed as a part number.
+    """
+    url = _product_url(line)
+    if url is None:
+        return identity
+    host = urlsplit(url).hostname or ""
+    service = f"{VENDOR_SOURCES} ({host})" if host else VENDOR_SOURCES
+    if guard.down(service):
+        skipped: Outcome[IdentityResult] = deepcopy(identity)
+        skipped["issues"].append(guard.skipped(service, line))
+        return skipped
+
+    sources = vendor.sources()
+    result: Outcome[IdentityResult] = deepcopy(identity)
+    if sources is None:
+        error = vendor.failure
+        code = error.code if error is not None else "vendor_fetch_failed"
+        issue = _vendor_search_issue(code, str(error), line)
+        result["issues"].append(issue)
+        _record_against_guard(guard, issue)
+        return result
+
+    try:
+        page = sources.fetcher.fetch(url)
+    except VendorFetchError as exc:
+        issue = _vendor_fetch_issue(exc, line)
+        result["issues"].append(issue)
+        _record_against_guard(guard, issue, service=service)
+        return result
+
+    found = identify_page(page)
+    page_record = _vendor_page_evidence(found, page)
+    result["evidence"] = [*result.get("evidence", []), page_record]
+
+    if not found.product_name:
+        return _leave_unresolved(
+            result, line, page_record, url, None,
+            "the page published no product name",
+        )
+
+    try:
+        finding = resolve_name(found.product_name, sources.client)
+    except DigiKeyError as exc:
+        issue = _vendor_search_issue(exc.code, str(exc), line)
+        result["issues"].append(issue)
+        _record_against_guard(guard, issue)
+        return result
+
+    if not finding.matched:
+        return _leave_unresolved(result, line, page_record, url, found.product_name, finding.reason)
+
+    return _propose_part(result, line, finding.part, page_record, url)
+
+
+def _propose_part(
+    result: Outcome[IdentityResult], line: BomLine, part: ProposedPart,
+    page_record: Evidence, url: str,
+) -> Outcome[IdentityResult]:
+    """Resolve the line on the proposed part, keeping every reason to doubt it."""
+    result["evidence"] = [*result.get("evidence", []), part.evidence]
+    proposed = dict(part.identity)
+    proposed["confidence"] = part.confidence
+
+    value = result.get("value")
+    if not isinstance(value, dict):
+        value = {
+            "line_id": line.get("line_id", ""), "observed": [], "candidates": [],
+            "selected": None, "state": "unresolved", "explanation": "", "evidence_ids": [],
+        }
+    value["state"] = "resolved"
+    value["selected"] = proposed
+    value["candidates"] = [
+        *[c for c in value.get("candidates", []) if not _same_identity(c, proposed)],
+        dict(proposed),
+    ]
+    value["evidence_ids"] = [
+        *[eid for eid in value.get("evidence_ids", []) if eid != part.evidence["evidence_id"]],
+        page_record["evidence_id"], part.evidence["evidence_id"],
+    ]
+    value["explanation"] = "\n".join(filter(None, [
+        value.get("explanation") or "",
+        (f'Identity proposed from the product link: {url} names this part '
+         f'"{part.listing_name}", and DigiKey matches that to {part.mpn} '
+         f'({part.manufacturer}). {part.evidence["limitations"][0]} Confidence '
+         f'{part.confidence:.2f}, so treat it as a proposal to verify, not a '
+         f'confirmed identity.'),
+    ]))
+    result["value"] = value
+    result["issues"].append({
+        "kind": "uncertainty",
+        "code": "vendor_name_match",
+        "message": (
+            f'The identity of this line is proposed, not confirmed: the product link '
+            f'({url}) names "{part.listing_name}", and DigiKey matches that name to '
+            f'{part.mpn} ({part.manufacturer}) at confidence {part.confidence:.2f}. '
+            f'The lifecycle result below describes the proposed part, so verify the '
+            f'match before relying on it.'
+        ),
+        "scope": f"line:{line['line_id']}",
+        "source_location": line["source_location"],
+        "evidence_ids": [part.evidence["evidence_id"]],
+    })
+    return result
+
+
+def _leave_unresolved(
+    result: Outcome[IdentityResult], line: BomLine, page_record: Evidence,
+    url: str, product_name: str | None, reason: str,
+) -> Outcome[IdentityResult]:
+    """Keep the line unresolved, having recorded what the page did say."""
+    message = (
+        f'The product link ({url}) names "{product_name}", but no manufacturer part '
+        f'number could be established for it: {reason}.'
+        if product_name else
+        f"The product link ({url}) gave no product name, so no part number could be looked up."
+    )
+    value = result.get("value")
+    if isinstance(value, dict):
+        value["explanation"] = "\n".join(filter(None, [value.get("explanation") or "", message]))
+        value["evidence_ids"] = [
+            *value.get("evidence_ids", []), page_record["evidence_id"],
+        ]
+    result["issues"].append({
+        "kind": "uncertainty",
+        "code": "vendor_page_no_mpn",
+        "message": message,
+        "scope": f"line:{line['line_id']}",
+        "source_location": line["source_location"],
+        "evidence_ids": [page_record["evidence_id"]],
+    })
+    return result
+
+
+def _same_identity(left: object, right: PartIdentity) -> bool:
+    return (
+        isinstance(left, dict)
+        and left.get("value") == right["value"]
+        and left.get("namespace") == right["namespace"]
+    )
+
+
+def _vendor_page_evidence(found: VendorIdentity, page: Any) -> Evidence:
+    """The page itself as a record: what it said, and where it was read from.
+
+    The subject is kind "other" and carries the marketplace's own identifier,
+    which is what makes the proposed match checkable by a person later. It is
+    deliberately not a part number.
+    """
+    return {
+        "evidence_id": f"ev_{uuid4().hex}",
+        "subject": {
+            "kind": "other",
+            "value": found.vendor_identifier or found.host or page.url,
+            "namespace": found.site,
+        },
+        "claim": (
+            f"The vendor page names the product {found.product_name!r}."
+            if found.product_name else "The vendor page named no product."
+        ),
+        "source_locator": page.final_url,
+        "publisher": found.site or found.host or None,
+        "retrieved_at": page.retrieved_at,
+        "published_on": None,
+        "effective_on": None,
+        "limitations": [
+            "A retail listing is not a manufacturer's record: its name is written "
+            "for shoppers and is matched to a catalogue, not confirmed by it.",
+            (f"The name was read from the page's {found.source_field}."
+             if found.source_field else
+             "The page published no product name in its metadata."),
+        ],
+    }
+
+
+def _vendor_fetch_issue(exc: VendorFetchError, line: BomLine) -> Issue:
+    return {
+        "kind": "operational",
+        "code": exc.code,
+        "message": f"The product link was not read: {exc.message}",
+        "scope": f"line:{line['line_id']}",
+        "source_location": line["source_location"],
+    }
+
+
+def _vendor_search_issue(code: str, message: str, line: BomLine) -> Issue:
+    return {
+        "kind": "operational",
+        "code": code,
+        "message": f"The name from the product link could not be searched for: {message}",
+        "scope": f"line:{line['line_id']}",
+        "source_location": line["source_location"],
+    }
+
+
+def _record_against_guard(guard: ServiceGuard, issue: Issue,
+                          *, service: str | None = None) -> None:
+    """Count one issue against whichever service it came from, if any."""
+    guard.record(Outcome(status="failed", value=None, issues=[issue], evidence=[]),
+                 service=service)
 
 
 def _guarded_lifecycle(

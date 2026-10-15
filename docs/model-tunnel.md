@@ -43,6 +43,15 @@ Wait for `Application startup complete`. The Alternative Finder retains its
 uses this endpoint. The historical Qwen benchmark runner still needs the tool
 flags shown above.
 
+`--enable-auto-tool-choice --tool-call-parser hermes` are required, not
+tuning. The Qwen researcher used by the benchmark sends `tools` with
+`tool_choice` pinned to one named function and reads the answer back as
+`message.tool_calls`. vLLM only builds that structure when a tool parser is
+attached to the model, so without these two flags the model's call arrives as
+ordinary text, `tool_calls` is null, and every line it researches fails with
+`evidence_researcher_tool_call_invalid`. `hermes` is the parser for Qwen3's
+chat template.
+
 ## Forward both ports from Windows
 
 In a separate terminal that stays open:
@@ -64,7 +73,9 @@ Invoke-RestMethod http://127.0.0.1:8000/v1/models
 
 The first should list Nimble; the second should list Qwen. The setup helper checks
 these lists separately. Listing the model does not load its weights or prove that
-classification works. Warm Nimble once before processing notices:
+classification works. Nor does it prove that vLLM was started with the tool
+flags above: a Qwen server that answers but fails every researched line with
+`evidence_researcher_tool_call_invalid` is missing the parser. Warm Nimble once before processing notices:
 
 ```powershell
 python -c 'from bom_scaffold.clients.model_client import DecisionModelClient; model = DecisionModelClient.from_environment(); model.timeout_seconds = 600; print(model({"note": "This is a warm-up request."}, {"ready": {"type": "choice", "instructions": "Is this a warm-up request?", "criteria": {"yes": "it is", "no": "it is not"}}}))'

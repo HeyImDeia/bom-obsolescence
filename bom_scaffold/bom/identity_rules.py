@@ -12,17 +12,16 @@ import copy
 import json
 import re
 from dataclasses import dataclass
-from functools import cache
-from pathlib import Path
 from typing import Sequence
 
-from .reading import make_issue
-from .column_mapping import ACCEPT_AT, MAYBE_AT, SYNONYM_INDEX, normalize_header
+from .reading import declared_fields, make_issue
+from .column_mapping import (
+    ACCEPT_AT, MAYBE_AT, PART_NUMBER_SEPARATOR, SYNONYM_INDEX, alternate_pairs, normalize_header,
+)
+from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, manufacturers_named_in, norm_text, prefix_hint
 from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
 )
-
-PREFIX_RULES_PATH = Path(__file__).with_name("data") / "mpn_prefix_rules.json"
 
 # A manufacturer filled in by joining against another source counts as observed
 # only when Student 2 has checked that source. px4_master was checked on 2026-09-16:
@@ -45,15 +44,6 @@ VERIFIED_JOIN_SOURCES: dict[str, dict] = {
 
 # -- text normalisation (pipeline section 5) --------------------------------------
 
-_INVISIBLE = re.compile(r"[​-‏‪-‮⁦-⁩﻿]")
-
-
-def norm_text(value: object) -> str:
-    """Trim, collapse inner whitespace, strip zero-width and bidi marks."""
-    text = _INVISIBLE.sub("", "" if value is None else str(value))
-    return re.sub(r"\s+", " ", text).strip()
-
-
 def norm_mpn(value: object) -> str:
     """Uppercase, remove whitespace, strip end punctuation. Nothing else.
 
@@ -64,52 +54,7 @@ def norm_mpn(value: object) -> str:
     return text.strip(".,;:-_")
 
 
-# Canonical names, including well-known acquisitions, because distributor data
-# lists the current owner. The explanation always names the original text.
-_MANUFACTURER_NAMES = [
-    (r"murata", "Murata"),
-    (r"\btdk\b", "TDK"),
-    (r"panasonic", "Panasonic"),
-    (r"samsung electro", "Samsung Electro-Mechanics"),
-    (r"\bavx\b|kyocera avx", "AVX"),
-    (r"yageo", "Yageo"),
-    (r"vishay", "Vishay"),
-    (r"texas instr|\bti\b", "Texas Instruments"),
-    (r"analog devices|linear tech|\bmaxim\b", "Analog Devices"),
-    (r"stmicro|\bst\b", "STMicroelectronics"),
-    (r"microchip|atmel|micrel", "Microchip"),
-    # The pipeline merged these into "Nexperia/NXP"; they are separate companies.
-    (r"nexperia", "Nexperia"),
-    (r"\bnxp\b|freescale", "NXP Semiconductors"),
-    (r"infineon|international rectifier|cypress semi", "Infineon"),
-    (r"\bon semi|onsemi|fairchild", "onsemi"),
-    (r"\bkoa\b", "KOA Speer"),
-    (r"nichicon", "Nichicon"),
-    (r"molex", "Molex"),
-    (r"\bjst\b", "JST"),
-    (r"\b3m\b", "3M"),
-    (r"measurement specialties|te connectivity", "TE Connectivity"),
-    (r"intersil|renesas", "Renesas"),
-]
-_COMPANY_SUFFIX = re.compile(
-    r"\b(corp(oration)?|inc(orporated)?|ltd|limited|gmbh|co|company|electronics?|"
-    r"semiconductors?|technolog(y|ies)|group|plc|llc)\b\.?", re.I)
-_GENERIC_MANUFACTURER = re.compile(
-    r"^(generic|various|any|multiple|multi[\s-]?source\b.*|tbd|tbc|unknown|n/?a|none|-+|"
-    r"standard|std|no[\s-]?brand|unbranded|see (description|notes))$", re.I)
 _MULTIPLE_MANUFACTURERS = re.compile(r";|\||\bor\b", re.I)
-
-
-def canonical_manufacturer(value: object) -> str:
-    """'Murata Electronics North America' -> 'Murata'; 'Keystone Electronics' -> 'Keystone'."""
-    text = norm_text(value)
-    if not text:
-        return ""
-    for pattern, name in _MANUFACTURER_NAMES:
-        if re.search(pattern, text, re.I):
-            return name
-    stripped = re.sub(r"\s+", " ", _COMPANY_SUFFIX.sub("", text)).strip(" ,.-/&")
-    return stripped or text
 
 
 _DISTRIBUTOR_NAMES = [
@@ -151,28 +96,44 @@ def distributor_sku_pattern(sku: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+# Digi-Key product pages carry the manufacturer part number in the path:
+# /en/products/detail/<manufacturer>/<MPN>/<digikey-pn>, and the older form
+# /product-detail/<locale>/<manufacturer>/<MPN>/<digikey-pn>. The locale sits
+# before or after 'products/detail' depending on the age of the page, so both
+# positions are optional here.
+_DIGIKEY_DETAIL = re.compile(
+    r"digikey\.[a-z.]+"
+    r"(?:/[a-z]{2}(?:-[a-z]{2})?)?"
+    r"/(?:products?(?:/detail)?|product-detail)"
+    r"(?:/[a-z]{2}(?:-[a-z]{2})?)?"
+    r"/([^/?#]+)/([^/?#]+)", re.I)
+
+
+def identifier_from_url(url: object) -> tuple[str | None, str | None, str]:
+    """Read the part number a Digi-Key product URL names.
+
+    Returns ``(identifier, manufacturer slug, kind)``. ``kind`` is ``"mpn"``
+    when the path slot is a manufacturer part number, ``"distributor"`` when it
+    is a Digi-Key number (-ND suffix, or C plus digits), and ``""`` when the URL
+    is not a Digi-Key product page. The identifier is returned as written, not
+    normalised, so the caller reports what it observed. Only Digi-Key URLs are
+    read; Mouser, LCSC and marketplace links are left alone.
+    """
+    text = norm_text(url)
+    match = _DIGIKEY_DETAIL.search(text) if text else None
+    if match is None:
+        return None, None, ""
+    slug, slot = norm_text(match.group(1)), norm_text(match.group(2))
+    if distributor_sku_pattern(slot)[0]:
+        return slot, slug, "distributor"
+    if not mpn_shaped(slot):
+        return None, slug, ""
+    return slot, slug, "mpn"
+
+
 def _same_part(a: str, b: str) -> bool:
     a, b = norm_mpn(a), norm_mpn(b)
     return a == b or re.sub(r"[^A-Z0-9]", "", a) == re.sub(r"[^A-Z0-9]", "", b)
-
-
-@cache
-def _prefix_rules() -> tuple[tuple[str, str], ...]:
-    try:
-        rules = json.loads(PREFIX_RULES_PATH.read_text(encoding="utf-8"))["rules"]
-    except (OSError, ValueError, KeyError, TypeError):
-        return ()
-    pairs = []
-    for prefix, label in rules.items():
-        # The shipped file mixes names ("AVX" / "AVX Corp/Kyocera Corp"); canonicalise on load.
-        name = label if _GENERIC_MANUFACTURER.match(label) else canonical_manufacturer(label)
-        pairs.append((prefix.upper(), name))
-    return tuple(sorted(pairs, key=lambda pair: len(pair[0]), reverse=True))
-
-
-def prefix_hint(mpn: str) -> tuple[str, str] | None:
-    """Longest matching prefix rule. A hint about the maker, never identity proof."""
-    return next(((p, name) for p, name in _prefix_rules() if p and mpn.startswith(p)), None)
 
 
 # -- classification rules ---------------------------------------------------------
@@ -223,6 +184,7 @@ _RATING_TOKEN = re.compile(
     r"^(\d+(?:[.,]\d+)?(?:V|W|A|%|PPM)|1/\d+W|X[5-8][RSTP]|C0G|COG|NP0|NPO|Y5V|Z5U|"
     r"[A-Z]{0,2}(?:01005|0201|0402|0603|0805|1206|1210|1812|2010|2512))$", re.I)
 _MPN_CHARS = re.compile(r"^[A-Z0-9][A-Z0-9\-_/.,+#:]*$")   # ':' for Micron die revisions (MT41K256M16HA-125:E)
+_REFDES_TOKEN = re.compile(r"^[A-Z]{1,3}\d{1,3}[A-Z]?$")   # C12, U3, SW1
 _BRACKETED = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
 
 
@@ -331,6 +293,58 @@ def is_description(identifier: str) -> bool:
     words = text.split(" ")
     return len(words) > 1 and any(
         not re.search(r"\d", w) and len(re.sub(r"[\W\d_]", "", w)) >= 3 for w in words)
+
+
+# Part-number-shaped tokens in a line's text (the description, value and
+# part-number cells) that name something else: packages ('SOD-123FL',
+# '56HTSSOP', '4-SMD'), pin counts ('12-Pin', '5WAY'), dimensions
+# ('5x3.2mm', '23+6mm'), capacities ('16GB', '128Mb', '256KB', '2800mAh'),
+# temperatures, standards ('DIN912', 'AEC-Q100'), screw sizes ('M2.5') and EDA
+# symbol names ('CONN_01X02'). A token is judged whole, so 'M24128' (an ST
+# EEPROM) survives where 'M2.5' does not.
+_PACKAGE_TOKEN = re.compile(
+    r"^(\d+-?)?[HVWUXT]?(SOT|SOD|SOIC|SOP|SSOP|TSSOP|MSOP|SON|QFN|DFN|[TLM]?QFP|BGA|LGA|DIP|PDIP|TO|"
+    r"SMA|SMB|SMC|SC|PLCC|WLCSP|DPAK|D2PAK|SO|SMD)-?\d*([-_X]\d+)*[A-Z]{0,3}$")
+_NOT_A_PART_TOKEN = re.compile(
+    r"^(\d+(\.\d+)?([X+]\d+(\.\d+)?)*(MM|CM|M|IN|MILS?)|\d+X\d+|\d+-?(PINS?|POS|WAYS?|P)|\d+(GB|MB|TB|KB|MAH|AH|WH)|[-+]?\d+°?C|"
+    r"AEC-Q\d+|USB\d.*|RS-?\d{3}|IEEE.*|802\.\d.*|(LP)?DDR\d.*|PCIE.*|UL\d+|CAT\d.*|M\d+(\.\d+)?X\d+.*|M\d+\.\d+|"
+    r"(DIN|ISO|ANSI|JIS|ASTM|GOST)-?\d+.*|"
+    r"(CONN?|HDR|HEADER|PIN|JUMPER|TP)_.*)$")
+_TEXT_TOKEN_SPLIT = re.compile(r"[\s,;]+")
+
+
+def _part_number_token(token: str) -> bool:
+    upper = token.upper()
+    return (mpn_shaped(token) and not is_value_only(token) and not _RATING_TOKEN.match(upper)
+            and not _PACKAGE_TOKEN.match(upper) and not _NOT_A_PART_TOKEN.match(upper)
+            and not (len(upper) <= 4 and _REFDES_TOKEN.match(upper))
+            and not ("+" in upper and all(is_value_only(piece) for piece in upper.split("+"))))
+
+
+def part_numbers_in_text(view: _View, cells: Sequence[tuple[str, str]]) -> list[tuple[str, str, str]]:
+    """(where, cell text, token) for each distinct part-number-shaped token in the
+    given (label, field) cells. Notes are never read."""
+    found: dict[str, tuple[str, str, str]] = {}
+    for where, name in cells:
+        text = norm_text(view.cell(name))
+        for token in _TEXT_TOKEN_SPLIT.split(text):
+            token = token.strip("()[]{}\"'.:")
+            if token and _part_number_token(token):
+                found.setdefault(norm_mpn(token), (where, text, token))
+    return list(found.values())
+
+
+def split_part_numbers(text: str) -> list[str]:
+    """'LM358DR / LM358DT' -> ['LM358DR', 'LM358DT'], each once; [] unless every piece is a part number.
+
+    '10k / 1%', 'OPA2350UA/2K5' (a reel suffix) and bracketed notes are never split.
+    """
+    if re.search(r"[()\[\]]", text):
+        return []
+    pieces = [p.strip() for p in PART_NUMBER_SEPARATOR.split(text)]
+    if len(pieces) < 2 or not all(p and " " not in p and mpn_shaped(p) and not is_value_only(p) for p in pieces):
+        return []
+    return list(dict.fromkeys(pieces))
 
 
 def mpn_shaped(identifier: str) -> bool:
@@ -508,7 +522,7 @@ def _read_manufacturer(view: _View, provenance: object) -> _Manufacturer:
         else:
             info.reason = f'the provenance has no manufacturer tag, so "{raw}" is not treated as observed'
             return info
-    if _GENERIC_MANUFACTURER.match(raw):
+    if GENERIC_MANUFACTURER.match(raw):
         info.reason = f'manufacturer "{raw}" names no single company'
     elif _MULTIPLE_MANUFACTURERS.search(raw):
         info.code, info.reason = "multiple_manufacturers", f'manufacturer "{raw}" lists more than one company'
@@ -629,7 +643,7 @@ def _prefix_notes(value: str, manufacturer: _Manufacturer) -> list[str]:
     if not manufacturer.observed:
         return [f'Hint only: mpn_prefix_rules.json lists part numbers starting "{prefix}" for {name}{strength}; '
                 "prefix rules are not identity proof, so the namespace stays empty."]
-    if not _GENERIC_MANUFACTURER.match(name) and name != manufacturer.canonical:
+    if not GENERIC_MANUFACTURER.match(name) and name != manufacturer.canonical:
         return [f'mpn_prefix_rules.json lists "{prefix}" for {name}{strength}; the observed manufacturer {manufacturer.canonical} is kept.']
     return []
 
@@ -686,6 +700,36 @@ def _link_evidence(evidence: object, identities: list[PartIdentity], scope: str,
     return linked, issues
 
 
+def _alternate_identity(identifier: str, manufacturer: str | None) -> PartIdentity | None:
+    """An approved alternate from a part-number cell and its paired manufacturer cell, if it is an MPN."""
+    text = norm_text(identifier)
+    if (not text or not mpn_shaped(text) or not_populated_marker(text) or is_placeholder(text)
+            or is_value_only(text)):
+        return None
+    maker = norm_text(manufacturer)
+    namespace = canonical_manufacturer(maker) if maker and not GENERIC_MANUFACTURER.match(maker) else None
+    return {"kind": "mpn", "value": norm_mpn(text), "namespace": namespace}
+
+
+def _approved_alternates(line: BomLine, candidates: list[PartIdentity],
+                         in_cell: list[PartIdentity]) -> list[PartIdentity]:
+    """Alternates split from the part-number cell, then alternate part-number columns, each
+    with its paired manufacturer; the candidate itself and repeats are left out."""
+    listed = list(in_cell)
+    roles = line.get("column_roles")
+    if roles:
+        cells = line["raw_cells"]
+        for column, maker in alternate_pairs(line.get("headers") or [None] * len(cells), roles):
+            alternate = _alternate_identity(cells[column] or "", cells[maker] if maker is not None else None)
+            if alternate:
+                listed.append(alternate)
+    found: list[PartIdentity] = []
+    for alternate in listed:
+        if not any(_same_part(alternate["value"], c["value"]) for c in [*candidates, *found]):
+            found.append(alternate)
+    return found
+
+
 def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityResult]:
     line_id = line.get("line_id") if isinstance(line, dict) else None
     scope = f"prepare_identity:line {line_id}" if isinstance(line_id, str) and line_id else "prepare_identity:line (unknown)"
@@ -713,6 +757,10 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     identifier = norm_text(raw_identifier)
     if identifier_field == "value" and identifier:
         notes.append(f'No column is accepted as a manufacturer part number, so the value column "{view.header("value")}" was read as the identifier.')
+    cell_text = raw_identifier
+    in_cell = split_part_numbers(identifier) if identifier_field == "part_identifier" else []
+    if in_cell:
+        raw_identifier = identifier = in_cell[0]
 
     provenance = _read_provenance(view, scope, location, issues)
     manufacturer = _read_manufacturer(view, provenance)
@@ -722,7 +770,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
 
     is_mpn = kind.category == "mpn"
     if raw_identifier and (is_mpn or not repeats_sku):
-        observed.append({"kind": "mpn" if is_mpn else "other", "value": raw_identifier,
+        observed.append({"kind": "mpn" if is_mpn else "other", "value": cell_text,
                          "namespace": manufacturer.raw if is_mpn and manufacturer.observed else None})
     elif raw_identifier:
         notes.append("The part-number cell repeats the distributor number, so it is listed once, as a distributor identity.")
@@ -730,13 +778,58 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     if distributor:
         observed.append(distributor)
 
+    # A part-number cell that is missing, empty or only a value: look for exactly
+    # one part number in the line's text, kept ambiguous until a lookup confirms
+    # it. The cell that reads as a description or a value is searched too, because
+    # it can name the part itself ('1N5817 diode').
+    from_text: tuple[str, str, str] | None = None
+    from_url: tuple[str, str, str] | None = None   # (identifier, manufacturer slug, URL)
+    if kind.category == "unresolved":
+        url_cell = norm_text(view.cell("part_url"))
+        url_identifier, url_slug, url_kind = identifier_from_url(url_cell)
+        if url_kind == "mpn" and url_identifier:
+            from_url = (url_identifier, url_slug or "", url_cell)
+            raw_identifier = identifier = url_identifier
+            kind = _Class("mpn")
+        elif url_kind == "distributor" and url_identifier:
+            observed.append({"kind": "distributor", "value": url_identifier, "namespace": "Digi-Key"})
+            notes.append(f'The part-number cell gives no part number; the product URL names the Digi-Key number '
+                         f'"{url_identifier}", which is not a manufacturer part number.')
+
+    if kind.category == "unresolved" and (not identifier or kind.code in ("value_only", "description_only")):
+        text_cells = [("the description cell", "description"), ("the value cell", "value")]
+        if identifier_field and kind.code in ("value_only", "description_only"):
+            text_cells.insert(0, ("the part-number cell", identifier_field))
+        found = part_numbers_in_text(view, text_cells)
+        if len(found) == 1:
+            from_text = found[0]
+            read = ("the part-number cell and the description and value cells"
+                    if from_text[0] == "the part-number cell" else "the description and value cells")
+            notes.append(f"{kind.reason[0].upper()}{kind.reason[1:]}, so {read} were read.")
+            raw_identifier = identifier = from_text[2]
+            kind = _Class("mpn")
+        elif found:
+            notes.append(f"The line's text names several part numbers "
+                         f"({', '.join(token for _, _, token in found)}), so none is taken as the candidate.")
+
     if kind.category == "mpn":
         value = norm_mpn(identifier)
         candidate: PartIdentity = {"kind": "mpn", "value": value,
                                    "namespace": manufacturer.canonical if manufacturer.observed else None}
         candidates.append(candidate)
         reasons: list[tuple[str, str]] = []
-        if identifier_field == "value":
+        if from_url:
+            slug = f' (manufacturer slug "{from_url[1]}")' if from_url[1] else ""
+            reasons.append(("identifier_from_url",
+                            f'"{value}" was read from the product URL "{from_url[2]}"{slug}, not from a part-number column, '
+                            "so only a lookup can confirm it"))
+        elif from_text:
+            clause = ("" if from_text[0] == "the part-number cell"
+                      else ", not in a part-number column")
+            reasons.append(("identifier_from_description",
+                            f'"{value}" was found in {from_text[0]} "{from_text[1]}"{clause}, '
+                            "so only a lookup can confirm it"))
+        elif identifier_field == "value":
             reasons.append(("identifier_from_value_column", "the identifier comes from a value column, which mixes values and part numbers"))
         if re.search(r"\s", raw_identifier):
             reasons.append(("identifier_whitespace_removed",
@@ -744,7 +837,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
         if _cells_beyond_headers(line):
             reasons.append(("cells_without_header", "the row has values under no header, so its columns may be shifted"))
         pattern, embedded = distributor_sku_pattern(sku)
-        if repeats_sku and embedded:
+        if repeats_sku and embedded and not from_url:
             reasons.append(("identifier_is_distributor_number",
                             f'the part number is the same as the distributor number "{sku}", which follows {pattern} numbering'))
         if not manufacturer.observed:
@@ -786,6 +879,20 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     if linked:
         notes.append(f"Known evidence {', '.join(linked)} refers to this line's identifiers; it is linked but does not change the identity state.")
 
+    cell_alternates: list[PartIdentity] = [
+        {"kind": "mpn", "value": norm_mpn(part), "namespace": manufacturer.canonical if manufacturer.observed else None}
+        for part in in_cell[1:]]
+    if cell_alternates and state != "unsupported":
+        message = (f'The part-number cell "{cell_text}" lists several part numbers; "{in_cell[0]}" is the candidate '
+                   f'and the rest are approved alternates ({", ".join(a["value"] for a in cell_alternates)})')
+        issues.append(make_issue("uncertainty", "alternates_in_cell", message + ".", scope, location))
+        notes.append(message + ".")
+    alternates = _approved_alternates(line, candidates, cell_alternates) if state != "unsupported" else []
+    if alternates:
+        listed = ", ".join(a["value"] + (f' ({a["namespace"]})' if a["namespace"] else "") for a in alternates)
+        notes.append(f"The BOM lists approved alternates: {listed}. They are recorded beside the identity, "
+                     "never selected, and not looked up.")
+
     explanation = " ".join([head, *notes])
     if view.maybe:
         explanation += f"\nMaybe column roles ({MAYBE_AT:.2f}-{ACCEPT_AT - 0.01:.2f}), not used for this identity:"
@@ -802,6 +909,8 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
         "explanation": explanation,
         "evidence_ids": evidence_ids,
     }
+    if alternates:
+        result["approved_alternates"] = alternates
     return {"status": status, "value": result, "issues": issues, "evidence": new_evidence}
 
 
@@ -864,14 +973,17 @@ def apply_mismatches(identity: Outcome[IdentityResult], mismatches: list[str],
     return result
 
 
-# -- MPN-only lookup for lines whose only doubt is the missing manufacturer --------------
+# -- MPN-only lookup for lines whose only doubts a lookup can settle ---------------------
 
 # Issue codes that explain why a part number was not selected.
 AMBIGUITY_CODES = {
     "manufacturer_not_observed", "multiple_manufacturers", "identifier_whitespace_removed",
     "identifier_from_value_column", "cells_without_header", "identifier_is_distributor_number",
-    "identity_mismatch_reported", "manufacturer_conflict",
+    "identity_mismatch_reported", "manufacturer_conflict", "identifier_from_description",
+    "identifier_from_url",
 }
+# Doubts a lookup by part number alone can settle.
+LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description", "identifier_from_url"}
 
 
 def _is_outcome(identity: object) -> bool:
@@ -883,7 +995,8 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
     """The identity Student 3 may look up for this line, or None.
 
     Resolved lines give their selected MPN. Ambiguous lines give the MPN with
-    namespace None only when the single reason is manufacturer_not_observed.
+    namespace None only when every reason is in LOOKUP_SETTLES
+    (manufacturer_not_observed, identifier_from_description, identifier_from_url).
     """
     if not _is_outcome(identity) or identity["status"] not in ("complete", "partial"):
         return None
@@ -891,15 +1004,33 @@ def lookup_subject_for(identity: Outcome[IdentityResult]) -> PartIdentity | None
     if not isinstance(value, dict):
         return None
     if value.get("state") == "resolved":
-        selected = value.get("selected")
-        return dict(selected) if isinstance(selected, dict) else None
+        return _lookup_identity(value.get("selected"))
     if value.get("state") != "ambiguous":
         return None
     reasons = {i.get("code") for i in identity["issues"] if isinstance(i, dict)} & AMBIGUITY_CODES
     candidates = [c for c in value.get("candidates") or [] if isinstance(c, dict) and c.get("kind") == "mpn"]
-    if reasons != {"manufacturer_not_observed"} or len(candidates) != 1:
+    if not reasons or not reasons <= LOOKUP_SETTLES or len(candidates) != 1:
         return None
     return {"kind": "mpn", "value": candidates[0]["value"], "namespace": None}
+
+
+def _lookup_identity(selected: object) -> PartIdentity | None:
+    """A selected identity reduced to the contract's three fields, or None.
+
+    A vendor-link identity also carries a confidence (see docs/decisions.md).
+    That describes the identity record, not the part, and must not travel into a
+    lookup or a model request: a subject is validated and compared field for
+    field there, and an extra key fails it.
+    """
+    if not isinstance(selected, dict):
+        return None
+    kind, part, namespace = selected.get("kind"), selected.get("value"), selected.get("namespace")
+    if not isinstance(kind, str) or not isinstance(part, str):
+        return None
+    return {
+        "kind": kind, "value": part,
+        "namespace": namespace if isinstance(namespace, str) else None,
+    }
 
 
 def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:
@@ -918,13 +1049,30 @@ def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:
     return records, None
 
 
-def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+def _manufacturer_hints(mpn: str, line: BomLine | None) -> dict[str, str]:
+    """Canonical manufacturer -> where it was hinted: the MPN prefix rules, and the
+    manufacturer, description and value cells of the line (never notes)."""
+    hints: dict[str, str] = {}
+    hint = prefix_hint(mpn)
+    if hint and not GENERIC_MANUFACTURER.match(hint[1]):
+        hints[hint[1]] = f'the prefix rule "{hint[0]}"'
+    fields = declared_fields(line) if isinstance(line, dict) else {}
+    for name in ("manufacturer", "description", "value"):
+        for maker in sorted(manufacturers_named_in(fields.get(name))):
+            hints.setdefault(maker, f"the {name} cell")
+    return hints
+
+
+def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]],
+                        line: BomLine | None = None) -> Outcome[IdentityResult]:
     """Return a new identity outcome using the manufacturer named in Student 3's lookup.
 
     Only lines that lookup_subject_for() gives with namespace None are changed.
     Records count only when their subject is the exact same MPN (after norm_mpn)
     and names a manufacturer in subject.namespace. One manufacturer resolves the
-    line; several keep it ambiguous with one candidate each; none leaves it as is.
+    line. Several are a tie, broken when exactly one of them matches a hint (a
+    manufacturer named in the line's cells, when the line is given, or an MPN
+    prefix rule); otherwise one candidate is kept for each. None leaves it as is.
     """
     if not _is_outcome(identity):
         return {"status": "failed", "value": None, "evidence": [], "issues": [make_issue(
@@ -937,6 +1085,7 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
         return result   # resolved already, or not eligible for an MPN-only lookup
 
     value = result["value"]
+    assert value is not None   # lookup_subject_for gives a subject only for an identity value
     mpn = subject["value"]
     scope = f"confirm_manufacturer:line {value.get('line_id') or '(unknown)'}"
     location = next((i["source_location"] for i in result["issues"]
@@ -956,7 +1105,7 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
                  and isinstance(r["subject"].get("value"), str) and norm_mpn(r["subject"]["value"]) == mpn]
     named = [(r, canonical_manufacturer(r["subject"]["namespace"])) for r in same_part
              if isinstance(r["subject"].get("namespace"), str) and norm_text(r["subject"]["namespace"])
-             and not _GENERIC_MANUFACTURER.match(norm_text(r["subject"]["namespace"]))]
+             and not GENERIC_MANUFACTURER.match(norm_text(r["subject"]["namespace"]))]
     others = len(records) - len(same_part)
     ignored = f" {others} record(s) about other part numbers were ignored." if others else ""
     if not named:
@@ -973,6 +1122,38 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
     carried = {r.get("evidence_id") for r in result["evidence"] if isinstance(r, dict)}
     result["evidence"] += [copy.deepcopy(r) for r, _ in named if r["evidence_id"] not in carried]
 
+    # A manufacturer the BOM states (a part number read from the description of a
+    # line with a manufacturer column) is never replaced, only confirmed.
+    stated = next((c["namespace"] for c in value.get("candidates") or []
+                   if isinstance(c, dict) and isinstance(c.get("namespace"), str)), None)
+    if stated:
+        if any(name.casefold() == stated.casefold() for name in names):
+            confirmed: PartIdentity = {"kind": "mpn", "value": mpn, "namespace": stated}
+            value.update(state="resolved", selected=confirmed, candidates=[confirmed])
+            note(f"Resolved after lookup: evidence {', '.join(ids)} confirms {mpn} from {stated}, the manufacturer the BOM states.{ignored}")
+        else:
+            value["candidates"] = [{"kind": "mpn", "value": mpn, "namespace": name} for name in [stated, *names]]
+            result["issues"].append(make_issue(
+                "uncertainty", "manufacturer_conflict",
+                f"The BOM states {stated} for {mpn}, but the lookup names {', '.join(names)} (evidence {', '.join(ids)}).",
+                scope, location))
+            note(f"Still ambiguous: the BOM states {stated}, but the lookup names {', '.join(names)}.{ignored}")
+        return result
+
+    tie_break = ""
+    if len(names) > 1:
+        hints = _manufacturer_hints(mpn, line)
+        matching = [name for name in names if name.casefold() in {h.casefold() for h in hints}]
+        hinted = {h.casefold(): source for h, source in hints.items()}
+        if len(matching) == 1:
+            tie_break = (f" The lookup names several manufacturers ({', '.join(names)}); {matching[0]} is the only one "
+                         f"that matches {hinted[matching[0].casefold()]}.")
+            names = matching
+            ids = list(dict.fromkeys(r["evidence_id"] for r, name in named if name == matching[0]))
+        elif hints:
+            tie_break = (f" Hints ({', '.join(f'{h} from {s}' for h, s in hints.items())}) match "
+                         f"{len(matching) or 'none'} of the reported manufacturers, so they do not decide.")
+
     if len(names) == 1:
         candidate: PartIdentity = {"kind": "mpn", "value": mpn, "namespace": names[0]}
         value.update(state="resolved", selected=candidate, candidates=[candidate])
@@ -981,14 +1162,14 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
                             if not (isinstance(i, dict) and i.get("code") == "manufacturer_not_observed")]
         result["issues"].append(make_issue(
             "uncertainty", "manufacturer_from_lookup",
-            f"The BOM does not state the manufacturer of {mpn}; {names[0]} comes from lookup evidence {', '.join(ids)}.",
+            f"The BOM does not state the manufacturer of {mpn}; {names[0]} comes from lookup evidence {', '.join(ids)}.{tie_break}",
             scope, location))
-        note(f"Resolved after lookup: the manufacturer {names[0]} comes from evidence {', '.join(ids)}, not from the BOM.{ignored}")
+        note(f"Resolved after lookup: the manufacturer {names[0]} comes from evidence {', '.join(ids)}, not from the BOM.{tie_break}{ignored}")
     else:
         value["candidates"] = [{"kind": "mpn", "value": mpn, "namespace": name} for name in names]
         result["issues"].append(make_issue(
             "uncertainty", "manufacturer_conflict",
             f"The lookup names several manufacturers for {mpn}: {', '.join(names)} (evidence {', '.join(ids)}).",
             scope, location))
-        note(f"Still ambiguous: the lookup names several manufacturers ({', '.join(names)}); one candidate is kept for each.{ignored}")
+        note(f"Still ambiguous: the lookup names several manufacturers ({', '.join(names)}); one candidate is kept for each.{tie_break}{ignored}")
     return result

@@ -1,0 +1,171 @@
+# Ingestion and identity: main vs the two feature tips
+
+Measured 2026-10-15 on Windows, Python 3.14, against `origin` with the operator's
+DigiKey credentials. Three trees:
+
+| Tree | Commit | Date | Tests |
+|---|---|---|---|
+| `main` | `7ac503a` | 2026-10-08 | 734, OK |
+| `feat/flexible-ingestion` | `e7df059` | 2026-10-10 | — |
+| `feat/vendor-link-identity` (the last push) | `6fd3538` | 2026-10-13 | 908, OK |
+
+`main` has no `tests/data/public_boms` and no `scripts/corpus_measures.py`; both
+arrive with the flexible-ingestion branch. The corpus is data, so `main`'s code
+was run over the same files.
+
+## How it was measured
+
+- **Offline:** `ingest_bom` → `prepare_identity` → `lookup_subject` for every
+  line. State counts and lookup subjects, no network.
+- **End to end:** `coordinate_bom(..., full_lines=False)` with an injected no-op
+  Alternative Finder, so a run is the identity path plus DigiKey lookups only —
+  no model, no W4.
+- **Live vendor links:** the real `VendorFetcher` (browser headers, robots,
+  2 s per host, SQLite cache) read all 44 usable product links once. Live
+  fetching of Amazon and Adafruit pages per run is the open ToS decision recorded
+  in [decisions.md](decisions.md); this run accepted it.
+- **Guards:** `python -m unittest discover -s tests -t .` and
+  `python scripts/corpus_measures.py`.
+
+## The three new files
+
+Not in the repo; supplied from Downloads. End-to-end figures are lines that
+reached `state: "resolved"` and got a lifecycle result.
+
+| File | Lines | main | `e7df059` | HEAD (after the push) |
+|---|---|---|---|---|
+| CubeSatSim v2.1 By Board (CSV) | 112 | **0 resolved**, 0 subjects | 0 resolved, 0 subjects | **46 resolved**, 49 subjects, 46 looked up |
+| test2 ubertooth newline headers (CSV) | 27 | 23 resolved, 21 looked up | 23, 21 | 23, 21 |
+| test3 Mutable Streams (XLSX, 2 sheets) | 56 | **0 resolved**, 0 subjects | 3 resolved, 12 subjects | 3 resolved, 12 subjects |
+
+**By Board.** `main` can do nothing with it: 112 lines, 0 lookup subjects, all
+112 end `lifecycle_blocked_by_identity`, no DigiKey call made. HEAD resolves 46,
+and the split matters:
+
+- 43 come from a part number read out of the `Source URL` cell (a DigiKey
+  product path names the MPN) with the manufacturer confirmed by the DigiKey
+  lookup. No page is fetched for these.
+- 3 come from the vendor product-link path: `MPU6050 GY-521 → MPU-6050 (TDK
+  InvenSense)` and `RTL-SDR → R860 (Rafael Micro)` twice, all at confidence 0.6.
+- 30 of the 44 left the line unresolved with `vendor_page_no_mpn`: 4 Octopart
+  BOM-tool links, both rpilocator search links and the GitHub tree link publish
+  no product name at all, and the other 26 name something DigiKey will not match
+  closely enough (`SABRENT USB External Stereo Sound Card Adapter…`, `GPIO
+  Stacking Header for Pi A+/B+/…`). Retail `<title>` strings are the wall.
+- 11 of the 44 links are DigiKey's own product pages. They answer 403. Two are
+  recorded as blocked, the host is stopped for the run, the other 9 lines get
+  `service_unavailable`, and the run drops to `partial`.
+- Remaining: 7 ambiguous (`manufacturer_conflict`, `manufacturer_not_confirmed`),
+  49 unresolved, 10 unsupported.
+
+**test2** is the same data as `tests/data/public_boms/ubertooth-zero-bom.csv`,
+byte-different only in LF vs CRLF inside the header cells. All three trees give
+23/27 with the same rows. The 4 misses are 3 Xicon rows where the part number
+equals the Mouser number (`301-330-RC`) and one row with no part number.
+
+**test3 (Mutable Instruments Streams)** has no part-number column: `Ref. Mouser`
+is accepted as `distributor_pn`, so identities are read from the value column.
+`main` finds nothing at all. `e7df059` and HEAD find 12 candidates in the
+description, 3 of which the lookup confirms. The other 44 are unresolved by
+design: 27 `value_only`, 10 `distributor_only`, 6 `missing_identifier`,
+1 `unrecognized_identifier`. No file in the corpus has this shape.
+
+## The public corpus
+
+19 files exist on all three trees. The 20th, `cubesatsim-main-v2.1.0-bom.xls`,
+was added by the last push.
+
+| | main | `e7df059` | HEAD |
+|---|---|---|---|
+| BOM Lines | 1327 | 1327 | 1327 |
+| resolved | **542** | 554 | **554** |
+| ambiguous | 364 | 369 | 370 |
+| unresolved | **399** | 382 | **381** |
+| unsupported | 22 | 22 | 22 |
+| lookup subjects | **838** | 855 | **856** |
+| tests | 734 | — | 908 |
+
+Where main → HEAD moves, per file:
+
+| File | main res / subj | HEAD res / subj | What moved it |
+|---|---|---|---|
+| chipwhisperer-openadc-bom.xlsx | 0 / 23 | **11 / 24** | content-verified unnamed columns, description reading |
+| limesdr-mini-1v3-bom.xls | 79 / 79 | **80 / 80** | part number read from the description |
+| mch2022-badge-bom.csv | 108 / 241 | 108 / **247** | same |
+| olimex-a20-lime2-rev-m-bom.ods | 0 / 97 | 0 / **101** | same |
+| pocketbeagle-bom.csv | 0 / 0 | 0 / **3** | first candidates this file has had |
+| libresolar-mppt-2420-hc-bom.csv | 37 / 37 | 37 / **39** | description reading, plus the `B3B-PH-K` line below |
+| vesc-bldc-4.12-bom.ods | 0 / 0 | 0 / **1** | description reading |
+| the other 12 files | — | identical | — |
+
+No file lost a resolved line and no file gained unresolved lines: main → HEAD is
++12 resolved, +18 subjects, −18 unresolved, +6 ambiguous.
+
+Over 20 files, main is 549 resolved / 845 subjects and HEAD is **561 / 863**,
+the difference being the added file (7 lines, all 7 resolved, part-number and
+manufacturer columns accepted).
+
+## What the last push is worth
+
+On the corpus, the push contributes exactly:
+
+- `cubesatsim-main-v2.1.0-bom.xls` as a 20th file: 7 lines, 7 resolved.
+- One lookup subject in an existing file: `libresolar-mppt-2420-hc-bom.csv#26`.
+  The part-number cell holds a KiCad footprint name,
+  `JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical`; the push reads `B3B-PH-K` out of it.
+  It was `unresolved`/`description_only`, now `ambiguous` with that candidate.
+  A true positive, and the only such line in 1,327.
+
+The vendor-link feature itself fires on **0 of the 1,334 corpus lines**, because
+no corpus file has a `part_url` column. The corpus holds 323 URLs in total, all
+under headers that earn no link role: 306 under `Datasheet` / `DK_Datasheet_Link`
+(`datasheet_url`), 6 under `Description`, 7 under `Your Instructions / Notes`.
+For those three measures, removing `sources/` changes nothing.
+
+On the three new files it buys the By Board's 46 resolved lines, 3 of which come
+from reading a page. Its cost there is the 11 requests to DigiKey product pages,
+the 9 skipped lines and the `service_stopped` issue.
+
+## Open items
+
+1. **Do not fetch a vendor page for a DigiKey product page.** When the
+   `part_url` is a DigiKey detail page, or the identity already carries an
+   observed `distributor` in namespace `Digi-Key`, the line is known
+   unresolvable and the page always answers 403. That is 11 requests, 9
+   `service_unavailable` lines and a `partial` run per By Board run.
+2. **The corpus cannot guard the vendor path.** Either add a file with a real
+   `Source URL` column or add the By Board CSV to `tests/data/public_boms`. Any
+   regression in `sources/` is invisible to `tests/test_public_corpus.py` today.
+3. **`test2_ubertooth_newline_headers.csv` tests nothing new.** It is
+   `ubertooth-zero-bom.csv` with the line endings changed, and both land on
+   23/27. Drop it, or make it a real variant (a header with a genuinely missing
+   field, a shifted row).
+4. **Streams is not a resolution target.** No part-number column means 44 of 56
+   lines can never resolve without a distributor-to-MPN step that does not
+   exist yet. Keep it as an ingestion-shape case, not a resolution baseline.
+5. **Name matching resolves 3 of the 29 pages that published a name.** Of the 44
+   links, 11 never returned a page (DigiKey) and 4 published no name (Octopart).
+   Amazon titles are the limiting factor, not the fetcher or the catalogue.
+
+## Reproduce
+
+```bash
+# guards, on any tree
+python -m unittest discover -s tests -t .
+python scripts/corpus_measures.py            # per-file lines/columns/lookup/resolved
+
+# the state split the measures script does not print
+python - <<'PY'
+from collections import Counter
+from bom_scaffold.bom.ingestion import ingest_bom, prepare_identity
+path = "tests/data/public_boms/ubertooth-zero-bom.csv"   # any BOM file
+lines = ingest_bom(path)["value"]
+print(Counter((prepare_identity(l, [])["value"] or {}).get("state") for l in lines))
+PY
+```
+
+The end-to-end and live vendor figures need a probe that calls
+`coordinate_bom(..., full_lines=False, alternative_finder=<no-op>)` and, for the
+live part, `VendorFetcher(SourcesCache(...))` plus `identify_page` and
+`resolve_name` per link. The probe was not committed; the numbers above are from
+it, and the fetch cache it wrote lives outside the repo.

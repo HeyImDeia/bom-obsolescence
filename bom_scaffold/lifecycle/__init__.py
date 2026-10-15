@@ -19,6 +19,7 @@ Every module in this package is a W3 internal:
 from .service import (
     assess_lifecycle,
     configure_evidence_researcher,
+    digikey_client,
     invoke_evidence_researcher,
     lookup_lifecycle,
     lookup_manufacturers,
@@ -29,6 +30,7 @@ from .service import (
 __all__ = [
     "assess_lifecycle",
     "configure_evidence_researcher",
+    "digikey_client",
     "invoke_evidence_researcher",
     "lookup_lifecycle",
     "lookup_manufacturers",

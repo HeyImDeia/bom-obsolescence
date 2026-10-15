@@ -52,17 +52,21 @@ def declared_fields(line: BomLine) -> dict[str, str | None]:
 def lookup_subject(identity: Outcome[IdentityResult]) -> PartIdentity | None:
     """What Student 3 may look up for this line, or None.
 
-    Resolved lines give their selected MPN. Ambiguous lines whose only doubt is
-    the missing manufacturer give the MPN with namespace None (lookup by MPN alone).
+    Resolved lines give their selected MPN. Ambiguous lines whose only doubts are
+    the missing manufacturer and/or a part number found in the description, value
+    or product-URL cell give the MPN with namespace None (lookup by MPN alone).
+    Approved alternates are never given.
     """
     return lookup_subject_for(identity)
 
 
-def confirm_manufacturer(identity: Outcome[IdentityResult],
-                         lookup: Outcome[list[Evidence]]) -> Outcome[IdentityResult]:
+def confirm_manufacturer(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]],
+                         line: BomLine | None = None) -> Outcome[IdentityResult]:
     """Use the manufacturer named in Student 3's lookup evidence for an MPN-only lookup.
 
     Returns a new outcome. Exactly one manufacturer for the exact same MPN resolves
-    the line; several keep it ambiguous; none (or a failed lookup) leaves it ambiguous.
+    the line. Several resolve it only when exactly one matches a manufacturer named
+    in the line's cells (pass the BomLine) or hinted by an MPN prefix rule; otherwise
+    they keep it ambiguous. None (or a failed lookup) leaves it ambiguous.
     """
-    return confirm_with_lookup(identity, lookup)
+    return confirm_with_lookup(identity, lookup, line)
