@@ -45,7 +45,10 @@ from .model import (
     explain_near_misses,
     extract_successors,
 )
+from . import stages as stage
+from .stages import StageLog, StageRecord, render_trace
 from .discovery import (
+    CANDIDATE_CAP,
     SOURCE_DIGIKEY,
     SOURCE_NEXAR,
     SOURCE_PARAMETRIC,
@@ -75,6 +78,8 @@ SCOPE = "invoke_alternative_finder"
 # "Not supplied" and "deliberately absent" are different instructions: passing
 # model=None means run without one, which is what --no-model asks for.
 UNSET: Any = object()
+# What discovery reports for a source whose client was never built.
+LIVE_CALLS_DISABLED = "w4_live_calls_disabled"
 W4_LIVE_FLAG = "W4_LIVE_CALLS"
 _ENABLED_VALUES = {"1", "true", "yes", "on"}
 
@@ -364,13 +369,15 @@ def run_discovery(
     parametric_keywords: str = "",
     parametric_category_id: int | str | None = None,
     extra_issues: Sequence[Issue] = (),
-    trace: list[str] | None = None,
+    log: StageLog | None = None,
 ) -> Outcome[AlternativeSearchResult]:
     """Run the cascade for one part and return the contract's Outcome.
 
     ``successors`` and ``parametric_filters`` are supplied by the caller; in
-    M5 they come from the model, and Python still verifies everything.
+    M5 they come from the model, and Python still verifies everything. Each
+    stage it reaches, or skips, is recorded in ``log``.
     """
+    log = log if log is not None else StageLog()
     issues: list[Issue] = list(extra_issues)
     evidence: list[Evidence] = []
 
@@ -378,8 +385,11 @@ def run_discovery(
     issues.extend(entry.issues)
     evidence.extend(entry.evidence)
     if not entry.supported:
+        _record_unsupported(log, entry)
         return _outcome("unsupported", None, issues, evidence)
     original = entry.identity
+    if not log.has(stage.ENTRY):
+        _record_entry(log, entry)
 
     # PCN successor [D8-1]: a verified successor is the only candidate.
     lifecycle_evidence = ((request.get("lifecycle") or {}).get("evidence")) or []
@@ -399,9 +409,15 @@ def run_discovery(
                 evidence_ids=[check.evidence_id] if check.evidence_id else None,
             ))
     accepted = [check for check in checks if check.accepted]
-    _note(trace, f"successors: {len(accepted)} verified of {len(checks)} proposed")
+    if not log.has(stage.SUCCESSORS):
+        log.record(
+            stage.SUCCESSORS,
+            stage.OK if accepted else stage.EMPTY,
+            count_in=len(checks),
+            count_out=len(accepted),
+        )
     if accepted:
-        _note(trace, "crosses: skipped, a verified successor stands")
+        log.skip(_DISCOVERY_STAGES, "a verified successor stands")
         return _assemble(
             original=original,
             merged=[_successor_candidate(check) for check in accepted],
@@ -433,12 +449,7 @@ def run_discovery(
         ))
 
     for result in source_results:
-        _note(
-            trace,
-            f"source {result.source}: {result.status}"
-            + (f" ({result.error_code})" if result.error_code else "")
-            + (" from cache" if result.from_cache else ""),
-        )
+        _record_source(log, result)
         if result.failed:
             issues.append(_issue(
                 "operational",
@@ -447,7 +458,11 @@ def run_discovery(
                 f"{SCOPE}:crosses:{result.source}",
             ))
 
+    _skip_unasked_nexar(log, issues)
+    log.skip([stage.PARAMETRIC], "no parametric filters were supplied")
+
     if source_results and all(result.failed for result in source_results):
+        log.skip([stage.MERGE, stage.CAP], "every source failed")
         return _outcome("failed", None, issues, evidence)
 
     raw_candidates: list[RawCandidate] = []
@@ -455,10 +470,19 @@ def run_discovery(
         raw_candidates.extend(extract_candidates(result))
 
     merged, dropped = merge_and_rank(raw_candidates, original_mpn=original["value"])
-    _note(
-        trace,
-        f"merge: {len(raw_candidates)} rows -> {len(merged)} candidates"
-        + (f", {dropped} dropped by the cap" if dropped else ""),
+    found = len(merged) + dropped
+    log.record(
+        stage.MERGE,
+        stage.OK if found else stage.EMPTY,
+        count_in=len(raw_candidates),
+        count_out=found,
+    )
+    log.record(
+        stage.CAP,
+        stage.OK if merged else stage.EMPTY,
+        count_in=found,
+        count_out=len(merged),
+        cap=CANDIDATE_CAP,
     )
     if dropped:
         # Truncation does not make the run partial: the cap is a designed
@@ -483,6 +507,81 @@ def run_discovery(
         request=request,
         source_results=source_results,
         status=status,
+    )
+
+
+# The stages after the successor check, all skipped when a successor stands.
+_DISCOVERY_STAGES = (
+    stage.SUBSTITUTIONS, stage.NEXAR, stage.PARAMETRIC, stage.MERGE, stage.CAP
+)
+
+_SOURCE_STAGES = {
+    SOURCE_DIGIKEY: stage.SUBSTITUTIONS,
+    SOURCE_NEXAR: stage.NEXAR,
+    SOURCE_PARAMETRIC: stage.PARAMETRIC,
+}
+
+
+def _first_code(issues: Sequence[Issue]) -> str | None:
+    return issues[0]["code"] if issues else None
+
+
+def _skip_unasked_nexar(log: StageLog, issues: Sequence[Issue]) -> None:
+    """Nexar was not asked: switched off, or its client could not be built."""
+    if not NEXAR_ENABLED:
+        log.skip([stage.NEXAR], "Nexar is switched off", error_code="w4_nexar_disabled")
+        return
+    build = [issue for issue in issues if issue["scope"] == f"{SCOPE}:sources:nexar"]
+    log.skip(
+        [stage.NEXAR],
+        "no Nexar client",
+        error_code=_first_code(build) or "w4_live_calls_disabled",
+    )
+
+
+def _record_entry(log: StageLog, entry: Entry) -> None:
+    identity = entry.identity or {}
+    log.record(
+        stage.ENTRY,
+        stage.OK,
+        count_in=1,
+        count_out=1,
+        mpn=identity.get("value"),
+        manufacturer=identity.get("namespace"),
+    )
+
+
+def _record_unsupported(log: StageLog, entry: Entry) -> None:
+    log.record(
+        stage.ENTRY,
+        stage.FAILED,
+        count_in=1,
+        count_out=0,
+        error_code=_first_code(entry.issues),
+    )
+    log.skip(stage.FIRST_PASS_STAGES, "the identity is unsupported")
+
+
+def _record_source(log: StageLog, result: SourceResult) -> None:
+    """A source that failed and one that answered with nothing stay apart.
+
+    A source with no client was never asked, so it is skipped, not failed.
+    """
+    name = _SOURCE_STAGES[result.source]
+    if result.error_code == LIVE_CALLS_DISABLED:
+        log.record(
+            name, stage.SKIPPED, error_code=LIVE_CALLS_DISABLED, reason="live calls are off"
+        )
+        return
+    detail: dict[str, Any] = {"from_cache": result.from_cache}
+    if result.source == SOURCE_PARAMETRIC:
+        detail["products_returned"] = len((result.raw or {}).get("Products") or [])
+    log.record(
+        name,
+        result.status,
+        count_out=len(extract_candidates(result)),
+        error_code=result.error_code,
+        **detail,
     )
 
 
@@ -615,7 +714,7 @@ def _plan_parametric(
     original: PartIdentity,
     sources: Sources,
     model: Any | None,
-    trace: list[str] | None,
+    log: StageLog,
 ) -> tuple[dict[str, list[str]], int | str | None, list[Issue]]:
     """Filter options in, chosen filters out. Two KeywordSearch calls, cached.
 
@@ -625,14 +724,24 @@ def _plan_parametric(
     issues: list[Issue] = []
     details = fetch_product_details(sources.digikey, sources.cache, original["value"])
     if details.status != "ok":
-        _note(trace, f"parametric: skipped, no product details ({details.error_code})")
+        if details.status == "failed" and details.error_code != LIVE_CALLS_DISABLED:
+            log.record(stage.PARAMETRIC, stage.FAILED, error_code=details.error_code)
+        else:
+            log.record(
+                stage.PARAMETRIC,
+                stage.SKIPPED,
+                error_code=details.error_code,
+                reason="no product details",
+            )
         return {}, None, issues
 
     category_id, category_name = leaf_category_id(details.raw)
     if category_id is None:
-        _note(trace, "parametric: skipped, the part reports no category")
+        log.record(
+            stage.PARAMETRIC, stage.SKIPPED, reason="the part reports no category"
+        )
         return {}, None, issues
-    _note(trace, f"parametric: leaf category {category_id} ({category_name})")
+    log.note(stage.PARAMETRIC, category_id=category_id, category_name=category_name)
 
     options_result = fetch_filter_options(
         sources.digikey, sources.cache, category_id=category_id
@@ -645,10 +754,15 @@ def _plan_parametric(
             "parametric search was skipped.",
             f"{SCOPE}:parametric",
         ))
+        log.record(
+            stage.PARAMETRIC,
+            stage.FAILED,
+            error_code=options_result.error_code or "w4_filter_options_unavailable",
+        )
         return {}, category_id, issues
 
     options = filter_options_for_model(options_result.raw)
-    _note(trace, f"parametric: {len(options)} filters offered by the category")
+    log.note(stage.PARAMETRIC, filters_offered=len(options))
     if model is None:
         issues.append(_issue(
             "operational",
@@ -657,6 +771,12 @@ def _plan_parametric(
             "parametric search was skipped.",
             f"{SCOPE}:parametric",
         ))
+        log.record(
+            stage.PARAMETRIC,
+            stage.SKIPPED,
+            error_code="w4_model_unavailable",
+            reason="no model to choose filters",
+        )
         return {}, category_id, issues
 
     chosen = choose_parametric_filters(
@@ -666,7 +786,18 @@ def _plan_parametric(
         specifications=_known_specifications(request),
     )
     issues.extend(chosen.issues)
-    _note(trace, f"parametric: model selected {len(chosen.value)} filters")
+    log.note(stage.PARAMETRIC, filters_chosen=len(chosen.value))
+    if not chosen.value:
+        code = _first_code(chosen.issues)
+        if code and code != "w4_no_filter_options":
+            log.record(stage.PARAMETRIC, stage.FAILED, error_code=code)
+        else:
+            log.record(
+                stage.PARAMETRIC,
+                stage.SKIPPED,
+                error_code=code,
+                reason="no filter was chosen",
+            )
     return chosen.value, category_id, issues
 
 
@@ -707,11 +838,6 @@ def _apply_explanations(
         outcome["status"] = "partial"
 
 
-def _note(trace: list[str] | None, line: str) -> None:
-    if trace is not None:
-        trace.append(line)
-
-
 def rank_near_misses(
     candidates: Sequence[ReplacementCandidate],
     checks: Mapping[str, Any],
@@ -744,9 +870,10 @@ def near_miss_pass(
     *,
     model: Any | None = None,
     cache: W4Cache | None = None,
-    trace: list[str] | None = None,
+    log: StageLog | None = None,
 ) -> Outcome[AlternativeSearchResult]:
     """Explain W5's near misses. No new searching, no check is ever reversed."""
+    log = log if log is not None else StageLog()
     candidates = list(request.get("candidates") or [])
     checks = dict(request.get("checks") or {})
     evidence = list(request.get("known_specifications") or [])
@@ -754,7 +881,12 @@ def near_miss_pass(
         evidence.extend(candidate.get("specifications") or [])
 
     ranked = rank_near_misses(candidates, checks)
-    _note(trace, f"near-miss pass: {len(ranked)} candidates ranked by failed checks")
+    log.record(
+        stage.NEAR_MISS,
+        stage.OK if ranked else stage.EMPTY,
+        count_in=len(candidates),
+        count_out=len(ranked),
+    )
 
     assessments = {
         candidate["candidate_id"]: _assessment_for(checks, candidate["candidate_id"])
@@ -840,6 +972,7 @@ def invoke_alternative_finder(
     model: Any | None = UNSET,
     cache: W4Cache | None = None,
     trace: list[str] | None = None,
+    stages: list[StageRecord] | None = None,
 ) -> Outcome[AlternativeSearchResult]:
     """Research replacement candidates, or explain why W5's near misses failed.
 
@@ -848,10 +981,15 @@ def invoke_alternative_finder(
     sources and the model are built from the environment, and both are
     optional: without them the run degrades to cached data and Python
     templates rather than failing.
+
+    ``stages`` receives one structured record per stage, skipped ones
+    included; ``trace`` receives the same records rendered as text.
     """
     owned_cache = cache is None and sources is None
     cache = cache or (sources.cache if sources is not None else W4Cache())
     issues: list[Issue] = []
+    log = StageLog()
+    pass_stages: tuple[str, ...] = stage.FIRST_PASS_STAGES
     try:
         if sources is None:
             sources, source_issues = build_sources(cache)
@@ -861,32 +999,49 @@ def invoke_alternative_finder(
             issues.extend(model_issues)
 
         if request.get("candidates") and request.get("checks"):
-            _note(trace, "entry: candidates and checks present, near-miss pass")
-            outcome = near_miss_pass(request, model=model, cache=cache, trace=trace)
+            pass_stages = stage.NEAR_MISS_STAGES
+            log.record(stage.ENTRY, stage.OK, count_in=1, count_out=1, route="near_miss")
+            outcome = near_miss_pass(request, model=model, cache=cache, log=log)
             outcome["issues"] = issues + outcome["issues"]
             return outcome
 
-        _note(trace, "entry: first pass")
         entry = validate_entry(request, sources)
         if not entry.supported:
-            _note(trace, "entry: unsupported identity")
+            _record_unsupported(log, entry)
             return _outcome("unsupported", None, issues + entry.issues, entry.evidence)
         original = entry.identity
         issues.extend(entry.issues)
-        _note(trace, f"entry: {original['value']} ({original['namespace']})")
+        _record_entry(log, entry)
 
         successors: list[Mapping[str, Any]] = []
         lifecycle_evidence = ((request.get("lifecycle") or {}).get("evidence")) or []
-        if model is not None and lifecycle_evidence:
+        if not lifecycle_evidence:
+            log.record(
+                stage.SUCCESSORS,
+                stage.SKIPPED,
+                reason="no change notice evidence to read",
+            )
+        elif model is None:
+            log.record(
+                stage.SUCCESSORS,
+                stage.SKIPPED,
+                error_code="w4_model_unavailable",
+                reason="no model to read the change notices",
+            )
+        else:
             found = extract_successors(model, evidence=lifecycle_evidence)
             successors = list(found.value)
             issues.extend(found.issues)
-            _note(trace, f"successors: model proposed {len(successors)} after the text check")
-        elif not lifecycle_evidence:
-            _note(trace, "successors: no change notice evidence to read")
+            failures = [
+                issue["code"]
+                for issue in found.issues
+                if issue["code"] != "w4_successor_not_verbatim"
+            ]
+            if not successors and failures:
+                log.record(stage.SUCCESSORS, stage.FAILED, error_code=failures[0])
 
         filters, category_id, parametric_issues = _plan_parametric(
-            request, original, sources, model, trace
+            request, original, sources, model, log
         )
         issues.extend(parametric_issues)
 
@@ -897,15 +1052,18 @@ def invoke_alternative_finder(
             parametric_filters=filters,
             parametric_category_id=category_id,
             extra_issues=issues,
-            trace=trace,
+            log=log,
         )
 
         value = outcome["value"]
-        if value and value["candidates"]:
+        if not (value and value["candidates"]):
+            log.skip([stage.EXPLAIN], "no candidates to explain")
+        else:
             templates = {
                 candidate["candidate_id"]: candidate["reason"]
                 for candidate in value["candidates"]
             }
+            count = len(value["candidates"])
             if model is None:
                 outcome["issues"].append(_issue(
                     "operational",
@@ -916,6 +1074,14 @@ def invoke_alternative_finder(
                 ))
                 if outcome["status"] == "complete":
                     outcome["status"] = "partial"
+                log.record(
+                    stage.EXPLAIN,
+                    stage.SKIPPED,
+                    count_in=count,
+                    count_out=count,
+                    error_code="w4_model_unavailable",
+                    reason="no model, templates kept",
+                )
             else:
                 explained = explain_candidates(
                     model,
@@ -926,12 +1092,28 @@ def invoke_alternative_finder(
                     cache=cache,
                 )
                 _apply_explanations(outcome, explained)
-                _note(
-                    trace,
-                    "explain: "
-                    + ("templates used" if explained.used_template else "model text accepted"),
+                log.record(
+                    stage.EXPLAIN,
+                    stage.FAILED if explained.used_template else stage.OK,
+                    count_in=count,
+                    count_out=count,
+                    error_code=(
+                        _first_code(explained.issues) if explained.used_template else None
+                    ),
                 )
         return outcome
+    except Exception:
+        # The stage that raised is the first one without a record.
+        crashed = next((name for name in pass_stages if not log.has(name)), None)
+        if crashed is not None:
+            log.record(crashed, stage.FAILED, error_code="w4_stage_raised")
+        raise
     finally:
+        log.skip(pass_stages, "not reached")
+        records = log.records()
+        if stages is not None:
+            stages.extend(records)
+        if trace is not None:
+            trace.extend(render_trace(records))
         if owned_cache:
             cache.close()

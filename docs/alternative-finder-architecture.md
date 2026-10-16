@@ -54,6 +54,12 @@ Near-miss pass [D8-6] ◄──────────────────�
 
 ## Stages
 
+Every run leaves one structured record per stage, skipped ones included (`bom_scaffold/alternatives/stages.py`): stage, count in, count out, status and error code, plus stage facts such as the parametric category, filters offered and chosen, and products returned. `invoke_alternative_finder(stages=...)` hands them back; the text `trace` is rendered from them, so both say the same thing.
+
+- `ok`: the stage ran and produced something. `empty`: its source answered with nothing.
+- `failed`: the stage could not be completed (timeout, auth, an exception in the stage).
+- `skipped`: the stage did not run, with a reason: live calls off, Nexar switched off or not configured, no model, a verified successor stands, an earlier stage stopped the run.
+
 ### Entry (Python)
 
 - **In:** `AlternativeSearchRequest`
