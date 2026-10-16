@@ -38,11 +38,13 @@ NE555P_ANSWERS = {
 class TitledDecisions:
     """A fake decision model: answers by the start of the notice title; records every call.
 
-    `outage=(n, error)` raises `error` on call number `n` (from 0).
+    `outage=(n, error)` raises `error` on call number `n` (from 0). The supply question is
+    answered `ends_supply`.
     """
-    def __init__(self, answers, outage=None):
+    def __init__(self, answers, outage=None, ends_supply=0.0):
         self.answers = answers
         self.outage = outage
+        self.ends_supply = ends_supply
         self.calls = []
 
     def __call__(self, state, questions):
@@ -52,6 +54,8 @@ class TitledDecisions:
         category, quote = next(answer for title, answer in self.answers.items() if state["title"].startswith(title))
         if "category" in questions:
             return picks(category=category)
+        if "ends_supply" in questions:
+            return {"ends_supply": {"type": "noul", "noul": self.ends_supply}}
         return picks(**{name: next((key for key, sentence in question["criteria"].items() if sentence == quote), "none")
                         for name, question in questions.items()})
 
@@ -273,6 +277,7 @@ class NimbleResearcherTests(unittest.TestCase):
         # Only the notice with a document was put to the model.
         self.assertEqual([(state["title"], list(questions)) for state, questions in self.model.calls], [
             ("Discontinuance of Select Dual Row Leadframe Devices", ["category"]),
+            ("Discontinuance of Select Dual Row Leadframe Devices", ["ends_supply"]),
             ("Discontinuance of Select Dual Row Leadframe Devices", ["quote_0"])])
 
     def test_only_a_documentless_end_of_life_notice_makes_no_model_call_and_leaves_question_3_open(self):

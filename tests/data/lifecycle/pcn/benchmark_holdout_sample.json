@@ -1,0 +1,1039 @@
+{
+  "version": 1,
+  "notices": [
+    {
+      "id": "125-18",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "941-DISTI42-C4002348",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "989-DISTI42-C4002348",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "ADI_PCN_25_0091_Rev_A_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "AMG-16-9855",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "AMS-23-14285",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "CAAN-21SZYF762",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "CAAN-21SZYF762-Final",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "CAAN-29FIJC052",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "DSNO-17TVWI575",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "DSNO-17TVWI575-REV",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "EMBEDDED_PROCESSING_26_16043",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "GBNG-15KQFZ896",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "KSRA-07KYGY179",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "Label_and_Packing_Changes_23_Sep_2015",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "MDG-20-12050",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "MFOL-18PVHH137-Final",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "MMS-MIC-14-8294",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "Microcontrollers-24-14718",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN-15033",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20120223003A_Copper-wire",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20141121003",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20150116000B",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20170711000",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20181002001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20200304002",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20200908000.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20210114000.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20210816001.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20221219008.0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20230721002.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20231114002.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20240529002.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20240613000.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20240613009.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20240806003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20241119003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20250212004.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN20260429001.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PCN24072A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "PIN-SIL-055-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "WC134103_Cu_Wire",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "WC142802",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "Wire_Chg_13_Jan_2016",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "c07026",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "c07324",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_202312017DN",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_ADI_PDN_24_0077_Rev_-_Form",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_HEMCG2-2681b_3.26.2018",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_MMS-MIC-14-8641",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PCN20171214001",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PCN_01102020",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PD16004",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PD16140",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PD24134X",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PDN_24_0077_Rev_A",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PD_214_19",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PD_214_19_update",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PTN-SIL-015-2026-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_TDK_-_Ceramic_Capacitor_End_of_Life_Notification_to_Distributors_and_Reps__07172018__002_",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end5_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_xcn11010",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end6_PCN20260326003.1",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start1_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start2_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start3_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start4_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start5_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_start6_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end1_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end2_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end3_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    },
+    {
+      "id": "synthetic_planted_end4_PIN-SIL-003-2023-REV-0",
+      "reason": "Held out: not in the quarter sample; scored only before and after a change, never tuned on."
+    }
+  ],
+  "parts": [
+    {
+      "part": "AD620ANZ",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "ADC0804LCN/NOPB",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "AMS1117-3.3",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "AT89S52-24PU",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "ATMEGA168-20PU",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "ATMEGA328P-PU",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "ATTINY85-20PU",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "BGS13GA14E6327XTSA1",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "C1005X6S1E224K050BC",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "CC0402ZRY5V7BB104",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "CD4017BE",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "GRM188R71H104KA93D",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "IRF540N",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "L7805CV",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "LM1117T-3.3",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "LM2596S-5.0/NOPB",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "LM324N",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "LM358P",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "LTC1050CN8",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "MAX232CPE",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "MC7805CT",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "NCP176AMX300TCG",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "NE5532P",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "OP07CP",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "PIC16F877A-I/P",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "RC0402FR-0710KL",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "SN74HC595N",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "SN74LS00N",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "STM32F103C8T6",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "STM32W108CZU73TR",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "TL072CP",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "TL431ACLP",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "ULN2003AN",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "XC9572-10PC84C",
+      "reason": "Held out: not in the quarter sample."
+    },
+    {
+      "part": "ZZZ-NOSUCH-123",
+      "reason": "Held out: not in the quarter sample."
+    }
+  ]
+}

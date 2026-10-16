@@ -66,7 +66,8 @@ class OracleDecisions:
     """A decision model that answers from the label manifest.
 
     The category is the label's first acceptable one; the quote is the first offered sentence
-    that `quote_matches` accepts, else `none`. A notice is recognized by its excerpt, which
+    that `quote_matches` accepts, else `none`; the supply question is yes exactly on an
+    end-of-life label. A notice is recognized by its excerpt, which
     is what the classifier sends as `text`; an unknown text is a `LookupError`. `only` limits
     it to those notice ids, which saves parsing the other texts.
     """
@@ -89,6 +90,9 @@ class OracleDecisions:
         label = self.label(state)
         answers = {}
         for name, question in questions.items():
+            if question["type"] == "noul":  # The supply question: yes exactly on an end-of-life label.
+                answers[name] = {"type": "noul", "noul": 1.0 if label.acceptable[0] == "end_of_life" else 0.0}
+                continue
             options = question["criteria"]
             choice = label.acceptable[0] if name == "category" else next(
                 (key for key, sentence in options.items() if key != "none" and quote_matches(sentence, label)), "none")
@@ -112,10 +116,14 @@ def _fake_category(text: str) -> str:
 
 
 class FakeNimble:
-    """Stands in for Nimble: a keyword category at 0.9 and the first sentence offered at 0.8."""
+    """Stands in for Nimble: a keyword category at 0.9, the first sentence offered at 0.8, and a
+    yes to the supply question (0.9) exactly when the keyword category is end of life."""
     def __call__(self, state: Any, questions: dict[str, Any]) -> dict[str, Any]:
         answers = {}
         for name, question in questions.items():
+            if question["type"] == "noul":
+                answers[name] = {"type": "noul", "noul": 0.9 if _FAKE_EOL.search(state["text"]) else 0.1}
+                continue
             options = list(question["criteria"])
             choice, share = (_fake_category(state["text"]), 0.9) if name == "category" else (options[0], 0.8)
             rest = round((1 - share) / max(1, len(options) - 1), 4)
@@ -305,7 +313,7 @@ def nimble_notice(ask: Ask, notice: PcnNotice, *, timer: Callable[[], float] = t
         for questions, call in reversed(list(zip(asked, calls))):
             for name, question in questions.items():
                 answer = call.get("answers", {}).get(name)
-                if isinstance(answer, dict) and question["criteria"].get(answer.get("choice")) == decision.quote:
+                if isinstance(answer, dict) and question.get("criteria", {}).get(answer.get("choice")) == decision.quote:
                     row["quote_probability"] = (_probabilities(answer) or {}).get(answer["choice"])
                     break
             if "quote_probability" in row:

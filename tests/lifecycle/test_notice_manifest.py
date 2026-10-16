@@ -31,9 +31,10 @@ from .test_pcn_documents import PCN_DIR
 
 HOSTS = frozenset({"www.digikey.com", "mm.digikey.com"})
 # Known gaps by layout, counted on the manifest. A recording run or a fix changes them on purpose.
-# The five real ones are false alarms: the guard reads an end-of-life word about something other
-# than the notice's products. The three synthetic ones are misses: end of life without a guard word.
-REAL_GAPS = {"guard generic": 2, "guard microchip": 1, "guard ti_pcn": 1, "guard ti_pdn": 1}
+# The real one fires on a reinstatement notice that still names devices being discontinued; the
+# guard's scope rules cleared the four others, where the word was about a material, a site or
+# another notice. The three synthetic ones are misses: end of life without a guard word.
+REAL_GAPS = {"guard ti_pdn": 1}
 SYNTHETIC_GAPS = {"guard generic": 3}
 
 
@@ -164,7 +165,7 @@ class ManifestNoticeTests(unittest.TestCase):
         alarms = {notice_id for notice_id, label in self.labels.items()
                   if gaps(label, "guard") and label.eol_mention != "real"}
         self.assertEqual({self.measured[notice_id].final for notice_id in alarms}, {"unclear"})
-        self.assertEqual(len(alarms), 5)
+        self.assertEqual(len(alarms), 1)
 
     def test_known_gaps_by_layout(self):
         def count(synthetic):
