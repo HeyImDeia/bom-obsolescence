@@ -47,12 +47,26 @@ def notice(subject: dict, text: str) -> dict:
     return {**spec(subject, "", "", 9), "evidence_id": "ev_pcn1", "claim": text}
 
 
-def lifecycle(subject: dict, *, specified: bool = True, notices: tuple = ()) -> dict:
-    """High risk; with the three specifications the replacement checks read."""
+SPECIFICATIONS = {
+    "Voltage - Supply": "2V ~ 3.3V",
+    "Operating Temperature": "-20°C ~ 70°C",
+    "Package / Case": "20-VFQFN Exposed Pad",
+}
+
+
+def lifecycle(
+    subject: dict, *, specified: bool = True, notices: tuple = (),
+    changed: dict[str, str | None] | None = None,
+) -> dict:
+    """High risk; with the three specifications the replacement checks read.
+
+    ``changed`` replaces a specification by name, or drops it with None.
+    """
+    published = {**SPECIFICATIONS, **(changed or {})}
     evidence = [
-        spec(subject, "Voltage - Supply", "2V ~ 3.3V", 1),
-        spec(subject, "Operating Temperature", "-20°C ~ 70°C", 2),
-        spec(subject, "Package / Case", "20-VFQFN Exposed Pad", 3),
+        spec(subject, name, value, index)
+        for index, (name, value) in enumerate(published.items(), start=1)
+        if value is not None
     ] if specified else []
     evidence += [notice(subject, text) for text in notices]
     return {
@@ -88,7 +102,11 @@ MISSING = choice("NEVER-RECORDED")
 # Its notice names a successor that only the oracle reads out of it.
 SUCCEEDED = choice("CC2400-OLD")
 SUCCESSOR_NOTICE = "PCN 20/Aug/2008: CC2400-OLD is discontinued; order CC2400-RTB1 instead."
-PARTS = [FOUND, EMPTY, GAP, CONTROL, SUCCEEDED, MISSING]
+# The parametric product publishes -40°C ~ 85°C: wider than -55°C ~ 125°C fails.
+FAILING = choice("CC2401-WIDE")
+# No package published for the original: that check has no data, the other two pass.
+PARTLY = choice("CC2402-NOPKG")
+PARTS = [FOUND, EMPTY, GAP, CONTROL, SUCCEEDED, FAILING, PARTLY, MISSING]
 # The fixture product's own values for the filters the "all" scenario offers.
 ORACLE_FILTERS = {"252": ["212617"], "16": ["226185"], "1291": ["226196"]}
 
@@ -107,6 +125,10 @@ class BenchmarkTests(unittest.TestCase):
             (GAP, {"digikey": digikey(), "model": model(), "lifecycle": lifecycle(GAP.subject)}),
             (CONTROL, {"digikey": digikey(), "model": model(),
                        "lifecycle": lifecycle(CONTROL.subject)}),
+            (FAILING, {"digikey": digikey(), "model": model(), "lifecycle": lifecycle(
+                FAILING.subject, changed={"Operating Temperature": "-55°C ~ 125°C"})}),
+            (PARTLY, {"digikey": digikey(), "model": model(), "lifecycle": lifecycle(
+                PARTLY.subject, changed={"Package / Case": None})}),
             (SUCCEEDED, {"digikey": digikey(product_details={
                              "CC2400-OLD": fixture("digikey", "product_details.json"),
                              "CC2400-RTB1": fixture("digikey", "product_details.json"),
@@ -185,7 +207,7 @@ class BenchmarkTests(unittest.TestCase):
         candidates = self.row(FOUND, "all")["candidates"]
 
         self.assertEqual(len(candidates), 2)
-        passed = [candidate for candidate in candidates if candidate["passed"]]
+        passed = [candidate for candidate in candidates if candidate["product_passed"]]
         self.assertEqual(len(passed), 1)
         self.assertEqual(len(passed[0]["checks_passed"]), 3)
         self.assertEqual(
@@ -220,7 +242,8 @@ class BenchmarkTests(unittest.TestCase):
 
         self.assertEqual(headline["scenario"], "all")
         self.assertEqual(headline["model"], "qwen")
-        self.assertEqual((headline["passed"], headline["parts"]), (1, 4))
+        self.assertEqual((headline["passed"], headline["parts"]), (2, 6), "FOUND and PARTLY")
+        self.assertEqual(headline["product_passed"], 1, "PARTLY's candidate is only partly checked")
         self.assertEqual(self.results["totals"]["all"]["qwen"]["control"]["with_passed"], 1)
 
     def test_the_results_are_plain_json_and_stable(self) -> None:
@@ -234,7 +257,8 @@ class BenchmarkTests(unittest.TestCase):
     def test_the_report_has_the_headline_funnel_lost_at_and_health(self) -> None:
         report = render_report(self.results)
 
-        self.assertIn("1 of 4 at-risk parts", report)
+        self.assertIn("2 of 6 at-risk parts", report)
+        self.assertIn("would show one for 1 of them", report)
         self.assertIn("| CC2400-RTB1 |", report)
         self.assertIn("1 (1 of 21 filters)", report, "parametric count with the filters chosen")
         self.assertIn("0 empty", report, "an empty source says so beside its count")
@@ -247,11 +271,70 @@ class BenchmarkTests(unittest.TestCase):
         report = render_report(self.results)
 
         self.assertIn("## Variants compared", report)
-        self.assertIn("| oracle | at_risk | 4 |", report)
+        self.assertIn("| oracle | at_risk | 6 |", report)
         self.assertIn("## Lost at, by model", report)
         self.assertIn("## Funnel: scenario `all`, model oracle", report)
         self.assertIn("| LM3914N-1/NOPB | all | sources | sources | unchecked |", report,
                       "a loss with Qwen that the oracle recovers")
+
+    # ---- passed, failed and unchecked -----------------------------------
+
+    def test_each_checked_candidate_is_passed_failed_or_unchecked(self) -> None:
+        self.assertEqual(self.row(FOUND, "all")["outcomes"],
+                         {"passed": 1, "failed": 0, "unchecked": 1})
+        self.assertEqual(self.row(FAILING, "all")["outcomes"],
+                         {"passed": 0, "failed": 1, "unchecked": 1})
+        self.assertEqual(self.row(FAILING, "all")["lost_at"], "passed")
+
+    def test_without_requirements_every_candidate_is_unchecked_never_failed(self) -> None:
+        for part in (FOUND, FAILING, PARTLY):
+            row = self.row(part, "none")
+            checked = row["funnel"]["integration_cap"]
+            self.assertGreater(checked, 0)
+            self.assertEqual(row["outcomes"], {"passed": 0, "failed": 0, "unchecked": checked})
+            self.assertEqual(row["lost_at"], "unchecked")
+            for candidate in row["candidates"]:
+                # Zero checks: none passed, failed, or lacked data; none was asked for.
+                self.assertEqual(
+                    (candidate["checks_passed"], candidate["checks_failed"], candidate["checks_unknown"]),
+                    ([], [], []),
+                )
+                self.assertEqual(candidate["check_status"], "complete")
+
+    def test_a_candidate_with_only_unknown_checks_is_unchecked(self) -> None:
+        # Listed by DigiKey Substitutions, which publishes no specification.
+        listed = self.row(FOUND, "all")["candidates"][0]
+
+        self.assertEqual(len(listed["checks_unknown"]), 3)
+        self.assertEqual(listed["outcome"], "unchecked")
+        self.assertFalse(listed["partly_checked"])
+
+    def test_a_candidate_that_passed_every_check_it_went_through_is_passed(self) -> None:
+        # Two checks passed and the package had no data: Passed, marked as partly checked,
+        # though the product, which wants every requirement met, would not show it.
+        partly = next(c for c in self.row(PARTLY, "all")["candidates"] if c["checks_passed"])
+
+        self.assertEqual((len(partly["checks_passed"]), len(partly["checks_unknown"])), (2, 1))
+        self.assertEqual(partly["outcome"], "passed")
+        self.assertTrue(partly["partly_checked"])
+        self.assertFalse(partly["product_passed"])
+        self.assertEqual(self.row(PARTLY, "all")["funnel"]["passed"], 1)
+
+    def test_the_totals_count_the_three_outcomes(self) -> None:
+        qwen = self.results["totals"]["all"]["qwen"]["at_risk"]
+
+        # FOUND 1/0/1, FAILING 0/1/1, PARTLY 1/0/1, SUCCEEDED 0/0/2.
+        self.assertEqual(qwen["outcomes"], {"passed": 2, "failed": 1, "unchecked": 5})
+        self.assertEqual(qwen["partly_checked"], 1)
+        self.assertEqual(qwen["check_errors"], 0)
+        self.assertEqual(self.results["totals"]["none"]["qwen"]["at_risk"]["outcomes"]["failed"], 0)
+
+    def test_the_report_shows_the_three_outcomes(self) -> None:
+        report = render_report(self.results)
+
+        self.assertIn("| Checked | Passed | Failed | Unchecked | Lost at |", report)
+        self.assertIn("| CC2401-WIDE | at_risk | High | 0 empty | 1 | skipped (w4_nexar_disabled) "
+                      "| 1 (1 of 21 filters) | 2 | 2 | 2 | 0 | 1 | 1 | passed |", report)
 
     # ---- the model variants ----------------------------------------------
 
@@ -313,7 +396,10 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(list(totals["oracle"]["at_risk"]["parts_after"]), list(FUNNEL))
         self.assertEqual(
             totals["qwen"]["at_risk"]["candidates_after"]["sources"],
-            sum(self.row(part, "all")["funnel"]["sources"] or 0 for part in (FOUND, EMPTY, SUCCEEDED)),
+            sum(
+                row["funnel"]["sources"] or 0 for row in self.results["rows"]
+                if row["scenario"] == "all" and row["model"] == "qwen" and row["role"] == "at_risk"
+            ),
         )
 
 

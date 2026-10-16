@@ -24,17 +24,26 @@ The funnel, in order, with the candidates still standing after each step:
 - `merge`            after duplicates are merged and the original is removed
 - `cap`              after the finder's cap (8)
 - `integration_cap`  the candidates the integration checks (at most 3)
-- `passed`           candidates that passed their checks
+- `passed`           checked candidates whose outcome is `passed`
 
-"Lost at" names the first of these that reached zero, with two finer words:
+Each checked candidate has one of three `outcomes`, counted per row and in the totals:
+
+- `passed`     it passed every check it went through, and went through at least one.
+               When some checks had no data it is still passed, and `partly_checked`
+               says so: the product, which wants every requirement met, would not
+               show it (`product_passed`).
+- `failed`     it failed at least one check.
+- `unchecked`  it went through no check, for want of requirements or of published
+               data (an Unchecked Candidate). It has neither passed nor failed, so it
+               is never counted as a failure.
+
+Availability and the candidate's own lifecycle are not checks: they never decide
+the outcome. A check that could not run at all (`check_candidate` failed) leaves the
+candidate unchecked, with `check_status` saying so and `check_errors` counting it.
+
+"Lost at" names the first funnel step that reached zero, with two finer words:
 `entry` when the identity was refused, and `unchecked` instead of `passed` when no
-checked candidate failed a check either. An Unchecked Candidate went through no
-check (for want of requirements or of published data); it has neither passed nor
-failed, so it is never counted as a failure.
-
-Each checked candidate has an `outcome`: `passed`, `failed` (at least one check
-failed), `unchecked` (no check passed or failed) or `partly_checked` (some passed,
-the rest had no data).
+checked candidate failed a check either.
 """
 from __future__ import annotations
 
@@ -57,10 +66,13 @@ from .recording import (
 from .stages import StageRecord
 
 
-VERSION = 2
+VERSION = 3
 FUNNEL = ("sources", "merge", "cap", "integration_cap", "passed")
 GAP = "recording gap"
+PASSED = "passed"
+FAILED = "failed"
 UNCHECKED = "unchecked"
+OUTCOMES = (PASSED, FAILED, UNCHECKED)
 HEADLINE_SCENARIO = "all"
 HEADLINE_MODEL = "qwen"
 ROLES = ("at_risk", "control")
@@ -161,6 +173,7 @@ def run_part(
 
     checked = _check(request, lifecycle, outcome) if outcome is not None else []
     funnel = _funnel(records, checked) if gap is None else {name: None for name in FUNNEL}
+    outcomes = _outcome_counts(checked) if gap is None else {name: None for name in OUTCOMES}
     return {
         "part": choice.subject["value"],
         "manufacturer": choice.subject.get("namespace"),
@@ -177,6 +190,7 @@ def run_part(
         "status": outcome["status"] if outcome is not None else None,
         "stages": [asdict(record) for record in records],
         "funnel": funnel,
+        "outcomes": outcomes,
         "lost_at": GAP if gap is not None else _lost_at(records, funnel, checked),
         "gap": gap,
         "candidates": checked,
@@ -200,14 +214,15 @@ def _check(
             _NO_LIFECYCLE,
         )
         result: Mapping[str, Any] = assessment["value"] or {}
-        passed = _candidate_passed(assessment)
         checked.append({
             "mpn": candidate["proposed"]["value"],
             "manufacturer": candidate["proposed"].get("namespace"),
             "technical_status": result.get("technical_status"),
             "availability_status": result.get("availability_status"),
-            "passed": passed,
-            "outcome": _outcome(result, passed),
+            "outcome": _outcome(result),
+            "check_status": assessment["status"],
+            "partly_checked": bool(result.get("checks_passed") and result.get("checks_unknown")),
+            "product_passed": _candidate_passed(assessment),
             "checks_passed": list(result.get("checks_passed") or []),
             "checks_failed": list(result.get("checks_failed") or []),
             "checks_unknown": list(result.get("checks_unknown") or []),
@@ -215,12 +230,16 @@ def _check(
     return checked
 
 
-def _outcome(result: Mapping[str, Any], passed: bool) -> str:
+def _outcome(result: Mapping[str, Any]) -> str:
     if result.get("checks_failed"):
-        return "failed"
-    if passed:
-        return "passed"
-    return "partly_checked" if result.get("checks_passed") else UNCHECKED
+        return FAILED
+    return PASSED if result.get("checks_passed") else UNCHECKED
+
+
+def _outcome_counts(checked: Sequence[Mapping[str, Any]]) -> dict[str, int]:
+    return {
+        name: sum(1 for candidate in checked if candidate["outcome"] == name) for name in OUTCOMES
+    }
 
 
 def _funnel(records: Sequence[StageRecord], checked: Sequence[Mapping[str, Any]]) -> dict[str, int]:
@@ -240,7 +259,7 @@ def _funnel(records: Sequence[StageRecord], checked: Sequence[Mapping[str, Any]]
         "merge": merged,
         "cap": capped,
         "integration_cap": len(checked),
-        "passed": sum(1 for candidate in checked if candidate["passed"]),
+        "passed": _outcome_counts(checked)[PASSED],
     }
 
 
@@ -257,7 +276,7 @@ def _lost_at(
     if entry is None or entry.status != stage.OK:
         return "entry"
     lost = next((name for name in FUNNEL if not funnel[name]), None)
-    if lost == "passed" and not any(c["outcome"] == "failed" for c in checked):
+    if lost == "passed" and not any(candidate["outcome"] == FAILED for candidate in checked):
         return UNCHECKED
     return lost
 
@@ -302,6 +321,14 @@ def _totals(
                     "candidates_after": {
                         name: sum(row["funnel"][name] or 0 for row in group) for name in FUNNEL
                     },
+                    "outcomes": {
+                        name: sum(row["outcomes"][name] or 0 for row in group) for name in OUTCOMES
+                    },
+                    "partly_checked": _count_candidates(group, "partly_checked"),
+                    "check_errors": sum(
+                        1 for row in group for candidate in row["candidates"]
+                        if candidate["check_status"] == "failed"
+                    ),
                     "gaps": sum(1 for row in group if row["gap"] is not None),
                     "lost_at": dict(sorted(Counter(
                         row["lost_at"] for row in group if row["lost_at"] is not None
@@ -320,8 +347,16 @@ def _headline(rows: Sequence[Mapping[str, Any]], model_name: str) -> dict[str, A
         "scenario": HEADLINE_SCENARIO,
         "model": model_name,
         "passed": _with_passed(group),
+        # What the product would show: every requirement met, not unavailable.
+        "product_passed": sum(
+            1 for row in group if any(candidate["product_passed"] for candidate in row["candidates"])
+        ),
         "parts": len(group),
     }
+
+
+def _count_candidates(rows: Sequence[Mapping[str, Any]], flag: str) -> int:
+    return sum(1 for row in rows for candidate in row["candidates"] if candidate[flag])
 
 
 # --------------------------------------------------------------------------
@@ -348,7 +383,8 @@ def render_report(results: Mapping[str, Any]) -> str:
         "",
         f"**Headline:** {headline['passed']} of {headline['parts']} at-risk parts have at least "
         f"one candidate that passed its checks (scenario `{headline['scenario']}`, "
-        f"model {headline['model']}).",
+        f"model {headline['model']}). The product, which wants every requirement met, "
+        f"would show one for {headline['product_passed']} of them.",
         "",
         "## Variants compared",
         "",
@@ -359,8 +395,9 @@ def render_report(results: Mapping[str, Any]) -> str:
             "",
             f"### Scenario `{scenario}`",
             "",
-            "| Model | Role | Parts | Sources | Merge | Cap | Checked | Passed | Gaps | Lost at |",
-            "|---|---|---|---|---|---|---|---|---|---|",
+            "| Model | Role | Parts | Sources | Merge | Cap | Checked | Passed | Failed | Unchecked "
+            "| Partly checked | Gaps | Lost at |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for model, roles in by_model.items():
             for role, total in roles.items():
@@ -369,8 +406,10 @@ def render_report(results: Mapping[str, Any]) -> str:
                     for name in FUNNEL
                 )
                 lost = ", ".join(f"{name} {count}" for name, count in total["lost_at"].items()) or "-"
+                outcomes = total["outcomes"]
                 lines.append(
-                    f"| {model} | {role} | {total['parts']} | {steps} | {total['gaps']} | {lost} |"
+                    f"| {model} | {role} | {total['parts']} | {steps} | {outcomes['failed']} | "
+                    f"{outcomes['unchecked']} | {total['partly_checked']} | {total['gaps']} | {lost} |"
                 )
     lines += _lost_at_table(results["rows"], models)
     for scenario in SCENARIOS:
@@ -412,8 +451,8 @@ def _funnel_table(rows: Sequence[Mapping[str, Any]], scenario: str, model: str) 
         f"## Funnel: scenario `{scenario}`, model {model}",
         "",
         "| Part | Role | Risk | " + " | ".join(name for name, _ in _COLUMNS)
-        + " | Merge | Cap | Checked | Passed | Lost at |",
-        "|---|---|---|" + "---|" * (len(_COLUMNS) + 5),
+        + " | Merge | Cap | Checked | Passed | Failed | Unchecked | Lost at |",
+        "|---|---|---|" + "---|" * (len(_COLUMNS) + 7),
     ]
     for row in rows:
         if row["scenario"] != scenario or row["model"] != model:
@@ -421,7 +460,8 @@ def _funnel_table(rows: Sequence[Mapping[str, Any]], scenario: str, model: str) 
         by_stage = {record["stage"]: record for record in row["stages"]}
         funnel = row["funnel"]
         cells = [_stage_cell(by_stage.get(name)) for _, name in _COLUMNS]
-        cells += [_value(funnel[name]) for name in ("merge", "cap", "integration_cap", "passed")]
+        cells += [_value(funnel[name]) for name in ("merge", "cap", "integration_cap")]
+        cells += [_value(row["outcomes"][name]) for name in OUTCOMES]
         lines.append(
             f"| {row['part']} | {row['role']} | {row['lifecycle']['risk_level'] or '-'} | "
             + " | ".join(cells) + f" | {row['lost_at'] or '-'} |"
