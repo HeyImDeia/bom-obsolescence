@@ -5,9 +5,10 @@ Run from the repository root with -m:
     python -m scripts.alternatives.record --only MC7805CT --force
 
 Never part of the offline unit suite. Needs the DigiKey credentials and, for the
-model answers, the Qwen endpoint (VLLM_*); without the endpoint the parts are still
-recorded, with the model marked unreachable. Nexar is asked only while the finder's
-NEXAR_ENABLED switch is on.
+model answers, the Qwen endpoint (VLLM_*): without its settings the run stops before
+any call unless --no-model is given, and an endpoint that does not answer is recorded as
+unreachable. Without the Studio, `modal_qwen.py` beside this script serves the same
+model on Modal. Nexar is asked only while the finder's NEXAR_ENABLED switch is on.
 
 Each part costs, per requirement scenario, the finder's DigiKey calls (ProductDetails,
 Substitutions, one or two KeywordSearch calls, and a ProductDetails per proposed
