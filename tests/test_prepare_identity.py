@@ -148,15 +148,24 @@ class DistributorTests(IdentityAssertions):
         self.assertIn("Digi-Key numbering", result["explanation"])
         self.assertIsNone(result["observed"][1]["namespace"])
 
-    def test_distributor_number_alone_stays_unresolved(self):
-        result = self.assertState(identify(line_with(sku="595-OPA1678IDR")), "unresolved", "distributor_only")
-        self.assertEqual(result["candidates"], [])
+    def test_distributor_number_alone_is_a_candidate_not_an_identity(self):
+        # Mouser's numbering states the part number it carries (DistributorNumberTests);
+        # the number itself is still listed as a distributor identity, never selected.
+        outcome = identify(line_with(sku="595-OPA1678IDR"))
+        result = self.assertState(outcome, "ambiguous", "identifier_from_distributor_number")
+        self.assertIsNone(result["selected"])
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "OPA1678IDR", "namespace": None}])
         self.assertEqual(result["observed"], [{"kind": "distributor", "value": "595-OPA1678IDR", "namespace": None}])
+        self.assertEqual(lookup_subject(outcome), {"kind": "mpn", "value": "OPA1678IDR", "namespace": None})
 
     def test_part_number_cell_repeating_the_distributor_number(self):
+        # The Mouser number states the part number it carries (see
+        # DistributorNumberTests), so this is a candidate now, not a dead end; it is
+        # still never selected, and the row is listed once as a distributor identity.
         outcome = identify(line_with(part="81-GCM1555C1H180FA6J", supplier="Mouser", sku="81-GCM1555C1H180FA6J"))
-        result = self.assertState(outcome, "unresolved", "distributor_only")
-        self.assertEqual(result["candidates"], [])
+        result = self.assertState(outcome, "ambiguous", "identifier_from_distributor_number")
+        self.assertEqual(result["candidates"],
+                         [{"kind": "mpn", "value": "GCM1555C1H180FA6J", "namespace": None}])
         self.assertEqual(result["observed"], [{"kind": "distributor", "value": "81-GCM1555C1H180FA6J", "namespace": "Mouser"}])
         self.assertIn('"GCM1555C1H180FA6J"', result["explanation"])
         self.assertNotIn("distributor_pn_mismatch", issue_codes(outcome))
@@ -169,7 +178,8 @@ class DistributorTests(IdentityAssertions):
 
     def test_distributor_named_by_header(self):
         line = make_line(["Qty", "Ref Mouser"], ["1", "667-ERJ-2RKF1001X"], [accepted("quantity"), accepted("distributor_pn")])
-        result = self.assertState(identify(line), "unresolved", "distributor_only")
+        result = self.assertState(identify(line), "ambiguous", "identifier_from_distributor_number")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "ERJ-2RKF1001X", "namespace": None}])
         self.assertEqual(result["observed"][0]["namespace"], "Mouser")
 
 
@@ -507,6 +517,79 @@ class RecoveredPartNumberTests(IdentityAssertions):
         self.assertNotIn("identifier_from_other_column", issue_codes(identify(line)))
 
 
+class DistributorNumberTests(IdentityAssertions):
+    """A distributor number is not a part number: only Mouser's numbering states one."""
+
+    def distributor_line(self, cell="579-TC2117-3.3VDBTR", supplier="MOUSER"):
+        headers = ["Part", "Description", "Distributor", "Order Number"]
+        roles = [accepted("reference_designators"), accepted("description"),
+                 accepted("distributor"), accepted("distributor_pn")]
+        return make_line(headers, ["U2", "VREG", supplier, cell], roles)
+
+    def test_a_mouser_number_carries_the_part_number_as_a_candidate(self):
+        outcome = identify(self.distributor_line())
+        result = self.assertState(outcome, "ambiguous", "identifier_from_distributor_number")
+        self.assertIsNone(result["selected"])
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "TC2117-3.3VDBTR", "namespace": None}])
+        self.assertEqual(result["observed"],
+                         [{"kind": "distributor", "value": "579-TC2117-3.3VDBTR", "namespace": "MOUSER"}])
+        self.assertIn('the part number the Mouser number "579-TC2117-3.3VDBTR" carries in its own '
+                      "numbering, not a part number the BOM states", result["explanation"])
+        self.assertEqual(lookup_subject(outcome),
+                         {"kind": "mpn", "value": "TC2117-3.3VDBTR", "namespace": None})
+
+    def test_a_mouser_number_in_the_part_number_cell_is_read_the_same_way(self):
+        # Open Book C1's shape: the part-number cell repeats the Mouser number.
+        headers = ["MPN", "Supplier", "Supplier PN"]
+        roles = [accepted("part_identifier"), accepted("distributor"), accepted("distributor_pn")]
+        line = make_line(headers, ["81-GCM1555C1H180FA6J", "Mouser", "81-GCM1555C1H180FA6J"], roles)
+        result = self.assertState(identify(line), "ambiguous", "identifier_from_distributor_number")
+        self.assertEqual(result["candidates"],
+                         [{"kind": "mpn", "value": "GCM1555C1H180FA6J", "namespace": None}])
+        self.assertEqual(result["observed"],
+                         [{"kind": "distributor", "value": "81-GCM1555C1H180FA6J", "namespace": "Mouser"}])
+        self.assertNotIn("distributor_pn_mismatch", issue_codes(identify(line)))
+
+    def test_a_mouser_number_is_not_confirmed_by_the_number_itself(self):
+        outcome = identify(self.distributor_line("652-SDR0805-220ML"))
+        result = self.assertState(outcome, "ambiguous", "identifier_from_distributor_number")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "SDR0805-220ML", "namespace": None}])
+        record = evidence_record("ev-1", "mpn", "SDR0805-220ML", "Bourns Inc")
+        confirmed = confirm_manufacturer(outcome, {"status": "complete", "value": [record],
+                                                   "issues": [], "evidence": []})
+        value = confirmed["value"]
+        self.assertEqual((value["state"], value["selected"]),
+                         ("resolved", {"kind": "mpn", "value": "SDR0805-220ML", "namespace": "Bourns"}))
+
+    def test_a_mouser_number_carrying_no_part_number_names_nothing(self):
+        # '123-4567' is an RS Components stock number wearing Mouser's shape.
+        result = self.assertState(identify(self.distributor_line("123-4567")), "unresolved",
+                                  "distributor_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertIn("follows no numbering this codebase can read", result["explanation"])
+
+    def test_a_digikey_number_needs_the_catalogue(self):
+        outcome = identify(self.distributor_line("445-7438-1-ND", supplier="Digi-Key"))
+        result = self.assertState(outcome, "unresolved", "distributor_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertIsNone(lookup_subject(outcome))
+        self.assertIn("a Digi-Key number is Digi-Key's own catalogue key (the '-ND' suffix), so only a "
+                      "Digi-Key catalogue cross-reference can turn it into a part number",
+                      result["explanation"])
+
+    def test_an_lcsc_code_needs_the_catalogue(self):
+        result = self.assertState(identify(self.distributor_line("C25744", supplier="LCSC")), "unresolved",
+                                  "distributor_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertIn("an LCSC code ('C' plus digits) is LCSC's own catalogue key", result["explanation"])
+
+    def test_a_numeric_distributor_number_names_no_part(self):
+        result = self.assertState(identify(self.distributor_line("9491864", supplier="FARNELL")),
+                                  "unresolved", "distributor_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertIn('"9491864" follows no numbering this codebase can read', result["explanation"])
+
+
 class RawFixtureIdentityTests(IdentityAssertions):
     def identities(self, name):
         outcome = ingest_bom(str(RAW / name))
@@ -524,8 +607,10 @@ class RawFixtureIdentityTests(IdentityAssertions):
 
     def test_title_sections_mouser(self):
         ids = self.identities("title_sections_mouser.csv")
-        result = self.assertState(ids["title_sections_mouser.csv#5"], "unresolved", "distributor_only")
+        result = self.assertState(ids["title_sections_mouser.csv#5"], "ambiguous",
+                                  "identifier_from_distributor_number")
         self.assertEqual(result["observed"], [{"kind": "distributor", "value": "667-ERJ-2RKF1001X", "namespace": "Mouser"}])
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "ERJ-2RKF1001X", "namespace": None}])
         self.assertState(ids["title_sections_mouser.csv#9"], "unresolved", "no_identifier_column")
 
     def test_multiline_headers_supplier(self):

@@ -5,6 +5,7 @@ never drop below the recorded numbers. Raise them when a change improves them.
 """
 import unittest
 
+from bom_scaffold.bom.ingestion import ingest_bom
 from scripts.corpus_measures import corpus_files, measure_corpus
 
 try:
@@ -15,7 +16,7 @@ except ImportError:
 
 # Recorded with scripts/corpus_measures.py; update both when a change raises them.
 FILES_WITH_COLUMNS = 11   # of 20 files
-LOOKUP_LINES = 961        # of 1334 BOM Lines
+LOOKUP_LINES = 970        # of 1334 BOM Lines
 RESOLVED_LINES = 696      # of 1334 BOM Lines
 
 
@@ -38,3 +39,19 @@ class PublicCorpusTests(unittest.TestCase):
 
     def test_lines_that_resolve_from_the_bom_itself_do_not_drop(self):
         self.assertGreaterEqual(sum(r.resolved_lines for r in self.results), RESOLVED_LINES)
+
+    def test_the_corpus_has_no_product_links(self):
+        """So a suite rule: no change here can guard the vendor-link path.
+
+        The corpus names no retail product link, so `bom_scaffold/sources/` is
+        guarded by tests/data/raw/vendor_links.csv and tests/sources/test_vendor_link.py
+        instead. If a file here ever gains a `part_url` column, this test fails on
+        purpose: the corpus would then be part of that guard too.
+        """
+        linked = []
+        for path in corpus_files():
+            for line in ingest_bom(str(path))["value"] or []:
+                roles = line.get("column_roles") or []
+                if any(r and r["field"] == "part_url" for r in roles):
+                    linked.append(f"{path.name}:{line['line_id']}")
+        self.assertEqual(linked, [])

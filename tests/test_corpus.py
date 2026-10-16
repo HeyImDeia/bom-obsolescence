@@ -109,7 +109,7 @@ class CorpusTests(unittest.TestCase):
             "BOM00437": ("unsupported", "not_populated"), "BOM00447": ("unsupported", "not_populated"),
             "BOM01452": ("unsupported", "not_populated"), "BOM01472": ("unsupported", "not_populated"),
             "BOM01260": ("unsupported", "make_part"),
-            "BOM01447": ("unresolved", "distributor_only"),
+            "BOM01447": ("ambiguous", "identifier_from_distributor_number"),  # Mouser numbering states the part number
             "BOM01416": ("ambiguous", "identifier_is_distributor_number"),
         }
         for line_id, (state, code) in expected.items():

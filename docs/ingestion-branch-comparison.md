@@ -290,3 +290,108 @@ Files changed: `bom_scaffold/bom/identity_rules.py` (the recovery rule, the new
 `docs/bom-ingestion-io-contract.md` (rule text). Full suite: 1,152 tests, with one
 `test_ui_server` failure (`test_rejected_uploads`) that passes in isolation and is
 the same flake the Workstream 1 run saw.
+
+## Follow-up, 2026-10-16: measure 4, distributor numbers, and the vendor-link fixture
+
+Workstreams 3 and 4 of the same handoff, on top of `a32c091`. No network was used
+for anything below: the only thing that has not been done is the live run itself.
+
+### Measure 4: lookup-confirmed identity
+
+The three offline measures keep their meaning; `measure_lookup_confirmed` adds a
+fourth that counts what one lookup per distinct part number does to the lines a
+lookup can settle (`lookup_subject` with no namespace: 265 eligible lines, 156
+unique part numbers today). Each eligible line lands in one bucket — confirmed,
+no_record, conflict, error, other — and errors are reported by code. The function
+takes the lookup as an argument, so the fixture tests and the live script share it
+and their numbers are comparable.
+
+`scripts/corpus_lookup_measure.py` is the opt-in live script. Without `--live` it
+lists the unique part numbers and calls nothing; with `--live` it spends one DigiKey
+search per unique part number through `lifecycle.service.lookup_manufacturers`, so
+one client and one OAuth token are reused. It prints the date, the
+sandbox/production setting, the eligible and unique counts, the cache state (the
+client caches its OAuth token, not responses) and the bucket counts, and it states
+that the offline guard constants are not affected. **No live run was made from this
+branch**: `python scripts/corpus_lookup_measure.py` was run in its default mode, so
+the 302-eligible/105-confirmed observation in the handoff is still the only live
+figure anyone has, and it was taken before either fix.
+
+The old `digikey_duplicate_products` observation is why the fixture set now covers
+the tie cases: `tests/fixtures/digikey/keyword_search.json` (recorded live on
+2026-09-18) is used for the exact-match case, `not_found.json` (recorded) for a
+search with no record, and two files that the fixtures README marks as constructed
+to the recorded shape for one part number under two manufacturers (`LM358DR`, which
+is the part the client itself recorded as duplicated) and for a multi-source part
+where no prefix rule decides (`1N5819`). `tests/test_lookup_confirmed_identity.py`
+runs the whole path offline — search, evidence shaping, `confirm_manufacturer`,
+measure — over exact match, no result, no products at all, another part number,
+two manufacturers with and without a hint, the BOM's own manufacturer disagreeing
+with the lookup, a malformed response and three service failures. One test asserts
+that no socket is opened while the measure runs.
+
+### Workstream 4: distributor numbers
+
+`bom_scaffold/bom/distributor_numbers.py` is new and holds the boundary in one
+place. Only Mouser's numbering can be read: Mouser writes
+`<supplier prefix>-<manufacturer part number>`, so `579-TC2117-3.3VDBTR` carries
+`TC2117-3.3VDBTR`. That part now becomes a candidate under the new reason
+`identifier_from_distributor_number`, which a lookup can settle, instead of the line
+stopping at `distributor_only`. The candidate is never selected, and the distributor
+number is still listed as a distributor identity.
+
+`vesc-bldc-4.12-bom.ods` is the only file the change moves:
+
+| | before | after |
+|---|---|---|
+| resolved / ambiguous / unresolved | 0 / 1 / 45 | 0 / 10 / 36 |
+| lookup subjects | 1 | 10 |
+
+Corpus-wide: measure 2 961 -> **970**, measures 1 and 3 unchanged (696), and every
+other file keeps exactly the states it had. The guard floor for measure 2 was raised
+to 970. The nine lines carry nine distinct, real part numbers
+(`TC2117-3.3VDBTR`, `DRV8302DCA`, `SN65HVD232DR`, `NCP18XH103F03RB`,
+`SDR0805-220ML`, `UX60R-MB-5ST`, `LTST-C191KGKT`, `LTST-C191KRKT`,
+`LBQ39GN1P1351`), each with a description that matches it (VREG, MOSFET Driver, CAN
+Transceiver, NTC resistor, Power Inductor, Mini-USB, and the three LEDs).
+
+Twelve distributor numbers in the corpus still yield nothing, on purpose: 7 Digi-Key
+`-ND` numbers and 1 Digi-Key column entry (`chipwhisperer-openadc-bom.xlsx`), 3
+Farnell stock numbers (`9491864`, `9492453`, `9492437`), and 1 Mini-Circuits number
+repeated in both the part-number and supplier-number columns of
+`limesdr-mini-1v3-bom.xls`. Their explanation now names what is missing, e.g. "a
+Digi-Key number is Digi-Key's own catalogue key (the '-ND' suffix), so only a
+Digi-Key catalogue cross-reference can turn it into a part number". Building those
+adapters needs the distributor's API, a decision on its terms of use and an owner
+for each one; the module says so rather than guessing, and no retailer page is
+scraped. This is the one planned change to a documented behaviour: a part-number cell
+that repeats a Mouser number is a candidate now
+(`tests/test_prepare_identity.py::test_part_number_cell_repeating_the_distributor_number`,
+`tests/test_corpus.py` `BOM01447`), because the numbering really does state the part
+number and a lookup still has to confirm it.
+
+### The vendor-link fixture
+
+The corpus has no `part_url` column, so it cannot guard `bom_scaffold/sources/`.
+`tests/data/raw/vendor_links.csv` is a new hand-made fixture (an Amazon link, a
+DigiKey product link, and a row with an empty link) with three tests in
+`tests/sources/test_vendor_link.py` pinning that a link is read as a link and never
+as a part number, that a retail link is left to the vendor path, and that a DigiKey
+link yields only a candidate. `tests/test_public_corpus.py` now also asserts the
+corpus has no `part_url` column, so if one is ever added the guard question is
+raised on purpose.
+
+Files changed: `scripts/corpus_measures.py` (measure 4, `eligible_lookup_subjects`,
+`format_lookup_measures`), `scripts/corpus_lookup_measure.py` (new),
+`bom_scaffold/bom/distributor_numbers.py` (new; `distributor_name` and
+`distributor_sku_pattern` moved here and re-imported by `identity_rules`),
+`bom_scaffold/bom/identity_rules.py` (the distributor candidate and the new reason),
+`tests/test_lookup_confirmed_identity.py` (13 new tests),
+`tests/fixtures/digikey/` (two constructed fixtures and their README rows),
+`tests/test_prepare_identity.py` (7 new distributor-number tests, one existing
+expectation changed), `tests/test_corpus.py`, `tests/test_public_corpus.py`,
+`tests/sources/test_vendor_link.py`, `tests/data/raw/vendor_links.csv`,
+`tests/data/public_boms/README.md`, `docs/bom-ingestion-notes.md`,
+`docs/bom-ingestion-io-contract.md` (rule text). Full suite: 1,176 tests, OK. No
+network was used; the fixtures are the only DigiKey answers any test sees, and the
+live script made none.

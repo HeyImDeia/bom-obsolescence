@@ -12,9 +12,11 @@ from unittest import mock
 from urllib.parse import urlsplit
 
 from bom_scaffold.clients.digikey import DigiKeyError
+from bom_scaffold.bom.ingestion import declared_fields, ingest_bom, prepare_identity
 from bom_scaffold.integration import VendorSources, coordinate_bom
 from bom_scaffold.lifecycle import configure_evidence_researcher
 from bom_scaffold.sources.fetch import VendorFetchError, VendorPage
+from tests.support import RAW, by_line_id
 
 AMAZON = "https://www.amazon.com/dp/B00IRVQ0F8"
 OTHER = "https://www.amazon.com/dp/B07GBZ4Q68"
@@ -440,6 +442,46 @@ class DefaultSourcesTests(unittest.TestCase):
         self.assertIs(sources.client, client)
         self.assertEqual(cache.call_count, 1)
         self.assertIsInstance(sources.fetcher.cache, mock.MagicMock)
+
+
+class VendorLinkFixtureTests(unittest.TestCase):
+    """The dedicated vendor-link fixture.
+
+    The public BOM corpus has no product links, so it cannot guard
+    ``bom_scaffold/sources/``: this small hand-made file stands in for the retail
+    sheets that path exists for, and pins what ingestion does with a link before any
+    page is read.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        outcome = ingest_bom(str(RAW / "vendor_links.csv"))
+        cls.lines = by_line_id(outcome["value"])
+        cls.fields = {line_id: declared_fields(line) for line_id, line in cls.lines.items()}
+
+    def test_the_links_are_read_as_links_and_never_as_part_numbers(self):
+        self.assertEqual(self.fields["vendor_links.csv#2"]["part_url"],
+                         "https://www.amazon.com/dp/B00IRVQ0F8")
+        self.assertEqual(self.fields["vendor_links.csv#3"]["part_url"],
+                         "https://www.digikey.com/en/products/detail/bosch-sensortec/BMX055/4509176")
+        self.assertIsNone(self.fields["vendor_links.csv#4"]["part_url"])
+        for line_id, fields in self.fields.items():
+            with self.subTest(line=line_id):
+                self.assertNotIn("part_identifier", fields)
+
+    def test_a_retail_link_is_left_to_the_vendor_path(self):
+        # An Amazon link names a product, not a part number: nothing is invented here.
+        identity = prepare_identity(self.lines["vendor_links.csv#2"], [])
+        self.assertEqual(identity["value"]["state"], "unresolved")
+        self.assertEqual(identity["value"]["candidates"], [])
+        self.assertNotIn("identifier_from_url", {i["code"] for i in identity["issues"]})
+
+    def test_a_digikey_link_still_yields_only_a_candidate(self):
+        identity = prepare_identity(self.lines["vendor_links.csv#3"], [])
+        self.assertEqual(identity["value"]["state"], "ambiguous")
+        self.assertIn("identifier_from_url", {i["code"] for i in identity["issues"]})
+        self.assertEqual(identity["value"]["candidates"][0]["value"], "BMX055")
+        self.assertIsNone(identity["value"]["selected"])
 
 
 if __name__ == "__main__":

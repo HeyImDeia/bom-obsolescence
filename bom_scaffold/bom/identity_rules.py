@@ -18,6 +18,7 @@ from .reading import declared_fields, make_issue
 from .column_mapping import (
     ACCEPT_AT, MAYBE_AT, PART_NUMBER_SEPARATOR, SYNONYM_INDEX, alternate_pairs, normalize_header,
 )
+from .distributor_numbers import catalogue_note, distributor_name, distributor_sku_pattern
 from .part_names import GENERIC_MANUFACTURER, canonical_manufacturer, manufacturers_named_in, norm_text, prefix_hint
 from ..contracts import (
     BomLine, ColumnRole, Evidence, IdentityResult, Issue, Outcome, PartIdentity,
@@ -55,45 +56,6 @@ def norm_mpn(value: object) -> str:
 
 
 _MULTIPLE_MANUFACTURERS = re.compile(r";|\||\bor\b", re.I)
-
-
-_DISTRIBUTOR_NAMES = [
-    (r"mouser", "Mouser"),
-    (r"digi\s*-?\s*key", "Digi-Key"),
-    (r"\blcsc\b|jlcpcb", "LCSC"),
-    (r"farnell|element\s*14", "Farnell"),
-    (r"newark", "Newark"),
-    (r"\brs\b|rs components", "RS Components"),
-    (r"\barrow\b", "Arrow Electronics"),
-    (r"avnet", "Avnet"),
-    (r"\btme\b", "TME"),
-    (r"future electronics", "Future Electronics"),
-]
-
-
-def distributor_name(value: object) -> str | None:
-    """Name a known distributor mentioned in a header or cell, if any."""
-    text = norm_text(value)
-    return next((name for pattern, name in _DISTRIBUTOR_NAMES if re.search(pattern, text, re.I)), None)
-
-
-def distributor_sku_pattern(sku: str) -> tuple[str | None, str | None]:
-    """Return (distributor whose numbering the SKU follows, embedded part number).
-
-    Digi-Key is checked first: '445-7438-1-ND' also starts with digits and a
-    dash, and the pipeline mislabelled such SKUs as Mouser.
-    """
-    text = norm_text(sku)
-    if re.search(r"-ND$", text, re.I):
-        return "Digi-Key", None
-    if re.fullmatch(r"C\d{4,}", text):
-        return "LCSC", None
-    match = re.fullmatch(r"(\d{2,4})-(.{3,})", text)
-    # RS Components stock numbers ('123-4567') share the shape, so the embedded
-    # part must contain a letter or be a long number (Wurth '710-742792664').
-    if match and (re.search(r"[A-Za-z]", match.group(2)) or re.fullmatch(r"\d{6,}", match.group(2))):
-        return "Mouser", match.group(2)
-    return None, None
 
 
 # Digi-Key product pages carry the manufacturer part number in the path:
@@ -401,6 +363,23 @@ def _recovered_part_numbers(view: _View) -> list[tuple[int, str, str, str, float
         found.setdefault(norm_mpn(text),
                          (index, header, text, text, confidence, f'{hint[0]} is listed for {hint[1]}'))
     return list(found.values())
+
+
+def _distributor_number_candidate(sku: str) -> tuple[str, str] | None:
+    """(distributor, part number) that the number's own numbering states, if any.
+
+    Only Mouser's numbering carries the manufacturer's ordering code
+    ('579-TC2117-3.3VDBTR' -> 'TC2117-3.3VDBTR'); it must also look like a part
+    number on its own. Digi-Key and LCSC numbers state nothing, and no other
+    distributor's numbering is read: those need a catalogue cross-reference, which
+    this codebase does not make (bom_scaffold/bom/distributor_numbers.py).
+    """
+    pattern, embedded = distributor_sku_pattern(sku)
+    if pattern != "Mouser" or not embedded or re.search(r"\s", embedded):
+        return None
+    if not _part_number_token(embedded):
+        return None
+    return pattern, embedded
 
 
 def split_part_numbers(text: str) -> list[str]:
@@ -978,6 +957,23 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
             notes.append(f'The line\'s unused columns name several part numbers '
                          f'({", ".join(token for *_, token, _c, _h in recovered)}), so none is taken as the candidate.')
 
+    # A line with only a distributor number: Mouser's numbering embeds the
+    # manufacturer's part number, and that is worth reading. It is still only a
+    # candidate, confirmed by an exact part-number lookup; every other distributor
+    # number states nothing, and the explanation says which cross-reference it
+    # would need (bom_scaffold/bom/distributor_numbers.py).
+    from_distributor: tuple[str, str] | None = None   # (distributor, part number)
+    if kind.category == "unresolved" and kind.code == "distributor_only" and sku:
+        carried = _distributor_number_candidate(sku)
+        if carried:
+            from_distributor = carried
+            raw_identifier = identifier = carried[1]
+            kind = _Class("mpn")
+        else:
+            needed = catalogue_note(sku)
+            if needed:
+                notes.append(f"This line gives only a distributor number, and {needed}.")
+
     if kind.category == "mpn":
         value = norm_mpn(identifier)
         candidate: PartIdentity = {"kind": "mpn", "value": value,
@@ -999,6 +995,10 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
             reasons.append(("identifier_from_other_column",
                             f'"{value}" was read from {from_cell[0]} "{from_cell[1]}", which the identity does not use for '
                             "this line, so only a lookup can confirm it"))
+        elif from_distributor:
+            reasons.append(("identifier_from_distributor_number",
+                            f'"{value}" is the part number the {from_distributor[0]} number "{sku}" carries in its own '
+                            "numbering, not a part number the BOM states, so only a lookup can confirm it"))
         elif identifier_field == "value":
             reasons.append(("identifier_from_value_column", "the identifier comes from a value column, which mixes values and part numbers"))
         if re.search(r"\s", raw_identifier):
@@ -1150,11 +1150,11 @@ AMBIGUITY_CODES = {
     "manufacturer_not_observed", "multiple_manufacturers", "identifier_whitespace_removed",
     "identifier_from_value_column", "cells_without_header", "identifier_is_distributor_number",
     "identity_mismatch_reported", "manufacturer_conflict", "identifier_from_description",
-    "identifier_from_url", "identifier_from_other_column",
+    "identifier_from_url", "identifier_from_other_column", "identifier_from_distributor_number",
 }
 # Doubts a lookup by part number alone can settle.
 LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description", "identifier_from_url",
-                  "identifier_from_other_column"}
+                  "identifier_from_other_column", "identifier_from_distributor_number"}
 
 
 def _is_outcome(identity: object) -> bool:

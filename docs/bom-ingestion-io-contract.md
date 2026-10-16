@@ -102,7 +102,7 @@ Every skipped row or weak column is an issue with `source_location`, e.g. `Issue
 | State | `selected` | Meaning | Typical issue codes |
 |---|---|---|---|
 | `resolved` | the MPN | MPN with an observed manufacturer (or one confirmed by a lookup). Goes to Student 3. | none (maybe `distributor_pn_mismatch`, or `manufacturer_from_lookup` after confirmation) |
-| `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If every reason is in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`), Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
+| `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If every reason is in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_from_distributor_number`), Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_from_distributor_number`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
 | `unresolved` | `None` | No manufacturer part number can be read. | `value_only`, `description_only`, `distributor_only`, `missing_identifier` |
 | `unsupported` | `None` | Not a purchased part. | `not_populated`, `board_feature`, `make_part`, `document_row` |
 
@@ -153,7 +153,7 @@ Candidate mismatches go to Student 4, not here.
 | Identity | Returns |
 |---|---|
 | `resolved` | `selected`, e.g. `{"kind": "mpn", "value": "STM32F405RGT6", "namespace": "STMicroelectronics"}` |
-| `ambiguous`, every reason in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`) | the MPN alone: `{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}` |
+| `ambiguous`, every reason in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_from_distributor_number`) | the MPN alone: `{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}` |
 | anything else (other doubts, unresolved, unsupported, failed) | `None`: no lookup |
 
 On the corpus this gives 168 + 1,223 lookups (1,223 lines by MPN alone, 513 distinct part numbers).
