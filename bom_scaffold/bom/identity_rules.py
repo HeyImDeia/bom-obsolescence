@@ -499,12 +499,17 @@ def _read_manufacturer(view: _View, provenance: object) -> _Manufacturer:
     raw = norm_text(cell)
     if not raw:
         return _Manufacturer(reason="the manufacturer cell is empty")
+    return _manufacturer_info(raw, provenance, f'manufacturer column "{view.header("manufacturer")}"')
+
+
+def _manufacturer_info(raw: str, provenance: object, column_label: str) -> _Manufacturer:
+    """One manufacturer cell value, checked the way the primary manufacturer cell is checked."""
     info = _Manufacturer(raw=raw, canonical=canonical_manufacturer(raw))
     if provenance is None:
         info.reason = f'manufacturer "{raw}" cannot be checked against unreadable provenance'
         return info
     if provenance is _NO_PROVENANCE:
-        info.source = f'manufacturer column "{view.header("manufacturer")}"'
+        info.source = column_label
     else:
         tag = provenance.get("manufacturer")
         join = tag.split(":", 1)[1] if isinstance(tag, str) and tag.startswith("joined:") else None
@@ -522,7 +527,9 @@ def _read_manufacturer(view: _View, provenance: object) -> _Manufacturer:
         else:
             info.reason = f'the provenance has no manufacturer tag, so "{raw}" is not treated as observed'
             return info
-    if GENERIC_MANUFACTURER.match(raw):
+    if not_populated_marker(raw):
+        info.reason = f'manufacturer cell "{raw}" marks a part that is not fitted, not a company'
+    elif GENERIC_MANUFACTURER.match(raw):
         info.reason = f'manufacturer "{raw}" names no single company'
     elif _MULTIPLE_MANUFACTURERS.search(raw):
         info.code, info.reason = "multiple_manufacturers", f'manufacturer "{raw}" lists more than one company'
@@ -531,6 +538,77 @@ def _read_manufacturer(view: _View, provenance: object) -> _Manufacturer:
     else:
         info.observed = True
     return info
+
+
+def _alternate_manufacturer_cells(view: _View) -> list[tuple[str, str]]:
+    """(header, cell text) for every populated alternate manufacturer cell on this line
+    that may describe this line's own part.
+
+    Only a repeated header of the primary manufacturer column qualifies (the mapper's
+    duplicate-column alternate: two 'Manufacturer' columns, as in
+    mch2022-badge-bom.csv). An 'Alt Manufacturer' or 'Manufacturer 2' column names the
+    maker of an alternate part, never this line's manufacturer. A maker column already
+    paired with an alternate part-number column is left out too: it describes that
+    alternate, not this line's part.
+    """
+    roles = view.line.get("column_roles")
+    headers = view.line.get("headers")
+    if not roles or not headers:
+        return []
+    primary = view.accepted.get("manufacturer")
+    if primary is None:
+        return []
+    claimed = {maker for _, maker in alternate_pairs(headers, roles) if maker is not None}
+    cells = view.line["raw_cells"]
+    found: list[tuple[str, str]] = []
+    for index, role in enumerate(roles):
+        if (role and role["status"] == "accepted" and role["field"] == "alternate_manufacturer"
+                and index not in claimed
+                and normalize_header(headers[index]) == normalize_header(headers[primary])):
+            text = norm_text(cells[index] or "")
+            if text:
+                found.append((_header_at(view.line, index), text))
+    return found
+
+
+def _apply_alternate_manufacturer(view: _View, manufacturer: _Manufacturer,
+                                  provenance: object, notes: list[str]) -> _Manufacturer:
+    """Row-level fallback: when the accepted manufacturer column's cell is empty on a
+    row, a populated repeated-header alternate manufacturer cell on that row may supply
+    the manufacturer, under the same validation and provenance rules as the primary cell.
+
+    A non-empty primary cell is never replaced or merged. Alternates that disagree
+    with it stay silent when they agree (case-insensitive canonical names) and are
+    exposed for review when they do not. A fallback that fails validation keeps the
+    empty-cell reason, so the line stays eligible for a lookup by part number alone.
+    """
+    alternates = _alternate_manufacturer_cells(view)
+    if not alternates:
+        return manufacturer
+    primary_header = view.header("manufacturer")
+    if not manufacturer.raw:
+        if len({canonical_manufacturer(text).casefold() for _, text in alternates}) > 1:
+            listed = ", ".join(f'"{text}" under "{header}"' for header, text in alternates)
+            notes.append(f'The manufacturer column "{primary_header}" is empty on this row, and its alternate '
+                         f'manufacturer columns disagree ({listed}), so no manufacturer is taken from them.')
+            return manufacturer
+        header, text = alternates[0]
+        info = _manufacturer_info(text, provenance, f'alternate manufacturer column "{header}"')
+        if info.observed:
+            notes.append(f'The manufacturer column "{primary_header}" is empty on this row; the alternate '
+                         f'manufacturer column "{header}" supplied "{text}".')
+            return info
+        notes.append(f'The manufacturer column "{primary_header}" is empty on this row; the alternate '
+                     f'manufacturer column "{header}" says "{text}", but {info.reason}.')
+        return manufacturer
+    conflicting = [(header, text) for header, text in alternates
+                   if canonical_manufacturer(text).casefold() != canonical_manufacturer(manufacturer.raw).casefold()]
+    if conflicting:
+        header, text = conflicting[0]
+        notes.append(f'The alternate manufacturer column "{header}" says "{text}", which disagrees with the '
+                     f'manufacturer column "{primary_header}" ("{manufacturer.raw}"); the primary column stays '
+                     f'authoritative and the alternate is listed for review.')
+    return manufacturer
 
 
 def _classify(view: _View, identifier: str, identifier_field: str | None,
@@ -764,6 +842,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
 
     provenance = _read_provenance(view, scope, location, issues)
     manufacturer = _read_manufacturer(view, provenance)
+    manufacturer = _apply_alternate_manufacturer(view, manufacturer, provenance, notes)
     sku = norm_text(view.cell("distributor_pn"))
     kind = _classify(view, identifier, identifier_field, manufacturer, sku)
     repeats_sku = bool(sku) and norm_mpn(identifier) == norm_mpn(sku)

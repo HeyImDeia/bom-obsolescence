@@ -283,6 +283,127 @@ class RoleAndProvenanceTests(IdentityAssertions):
         self.assertEqual(result["evidence_ids"], ["ev-1"])
 
 
+class AlternateManufacturerTests(IdentityAssertions):
+    """A repeated 'Manufacturer' header becomes alternate_manufacturer (the mapper's
+    duplicate-column alternate). When the primary cell is empty on a row, the repeated
+    cell may supply the manufacturer under the primary cell's own rules
+    (the mch2022-badge-bom.csv shape)."""
+
+    def repeat_line(self, part, primary, alternate, qty="1"):
+        headers = ["Part Number", "Manufacturer", "Manufacturer", "Qty"]
+        roles = [accepted("part_identifier"), accepted("manufacturer"),
+                 accepted("alternate_manufacturer"), accepted("quantity")]
+        return make_line(headers, [part, primary, alternate, qty], roles)
+
+    def test_empty_primary_manufacturer_uses_the_alternate_and_can_proceed_to_confirmation(self):
+        outcome = identify(self.repeat_line("CL05A105KQ5NNNC", "", "Samsung Electro-Mechanics"))
+        result = self.assertState(outcome, "resolved")
+        self.assertEqual(result["selected"],
+                         {"kind": "mpn", "value": "CL05A105KQ5NNNC", "namespace": "Samsung Electro-Mechanics"})
+        self.assertIn('The manufacturer column "Manufacturer" is empty on this row; the alternate '
+                      'manufacturer column "Manufacturer" supplied "Samsung Electro-Mechanics"',
+                      result["explanation"])
+        from bom_scaffold.bom.ingestion import lookup_subject
+        self.assertEqual(lookup_subject(outcome),
+                         {"kind": "mpn", "value": "CL05A105KQ5NNNC", "namespace": "Samsung Electro-Mechanics"})
+
+    def test_populated_primary_manufacturer_stays_authoritative(self):
+        result = self.assertState(identify(self.repeat_line("GRM155R61H104KE19D", "Murata Electronics", "murata")),
+                                  "resolved")
+        self.assertEqual(result["selected"]["namespace"], "Murata")
+        self.assertNotIn("is empty on this row", result["explanation"])
+        self.assertNotIn("disagrees", result["explanation"])
+
+    def test_conflicting_alternate_is_exposed_not_chosen(self):
+        result = self.assertState(identify(self.repeat_line("RC0402FR-0710KL", "Yageo", "CCTC")), "resolved")
+        self.assertEqual(result["selected"]["namespace"], "Yageo")
+        self.assertIn('The alternate manufacturer column "Manufacturer" says "CCTC", which disagrees with the '
+                      'manufacturer column "Manufacturer" ("Yageo")', result["explanation"])
+
+    def test_both_manufacturer_cells_empty_keeps_the_current_behavior(self):
+        outcome = identify(self.repeat_line("CL05A105KQ5NNNC", "", ""))
+        result = self.assertState(outcome, "ambiguous", "manufacturer_not_observed")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "CL05A105KQ5NNNC", "namespace": None}])
+        self.assertIn("the manufacturer cell is empty", result["explanation"])
+        from bom_scaffold.bom.ingestion import lookup_subject
+        self.assertEqual(lookup_subject(outcome), {"kind": "mpn", "value": "CL05A105KQ5NNNC", "namespace": None})
+
+    def test_fallback_value_is_validated_like_a_primary_manufacturer(self):
+        for alternate, fragment in [
+            ("Generic", "names no single company"),
+            ("Nexperia; onsemi", "lists more than one company"),
+            ("DNP", "marks a part that is not fitted"),
+        ]:
+            with self.subTest(alternate=alternate):
+                outcome = identify(self.repeat_line("CL05A105KQ5NNNC", "", alternate))
+                result = self.assertState(outcome, "ambiguous", "manufacturer_not_observed")
+                self.assertIn("the manufacturer cell is empty", result["explanation"])
+                self.assertIn(fragment, result["explanation"])
+
+    def test_marker_in_a_primary_manufacturer_cell_is_not_a_company(self):
+        result = self.assertState(identify(line_with(part="LM358DR", manufacturer="DNP")),
+                                  "ambiguous", "manufacturer_not_observed")
+        self.assertIn("marks a part that is not fitted", result["explanation"])
+
+    def test_provenance_rules_apply_to_the_fallback(self):
+        headers = ["Part Number", "Manufacturer", "Manufacturer", "Provenance", "Qty"]
+        roles = [accepted("part_identifier"), accepted("manufacturer"),
+                 accepted("alternate_manufacturer"), accepted("field_provenance"), accepted("quantity")]
+
+        def line(tag):
+            return make_line(headers, ["STM32F405RGT6", "", "STMicroelectronics", tag, "1"], roles)
+
+        self.assertState(identify(line('{"manufacturer":"observed"}')), "resolved")
+        result = self.assertState(identify(line('{"manufacturer":"derived:mpn_prefix"}')),
+                                  "ambiguous", "manufacturer_not_observed")
+        self.assertIn('is tagged "derived:mpn_prefix" in provenance', result["explanation"])
+
+    def test_alternate_manufacturer_of_an_alternate_part_is_never_a_fallback(self):
+        # 'Alt Manufacturer' names the maker of 'Alt MPN', not of this line's part
+        headers = ["MPN", "Manufacturer", "Alt MPN", "Alt Manufacturer", "Qty"]
+        roles = [accepted("part_identifier"), accepted("manufacturer"),
+                 accepted("alternate_part_identifier"), accepted("alternate_manufacturer"), accepted("quantity")]
+        line = make_line(headers, ["STM32F103C8T6", "", "GD32F103C8T6", "GigaDevice", "1"], roles)
+        outcome = identify(line)
+        result = self.assertState(outcome, "ambiguous", "manufacturer_not_observed")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "STM32F103C8T6", "namespace": None}])
+        self.assertNotIn("GigaDevice", result["explanation"])
+        # the alternate pair itself is unchanged: 'Alt MPN' pairs with the nearest
+        # maker column before it, which is the primary 'Manufacturer'
+        self.assertEqual(result["approved_alternates"],
+                         [{"kind": "mpn", "value": "GD32F103C8T6", "namespace": None}])
+
+    def test_repeated_manufacturer_paired_with_an_alternate_part_is_no_fallback_either(self):
+        # [Manufacturer, MPN, Manufacturer, MPN]: the repeated column serves the second MPN
+        headers = ["Manufacturer", "MPN", "Manufacturer", "MPN", "Qty"]
+        roles = [accepted("manufacturer"), accepted("part_identifier"),
+                 accepted("alternate_manufacturer"), accepted("alternate_part_identifier"), accepted("quantity")]
+        line = make_line(headers, ["", "LM358DR", "STMicroelectronics", "LM358DT", "1"], roles)
+        outcome = identify(line)
+        result = self.assertState(outcome, "ambiguous", "manufacturer_not_observed")
+        self.assertIsNone(result["selected"])
+        self.assertEqual(result["approved_alternates"],
+                         [{"kind": "mpn", "value": "LM358DT", "namespace": "STMicroelectronics"}])
+
+    def test_several_repeated_alternates_must_agree(self):
+        headers = ["Part Number", "Manufacturer", "Manufacturer", "Manufacturer", "Qty"]
+        roles = [accepted("part_identifier"), accepted("manufacturer"),
+                 accepted("alternate_manufacturer"), accepted("alternate_manufacturer"), accepted("quantity")]
+        agreeing = make_line(headers, ["CL05A105KQ5NNNC", "", "Samsung Electro-Mechanics", "SAMSUNG ELECTRO", "1"], roles)
+        self.assertState(identify(agreeing), "resolved")
+        disagreeing = make_line(headers, ["CL05A105KQ5NNNC", "", "Samsung Electro-Mechanics", "Yageo", "1"], roles)
+        result = self.assertState(identify(disagreeing), "ambiguous", "manufacturer_not_observed")
+        self.assertIn("alternate manufacturer columns disagree", result["explanation"])
+        self.assertIn("no manufacturer is taken from them", result["explanation"])
+
+    def test_no_primary_manufacturer_column_means_no_fallback(self):
+        headers = ["Part Number", "Manufacturer", "Qty"]
+        roles = [accepted("part_identifier"), accepted("alternate_manufacturer"), accepted("quantity")]
+        line = make_line(headers, ["LM358DR", "Texas Instruments", "1"], roles)
+        result = self.assertState(identify(line), "ambiguous", "manufacturer_not_observed")
+        self.assertIn("no column is accepted as manufacturer", result["explanation"])
+
+
 class RawFixtureIdentityTests(IdentityAssertions):
     def identities(self, name):
         outcome = ingest_bom(str(RAW / name))

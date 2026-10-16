@@ -169,3 +169,58 @@ The end-to-end and live vendor figures need a probe that calls
 live part, `VendorFetcher(SourcesCache(...))` plus `identify_page` and
 `resolve_name` per link. The probe was not committed; the numbers above are from
 it, and the fetch cache it wrote lives outside the repo.
+
+## Follow-up, 2026-10-16: row-level manufacturer fallback
+
+Measured on `main` (`5794b8e`, which contains `feat/vendor-link-identity` via the
+`release/v2` merge `345cf55`) after Workstream 1 of the corpus identity handoff:
+when the accepted manufacturer column's cell is empty on a row, a populated
+repeated-header alternate manufacturer cell may supply the manufacturer under the
+primary cell's own validation and provenance rules. No network was used.
+
+`mch2022-badge-bom.csv` is the only file the change moves:
+
+| | before | after |
+|---|---|---|
+| resolved | 108 | **243** |
+| ambiguous | 143 | **10** |
+| unresolved | 50 | **48** |
+| lookup subjects | 247 | **249** |
+
+Transitions, per row (no row moved down):
+
+- 133 ambiguous → resolved: `manufacturer_not_observed` was their only reason.
+- 2 unresolved → resolved: `C18594` with the alternate `Boomele`, where the
+  part-number cell repeats the LCSC number. With no manufacturer that is
+  `distributor_only`; with a manufacturer (primary or fallback) the repeated cell
+  is a candidate, as it already is for a primary manufacturer. Known limit: the
+  value is an LCSC code, so a lookup on it will likely find nothing.
+- 10 stay ambiguous: 6 with `identifier_from_description`, 4 with
+  `identifier_whitespace_removed`; their other reasons are unchanged and they
+  keep (or keep not having) a lookup subject exactly as before.
+- The 2 rows whose alternate manufacturer cell says `DNP` were already
+  `unsupported` (`not_populated`) and do not move; the fallback rejects markers.
+
+Corpus-wide: measure 2 863 → **865**, measure 3 561 → **696** of 1,334; measures 1
+(11/20 files) and every other file are unchanged. The guard constants in
+`tests/test_public_corpus.py` were raised to the new numbers.
+
+False-positive review of the 135 newly resolved lines:
+
+- Prefix rules agree with the fallback manufacturer on 133; `W25Q16JVUXIQ` with
+  `Winbond Elec` (2 rows) differs from the rule name `Winbond` only in name form —
+  same company, the observed name is kept, note only.
+- 7 rows have both manufacturer cells populated and disagreeing (`Yageo` vs
+  `CCTC`): the primary stays authoritative and the conflict is exposed in the
+  explanation. 91 `UNI-ROYAL` vs `Uni-royal` rows agree case-insensitively and stay
+  silent.
+- `Alt Manufacturer` and `Manufacturer 2` columns never fall back, and a repeated
+  column paired with an alternate part number never falls back either; the
+  existing alternate pairing is unchanged (unit-tested).
+
+Files changed: `bom_scaffold/bom/identity_rules.py` (shared manufacturer-cell
+validation, including a new marker rule that also covers primary cells; the
+fallback and the conflict note), `tests/test_prepare_identity.py` (11 new tests),
+`tests/test_public_corpus.py` (raised floors), this report and
+`docs/bom-ingestion-notes.md` (rule text). Full suite: 1,142 tests, OK (one
+`test_ui_server` flake on one run that passes in isolation, unrelated).
