@@ -230,6 +230,57 @@ class NonPartTests(IdentityAssertions):
         self.assertState(identify(line_with(part="STM32F405RGT6", package="SJ_TEST")), "ambiguous")
 
 
+class EdaSymbolNameTests(IdentityAssertions):
+    """A value an EDA export writes where a part number would be ('Device', 'Designation').
+
+    The same column also holds real part numbers, so the value is judged, not the
+    column: an Eagle library name, a category path, or an uncorroborated underscore
+    name is not a part number, and everything else still is.
+    """
+
+    def test_eagle_library_names_are_not_part_numbers(self):
+        for text in ("R-EU_R0402_TI", "R-EU_R0402_TI_0R", "C-EUC0603_DWS",
+                     "L-USL0402_TI", "C-EUC1206_5MILS_WS_ISO"):
+            with self.subTest(text=text):
+                result = self.assertState(identify(line_with(part=text, qty="1")),
+                                          "unresolved", "eda_symbol_name")
+                self.assertEqual(result["observed"][0]["value"], text)
+
+    def test_category_paths_are_not_part_numbers(self):
+        for text in ("LED/RED/0603", "LED/GREEN/0603", "LED/YELLOW/0603"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")),
+                                 "unresolved", "eda_symbol_name")
+
+    def test_an_uncorroborated_underscore_name_is_not_a_part_number(self):
+        for text in ("R_0R0R(NA)", "R_MATRIX_4E", "NPN-TRANSISTOR_SOT23",
+                     "SMALL_SMD_CRYSTAL_1", "TM211Q01FM22_SH"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")),
+                                 "unresolved", "eda_symbol_name")
+
+    def test_real_part_numbers_with_the_same_shape_survive(self):
+        # Letters-hyphen-letters is not enough to reject: these are orderable codes
+        # that a wider rule would have deleted (they are in the corpus, resolved).
+        for text in ("EEU-FR1V681", "ECS-TXO-3225MV-100-TR", "FIX-MAE-5TV",
+                     "HL-AF-5060H271BU46FU79GC-S1-THL"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")), "ambiguous")
+
+    def test_real_parts_in_an_eda_column_are_kept(self):
+        for text in ("KSZ9031RNX", "RCLAMP0524P", "BAT54C(SOT23-3)", "CH340T(SSOP20W)"):
+            with self.subTest(text=text):
+                self.assertState(identify(line_with(part=text, qty="1")), "ambiguous")
+
+    def test_an_underscore_in_a_bracket_note_is_not_an_eda_name(self):
+        self.assertState(identify(line_with(part="MISB-SWMM-5B-LF(USB_MICRO)", qty="1")),
+                         "ambiguous")
+
+    def test_a_manufacturer_the_bom_states_keeps_an_underscored_value(self):
+        self.assertState(identify(line_with(part="SR105U/SR_FRS_0W5U",
+                                            manufacturer="Taiyo Yuden")), "resolved")
+
+
 class ValueAndDescriptionTests(IdentityAssertions):
     def test_values(self):
         for text in ("22R", "10M", "220nF", "4k7", "2.2k", "100nF 50V X7R", "33pF\\50V/5%", "0R(Board_Mounted)",

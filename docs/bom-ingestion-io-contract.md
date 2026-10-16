@@ -103,7 +103,7 @@ Every skipped row or weak column is an issue with `source_location`, e.g. `Issue
 |---|---|---|---|
 | `resolved` | the MPN | MPN with an observed manufacturer (or one confirmed by a lookup). Goes to Student 3. | none (maybe `distributor_pn_mismatch`, or `manufacturer_from_lookup` after confirmation) |
 | `ambiguous` | `None` | Looks like an MPN, but something is missing or doubtful. `candidates` holds it. If every reason is in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_from_distributor_number`), Student 3 may look it up by MPN alone. | `manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_from_distributor_number`, `identifier_whitespace_removed`, `identity_mismatch_reported`, `manufacturer_conflict` |
-| `unresolved` | `None` | No manufacturer part number can be read. | `value_only`, `description_only`, `distributor_only`, `missing_identifier` |
+| `unresolved` | `None` | No manufacturer part number can be read. | `value_only`, `description_only`, `eda_symbol_name`, `distributor_only`, `missing_identifier` |
 | `unsupported` | `None` | Not a purchased part. | `not_populated`, `board_feature`, `make_part`, `document_row` |
 
 - **`observed`:** the cell text as written (kind `mpn`, `other` or `distributor`).

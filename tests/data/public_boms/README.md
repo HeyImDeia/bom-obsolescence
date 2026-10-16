@@ -9,6 +9,23 @@ the CubeSatSim assembly BOM on 2026-10-12); every licence allows redistribution,
 and the share-alike and attribution licences are met by this table and by keeping
 the files unchanged.
 
+The corpus is read **stratified**. Every file carries a shape — what it gives the
+identity to work with, read from its accepted columns — and the measures are reported
+per shape, so one file cannot stand for the whole corpus:
+
+| Shape | Files |
+|---|---|
+| part number and manufacturer columns | 11: chipwhisperer, cubesatsim, glasgow, libresolar-bms, libresolar-mppt, limesdr-mini, limesdr-usb, mch2022, open-book-c1, thunderscope, ubertooth |
+| part-number column, no manufacturer | 2: olimex-a20-lime2, olimex-esp32-poe |
+| no part-number column, candidates recovered | 4: hackrf, odrive, pocketbeagle, vesc |
+| no identifier source | 3: buspirate5-flash-sop, buspirate5-ir-toy-v3, open-book-c2-jlcpcb |
+
+A shape is a property of the columns, not of whether the part numbers are real: the
+two olimex files keep Eagle footprint and symbol names in their part-number column,
+accept no manufacturer column, and resolve nothing. The shape says which files depend
+on a lookup; whether the candidates are real orderable codes is what a lookup measures
+(`scripts/corpus_lookup_measure.py`, `tests/test_lookup_confirmed_identity.py`).
+
 | File | Project | Source (repository @ commit, path) | Licence | What it shows |
 |---|---|---|---|---|
 | `buspirate5-flash-sop-bom.csv` | Bus Pirate 5 flash adapter | [DangerousPrototypes/BusPirate5-hardware](https://github.com/DangerousPrototypes/BusPirate5-hardware) @ `acb9cd667ce6`, `adapter-flash-sop-1REV3/flash-sop-rev3.csv` | MIT | KiCad export with values only, no part numbers |

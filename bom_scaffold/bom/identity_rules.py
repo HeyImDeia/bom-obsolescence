@@ -257,6 +257,19 @@ def is_description(identifier: str) -> bool:
         not re.search(r"\d", w) and len(re.sub(r"[\W\d_]", "", w)) >= 3 for w in words)
 
 
+def eda_symbol_name(identifier: str, corroborated: bool) -> bool:
+    """Whether a cell value is an EDA library or symbol name, not a part number.
+
+    ``corroborated`` is True when the line names a manufacturer for the value; a
+    corroborated value is kept whatever it looks like, because the BOM's own
+    evidence outranks a shape rule.
+    """
+    base = norm_mpn(without_brackets(identifier))
+    if _EDA_LIBRARY.match(base) or _EDA_CATEGORY.match(base):
+        return True
+    return "_" in base and not corroborated
+
+
 # Part-number-shaped tokens in a line's text (the description, value and
 # part-number cells) that name something else: packages ('SOD-123FL',
 # '56HTSSOP', '4-SMD'), pin counts ('12-Pin', '5WAY'), dimensions
@@ -273,6 +286,26 @@ _NOT_A_PART_TOKEN = re.compile(
     r"(DIN|ISO|ANSI|JIS|ASTM|GOST)-?\d+.*|"
     r"(CONN?|HDR|HEADER|PIN|JUMPER|TP)_.*)$")
 _TEXT_TOKEN_SPLIT = re.compile(r"[\s,;]+")
+
+# EDA library and symbol names, which an EDA export writes in the column a part
+# number would be in ('Device', 'Designation', 'Component'). The same column also
+# holds real part numbers (KSZ9031RNX, RCLAMP0524P, BAT54C(SOT23-3)), so the column
+# is still read and each value is judged:
+#
+#  - an Eagle library name: a one- or two-letter component class, a hyphen, a
+#    two-to-four-letter library name, then a digit or an underscore
+#    ('R-EU_R0402_TI', 'C-EUC0603_DWS', 'L-USL0402_TI'). Kept deliberately narrower
+#    than letters-hyphen-letters, because 'EEU-FR1V681' (Panasonic),
+#    'ECS-TXO-3225MV-100-TR', 'FIX-MAE-5TV' and 'HL-AF-5060H271BU46FU79GC-S1-THL'
+#    are real parts with the same shape and must survive;
+#  - a category path ('LED/RED/0603');
+#  - an underscore in the value itself when the BOM names no manufacturer to
+#    corroborate it ('R_0R0R(NA)', 'NPN-TRANSISTOR_SOT23', 'SMALL_SMD_CRYSTAL_1').
+#    An underscore inside brackets is a note ('MISB-SWMM-5B-LF(USB_MICRO)'), and a
+#    value the BOM corroborates with a manufacturer is kept
+#    ('SR105U/SR_FRS_0W5U').
+_EDA_LIBRARY = re.compile(r"^[A-Z]{1,2}-[A-Z]{2,4}[_\d]")
+_EDA_CATEGORY = re.compile(r"^[A-Z]{3,}/[A-Z]+/\d")
 
 
 def _part_number_token(token: str) -> bool:
@@ -718,6 +751,11 @@ def _classify(view: _View, identifier: str, identifier_field: str | None,
         return _Class("unresolved", "value_only", f'"{identifier}" is an electrical value, not a part number')
     if is_description(identifier):
         return _Class("unresolved", "description_only", f'"{identifier}" reads as a description, not a part number')
+    if eda_symbol_name(identifier, manufacturer.observed):
+        column = view.header(identifier_field) if identifier_field else ""
+        where = f' in the "{column}" column' if column else ""
+        return _Class("unresolved", "eda_symbol_name",
+                      f'"{identifier}"{where} is an EDA library or symbol name, not a part number')
     if shaped:
         return _Class("mpn")
     return _Class("unresolved", "unrecognized_identifier",

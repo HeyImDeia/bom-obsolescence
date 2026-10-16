@@ -88,8 +88,21 @@ Checked on the part-number cell in this order; the first match wins. If there is
 | 8 | Short number with no manufacturer | unresolved · `value_only` | `60` (but `742792664` is a part number) |
 | 9 | Electrical value | unresolved · `value_only` | `22R`, `4k7`, `100nF 50V X7R`, `12.1k/1%/R0603` |
 | 10 | Description text | unresolved · `description_only` | `Vertical jack connector` |
-| 11 | Part-number shape | resolved or ambiguous (section 6) | `PMEG2005CT,215`, `MT3608(SOT23-6)` |
-| 12 | Anything else | unresolved · `unrecognized_identifier` | `C1` |
+| 11 | EDA library or symbol name | unresolved · `eda_symbol_name` | `R-EU_R0402_TI`, `LED/RED/0603`, `NPN-TRANSISTOR_SOT23` |
+| 12 | Part-number shape | resolved or ambiguous (section 6) | `PMEG2005CT,215`, `MT3608(SOT23-6)` |
+| 13 | Anything else | unresolved · `unrecognized_identifier` | `C1` |
+
+**EDA library and symbol names.** An EDA export writes its own device names in the
+column a part number would be in (`Device`, `Designation`, `Component`), and the same
+column also holds real part numbers, so the column is read and each value is judged: an
+Eagle library name (`R-EU_R0402_TI`, `C-EUC0603_DWS`, `L-USL0402_TI`), a category path
+(`LED/RED/0603`), or an underscore in the value itself when the BOM names no
+manufacturer for it (`R_0R0R(NA)`, `NPN-TRANSISTOR_SOT23`) is an `eda_symbol_name`, not
+a part number. The test is deliberately narrower than letters-hyphen-letters, because
+`EEU-FR1V681`, `ECS-TXO-3225MV-100-TR`, `FIX-MAE-5TV` and
+`HL-AF-5060H271BU46FU79GC-S1-THL` are real parts of that shape; an underscore inside
+brackets is a note (`MISB-SWMM-5B-LF(USB_MICRO)`); and a value the BOM corroborates with
+a manufacturer is kept however it looks (`SR105U/SR_FRS_0W5U`).
 
 Before these rules, a part-number cell holding several part numbers (`LM358DR / LM358DT`, `A; B`, `A, B`) is split when every piece is MPN-shaped and not a value: the first is read as the identifier, the rest go to `approved_alternates`, with issue `alternates_in_cell`. An unspaced `/` (`APTD1608SECK/J4-PF`), a comma inside a token (`PMEG2005CT,215`), brackets and values (`10k / 1%`) never split.
 
@@ -125,11 +138,11 @@ All 2,511 rows are read exactly, and their line IDs are kept.
 | State | Lines | Mostly |
 |---|---|---|
 | resolved | 168 | observed manufacturer |
-| ambiguous | 1,233 | manufacturer only guessed from the prefix |
-| unresolved | 731 | values, descriptions, distributor numbers only |
+| ambiguous | 1,307 | manufacturer only guessed from the prefix |
+| unresolved | 657 | values, descriptions, EDA symbol names, distributor numbers only |
 | unsupported | 379 | not fitted, board features, printed parts |
 
-Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,223 of the ambiguous lines (513 distinct part numbers, 22 of them read from the line's own text, 20 of those from the part-number cell) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 513 by MPN alone.
+Only 177 corpus rows have an observed or checked manufacturer, so most lines are ambiguous. 1,154 of the ambiguous lines (490 distinct part numbers, 22 of them read from the line's own text, 20 of those from the part-number cell) can be looked up by part number alone, so Student 3 should expect 168 lookups with a manufacturer plus up to 490 by MPN alone. (Before rule 11 existed, 1,223 lines and 513 distinct part numbers were offered; the 69 that left were EDA library and symbol names.)
 
 ## 8. Known limits
 
@@ -138,7 +151,7 @@ Only 177 corpus rows have an observed or checked manufacturer, so most lines are
 - Workbook formulas without saved values read as empty; merged cells keep only the top-left value.
 - One column per field: extra part-number and manufacturer columns (`MPN 2`, `Manufacturer 2`, `Alt MPN`, or a repeated header) become `alternate_part_identifier` / `alternate_manufacturer`. They are paired by the header digit, or else with the nearest manufacturer column before them, and reported in `approved_alternates`, never as candidates.
 - Part numbers read from a product URL: Digi-Key only. Mouser and LCSC links are not parsed, and the CubeSatSim assembly BOM's LCSC links sit under a `Your Instructions / Notes` header, which earns no `part_url` role, so there is still no real file to test an LCSC parser against. A link that names no part number (Amazon, Adafruit, Octopart, rpilocator, Digi-Key keyword-search pages) gives nothing: 44 of the By Board sheet's 112 rows. That sheet's outcome: 49 rows with a lookup subject and 5 more that are Digi-Key numbers.
-- EDA symbol and footprint columns (`Device`, `Designation`, `Component`) are read as part numbers and yield candidates DigiKey cannot confirm: 139 of the corpus's 863 lookup subjects (olimex-a20-lime2 101, olimex-esp32-poe 28, chipwhisperer-openadc 10). Removing those headers was measured to cost real part numbers (`BAT54C(SOT23-3)`, `CH340T(SSOP20W)` and `AD8331` sit in the same columns) and was rejected. DigiKey's lookup requires an exact `ManufacturerProductNumber` match, so such a candidate never resolves to a wrong part; it wastes one lookup and appears in the explanation.
+- EDA symbol and footprint columns (`Device`, `Designation`, `Component`) are still read, because they also hold real part numbers (`KSZ9031RNX`, `RCLAMP0524P`, `BAT54C(SOT23-3)`, `CH340T(SSOP20W)`); removing the headers was measured to cost those and was rejected. The unmistakable EDA names in them are now rejected value by value (rule 11, `eda_symbol_name`), which took the corpus's eligible lines from 302 to 230 and was checked not to touch a single resolved line. What survives is the residue no shape rule can separate — `CPOL-EUE2.5-6.3`, `D-MLL-41`, `CON2DW02R`, `SCHOTKKY7.62SS2`, `HC49/STEST` and other descriptive names. DigiKey's lookup requires an exact `ManufacturerProductNumber` match, so such a candidate never resolves to a wrong part; it wastes one lookup and appears in the explanation.
 - Text read from a cell can still name a non-part: on the By Board sheet `FIABv3` in the `Alt 5b` row becomes a candidate. Capacities (`16GB`, `128Mb`, `256KB`, `2800mAh`), screw sizes (`M2.5`, `23+6mm`) and standards (`DIN912`, `ISO4762`) are rejected as text tokens, but a bare one in a part-number column is not.
 - Multi-level BOMs are not interpreted.
 - A single filled cell in a wide table is treated as a section title.

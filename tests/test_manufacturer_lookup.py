@@ -45,9 +45,13 @@ class LookupSubjectTests(unittest.TestCase):
         by_mpn_alone = [s for s in subjects if s and s["namespace"] is None]
         # 22 of the MPN-alone lines have a part number found in the line's text
         # (V2164, TL074...), 20 of them in the part-number cell itself.
-        self.assertEqual(sum(1 for s in subjects if s), 168 + 1223)
-        self.assertEqual(len(by_mpn_alone), 1223)
-        self.assertEqual(len({s["value"] for s in by_mpn_alone}), 513)
+        # Lowered from 168 + 1223 / 1223 / 513 when EDA library and symbol names
+        # stopped being candidates: 69 MPN-alone lines (23 distinct values) are
+        # `unresolved`/`eda_symbol_name` now and are not looked up. Lines that
+        # resolved (168) are unchanged.
+        self.assertEqual(sum(1 for s in subjects if s), 168 + 1154)
+        self.assertEqual(len(by_mpn_alone), 1154)
+        self.assertEqual(len({s["value"] for s in by_mpn_alone}), 490)
 
 
 class ConfirmManufacturerTests(unittest.TestCase):

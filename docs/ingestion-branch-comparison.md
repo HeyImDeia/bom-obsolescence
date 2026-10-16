@@ -489,3 +489,114 @@ expectation changed), `tests/test_corpus.py`, `tests/test_public_corpus.py`,
 run outputs and their README). Full suite: 1,178 tests, OK. The only network any of
 this touches is the opt-in live script; the fixtures are the only DigiKey answers the
 tests see.
+
+## Follow-up, 2026-10-16: the corpus read stratified
+
+`scripts/corpus_measures.py` now reports a *shape* for every file and rolls the
+measures up by shape. A shape is what a file gives the identity to work with, read
+from its accepted columns; it says nothing about whether the part numbers are real
+orderable codes. The four shapes partition the corpus, so one file can no longer
+stand for the whole thing.
+
+| Shape | Files | Lines | Resolved offline | Eligible for lookup |
+|---|---|---|---|---|
+| part number and manufacturer columns | 11 | 894 | 696 | 36 |
+| part-number column, no manufacturer | 2 | 179 | 0 | 129 |
+| no part-number column, candidates recovered | 4 | 223 | 0 | 137 |
+| no identifier source | 3 | 38 | 0 | 0 |
+| **all files** | **20** | **1334** | **696** | **302** |
+
+Every one of the 696 offline resolutions comes from the 11 files that accept both a
+part-number and a manufacturer column. The other 9 files (441 lines) resolve nothing
+offline; they depend entirely on measure 4.
+
+Read against the recorded live run of 2026-10-16 (302 eligible lines, `lookup_subject`
+with no namespace), that same partition splits like this. These are the pre-fix
+figures: the EDA-name fix in the next subsection lands in the same commit, and these
+are the numbers that motivated it:
+
+| Shape | Eligible | Confirmed | no_record | conflict |
+|---|---|---|---|---|
+| part number and manufacturer columns | 36 | 13 | 23 | 0 |
+| part-number column, no manufacturer | 129 | 1 | 127 | 1 |
+| no part-number column, candidates recovered | 137 | 121 | 15 | 1 |
+| no identifier source | 0 | 0 | 0 | 0 |
+| **all files** | **302** | **135** | **165** | **2** |
+
+What this makes visible, none of which the 135-of-302 headline showed:
+
+- **The two lookup-dependent shapes behave nothing alike.** Files where a part number
+  was recovered from another column or a distributor number confirm 121 of 137 (88%).
+  The two olimex files confirm 1 of 129 (0.8%), because their part-number column holds
+  Eagle footprint and symbol names, not orderable codes.
+- **So there is no single confirmation rate.** It is 88% where a real part number was
+  recovered and 0.8% in two files whose columns hold no part numbers at all. Averaged
+  together they read as 45%, which describes neither.
+- **The whole of the olimex no-record block is two files**, and the cause is one rule.
+  The fix is below.
+
+### The EDA symbol names
+
+Workstream 2 of the handoff (the recovery rule) already refuses any value containing an
+underscore, because EDA library and symbol names are written with them. The main
+identifier path had no such test, so an Eagle export that writes device names in the
+column a part number would be in (`Device`, `Designation`, `Component`) had every one
+of them accepted as a candidate.
+
+The column cannot simply be dropped: the same column holds real part numbers
+(`KSZ9031RNX`, `RCLAMP0524P`, `BAT54C(SOT23-3)`, `CH340T(SSOP20W)`), which is why
+removing the headers was measured and rejected earlier. So the *value* is judged, in
+`bom_scaffold/bom/identity_rules.py` (`eda_symbol_name`), and three shapes are
+rejected as `unresolved`/`eda_symbol_name`:
+
+- an Eagle library name — a one- or two-letter component class, a hyphen, a two- to
+  four-letter library name, then a digit or an underscore (`R-EU_R0402_TI`,
+  `C-EUC0603_DWS`, `L-USL0402_TI`, `C-EUC1206_5MILS_WS_ISO`);
+- a category path (`LED/RED/0603`);
+- an underscore in the value itself, when the BOM names no manufacturer to corroborate
+  it (`R_0R0R(NA)`, `R_MATRIX_4E`, `NPN-TRANSISTOR_SOT23`, `SMALL_SMD_CRYSTAL_1`).
+
+Three deliberate limits, each with a corpus example it protects:
+
+- **Letters-hyphen-letters is not enough.** A wider rule catches `EEU-FR1V681`
+  (Panasonic), `ECS-TXO-3225MV-100-TR`, `FIX-MAE-5TV` and
+  `HL-AF-5060H271BU46FU79GC-S1-THL` — all real, all resolved in the corpus today. The
+  narrower class-then-library rule leaves every one of them alone.
+- **An underscore inside brackets is a note.** `MISB-SWMM-5B-LF(USB_MICRO)` is one
+  value, not an EDA name, so the test runs on the value with its bracketed notes
+  removed.
+- **A manufacturer the BOM states outranks a shape rule.** `SR105U/SR_FRS_0W5U`
+  resolves in cubesatsim with the manufacturer the file states, so a corroborated value
+  is kept whatever it looks like.
+
+| | before | after |
+|---|---|---|
+| `olimex-a20`: eligible | 101 | 34 |
+| `olimex-esp32`: eligible | 28 | 24 |
+| part-number column, no manufacturer: eligible | 129 | 58 |
+| **corpus eligible lines** | **302** | **230** |
+| measure 2 (lines that can be looked up) | 998 | 926 |
+| measure 3 (resolve from the BOM's own data) | 696 | **696** |
+| resolved lines touched | — | **0** |
+
+Re-derived against the same recorded live run, measure 4 becomes 135 confirmed of 230
+eligible (58.7%), from 135 of 302 (44.7%): the same 135 parts, with 72 lines that could
+never resolve taken out of the denominator. The two olimex files go from 1 confirmed of
+129 to 1 of 58. No line that resolved before stops resolving.
+
+Guards. `tests/test_public_corpus.py` applies the resolution floor per shape as well as
+corpus-wide, asserts every file carries one of the four shapes, and asserts the shapes
+partition the corpus. `eligible_lines` is reported but deliberately not guarded: this
+change lowers it, and that is an improvement a floor cannot express. `LOOKUP_LINES` was
+lowered 998 → 926 on purpose for the same reason; `RESOLVED_LINES` is unchanged at 696.
+Seven unit tests in `tests/test_prepare_identity.py` cover the rule, including the four
+real parts a wider rule would have deleted.
+
+Files changed: `scripts/corpus_measures.py` (the shape, `file_shape`, `ShapeSummary`,
+`shape_summaries`, `corpus_shapes`, the stratified report and the per-shape roll-up in
+`format_lookup_measures`), `bom_scaffold/bom/identity_rules.py` (`eda_symbol_name`, the
+two patterns and the classify branch), `tests/test_prepare_identity.py` (7 new tests),
+`tests/test_public_corpus.py` (3 new tests, the per-shape floors and the lowered
+measure-2 floor), `tests/data/public_boms/README.md`, `docs/bom-ingestion-notes.md`,
+this section.
+

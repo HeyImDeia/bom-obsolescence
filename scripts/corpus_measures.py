@@ -13,6 +13,14 @@ prints the three measures from .scratch/flexible-ingestion/spec.md:
      This is the number that a false "part number" (an EDA symbol name, a
      capacity) cannot inflate, so it is the one a change must not lower.
 
+Every file also carries a *shape*: what it gives the identity to work with, read
+from its accepted columns. The measures are reported per shape, so one file cannot
+stand for the whole corpus and the report says which BOM shapes the code handles.
+The four shapes partition the corpus. A shape says nothing about whether the part
+numbers are real orderable codes -- olimex-* hold footprint names in their
+part-number column -- so a shape that resolves nothing offline is a candidate-quality
+finding, which only a lookup (measure 4) answers.
+
 Measure 4, lookup-confirmed identity, is not offline: it calls a lookup once per
 distinct eligible part number, so it lives in ``measure_lookup_confirmed`` (shared
 with the fixture tests) and in the opt-in live script
@@ -42,12 +50,34 @@ CORPUS_DIR = Path(__file__).resolve().parents[1] / "tests" / "data" / "public_bo
 BOM_SUFFIXES = {".csv", ".tsv", ".xlsx", ".xlsm", ".xls", ".xlsb", ".ods"}
 
 
+# -- stratification ---------------------------------------------------------------
+#
+# One corpus-wide ratio hides which BOM shapes the code handles, and lets a single
+# file swing it. A file's *shape* is what it gives the identity to work with, read
+# from the accepted column roles (and, when no column is a part-number column, from
+# whether any line yields a lookup subject). The four shapes partition the corpus,
+# so a file can only move its own shape's numbers.
+#
+# The shape says nothing about whether the part numbers are real orderable codes.
+# An Eagle export puts footprint names in its part-number column (olimex-*), so a
+# file can sit in "part number and manufacturer columns" and still resolve nothing.
+# That is a candidate-quality question and only a lookup answers it; see measure 4.
+
+SHAPE_PART_AND_MANUFACTURER = "part number and manufacturer columns"
+SHAPE_PART_ONLY = "part-number column, no manufacturer"
+SHAPE_RECOVERED = "no part-number column, candidates recovered"
+SHAPE_NO_SOURCE = "no identifier source"
+SHAPES = (SHAPE_PART_AND_MANUFACTURER, SHAPE_PART_ONLY, SHAPE_RECOVERED, SHAPE_NO_SOURCE)
+
+
 @dataclass
 class FileMeasures:
     name: str
+    shape: str
     lines: int
     columns_accepted: bool
     lookup_lines: int
+    eligible_lines: int
     resolved_lines: int
     states: dict[str, int]
 
@@ -61,6 +91,17 @@ def _state_of(identity) -> str:
     return value["state"] if value else "failed"
 
 
+def file_shape(lines, lookup_lines: int) -> str:
+    """Which of the four shapes a file is, from its accepted columns and its candidates."""
+    accepted = {role["field"] for line in lines
+                for role in line.get("column_roles") or []
+                if role and role["status"] == "accepted"}
+    if "part_identifier" in accepted:
+        return (SHAPE_PART_AND_MANUFACTURER if "manufacturer" in accepted
+                else SHAPE_PART_ONLY)
+    return SHAPE_RECOVERED if lookup_lines else SHAPE_NO_SOURCE
+
+
 def measure_file(path: Path) -> FileMeasures:
     lines = ingest_bom(str(path))["value"] or []
     columns_accepted = any(
@@ -68,14 +109,66 @@ def measure_file(path: Path) -> FileMeasures:
                                                 if r and r["status"] == "accepted"}
         for line in lines)
     identities = [prepare_identity(line, []) for line in lines]
-    lookup_lines = sum(1 for identity in identities if lookup_subject(identity) is not None)
+    subjects = [lookup_subject(identity) for identity in identities]
+    lookup_lines = sum(1 for subject in subjects if subject is not None)
+    # Eligible = the lines measure 4 spends a lookup on: a part number with no
+    # namespace, i.e. the manufacturer is the only missing fact (namespace None).
+    eligible_lines = sum(1 for subject in subjects
+                         if subject is not None and subject["namespace"] is None)
     states = Counter(_state_of(identity) for identity in identities)
-    return FileMeasures(path.name, len(lines), columns_accepted, lookup_lines,
-                        states["resolved"], dict(states))
+    return FileMeasures(name=path.name, shape=file_shape(lines, lookup_lines), lines=len(lines),
+                        columns_accepted=columns_accepted, lookup_lines=lookup_lines,
+                        eligible_lines=eligible_lines, resolved_lines=states["resolved"],
+                        states=dict(states))
 
 
 def measure_corpus(folder: Path = CORPUS_DIR) -> list[FileMeasures]:
     return [measure_file(path) for path in corpus_files(folder)]
+
+
+@dataclass
+class ShapeSummary:
+    """One shape's totals across the files that share it.
+
+    ``resolved_lines`` resolve from the BOM's own data. ``eligible_lines`` need a
+    lookup and are what measure 4 spends a call on; ``lookup_lines`` is measure 2's
+    wider count, which includes the resolved lines.
+    """
+
+    shape: str
+    files: int
+    lines: int
+    resolved_lines: int
+    eligible_lines: int
+    lookup_lines: int
+
+    @property
+    def resolved_share(self) -> float:
+        return self.resolved_lines / self.lines if self.lines else 0.0
+
+    @property
+    def eligible_share(self) -> float:
+        return self.eligible_lines / self.lines if self.lines else 0.0
+
+
+def shape_summaries(results: list[FileMeasures]) -> list[ShapeSummary]:
+    """Totals per shape, in a fixed order. The four shapes partition ``results``."""
+    summaries: list[ShapeSummary] = []
+    for shape in SHAPES:
+        group = [r for r in results if r.shape == shape]
+        if not group:
+            continue
+        summaries.append(ShapeSummary(
+            shape=shape, files=len(group), lines=sum(r.lines for r in group),
+            resolved_lines=sum(r.resolved_lines for r in group),
+            eligible_lines=sum(r.eligible_lines for r in group),
+            lookup_lines=sum(r.lookup_lines for r in group)))
+    return summaries
+
+
+def corpus_shapes(folder: Path = CORPUS_DIR) -> dict[str, str]:
+    """File name -> shape, so a lookup measurement can be rolled up by shape too."""
+    return {r.name: r.shape for r in measure_corpus(folder)}
 
 
 # -- measure 4: what a lookup by part number alone confirms -------------------------
@@ -106,12 +199,14 @@ class LookupMeasures:
     files: dict[str, dict[str, int]] = None  # type: ignore[assignment]
     queries: dict[str, str] = None  # type: ignore[assignment]      # part number -> verdict
     manufacturers: dict[str, str] = None  # type: ignore[assignment]  # confirmed part number -> name
+    shapes: dict[str, str] = None  # type: ignore[assignment]        # file name -> shape
 
     def __post_init__(self) -> None:
         self.errors = self.errors or {}
         self.files = self.files or {}
         self.queries = self.queries or {}
         self.manufacturers = self.manufacturers or {}
+        self.shapes = self.shapes or {}
 
     @property
     def verdicts(self) -> dict[str, int]:
@@ -168,7 +263,8 @@ def measure_lookup_confirmed(
         if subject["value"] not in answers:
             answers[subject["value"]] = lookup(subject)
 
-    measures = LookupMeasures(eligible_lines=len(eligible), unique_mpns=len(answers))
+    measures = LookupMeasures(eligible_lines=len(eligible), unique_mpns=len(answers),
+                              shapes=corpus_shapes(folder))
     verdicts = Counter()
     error_codes: Counter = Counter()
     for name, identity, subject in eligible:
@@ -209,6 +305,16 @@ def format_lookup_measures(measures: LookupMeasures) -> str:
     for name, counts in sorted(measures.files.items()):
         lines.append(f"  {name}: " + ", ".join(f"{verdict} {count}"
                                                for verdict, count in sorted(counts.items())))
+    # The same lines rolled up by BOM shape, so one file cannot stand for the corpus.
+    if measures.shapes:
+        by_shape: dict[str, Counter] = {}
+        for name, counts in measures.files.items():
+            by_shape.setdefault(measures.shapes.get(name, "unknown"), Counter()).update(counts)
+        for shape in [*SHAPES, "unknown"]:
+            bucket = by_shape.get(shape)
+            if bucket:
+                lines.append(f"  {shape}: " + ", ".join(
+                    f"{verdict} {count}" for verdict, count in sorted(bucket.items())))
     # One line per part number, so a live run can be reviewed rather than trusted.
     for verdict in ("confirmed", "conflict", "no_record", "error", "other"):
         for part in sorted(part for part, seen in measures.queries.items() if seen == verdict):
@@ -217,25 +323,50 @@ def format_lookup_measures(measures: LookupMeasures) -> str:
     return "\n".join(lines)
 
 
+def _print_shape(shape: str, group: list[FileMeasures], width: int) -> None:
+    lines = sum(r.lines for r in group)
+    resolved = sum(r.resolved_lines for r in group)
+    eligible = sum(r.eligible_lines for r in group)
+    print(f"\n{shape}: {len(group)} file(s), {lines} BOM Lines, "
+          f"{resolved} resolve offline, {eligible} need a lookup")
+    print(f"{'file':<{width}}  lines  columns  lookup  eligible  resolved  ambiguous  unresolved  unsupported")
+    for r in group:
+        states = r.states
+        print(f"{r.name:<{width}}  {r.lines:>5}  {'yes' if r.columns_accepted else 'no':>7}  "
+              f"{r.lookup_lines:>6}  {r.eligible_lines:>8}  {r.resolved_lines:>8}  "
+              f"{states.get('ambiguous', 0):>9}  {states.get('unresolved', 0):>10}  "
+              f"{states.get('unsupported', 0):>11}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", nargs="?", default=str(CORPUS_DIR))
     folder = Path(parser.parse_args().folder)
     results = measure_corpus(folder)
     width = max((len(r.name) for r in results), default=4)
-    print(f"{'file':<{width}}  lines  columns  lookup  resolved  ambiguous  unresolved  unsupported")
-    for r in results:
-        states = r.states
-        print(f"{r.name:<{width}}  {r.lines:>5}  {'yes' if r.columns_accepted else 'no':>7}  "
-              f"{r.lookup_lines:>6}  {r.resolved_lines:>8}  {states.get('ambiguous', 0):>9}  "
-              f"{states.get('unresolved', 0):>10}  {states.get('unsupported', 0):>11}")
-    files = sum(1 for r in results if r.columns_accepted)
+
+    for summary in shape_summaries(results):
+        _print_shape(summary.shape, [r for r in results if r.shape == summary.shape], width)
+
     lines = sum(r.lines for r in results)
     lookup = sum(r.lookup_lines for r in results)
     resolved = sum(r.resolved_lines for r in results)
     states = Counter({state: sum(r.states.get(state, 0) for r in results)
                       for state in ("resolved", "ambiguous", "unresolved", "unsupported", "failed")})
-    print(f"\nMeasure 1: {files}/{len(results)} files have accepted part-number and manufacturer columns")
+
+    print("\nBy shape, over the whole corpus. A shape is read from the accepted columns, not from "
+          "whether the part numbers are real:")
+    print(f"{'shape':<42}  files  lines  resolved  eligible  resolved%  eligible%")
+    for summary in shape_summaries(results):
+        print(f"{summary.shape:<42}  {summary.files:>5}  {summary.lines:>5}  "
+              f"{summary.resolved_lines:>8}  {summary.eligible_lines:>8}  "
+              f"{summary.resolved_share:>9.1%}  {summary.eligible_share:>9.1%}")
+    eligible = sum(r.eligible_lines for r in results)
+    print(f"{'all files':<42}  {len(results):>5}  {lines:>5}  {resolved:>8}  {eligible:>8}  "
+          f"{(resolved / lines if lines else 0):>9.1%}  {(eligible / lines if lines else 0):>9.1%}")
+
+    print(f"\nMeasure 1: {sum(1 for r in results if r.columns_accepted)}/{len(results)} files have "
+          "accepted part-number and manufacturer columns")
     print(f"Measure 2: {lookup}/{lines} BOM Lines can be looked up")
     print(f"Measure 3: {resolved}/{lines} BOM Lines resolve from the BOM's own data")
     print("States: " + ", ".join(f"{state} {count}" for state, count in states.items() if count))
