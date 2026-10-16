@@ -1,0 +1,753 @@
+{
+ "subject": {"kind": "mpn", "value": "ADP1649ACBZ-R7", "namespace": "Analog Devices Inc."},
+ "recorded_at": "2026-10-16T14:15:06.920131+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "ADP1649ACBZ-R7", "namespace": "Analog Devices Inc."},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2025-08-20.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16). The last buy date 2025-08-20 has passed.",
+    "evidence_ids": ["ev_3086bfcee10e4e16b006c511dce9332e"],
+    "last_buy_date": "2025-08-20",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_3086bfcee10e4e16b006c511dce9332e",
+     "subject": {"kind": "mpn", "value": "ADP1649ACBZ-R7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2025-08-20T05:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/analog-devices-inc/ADP1649ACBZ-R7/3602802",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:13:52.481024+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_9ee893c238ff4757891a634aba2c5119",
+     "subject": {"kind": "mpn", "value": "ADP1649ACBZ-R7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:13:52.481024+00:00",
+     "published_on": "2024-09-03T11:13:37Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_9ce1551fe3414f988f75f8cd51041eda",
+     "subject": {"kind": "mpn", "value": "ADP1649ACBZ-R7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult DEV EOL/OBS 17/Dec/2024.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6504/PDN_24_0077_Rev_A.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:13:52.481024+00:00",
+     "published_on": "2026-09-28T10:42:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_ee0c7c360e144c97a6e5f48a153d8c73",
+     "subject": {"kind": "mpn", "value": "ADP1649ACBZ-R7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult Dev obs 21/Aug/2024.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6363/ADI_PDN_24_0077_Rev_-_Form.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:13:52.481024+00:00",
+     "published_on": "2026-09-28T10:42:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["ADP1649ACBZ-R7"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "ADP1649ACBZ-R7",
+      "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/ADP1649ACBZ-R7/3602802",
+      "Description": {"ProductDescription": "IC LED DRVR RGLTR I2C 1A 12WLCSP", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) I2C Dimming 1A (Flash) 12-WLCSP (1.5x2)"},
+      "Parameters": [
+       {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+       {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+       {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+       {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+       {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+       {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+       {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "208153", "ValueText": "4.575V ~ 5.425V"},
+       {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "119770", "ValueText": "1A (Flash)"},
+       {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "55345", "ValueText": "1.5MHz, 3MHz"},
+       {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+       {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "87944", "ValueText": "12-WFBGA, WLCSP"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "479963", "ValueText": "12-WLCSP (1.5x2)"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2025,
+         "Name": "Power Management (PMIC)",
+         "ChildCategories": [
+          {"CategoryId": 745, "Name": "LED Drivers", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:14:00.479086+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 745},
+    "retrieved_at": "2026-10-16T14:14:03.459326+00:00",
+    "answer_file": "categories/745.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["ADP1649ACBZ-R7"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 3,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "ADP1650ACBZ-R7",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADP1650ACBZ-R7/2342696",
+       "DigiKeyProductNumber": "505-ADP1650ACBZ-R7TR-ND",
+       "Description": "IC LED DRV RGLTR I2C 12WLCSP"
+      },
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "ADP1650ACBZ-R7",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADP1650ACBZ-R7/2342696",
+       "DigiKeyProductNumber": "505-ADP1650ACBZ-R7CT-ND",
+       "QuantityAvailable": 2950,
+       "Description": "IC LED DRV RGLTR I2C 12WLCSP"
+      },
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "ADP1650ACBZ-R7",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADP1650ACBZ-R7/2342696",
+       "DigiKeyProductNumber": "505-ADP1650ACBZ-R7DKR-ND",
+       "Description": "IC LED DRV RGLTR I2C 12WLCSP"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:14:08.225431+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 745,
+     "parametric_filters": {
+      "405": ["325720"],
+      "1365": ["356918"],
+      "541": ["423329"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 70,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "LM3643YFFR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3643YFFR/4972138",
+       "QuantityAvailable": 3052,
+       "Description": {"ProductDescription": "IC LED DRVR RGLTR I2C 12DSBGA", "DetailedDescription": "LED Driver IC 2 Output DC DC Regulator Step-Up (Boost) I2C Dimming 750mA 12-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "121326", "ValueText": "2"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "277416", "ValueText": "750mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "168356", "ValueText": "2MHz, 4MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "87694", "ValueText": "12-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "87068", "ValueText": "12-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3644TTYFFR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3644TTYFFR/5267414",
+       "QuantityAvailable": 818,
+       "Description": {"ProductDescription": "IC LED DRV RGLTR I2C 12DSBGA", "DetailedDescription": "LED Driver IC 2 Output DC DC Regulator Step-Up (Boost) I2C Dimming 1.5A 12-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "121326", "ValueText": "2"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "55041", "ValueText": "1.5A"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "168356", "ValueText": "2MHz, 4MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "87694", "ValueText": "12-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "87068", "ValueText": "12-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3642TLE/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3642TLE-NOPB/3727245",
+       "QuantityAvailable": 884,
+       "Description": {"ProductDescription": "IC LED DRV RGLTR I2C 1.5A 9DSBGA", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) I2C Dimming 1.5A (Flash) 9-DSBGA (1.6x1.6)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "55054", "ValueText": "1.5A (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "227945", "ValueText": "4MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305612", "ValueText": "9-WFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305049", "ValueText": "9-DSBGA (1.6x1.6)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ADP1650ACPZ-R7",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/ADP1650ACPZ-R7/2700144",
+       "QuantityAvailable": 2959,
+       "Description": {"ProductDescription": "IC LED DRIVER RGLTR DIM 10LFCSP", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) I2C Dimming 1.5A (Flash) 10-LFCSP-WD (3x3)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "208154", "ValueText": "4.575V ~ 5.5V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "55054", "ValueText": "1.5A (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "55345", "ValueText": "1.5MHz, 3MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "443786", "ValueText": "10-VFDFN Exposed Pad, CSP"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "73532", "ValueText": "10-LFCSP-WD (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3642TLX/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3642TLX-NOPB/3902335",
+       "QuantityAvailable": 1835,
+       "Description": {"ProductDescription": "IC LED DRV RGLTR I2C 1.5A 9DSBGA", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) I2C Dimming 1.5A (Flash) 9-DSBGA (1.6x1.6)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "55054", "ValueText": "1.5A (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "227945", "ValueText": "4MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305612", "ValueText": "9-WFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305049", "ValueText": "9-DSBGA (1.6x1.6)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3642TLX-LT/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3642TLX-LT-NOPB/3902334",
+       "QuantityAvailable": 1495,
+       "Description": {"ProductDescription": "IC LED DRV RGLTR I2C 1.5A 9DSBGA", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) I2C Dimming 1.5A (Flash) 9-DSBGA (1.6x1.6)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "55054", "ValueText": "1.5A (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "227945", "ValueText": "4MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305612", "ValueText": "9-WFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305049", "ValueText": "9-DSBGA (1.6x1.6)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "KTD2041EUAC-TR",
+       "Manufacturer": {"Id": 2763, "Name": "Kinetic Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/kinetic-technologies/KTD2041EUAC-TR/18666709",
+       "QuantityAvailable": 1492,
+       "Description": {"ProductDescription": "IC LED DVR REGULATOR 32MA 20UQFN", "DetailedDescription": "LED Driver IC 9 Output DC DC Regulator Step-Down (Buck) I2C Dimming 32mA 20-UQFN (3x3)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408309", "ValueText": "Step-Down (Buck)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "295538", "ValueText": "9"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "188494", "ValueText": "32mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "120562", "ValueText": "1MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143786", "ValueText": "20-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143792", "ValueText": "20-UQFN (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3559TLX/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3559TLX-NOPB/2696763",
+       "QuantityAvailable": 313539,
+       "Description": {"ProductDescription": "IC LED DRVR RGLTR I2C 16DSBGA", "DetailedDescription": "LED Driver IC 2 Output DC DC Regulator Step-Up (Boost) I2C Dimming 900mA (Flash) 16-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "121326", "ValueText": "2"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "299158", "ValueText": "900mA (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "168342", "ValueText": "2MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108881", "ValueText": "16-WFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "107919", "ValueText": "16-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "TPS61301YFFT",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/TPS61301YFFT/2469275",
+       "QuantityAvailable": 1150,
+       "Description": {"ProductDescription": "IC LED DRIVER RGLTR DIM 20DSBGA", "DetailedDescription": "LED Driver IC 3 Output DC DC Regulator Step-Up (Boost) I2C Dimming 400mA, 800mA (Flash) 20-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "169295", "ValueText": "3"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "234104", "ValueText": "5.7V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "213305", "ValueText": "400mA, 800mA (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "61868", "ValueText": "1.92MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143778", "ValueText": "20-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "142862", "ValueText": "20-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "TPS61305YFFT",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/TPS61305YFFT/2469288",
+       "QuantityAvailable": 250,
+       "Description": {"ProductDescription": "IC LED DRIVER RGLTR DIM 20DSBGA", "DetailedDescription": "LED Driver IC 3 Output DC DC Regulator Step-Up (Boost) I2C Dimming 400mA, 800mA (Flash) 20-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "169295", "ValueText": "3"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "132007", "ValueText": "2.5V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "234104", "ValueText": "5.7V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "213305", "ValueText": "400mA, 800mA (Flash)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "61868", "ValueText": "1.92MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "325720", "ValueText": "Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143778", "ValueText": "20-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "142862", "ValueText": "20-DSBGA"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:15:03.354278+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 745,
+     "parametric_filters": {
+      "1844": ["134768"],
+      "252": ["212621"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 550,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "AP3602AKTR-G1",
+       "Manufacturer": {"Id": 31, "Name": "Diodes Incorporated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/diodes-incorporated/AP3602AKTR-G1/5305823",
+       "QuantityAvailable": 30581,
+       "Description": {"ProductDescription": "IC LED DRVR RGLTR 100MA SOT23-6", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) Dimming 100mA SOT-23-6"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "210845", "ValueText": "4.8V ~ 5.2V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "68833", "ValueText": "100mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "48570", "ValueText": "1.2MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "317474", "ValueText": "Backlight, Camera Flash"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405431", "ValueText": "SOT-23-6"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405431", "ValueText": "SOT-23-6"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "IS31FL3193-DLS2-TR",
+       "Manufacturer": {"Id": 2521, "Name": "Lumissil Microsystems"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lumissil-microsystems/IS31FL3193-DLS2-TR/4286469",
+       "QuantityAvailable": 11519,
+       "Description": {"ProductDescription": "IC LED DRIVER LINEAR 42MA 10DFN", "DetailedDescription": "LED Driver IC 3 Output Linear Dimming 42mA 10-DFN (3x3)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "365114", "ValueText": "Linear"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "169295", "ValueText": "3"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "217896", "ValueText": "42mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "74749", "ValueText": "10-WFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "73277", "ValueText": "10-DFN (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "IS31FL3194-CLS2-TR",
+       "Manufacturer": {"Id": 2521, "Name": "Lumissil Microsystems"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lumissil-microsystems/IS31FL3194-CLS2-TR/7564592",
+       "QuantityAvailable": 16609,
+       "Description": {"ProductDescription": "IC LED DRIVER LINEAR 40MA", "DetailedDescription": "LED Driver IC 3 Output Linear Dimming 40mA"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "365114", "ValueText": "Linear"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "169295", "ValueText": "3"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "214789", "ValueText": "40mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "213227", "ValueText": "400kHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "376619", "ValueText": "Mobile Communications"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295404", "ValueText": "8-WFBGA, WLCSP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "PAM2841GR",
+       "Manufacturer": {"Id": 31, "Name": "Diodes Incorporated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/diodes-incorporated/PAM2841GR/4033355",
+       "QuantityAvailable": 18900,
+       "Description": {"ProductDescription": "IC LED DRVR RGLTR PWM 1.5A 8DFN", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) Analog, PWM Dimming 1.5A (Switch) 8-DFN (2x2)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "215305", "ValueText": "40V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "55056", "ValueText": "1.5A (Switch)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "120562", "ValueText": "1MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "313862", "ValueText": "Analog, PWM"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295406", "ValueText": "8-WFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "293988", "ValueText": "8-DFN (2x2)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "IS31FL3196A-QFLS2-TR",
+       "Manufacturer": {"Id": 2521, "Name": "Lumissil Microsystems"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lumissil-microsystems/IS31FL3196A-QFLS2-TR/7219608",
+       "QuantityAvailable": 18955,
+       "Description": {"ProductDescription": "IC LED DRVR LIN I2C 40MA 20QFN", "DetailedDescription": "LED Driver IC 6 Output Linear I2C Dimming 40mA 20-QFN (3x3)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "365114", "ValueText": "Linear"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "249730", "ValueText": "6"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "214789", "ValueText": "40mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "317470", "ValueText": "Backlight"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143955", "ValueText": "20-WFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143658", "ValueText": "20-QFN (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LP5009RUKR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LP5009RUKR/10715393",
+       "QuantityAvailable": 1841,
+       "Description": {"ProductDescription": "IC LED DRVR LIN PWM 35MA 20WQFN", "DetailedDescription": "LED Driver IC 9 Output Linear Constant Current Analog, PWM Dimming 35mA 20-WQFN (3x3)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "365114", "ValueText": "Linear"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "333199", "ValueText": "Constant Current"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "380240", "ValueText": "No"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "295538", "ValueText": "9"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "39647", "ValueText": "0V ~ 5.5V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "194544", "ValueText": "35mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "167417", "ValueText": "29kHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "313862", "ValueText": "Analog, PWM"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "364280", "ValueText": "LED Lighting"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143955", "ValueText": "20-WFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "144007", "ValueText": "20-WQFN (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "RT8511BGQW",
+       "Manufacturer": {"Id": 1028, "Name": "Richtek USA Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/richtek-usa-inc/RT8511BGQW/6676723",
+       "QuantityAvailable": 4935,
+       "Description": {"ProductDescription": "IC LED DRVR RGLTR PWM 2.2A 8WDFN", "DetailedDescription": "LED Driver IC 1 Output DC DC Regulator Step-Up (Boost) PWM Dimming 2.2A (Switch) 8-WDFN (2x2)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "408383", "ValueText": "Step-Up (Boost)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "155183", "ValueText": "24V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "219212", "ValueText": "43V"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "126717", "ValueText": "2.2A (Switch)"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "236697", "ValueText": "500kHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "391052", "ValueText": "PWM"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "317470", "ValueText": "Backlight"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295406", "ValueText": "8-WFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "295385", "ValueText": "8-WDFN (2x2)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "IS31FL3195-QFLS2-TR",
+       "Manufacturer": {"Id": 2521, "Name": "Lumissil Microsystems"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lumissil-microsystems/IS31FL3195-QFLS2-TR/12675528",
+       "QuantityAvailable": 3506,
+       "Description": {"ProductDescription": "IC LED DRVR RGLTR NO 80MA 16QFN", "DetailedDescription": "LED Driver IC 4 Output DC DC Regulator Switched Capacitor (Charge Pump) No Dimming 80mA 16-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "337512", "ValueText": "DC DC Regulator"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "409614", "ValueText": "Switched Capacitor (Charge Pump)"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "380240", "ValueText": "No"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "203167", "ValueText": "4"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "287296", "ValueText": "80mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "463274", "ValueText": "900kHz ~ 1MHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "380240", "ValueText": "No"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "350483", "ValueText": "General Purpose"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108949", "ValueText": "16-WQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108528", "ValueText": "16-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "IS31FL3235A-QFLS2-TR",
+       "Manufacturer": {"Id": 2521, "Name": "Lumissil Microsystems"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lumissil-microsystems/IS31FL3235A-QFLS2-TR/7219609",
+       "QuantityAvailable": 16796,
+       "Description": {"ProductDescription": "IC LED DRVR LIN I2C 38MA 36QFN", "DetailedDescription": "LED Driver IC 28 Output Linear I2C Dimming 38mA 36-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "365114", "ValueText": "Linear"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "163489", "ValueText": "28"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "200069", "ValueText": "38mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "317470", "ValueText": "Backlight"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "197412", "ValueText": "36-VFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "197307", "ValueText": "36-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "IS31FL3236A-QFLS2-TR",
+       "Manufacturer": {"Id": 2521, "Name": "Lumissil Microsystems"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lumissil-microsystems/IS31FL3236A-QFLS2-TR/7219610",
+       "QuantityAvailable": 9626,
+       "Description": {"ProductDescription": "IC LED DRIVER LINEAR 38MA 44QFN", "DetailedDescription": "LED Driver IC 36 Output Linear Constant Current Dimming 38mA 44-QFN (5x5)"},
+       "Parameters": [
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "365114", "ValueText": "Linear"},
+        {"ParameterId": 1098, "ParameterText": "Topology", "ParameterType": "String", "ValueId": "333199", "ValueText": "Constant Current"},
+        {"ParameterId": 541, "ParameterText": "Internal Switch(s)", "ParameterType": "String", "ValueId": "423329", "ValueText": "Yes"},
+        {"ParameterId": 87, "ParameterText": "Number of Outputs", "ParameterType": "String", "ValueId": "194896", "ValueText": "36"},
+        {"ParameterId": 1844, "ParameterText": "Voltage - Supply (Min)", "ParameterType": "String", "ValueId": "134768", "ValueText": "2.7V"},
+        {"ParameterId": 1845, "ParameterText": "Voltage - Supply (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+        {"ParameterId": 48, "ParameterText": "Voltage - Output", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 494, "ParameterText": "Current - Output / Channel", "ParameterType": "String", "ValueId": "200069", "ValueText": "38mA"},
+        {"ParameterId": 139, "ParameterText": "Frequency", "ParameterType": "String", "ValueId": "501378", "ValueText": "3kHz, 22kHz"},
+        {"ParameterId": 1365, "ParameterText": "Dimming", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "364280", "ValueText": "LED Lighting"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "220461", "ValueText": "44-PowerWFQFN"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "220469", "ValueText": "44-QFN (5x5)"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:15:06.917190+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "2591dbe8bb4cd3620ded6d3050d89e25cb6407ad",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:13:58.828311+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "e6a0ce9bed805f80a2df40c763292c858250bf0e",
+   "answer": {
+    "filters": {"405": [], "494": [], "1365": [], "139": [], "1977": [], "541": []}
+   },
+   "retrieved_at": "2026-10-16T14:14:06.072597+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "1e36e94c434a5637ea64394cdc082fe8d62213c3",
+   "answer": {
+    "candidates": {
+     "cand_499ddc94b8": {
+      "reason": "DigiKey lists the part as a 'Parametric Equivalent' substitute and reports 2950 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Is the 'Parametric Equivalent' designation sufficient for the application?", "What is the lifecycle status of the part?", "What are the full published specifications of the part?"]
+   },
+   "retrieved_at": "2026-10-16T14:14:25.604080+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "4540a2da4d8b538e2d412e7aa5139693acaebed0",
+   "answer": {
+    "filters": {"1845": [], "1844": [], "252": [], "16": [], "1291": [], "48": []}
+   },
+   "retrieved_at": "2026-10-16T14:14:29.722371+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "de0278d8933e4fb00a9282d290b4e172507573d4",
+   "answer": {
+    "candidates": {
+     "cand_499ddc94b8": {
+      "reason": "DigiKey lists ADP1650ACBZ-R7 as a 'Parametric Equivalent' substitute, indicating it is a recommended replacement. DigiKey reports 2950 units available, indicating current stock availability.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Does the ADP1650ACBZ-R7 meet the required supply_voltage_range?", "Does the ADP1650ACBZ-R7 meet the required temperature_range?", "Does the ADP1650ACBZ-R7 meet the required package?"]
+   },
+   "retrieved_at": "2026-10-16T14:15:00.245010+00:00"
+  }
+ ]
+}

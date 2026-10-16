@@ -1,0 +1,577 @@
+{
+ "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+ "recorded_at": "2026-10-16T14:16:30.637599+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2026-10-05.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16). The last buy date 2026-10-05 has passed.",
+    "evidence_ids": ["ev_7add5dcd33a04a51b791c92ee4f14720"],
+    "last_buy_date": "2026-10-05",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_7add5dcd33a04a51b791c92ee4f14720",
+     "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2026-10-05T05:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/vishay-siliconix/SQ3585EV-T1-GE3/7566747",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:15:08.433189+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_bc532395e13d45e6a236109218691d50",
+     "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+     "claim": "DigiKey published a product change notification: PCN Design/Specification - SQ3585EV-T1_GE3 01/Feb/2023.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4805/PIN-SIL-003-2023-REV-0.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:15:08.433189+00:00",
+     "published_on": "2026-10-05T00:28:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_99a374f1404946928f77a277ec6e5db3",
+     "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Mult Devs Capacity Expansion 09/Jul/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8948/PIN-SIL-055-2026-REV-0.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:15:08.433189+00:00",
+     "published_on": "2026-10-15T09:11:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_2fcff36193594c32ab0514c6f168afd5",
+     "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:15:08.433189+00:00",
+     "published_on": "2026-04-01T15:43:20Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_143ea913cea142e0ab64edd82e6ee31c",
+     "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - SQ3585EV-T1_GE3 EOL/OBS 01/Apr/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8906/PTN-SIL-015-2026-REV-0.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:15:08.433189+00:00",
+     "published_on": "2026-10-05T00:28:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_3372d974b40041248611462e4d26ec60",
+     "subject": {"kind": "mpn", "value": "SQ3585EV-T1_GE3", "namespace": "Vishay Siliconix"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Mult Devs Cancel Capacity Expansion 28/Jul/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8961/PIN-SIL-055-2026-REV-0_Withdrawn.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:15:08.433189+00:00",
+     "published_on": "2026-10-15T09:11:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["SQ3585EV-T1_GE3"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "SQ3585EV-T1_GE3",
+      "Manufacturer": {"Id": 742, "Name": "Vishay Siliconix"},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-siliconix/SQ3585EV-T1-GE3/7566747",
+      "QuantityAvailable": 19349,
+      "Description": {"ProductDescription": "MOSFET N/P-CH 20V 3.57A 6TSOP", "DetailedDescription": "Mosfet Array 20V 3.57A (Tc), 2.5A (Tc) 1.67W Surface Mount 6-TSOP"},
+      "Parameters": [
+       {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+       {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+       {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+       {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "175947", "ValueText": "3.57A (Tc), 2.5A (Tc)"},
+       {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "279402", "ValueText": "77mOhm @ 1A, 4.5V, 166mOhm @ 1A, 4.5V"},
+       {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "55624", "ValueText": "1.5V @ 250µA"},
+       {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "131933", "ValueText": "2.5nC @ 4.5V, 3.5nC @ 4.5V"},
+       {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "57185", "ValueText": "1.67W"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242943", "ValueText": "-55°C ~ 175°C (TJ)"},
+       {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+       {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405435", "ValueText": "SOT-23-6 Thin, TSOT-23-6"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267366", "ValueText": "6-TSOP"}
+      ],
+      "Category": {
+       "CategoryId": 19,
+       "Name": "Discrete Semiconductor Products",
+       "ChildCategories": [
+        {
+         "CategoryId": 2045,
+         "Name": "Transistors",
+         "ChildCategories": [
+          {
+           "CategoryId": 2088,
+           "Name": "FETs, MOSFETs",
+           "ChildCategories": [
+            {"CategoryId": 289, "Name": "FET, MOSFET Arrays", "ChildCategories": []}
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:15:22.534000+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 289},
+    "retrieved_at": "2026-10-16T14:15:27.038049+00:00",
+    "answer_file": "categories/289.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["SQ3585EV-T1_GE3"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 3,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "SQ3585CEV-T1_GE3",
+       "Manufacturer": {"Name": "Vishay Siliconix"},
+       "ProductUrl": "/en/products/detail/vishay-siliconix/SQ3585CEV-T1-GE3/29289179",
+       "DigiKeyProductNumber": "742-SQ3585CEV-T1_GE3TR-ND",
+       "Description": "N- AND P-CHANNEL 20-V (D-S) MOSF"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "SQ3585CEV-T1_GE3",
+       "Manufacturer": {"Name": "Vishay Siliconix"},
+       "ProductUrl": "/en/products/detail/vishay-siliconix/SQ3585CEV-T1-GE3/29289179",
+       "DigiKeyProductNumber": "742-SQ3585CEV-T1_GE3CT-ND",
+       "Description": "N- AND P-CHANNEL 20-V (D-S) MOSF"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "SQ3585CEV-T1_GE3",
+       "Manufacturer": {"Name": "Vishay Siliconix"},
+       "ProductUrl": "/en/products/detail/vishay-siliconix/SQ3585CEV-T1-GE3/29289179",
+       "DigiKeyProductNumber": "742-SQ3585CEV-T1_GE3DKR-ND",
+       "Description": "N- AND P-CHANNEL 20-V (D-S) MOSF"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:15:31.079648+00:00"
+   },
+   {
+    "call": "product_details",
+    "args": ["SQ3585EV-"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyNoRecord", "code": "digikey_no_record", "message": "DigiKey returned no matching record."},
+    "retrieved_at": "2026-10-16T14:16:24.826804+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 289,
+     "parametric_filters": {
+      "207": ["378642"],
+      "607": ["143803"],
+      "1977": ["316912"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 12,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "PMDT290UCE,115",
+       "Manufacturer": {"Id": 1727, "Name": "Nexperia USA Inc."},
+       "ProductStatus": {"Status": "Not For New Designs"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMDT290UCE-115/2780237",
+       "QuantityAvailable": 27134,
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 0.8A SOT666", "DetailedDescription": "Mosfet Array 20V 800mA, 550mA 500mW Surface Mount SOT-666"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "366722", "ValueText": "Logic Level Gate"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "286257", "ValueText": "800mA, 550mA"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "199437", "ValueText": "380mOhm @ 500mA, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "302313", "ValueText": "950mV @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "31009", "ValueText": "0.68nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "289633", "ValueText": "83pF @ 10V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "237085", "ValueText": "500mW"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405542", "ValueText": "SOT-563, SOT-666"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405557", "ValueText": "SOT-666"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "SQ3585EV-T1_GE3",
+       "Manufacturer": {"Id": 742, "Name": "Vishay Siliconix"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-siliconix/SQ3585EV-T1-GE3/7566747",
+       "QuantityAvailable": 19349,
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 3.57A 6TSOP", "DetailedDescription": "Mosfet Array 20V 3.57A (Tc), 2.5A (Tc) 1.67W Surface Mount 6-TSOP"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "175947", "ValueText": "3.57A (Tc), 2.5A (Tc)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "279402", "ValueText": "77mOhm @ 1A, 4.5V, 166mOhm @ 1A, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "55624", "ValueText": "1.5V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "131933", "ValueText": "2.5nC @ 4.5V, 3.5nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "57185", "ValueText": "1.67W"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242943", "ValueText": "-55°C ~ 175°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405435", "ValueText": "SOT-23-6 Thin, TSOT-23-6"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267366", "ValueText": "6-TSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "DMC2710UVQ-7",
+       "Manufacturer": {"Id": 31, "Name": "Diodes Incorporated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/diodes-incorporated/DMC2710UVQ-7/17840342",
+       "QuantityAvailable": 221,
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 1.1A SOT563", "DetailedDescription": "Mosfet Array 20V 1.1A (Ta), 800mA (Ta) 460mW (Ta) Surface Mount SOT-563"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "45564", "ValueText": "1.1A (Ta), 800mA (Ta)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "213454", "ValueText": "400mOhm @ 600mA, 4.5V, 700mOhm @ 430mA, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "120960", "ValueText": "1V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "699768", "ValueText": "0.6nC @ 4.5V, 0.7nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "218031", "ValueText": "42pF @ 16V, 49pF @ 16V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "222815", "ValueText": "460mW (Ta)"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405542", "ValueText": "SOT-563, SOT-666"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405541", "ValueText": "SOT-563"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "PMGD290UCEAX",
+       "Manufacturer": {"Id": 1727, "Name": "Nexperia USA Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMGD290UCEAX/4289726",
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 0.725A 6TSSOP", "DetailedDescription": "Mosfet Array 20V 725mA, 500mA 280mW Surface Mount 6-TSSOP"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "366722", "ValueText": "Logic Level Gate"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "275266", "ValueText": "725mA, 500mA"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "199437", "ValueText": "380mOhm @ 500mA, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "51160", "ValueText": "1.3V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "31009", "ValueText": "0.68nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "289633", "ValueText": "83pF @ 10V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "164525", "ValueText": "280mW"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "267377", "ValueText": "6-TSSOP, SC-88, SOT-363"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267375", "ValueText": "6-TSSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "PMGD290UCEAH",
+       "Manufacturer": {"Id": 1727, "Name": "Nexperia USA Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMGD290UCEAH/29290729",
+       "Description": {"ProductDescription": "MOS DISCRETES", "DetailedDescription": "Mosfet Array 20V 725mA (Ta), 500mA (Ta) 280mW (Ta), 990mW (Tc) Surface Mount 6-TSSOP"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "884909", "ValueText": "725mA (Ta), 500mA (Ta)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "429018", "ValueText": "380mOhm @ 500mA, 4.5V, 850mOhm @ 400mA, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "429014", "ValueText": "950mV @ 250µA, 1.3V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "752699", "ValueText": "0.68nC @ 4.5V, 1.14nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "289633", "ValueText": "83pF @ 10V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "164527", "ValueText": "280mW (Ta), 990mW (Tc)"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "267377", "ValueText": "6-TSSOP, SC-88, SOT-363"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267375", "ValueText": "6-TSSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "SQ3585CEV-T1_GE3",
+       "Manufacturer": {"Id": 742, "Name": "Vishay Siliconix"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-siliconix/SQ3585CEV-T1-GE3/29289179",
+       "Description": {"ProductDescription": "N- AND P-CHANNEL 20-V (D-S) MOSF", "DetailedDescription": "Mosfet Array 20V 3.57A (Tc), 2.5A (Tc) 1.67W (Tc) Surface Mount 6-TSOP"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "175947", "ValueText": "3.57A (Tc), 2.5A (Tc)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "279402", "ValueText": "77mOhm @ 1A, 4.5V, 166mOhm @ 1A, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "55624", "ValueText": "1.5V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "884605", "ValueText": "5nC @ 4.5V, 3nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "693155", "ValueText": "1.67W (Tc)"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242941", "ValueText": "-55°C ~ 175°C"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405435", "ValueText": "SOT-23-6 Thin, TSOT-23-6"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267366", "ValueText": "6-TSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "DMC2710UVQ-13",
+       "Manufacturer": {"Id": 31, "Name": "Diodes Incorporated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/diodes-incorporated/DMC2710UVQ-13/17840294",
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 1.1A SOT563", "DetailedDescription": "Mosfet Array 20V 1.1A (Ta), 800mA (Ta) 460mW (Ta) Surface Mount SOT-563"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "45564", "ValueText": "1.1A (Ta), 800mA (Ta)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "213454", "ValueText": "400mOhm @ 600mA, 4.5V, 700mOhm @ 430mA, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "120960", "ValueText": "1V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "699768", "ValueText": "0.6nC @ 4.5V, 0.7nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "218031", "ValueText": "42pF @ 16V, 49pF @ 16V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "222815", "ValueText": "460mW (Ta)"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405542", "ValueText": "SOT-563, SOT-666"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405541", "ValueText": "SOT-563"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "DMC2053UFDBQ-13",
+       "Manufacturer": {"Id": 31, "Name": "Diodes Incorporated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/diodes-incorporated/DMC2053UFDBQ-13/16548618",
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 4.6A 6UDFN", "DetailedDescription": "Mosfet Array 20V 4.6A (Ta), 3.1A (Ta) 820mW (Ta) Surface Mount U-DFN2020-6 (Type B)"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "699757", "ValueText": "4.6A (Ta), 3.1A (Ta)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "699840", "ValueText": "35mOhm @ 5A, 4.5V, 75mOhm @ 3.5A, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "120960", "ValueText": "1V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "699775", "ValueText": "7.7nC @ 10V, 12.7nC @ 8V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "196473", "ValueText": "369pF @ 10V, 440pF @ 10V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "288636", "ValueText": "820mW (Ta)"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "267405", "ValueText": "6-UDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "417253", "ValueText": "U-DFN2020-6 (Type B)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "SIL2429HE3-TP",
+       "Manufacturer": {"Id": 353, "Name": "MCC (Micro Commercial Components)"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/SIL2429HE3-TP/22122708",
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 2A SOT23-6L", "DetailedDescription": "Mosfet Array 20V 2A (Ta), 1.6A (Ta) 670mW Surface Mount SOT-23-6L"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "805790", "ValueText": "2A (Ta), 1.6A (Ta)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "805822", "ValueText": "57mOhm @ 1A, 4.5V, 120mOhm @ 1A, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "805828", "ValueText": "1.1V @ 250µA, 1V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "805796", "ValueText": "3.16nC @ 4.5V, 2.9nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "805800", "ValueText": "188pF @ 10V, 214pF @ 10V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "264208", "ValueText": "670mW"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405431", "ValueText": "SOT-23-6"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405436", "ValueText": "SOT-23-6L"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "DMC2053UFDBQ-7",
+       "Manufacturer": {"Id": 31, "Name": "Diodes Incorporated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/diodes-incorporated/DMC2053UFDBQ-7/16549022",
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 4.6A 6UDFN", "DetailedDescription": "Mosfet Array 20V 4.6A (Ta), 3.1A (Ta) 820mW (Ta) Surface Mount U-DFN2020-6 (Type B)"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "699757", "ValueText": "4.6A (Ta), 3.1A (Ta)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "699840", "ValueText": "35mOhm @ 5A, 4.5V, 75mOhm @ 3.5A, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "120960", "ValueText": "1V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "699775", "ValueText": "7.7nC @ 10V, 12.7nC @ 8V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "196473", "ValueText": "369pF @ 10V, 440pF @ 10V"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "288636", "ValueText": "820mW (Ta)"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242933", "ValueText": "-55°C ~ 150°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "267405", "ValueText": "6-UDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "417253", "ValueText": "U-DFN2020-6 (Type B)"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:16:28.109789+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 289,
+     "parametric_filters": {
+      "607": ["143803"],
+      "252": ["242943"],
+      "16": ["405435"],
+      "1291": ["267366"],
+      "207": ["378642"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 1,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "SQ3585EV-T1_GE3",
+       "Manufacturer": {"Id": 742, "Name": "Vishay Siliconix"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-siliconix/SQ3585EV-T1-GE3/7566747",
+       "QuantityAvailable": 19349,
+       "Description": {"ProductDescription": "MOSFET N/P-CH 20V 3.57A 6TSOP", "DetailedDescription": "Mosfet Array 20V 3.57A (Tc), 2.5A (Tc) 1.67W Surface Mount 6-TSOP"},
+       "Parameters": [
+        {"ParameterId": 570, "ParameterText": "Technology", "ParameterType": "String", "ValueId": "377049", "ValueText": "MOSFET (Metal Oxide)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "378642", "ValueText": "N and P-Channel"},
+        {"ParameterId": 959, "ParameterText": "FET Feature", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 607, "ParameterText": "Drain to Source Voltage (Vdss)", "ParameterType": "String", "ValueId": "143803", "ValueText": "20V"},
+        {"ParameterId": 608, "ParameterText": "Current - Continuous Drain (Id) @ 25°C", "ParameterType": "String", "ValueId": "175947", "ValueText": "3.57A (Tc), 2.5A (Tc)"},
+        {"ParameterId": 612, "ParameterText": "Rds On (Max) @ Id, Vgs", "ParameterType": "String", "ValueId": "279402", "ValueText": "77mOhm @ 1A, 4.5V, 166mOhm @ 1A, 4.5V"},
+        {"ParameterId": 1236, "ParameterText": "Vgs(th) (Max) @ Id", "ParameterType": "String", "ValueId": "55624", "ValueText": "1.5V @ 250µA"},
+        {"ParameterId": 613, "ParameterText": "Gate Charge (Qg) (Max) @ Vgs", "ParameterType": "String", "ValueId": "131933", "ValueText": "2.5nC @ 4.5V, 3.5nC @ 4.5V"},
+        {"ParameterId": 611, "ParameterText": "Input Capacitance (Ciss) (Max) @ Vds", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 588, "ParameterText": "Power - Max", "ParameterType": "String", "ValueId": "57185", "ValueText": "1.67W"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242943", "ValueText": "-55°C ~ 175°C (TJ)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312104", "ValueText": "AEC-Q101"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405435", "ValueText": "SOT-23-6 Thin, TSOT-23-6"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267366", "ValueText": "6-TSOP"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:16:30.635869+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "b8d5584a506efe0bbbfcdadf326329d535c12aac",
+   "answer": {
+    "successors": [
+     {"mpn": "SQ3585EV-T1_GE3", "evidence_id": "ev_143ea913cea142e0ab64edd82e6ee31c"},
+     {"mpn": "SQ3585EV-T1_GE3", "evidence_id": "ev_bc532395e13d45e6a236109218691d50"}
+    ]
+   },
+   "retrieved_at": "2026-10-16T14:15:21.035827+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "d7e16f8ecd8e002f79c2d9b806f46148134b38a1",
+   "answer": {
+    "filters": {"207": [], "608": [], "607": [], "959": [], "613": [], "1977": []}
+   },
+   "retrieved_at": "2026-10-16T14:15:29.664848+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "177ec51005711bd76d0a0b7dcafbb0285765b54b",
+   "answer": {
+    "candidates": {
+     "cand_6b7f3941ca": {
+      "reason": "DigiKey lists the part SQ3585CEV-T1_GE3 as a 'MFR Recommended' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     }
+    },
+    "unresolved_questions": ["Is the 'MFR Recommended' status sufficient for the application?", "Is the part SQ3585CEV-T1_GE3 available in the required package or unit?", "Is the part SQ3585CEV-T1_GE3 available in sufficient quantity?"]
+   },
+   "retrieved_at": "2026-10-16T14:15:55.203045+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "2982562c43a6cffb75907e43ee02ad2db07898f1",
+   "answer": {
+    "filters": {"607": [], "252": [], "16": [], "1291": [], "207": [], "608": []}
+   },
+   "retrieved_at": "2026-10-16T14:16:01.789599+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "77a410a5e6f222ee4e647cfe059a7009152b9a8e",
+   "answer": {
+    "candidates": {
+     "cand_6b7f3941ca": {
+      "reason": "DigiKey lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     }
+    },
+    "unresolved_questions": ["What is the supply_voltage_range for SQ3585CEV-T1_GE3?", "What is the temperature_range for SQ3585CEV-T1_GE3?", "What is the package for SQ3585CEV-T1_GE3?"]
+   },
+   "retrieved_at": "2026-10-16T14:16:23.604417+00:00"
+  }
+ ]
+}

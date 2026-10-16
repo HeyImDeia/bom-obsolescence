@@ -1,0 +1,921 @@
+{
+ "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+ "recorded_at": "2026-10-16T14:03:50.252222+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+    "state": "known",
+    "lifecycle_label": "EOL",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Last Time Buy; last buy date 2027-01-20 (in 3 months).",
+    "explanation": "DigiKey lists this part as Last Time Buy (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_1b5d998f9d8349b4b119ee0024a69684"],
+    "last_buy_date": "2027-01-20",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_1b5d998f9d8349b4b119ee0024a69684",
+     "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+     "claim": "DigiKey reports ProductStatus='Last Time Buy', EndOfLife=True, Discontinued=False, DateLastBuyChance='2027-01-20T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:00:00.260389+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_93d7a6f34e8348dfaa55fd50d4080b28",
+     "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Packaging - Carrier Tape Change 30/Jun/2023.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5481/PB25593Z.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:00:00.260389+00:00",
+     "published_on": "2026-10-05T19:22:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_71a8a62f3a584212b35ff92930bcf5a9",
+     "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Mult Dev 15/Nov/2023.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5727/FPCN25572X18.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:00:00.260389+00:00",
+     "published_on": "2026-10-14T08:48:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_0b055c73cdba4eeeb55ec3c8a1c48eab",
+     "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:00:00.260389+00:00",
+     "published_on": "2026-07-21T11:17:19Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_492bf0c38f1747da9d8e0da423b42692",
+     "subject": {"kind": "mpn", "value": "MC74HC112ADR2G", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult Devs EOL/OBS 20/Jul/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8955/PD27554X.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:00:00.260389+00:00",
+     "published_on": "2026-08-31T19:36:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["MC74HC112ADR2G"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "MC74HC112ADR2G",
+      "Manufacturer": {"Id": 488, "Name": "onsemi"},
+      "ProductStatus": {"Status": "Last Time Buy"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+      "QuantityAvailable": 133466,
+      "Description": {"ProductDescription": "IC FF JK-TYPE 2-ELE 1-BIT", "DetailedDescription": "Flip Flop 2 Element JK Type 1 Bit Negative Edge 16-SOIC (0.154\", 3.90mm Width)"},
+      "Parameters": [
+       {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+       {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "362032", "ValueText": "JK Type"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+       {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+       {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+       {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+       {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "146445", "ValueText": "21ns @ 6V, 50pF"},
+       {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "379494", "ValueText": "Negative Edge"},
+       {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+       {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+       {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+       {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2019,
+         "Name": "Logic",
+         "ChildCategories": [
+          {"CategoryId": 706, "Name": "Flip Flops", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:00:18.484294+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 706},
+    "retrieved_at": "2026-10-16T14:00:20.706395+00:00",
+    "answer_file": "categories/706.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["MC74HC112ADR2G"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 24,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "MC74HC112ADR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+       "DigiKeyProductNumber": "MC74HC112ADR2GOSTR-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "MC74HC112ADR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+       "DigiKeyProductNumber": "MC74HC112ADR2GOSCT-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "MC74HC112ADR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+       "DigiKeyProductNumber": "MC74HC112ADR2GOSDKR-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "MC74HC112ADR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+       "DigiKeyProductNumber": "2156-MC74HC112ADR2G-OS-ND",
+       "QuantityAvailable": 133466,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "CD74HC112MT",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/CD74HC112MT/1692215",
+       "DigiKeyProductNumber": "296-CD74HC112MTTR-ND",
+       "QuantityAvailable": 500,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "CD74HC112MT",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/CD74HC112MT/1692215",
+       "DigiKeyProductNumber": "296-CD74HC112MTCT-ND",
+       "QuantityAvailable": 107,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "CD74HC112MT",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/CD74HC112MT/1692215",
+       "DigiKeyProductNumber": "2156-CD74HC112MT-ND",
+       "QuantityAvailable": 5500,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112DR",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112DR/562945",
+       "DigiKeyProductNumber": "296-14829-2-ND",
+       "QuantityAvailable": 2500,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112DR",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112DR/562945",
+       "DigiKeyProductNumber": "296-14829-1-ND",
+       "QuantityAvailable": 1079,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112DR",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112DR/562945",
+       "DigiKeyProductNumber": "296-14829-6-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112D",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112D/13442416",
+       "DigiKeyProductNumber": "2156-SN74HC112D-ND",
+       "QuantityAvailable": 1000,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112D",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112D/13442416",
+       "DigiKeyProductNumber": "296-8215-5-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112DT",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112DT/1570532",
+       "DigiKeyProductNumber": "296-SN74HC112DTTR-ND",
+       "QuantityAvailable": 500,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "SN74HC112DT",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/SN74HC112DT/1570532",
+       "DigiKeyProductNumber": "296-SN74HC112DTCT-ND",
+       "QuantityAvailable": 169,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "CD74HC112M96",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/CD74HC112M96/475894",
+       "DigiKeyProductNumber": "296-12777-2-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "CD74HC112M96",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/CD74HC112M96/475894",
+       "DigiKeyProductNumber": "296-12777-1-ND",
+       "QuantityAvailable": 401,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "CD74HC112M96",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/CD74HC112M96/475894",
+       "DigiKeyProductNumber": "296-12777-6-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "Parametric Equivalent",
+       "ManufacturerProductNumber": "MC74HC112ADG",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/MC74HC112ADG/2305544",
+       "DigiKeyProductNumber": "MC74HC112ADG-ND",
+       "QuantityAvailable": 40,
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "NL17SZ125XV5T2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/NL17SZ125XV5T2G/1484413",
+       "DigiKeyProductNumber": "NL17SZ125XV5T2GOSTR-ND",
+       "Description": "IC BUFF 1.65V SOT-553"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "NL17SZ125XV5T2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/NL17SZ125XV5T2G/1484413",
+       "DigiKeyProductNumber": "NL17SZ125XV5T2GOSCT-ND",
+       "Description": "IC BUFF 1.65V SOT-553"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "NL17SZ125XV5T2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/NL17SZ125XV5T2G/1484413",
+       "DigiKeyProductNumber": "NL17SZ125XV5T2GOSDKR-ND",
+       "Description": "IC BUFF 1.65V SOT-553"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "74HC112D,653",
+       "Manufacturer": {"Name": "Nexperia USA Inc."},
+       "ProductUrl": "/en/products/detail/nexperia-usa-inc/74HC112D-653/1230051",
+       "DigiKeyProductNumber": "1727-6577-2-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT 16-SO"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "74HC112D,653",
+       "Manufacturer": {"Name": "Nexperia USA Inc."},
+       "ProductUrl": "/en/products/detail/nexperia-usa-inc/74HC112D-653/1230051",
+       "DigiKeyProductNumber": "1727-6577-1-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT 16-SO"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "74HC112D,653",
+       "Manufacturer": {"Name": "Nexperia USA Inc."},
+       "ProductUrl": "/en/products/detail/nexperia-usa-inc/74HC112D-653/1230051",
+       "DigiKeyProductNumber": "1727-6577-6-ND",
+       "Description": "IC FF JK-TYPE 2-ELE 1-BIT 16-SO"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:00:24.813218+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 706,
+     "parametric_filters": {
+      "800": ["35 MHz"],
+      "592": ["231431"],
+      "477": ["4 µA"],
+      "110": ["401648"],
+      "1267": ["10 pF"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 6,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "MC74HC112ADTR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADTR2G/2305547",
+       "QuantityAvailable": 2293,
+       "Description": {"ProductDescription": "IC FF JK-TYPE 2-ELE 1-BIT", "DetailedDescription": "Flip Flop 2 Element JK Type 1 Bit Negative Edge 16-TSSOP (0.173\", 4.40mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "362032", "ValueText": "JK Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "146445", "ValueText": "21ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "379494", "ValueText": "Negative Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108693", "ValueText": "16-TSSOP"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108695", "ValueText": "16-TSSOP (0.173\", 4.40mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC112ADTG",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADTG/2305546",
+       "QuantityAvailable": 1430,
+       "Description": {"ProductDescription": "IC FF JK-TYPE 2-ELE 1-BIT", "DetailedDescription": "Flip Flop 2 Element JK Type 1 Bit Negative Edge 16-TSSOP (0.173\", 4.40mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "362032", "ValueText": "JK Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "146445", "ValueText": "21ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "379494", "ValueText": "Negative Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108693", "ValueText": "16-TSSOP"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108695", "ValueText": "16-TSSOP (0.173\", 4.40mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC112ADR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+       "QuantityAvailable": 133466,
+       "Description": {"ProductDescription": "IC FF JK-TYPE 2-ELE 1-BIT", "DetailedDescription": "Flip Flop 2 Element JK Type 1 Bit Negative Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "362032", "ValueText": "JK Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "146445", "ValueText": "21ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "379494", "ValueText": "Negative Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC112ADG",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADG/2305544",
+       "QuantityAvailable": 40,
+       "Description": {"ProductDescription": "IC FF JK-TYPE 2-ELE 1-BIT", "DetailedDescription": "Flip Flop 2 Element JK Type 1 Bit Negative Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "362032", "ValueText": "JK Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "146445", "ValueText": "21ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "379494", "ValueText": "Negative Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC74EE4",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CD74HC74EE4/18158931",
+       "Description": {"ProductDescription": "IC FF D-TYPE 2-ELE 1-BIT 14-PDIP", "DetailedDescription": "Flip Flop 2 Element D-Type 1 Bit Positive Edge 14-DIP (0.300\", 7.62mm)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "191949", "ValueText": "34ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "97190", "ValueText": "14-PDIP"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "96863", "ValueText": "14-DIP (0.300\", 7.62mm)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC74E-NG",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CD74HC74E-NG/18177963",
+       "Description": {"ProductDescription": "IC FF D-TYPE 2-ELE 1-BIT 14-PDIP", "DetailedDescription": "Flip Flop 2 Element D-Type 1 Bit Positive Edge 14-DIP (0.300\", 7.62mm)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "191949", "ValueText": "34ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "97190", "ValueText": "14-PDIP"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "96863", "ValueText": "14-DIP (0.300\", 7.62mm)"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:03:46.980542+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 706,
+     "parametric_filters": {
+      "276": ["169019"],
+      "252": ["242919"],
+      "16": ["108614"],
+      "1291": ["108613"],
+      "800": ["35 MHz"],
+      "592": ["231431"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 21,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "MC74HC174ADR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC174ADR2G/919199",
+       "QuantityAvailable": 2479,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 6-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 6 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "395964", "ValueText": "Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "380371", "ValueText": "Non-Inverted"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "119641", "ValueText": "19ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC174M96",
+       "Manufacturer": {"Id": 600026, "Name": "Harris Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/CD74HC174M96/11537993",
+       "QuantityAvailable": 7500,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 6-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 6 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "380371", "ValueText": "Non-Inverted"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "165666", "ValueText": "28ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "8 µA", "ValueText": "8 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC112ADR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC112ADR2G/2305545",
+       "QuantityAvailable": 133466,
+       "Description": {"ProductDescription": "IC FF JK-TYPE 2-ELE 1-BIT", "DetailedDescription": "Flip Flop 2 Element JK Type 1 Bit Negative Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "401648", "ValueText": "Set(Preset) and Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "362032", "ValueText": "JK Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "146445", "ValueText": "21ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "379494", "ValueText": "Negative Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC174MT",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CD74HC174MT/1506753",
+       "QuantityAvailable": 6250,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 6-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 6 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "380371", "ValueText": "Non-Inverted"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "165666", "ValueText": "28ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "8 µA", "ValueText": "8 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC174M96",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/CD74HC174M96/1506750",
+       "QuantityAvailable": 2156,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 6-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 6 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "380371", "ValueText": "Non-Inverted"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "165666", "ValueText": "28ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "8 µA", "ValueText": "8 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC175M",
+       "Manufacturer": {"Id": 600026, "Name": "Harris Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/CD74HC175M/11552875",
+       "QuantityAvailable": 20822,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 4-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 4 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "4", "ValueText": "4"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "184424", "ValueText": "30ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "8 µA", "ValueText": "8 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CD74HC174M",
+       "Manufacturer": {"Id": 600026, "Name": "Harris Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/CD74HC174M/11535725",
+       "QuantityAvailable": 25755,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 6-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 6 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "380371", "ValueText": "Non-Inverted"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "165666", "ValueText": "28ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "8 µA", "ValueText": "8 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC174ADG",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC174ADG/1479895",
+       "QuantityAvailable": 20125,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 6-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 6 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "395964", "ValueText": "Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "380371", "ValueText": "Non-Inverted"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "119641", "ValueText": "19ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC175ADR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC175ADR2G/919201",
+       "QuantityAvailable": 574,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 4-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 4 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "4", "ValueText": "4"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "149320", "ValueText": "22ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MC74HC175ADG",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/MC74HC175ADG/1479900",
+       "QuantityAvailable": 143,
+       "Description": {"ProductDescription": "IC FF D-TYPE 1-ELE 4-BIT 16-SOIC", "DetailedDescription": "Flip Flop 1 Element D-Type 4 Bit Positive Edge 16-SOIC (0.154\", 3.90mm Width)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "371636", "ValueText": "Master Reset"},
+        {"ParameterId": 183, "ParameterText": "Type", "ParameterType": "String", "ValueId": "341755", "ValueText": "D-Type"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "332614", "ValueText": "Complementary"},
+        {"ParameterId": 105, "ParameterText": "Number of Elements", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 2207, "ParameterText": "Number of Bits per Element", "ParameterType": "Double", "ValueId": "4", "ValueText": "4"},
+        {"ParameterId": 800, "ParameterText": "Clock Frequency", "ParameterType": "UnitOfMeasure", "ValueId": "35 MHz", "ValueText": "35 MHz"},
+        {"ParameterId": 1552, "ParameterText": "Max Propagation Delay @ V, Max CL", "ParameterType": "String", "ValueId": "149320", "ValueText": "22ns @ 6V, 50pF"},
+        {"ParameterId": 655, "ParameterText": "Trigger Type", "ParameterType": "String", "ValueId": "389028", "ValueText": "Positive Edge"},
+        {"ParameterId": 592, "ParameterText": "Current - Output High, Low", "ParameterType": "String", "ValueId": "231431", "ValueText": "5.2mA, 5.2mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "169019", "ValueText": "2V ~ 6V"},
+        {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "4 µA", "ValueText": "4 µA"},
+        {"ParameterId": 1267, "ParameterText": "Input Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "10 pF", "ValueText": "10 pF"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242919", "ValueText": "-55°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108613", "ValueText": "16-SOIC"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108614", "ValueText": "16-SOIC (0.154\", 3.90mm Width)"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:03:50.250965+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "74108b68a151ac97565f6fc5f447fa543df35242",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:00:15.820322+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "0d9a72235a1d9667772f79584b61a09c4152189e",
+   "answer": {
+    "filters": {"800": [], "592": [], "477": [], "110": [], "1977": [], "1267": []}
+   },
+   "retrieved_at": "2026-10-16T14:00:23.289568+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "03c6f7bbcad3895218f769e7f607ba482192cf37",
+   "answer": {
+    "candidates": {
+     "cand_5650c50608": {
+      "reason": "DigiKey reported 40 units available. DigiKey lists this part as a 'Parametric Equivalent' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_c44c55b77e": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_8951670d5d": {
+      "reason": "DigiKey reported 401 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_e6bdf46b66": {
+      "reason": "DigiKey reported 5500 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_4651a7274d": {
+      "reason": "DigiKey lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_e1f52d2156": {
+      "reason": "DigiKey reported 1000 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_31dec72621": {
+      "reason": "DigiKey reported 2500 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_4b0a244ec4": {
+      "reason": "DigiKey reported 500 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Are the published specifications of the candidates compatible with the original part?", "Are the 'Similar' and 'Parametric Equivalent' designations sufficient for the application?", "Is the 'MFR Recommended' designation reliable for the application?", "Are the availability numbers sufficient for the required quantity?", "Are the package types and pinouts compatible with the original part?"]
+   },
+   "retrieved_at": "2026-10-16T14:02:22.281182+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "6a7e422d64744332b0e5ba15ae81ff287deca3ee",
+   "answer": {
+    "filters": {"276": [], "252": [], "16": [], "1291": [], "800": [], "592": []}
+   },
+   "retrieved_at": "2026-10-16T14:02:37.135026+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "fd7642fed7249775e4bf00e7679fd70bda56ca0f",
+   "answer": {
+    "candidates": {
+     "cand_5650c50608": {
+      "reason": "DigiKey reported 40 units available. DigiKey lists this part as a 'Parametric Equivalent' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_c44c55b77e": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications", "published specifications"]
+     },
+     "cand_8951670d5d": {
+      "reason": "DigiKey reported 401 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_e6bdf46b66": {
+      "reason": "DigiKey reported 5500 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_4651a7274d": {
+      "reason": "DigiKey lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_e1f52d2156": {
+      "reason": "DigiKey reported 1000 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_31dec72621": {
+      "reason": "DigiKey reported 2500 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_4b0a244ec4": {
+      "reason": "DigiKey reported 500 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Do any of the candidates meet the supply_voltage_range requirement?", "Do any of the candidates meet the temperature_range requirement?", "Do any of the candidates meet the package requirement?"]
+   },
+   "retrieved_at": "2026-10-16T14:03:43.830166+00:00"
+  }
+ ]
+}

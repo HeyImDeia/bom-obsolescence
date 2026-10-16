@@ -1,0 +1,542 @@
+{
+ "subject": {"kind": "mpn", "value": "LM3914N-1/NOPB", "namespace": "Texas Instruments"},
+ "recorded_at": "2026-10-16T14:12:42.026159+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "LM3914N-1/NOPB", "namespace": "Texas Instruments"},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2018-12-19.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16). The last buy date 2018-12-19 has passed.",
+    "evidence_ids": ["ev_cf111c3b58594228a5d9686895e9629c"],
+    "last_buy_date": "2018-12-19",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_cf111c3b58594228a5d9686895e9629c",
+     "subject": {"kind": "mpn", "value": "LM3914N-1/NOPB", "namespace": "Texas Instruments"},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2018-12-19T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1-NOPB/334820",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:12:17.112431+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_feedada09662422bafe9465d67c233cb",
+     "subject": {"kind": "mpn", "value": "LM3914N-1/NOPB", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult Devices EOL 19/Dec/2017.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/43/PCN20171214001.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:12:17.112431+00:00",
+     "published_on": "2026-09-03T15:40:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_06d571a4c3404fa9b869189abe022352",
+     "subject": {"kind": "mpn", "value": "LM3914N-1/NOPB", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:12:17.112431+00:00",
+     "published_on": "2017-12-27T14:35:15Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["LM3914N-1/NOPB"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "LM3914N-1/NOPB",
+      "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1-NOPB/334820",
+      "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+      "Parameters": [
+       {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+       {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+       {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+       {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+       {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2025,
+         "Name": "Power Management (PMIC)",
+         "ChildCategories": [
+          {"CategoryId": 729, "Name": "Display Drivers", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:12:25.109342+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 729},
+    "retrieved_at": "2026-10-16T14:12:27.759458+00:00",
+    "answer_file": "categories/729.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["LM3914N-1/NOPB"],
+    "kwargs": {},
+    "answer": {"ProductSubstitutes": []},
+    "retrieved_at": "2026-10-16T14:12:32.377119+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 729,
+     "parametric_filters": {
+      "207": ["340251"],
+      "382": ["64504"],
+      "38": ["364381"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 9,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "LM3914VX",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914VX/3697826",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914V/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914V-NOPB/212685",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914VX/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914VX-NOPB/367096",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914V",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914V/3701175",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3915N-1/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3915N-1-NOPB/305102",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3916N-1/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3916N-1-NOPB/334819",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914N-1/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1-NOPB/334820",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3915N-1",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3915N-1/3695213",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3916N-1",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3916N-1/3695214",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:12:39.464077+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 729,
+     "parametric_filters": {
+      "252": ["38976"],
+      "207": ["340251"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 10,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "LM3914VX",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914VX/3697826",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914V/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914V-NOPB/212685",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914VX/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914VX-NOPB/367096",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914V",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914V/3701175",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 20PLCC", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 20-PLCC (9x9)"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "143008", "ValueText": "20-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "143625", "ValueText": "20-PLCC (9x9)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3915N-1/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3915N-1-NOPB/305102",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3916N-1/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3916N-1-NOPB/334819",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914N-1/NOPB",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1-NOPB/334820",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3915N-1",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3915N-1/3695213",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3916N-1",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3916N-1/3695214",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED, LCD, Vacuum Fluorescent (VF) Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364381", "ValueText": "LED, LCD, Vacuum Fluorescent (VF)"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "64504", "ValueText": "10 Steps"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202802", "ValueText": "3V ~ 25V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM3914N-1",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM3914N-1/3701307",
+       "Description": {"ProductDescription": "IC DRVR DOT/BAR DISPLAY 18DIP", "DetailedDescription": "LED Driver 18-DIP"},
+       "Parameters": [
+        {"ParameterId": 38, "ParameterText": "Display Type", "ParameterType": "String", "ValueId": "364163", "ValueText": "LED"},
+        {"ParameterId": 207, "ParameterText": "Configuration", "ParameterType": "String", "ValueId": "340251", "ValueText": "Dot/Bar Display"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 382, "ParameterText": "Digits or Characters", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 2095, "ParameterText": "Current - Supply", "ParameterType": "UnitOfMeasure", "ValueId": "6.1 mA", "ValueText": "6.1 mA"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202794", "ValueText": "3V ~ 20V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "116062", "ValueText": "18-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "116061", "ValueText": "18-DIP"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:12:42.024047+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "cb418e839c5edd6f6cc9ec15441f727ad8c14f63",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:12:23.263463+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "fb819e21327632d303b4d3741bb1c132ae72ba66",
+   "answer": {
+    "filters": {"207": [], "2095": [], "382": [], "38": [], "1977": [], "154": []}
+   },
+   "retrieved_at": "2026-10-16T14:12:30.872226+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "0d70cedcef81f7aaf25c2158d6bded4c77be5926",
+   "answer": {
+    "filters": {"276": [], "2095": [], "252": [], "16": [], "1291": [], "207": []}
+   },
+   "retrieved_at": "2026-10-16T14:12:36.612654+00:00"
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+ "recorded_at": "2026-10-16T14:12:15.605029+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+    "state": "known",
+    "lifecycle_label": "EOL",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Last Time Buy; last buy date 2027-03-02 (in 4 months).",
+    "explanation": "DigiKey lists this part as Last Time Buy (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_2e79a954884d4737928498db014ac278"],
+    "last_buy_date": "2027-03-02",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_2e79a954884d4737928498db014ac278",
+     "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey reports ProductStatus='Last Time Buy', EndOfLife=True, Discontinued=False, DateLastBuyChance='2027-03-02T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500LBJR/10709022",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:10:56.134346+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_64896cda3119470f96d0bc80b0d6bdb9",
+     "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - STUSB4500(L)BJR EOL/OBS 25/Aug/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9029/16562.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:10:56.134346+00:00",
+     "published_on": "2026-09-09T11:42:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_7a3937f5bb7b46c08b71fed5fc2b1ee4",
+     "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Mult Dev Site Qual 24/Jul/2025.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7160/ANALOG_MEMS_SENSORS-25-15645.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:10:56.134346+00:00",
+     "published_on": "2026-09-15T09:07:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_97baad705cfc4314b8b683cf34b49c6d",
+     "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:10:56.134346+00:00",
+     "published_on": "2026-08-28T14:02:32Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_bf04ad2f02cc4629a04d528a5db9f1e6",
+     "subject": {"kind": "mpn", "value": "STUSB4500LBJR", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - STUSB4500(L)BJR Cancel Front End Transfer 25/Aug/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9034/15645.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:10:56.134346+00:00",
+     "published_on": "2026-09-09T11:42:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["STUSB4500LBJR"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "STUSB4500LBJR",
+      "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+      "ProductStatus": {"Status": "Last Time Buy"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500LBJR/10709022",
+      "QuantityAvailable": 2016,
+      "Description": {"ProductDescription": "STANDALONE USB TYPE-C PORT CONTR", "DetailedDescription": "USB Controller USB 2.0 I2C Interface 25-WLCSP (2.59x2.59)"},
+      "Parameters": [
+       {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+       {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+       {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+       {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+       {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418468", "ValueText": "USB 2.0"},
+       {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202796", "ValueText": "3V ~ 22V"},
+       {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "145064", "ValueText": "210µA"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "159243", "ValueText": "25-UFBGA, WLCSP"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "430250", "ValueText": "25-WLCSP (2.59x2.59)"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2016,
+         "Name": "Interface",
+         "ChildCategories": [
+          {"CategoryId": 753, "Name": "Controllers", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:11:05.858046+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 753},
+    "retrieved_at": "2026-10-16T14:11:08.331034+00:00",
+    "answer_file": "categories/753.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["STUSB4500LBJR"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 3,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "STUSB4500LQTR",
+       "Manufacturer": {"Name": "STMicroelectronics"},
+       "ProductUrl": "/en/products/detail/stmicroelectronics/STUSB4500LQTR/10709019",
+       "DigiKeyProductNumber": "497-STUSB4500LQTR-ND",
+       "QuantityAvailable": 4000,
+       "Description": "STANDALONE USB TYPE-C PORT CONTR"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "STUSB4500LQTR",
+       "Manufacturer": {"Name": "STMicroelectronics"},
+       "ProductUrl": "/en/products/detail/stmicroelectronics/STUSB4500LQTR/10709019",
+       "DigiKeyProductNumber": "497-STUSB4500LQCT-ND",
+       "QuantityAvailable": 607,
+       "Description": "STANDALONE USB TYPE-C PORT CONTR"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "STUSB4500LQTR",
+       "Manufacturer": {"Name": "STMicroelectronics"},
+       "ProductUrl": "/en/products/detail/stmicroelectronics/STUSB4500LQTR/10709019",
+       "DigiKeyProductNumber": "497-STUSB4500LQDKR-ND",
+       "Description": "STANDALONE USB TYPE-C PORT CONTR"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:11:12.713405+00:00"
+   },
+   {
+    "call": "product_details",
+    "args": ["STUSB4500"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyNoRecord", "code": "digikey_no_record", "message": "DigiKey returned no matching record."},
+    "retrieved_at": "2026-10-16T14:12:09.317419+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 753,
+     "parametric_filters": {
+      "2697": ["750491"],
+      "110": ["333534"],
+      "154": ["356918"],
+      "252": ["212437"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 9,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "STUSB4500LQTR",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500LQTR/10709019",
+       "QuantityAvailable": 4607,
+       "Description": {"ProductDescription": "STANDALONE USB TYPE-C PORT CONTR", "DetailedDescription": "USB Controller USB 2.0 I2C Interface 24-QFN-EP (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418468", "ValueText": "USB 2.0"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202796", "ValueText": "3V ~ 22V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "145064", "ValueText": "210µA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155312", "ValueText": "24-VFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155054", "ValueText": "24-QFN-EP (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "STUSB4500LBJR",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500LBJR/10709022",
+       "QuantityAvailable": 2016,
+       "Description": {"ProductDescription": "STANDALONE USB TYPE-C PORT CONTR", "DetailedDescription": "USB Controller USB 2.0 I2C Interface 25-WLCSP (2.59x2.59)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418468", "ValueText": "USB 2.0"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202796", "ValueText": "3V ~ 22V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "145064", "ValueText": "210µA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "159243", "ValueText": "25-UFBGA, WLCSP"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "430250", "ValueText": "25-WLCSP (2.59x2.59)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CYPD3176-24LQXQT",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CYPD3176-24LQXQT/16719657",
+       "QuantityAvailable": 1833,
+       "Description": {"ProductDescription": "CCG3PA", "DetailedDescription": "USB Controller I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202797", "ValueText": "3V ~ 24.5V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "73564", "ValueText": "10mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155174", "ValueText": "24-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CYPD3176-24LQXQ",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CYPD3176-24LQXQ/16719661",
+       "QuantityAvailable": 1438,
+       "Description": {"ProductDescription": "CCG3PA", "DetailedDescription": "USB Controller I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202797", "ValueText": "3V ~ 24.5V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "73564", "ValueText": "10mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155174", "ValueText": "24-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "STUSB4500BJR",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500BJR/11205585",
+       "QuantityAvailable": 2556,
+       "Description": {"ProductDescription": "STAND-ALONE USB PD CONTROLLER (W", "DetailedDescription": "USB Controller USB 2.0, USB 3.0 I2C Interface 25-WLCSP (2.59x2.59)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418591", "ValueText": "USB 2.0, USB 3.0"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "205455", "ValueText": "4.1V ~ 22V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "145064", "ValueText": "210µA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "159243", "ValueText": "25-UFBGA, WLCSP"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "430250", "ValueText": "25-WLCSP (2.59x2.59)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CYPD3178-24LQXQ",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CYPD3178-24LQXQ/16719663",
+       "QuantityAvailable": 4743,
+       "Description": {"ProductDescription": "CCG3PA", "DetailedDescription": "USB Controller I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202797", "ValueText": "3V ~ 24.5V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "73564", "ValueText": "10mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155174", "ValueText": "24-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CYPD3178-24LQXQT",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CYPD3178-24LQXQT/16719656",
+       "QuantityAvailable": 2458,
+       "Description": {"ProductDescription": "CCG3PA", "DetailedDescription": "USB Controller I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202797", "ValueText": "3V ~ 24.5V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "73564", "ValueText": "10mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155174", "ValueText": "24-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "FUSB302BVMPX",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/FUSB302BVMPX/9169166",
+       "QuantityAvailable": 2905,
+       "Description": {"ProductDescription": "IC USB CONTROLLER I2C 14WQFN", "DetailedDescription": "USB Controller USB 3.1 I2C Interface 14-WQFN (2.5x2.5)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418620", "ValueText": "USB 3.1"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "228745", "ValueText": "4V ~ 21V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "244367", "ValueText": "560mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "97497", "ValueText": "14-WFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "97501", "ValueText": "14-WQFN (2.5x2.5)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "STUSB1700YQTR",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB1700YQTR/9485517",
+       "Description": {"ProductDescription": "IC USB CONTROLLER I2C 24QFN", "DetailedDescription": "USB Controller USB 1.2 I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418463", "ValueText": "USB 1.2"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "205455", "ValueText": "4.1V ~ 22V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "255853", "ValueText": "600mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155312", "ValueText": "24-VFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:12:12.647412+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 753,
+     "parametric_filters": {
+      "252": ["212437"],
+      "2697": ["750491"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 27,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "STUSB4500LQTR",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500LQTR/10709019",
+       "QuantityAvailable": 4607,
+       "Description": {"ProductDescription": "STANDALONE USB TYPE-C PORT CONTR", "DetailedDescription": "USB Controller USB 2.0 I2C Interface 24-QFN-EP (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418468", "ValueText": "USB 2.0"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202796", "ValueText": "3V ~ 22V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "145064", "ValueText": "210µA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155312", "ValueText": "24-VFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155054", "ValueText": "24-QFN-EP (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "DP83826ERHBR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/DP83826ERHBR/11502202",
+       "QuantityAvailable": 707,
+       "Description": {"ProductDescription": "LOW COST ENET PHY INDUSTRIAL", "DetailedDescription": "Ethernet Controller 10/100 Base-T/TX PHY MII, RMII Interface 32-VQFN (5x5)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "345107", "ValueText": "Ethernet"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "375628", "ValueText": "MII, RMII"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "66772", "ValueText": "10/100 Base-T/TX PHY"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "56342", "ValueText": "1.62V ~ 1.98V, 3V ~ 3.6V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "243785", "ValueText": "55mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "188846", "ValueText": "32-VFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "188854", "ValueText": "32-VQFN (5x5)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "SC18IM704PWJ",
+       "Manufacturer": {"Id": 568, "Name": "NXP USA Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/nxp-usa-inc/SC18IM704PWJ/16274140",
+       "QuantityAvailable": 11950,
+       "Description": {"ProductDescription": "IC UART TO I2C BRIDGE", "DetailedDescription": "I2C Controller UART Interface 16-TSSOP"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "417045", "ValueText": "UART"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "58218", "ValueText": "1.71V ~ 3.6V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "227826", "ValueText": "4mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108695", "ValueText": "16-TSSOP (0.173\", 4.40mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108693", "ValueText": "16-TSSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "SC18IS604PWJ",
+       "Manufacturer": {"Id": 568, "Name": "NXP USA Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/nxp-usa-inc/SC18IS604PWJ/16274139",
+       "QuantityAvailable": 6030,
+       "Description": {"ProductDescription": "IC SPI TO I2C BRIDGE", "DetailedDescription": "I2C Controller SPI Interface 16-TSSOP"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "406106", "ValueText": "SPI"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "58218", "ValueText": "1.71V ~ 3.6V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "227826", "ValueText": "4mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "108695", "ValueText": "16-TSSOP (0.173\", 4.40mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "108693", "ValueText": "16-TSSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "STUSB4500LBJR",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/STUSB4500LBJR/10709022",
+       "QuantityAvailable": 2016,
+       "Description": {"ProductDescription": "STANDALONE USB TYPE-C PORT CONTR", "DetailedDescription": "USB Controller USB 2.0 I2C Interface 25-WLCSP (2.59x2.59)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "418468", "ValueText": "USB 2.0"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202796", "ValueText": "3V ~ 22V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "145064", "ValueText": "210µA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "159243", "ValueText": "25-UFBGA, WLCSP"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "430250", "ValueText": "25-WLCSP (2.59x2.59)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "DP83826ERHBT",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/DP83826ERHBT/11502264",
+       "QuantityAvailable": 1412,
+       "Description": {"ProductDescription": "LOW COST ENET PHY INDUSTRIAL", "DetailedDescription": "Ethernet Controller 10/100 Base-T/TX PHY MII, RMII Interface 32-VQFN (5x5)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "345107", "ValueText": "Ethernet"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "375628", "ValueText": "MII, RMII"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "66772", "ValueText": "10/100 Base-T/TX PHY"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "56342", "ValueText": "1.62V ~ 1.98V, 3V ~ 3.6V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "243785", "ValueText": "55mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "188846", "ValueText": "32-VFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "188854", "ValueText": "32-VQFN (5x5)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ADIN2111CCPZ-R7",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/ADIN2111CCPZ-R7/15906319",
+       "QuantityAvailable": 1358,
+       "Description": {"ProductDescription": "2-PORT SWITCH WITH 10BASE-T1L PH", "DetailedDescription": "Ethernet Switch IEEE 802.3, 10 Base-T PHY Serial, SPI Interface 48-LFCSP (7x7)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "345107", "ValueText": "Ethernet"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "409552", "ValueText": "Switch"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "401362", "ValueText": "Serial, SPI"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "358007", "ValueText": "IEEE 802.3, 10 Base-T PHY"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "665884", "ValueText": "1.71V ~ 3.46V, 3.13V ~ 3.46V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "262913", "ValueText": "65mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "226220", "ValueText": "48-WFQFN Exposed Pad, CSP"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "225889", "ValueText": "48-LFCSP (7x7)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ADIN2111CCPZ",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/ADIN2111CCPZ/15906326",
+       "QuantityAvailable": 39,
+       "Description": {"ProductDescription": "2-PORT SWITCH WITH 10BASE-T1L PH", "DetailedDescription": "Ethernet Switch IEEE 802.3, 10 Base-T PHY Serial, SPI Interface 48-LFCSP (7x7)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "345107", "ValueText": "Ethernet"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "409552", "ValueText": "Switch"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "401362", "ValueText": "Serial, SPI"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "358007", "ValueText": "IEEE 802.3, 10 Base-T PHY"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "665884", "ValueText": "1.71V ~ 3.46V, 3.13V ~ 3.46V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "262913", "ValueText": "65mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "226220", "ValueText": "48-WFQFN Exposed Pad, CSP"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "225889", "ValueText": "48-LFCSP (7x7)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CYPD3176-24LQXQT",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CYPD3176-24LQXQT/16719657",
+       "QuantityAvailable": 1833,
+       "Description": {"ProductDescription": "CCG3PA", "DetailedDescription": "USB Controller I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202797", "ValueText": "3V ~ 24.5V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "73564", "ValueText": "10mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155174", "ValueText": "24-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CYPD3176-24LQXQ",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CYPD3176-24LQXQ/16719661",
+       "QuantityAvailable": 1438,
+       "Description": {"ProductDescription": "CCG3PA", "DetailedDescription": "USB Controller I2C Interface 24-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 578, "ParameterText": "Protocol", "ParameterType": "String", "ValueId": "418344", "ValueText": "USB"},
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "333534", "ValueText": "Controller"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 584, "ParameterText": "Standards", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 276, "ParameterText": "Voltage - Supply", "ParameterType": "String", "ValueId": "202797", "ValueText": "3V ~ 24.5V"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "73564", "ValueText": "10mA"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212437", "ValueText": "-40°C ~ 105°C (TA)"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "155174", "ValueText": "24-UFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "155044", "ValueText": "24-QFN (4x4)"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:12:15.602604+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "b5fefbbbbad1f54790e3b589b11bc27857f5ae8a",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:11:04.183284+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "7ce9d9c2a74487629e838af0de0663154b74cf1c",
+   "answer": {
+    "filters": {"449": [], "2697": [], "110": [], "1977": [], "154": [], "252": []}
+   },
+   "retrieved_at": "2026-10-16T14:11:11.177494+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "8fcc6cd4d704ec4b393f3c275891f434017be9d5",
+   "answer": {
+    "candidates": {
+     "cand_667aa6f5d1": {
+      "reason": "DigiKey reports 4000 units available for STUSB4500LQTR, and lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Is the 'MFR Recommended' status sufficient for the application?", "What is the lifecycle status of STUSB4500LQTR?", "What are the published specifications of STUSB4500LQTR?"]
+   },
+   "retrieved_at": "2026-10-16T14:11:37.135596+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "ff1a1a38560634052afaa0593d03860f56d05d80",
+   "answer": {
+    "filters": {"276": [], "449": [], "252": [], "16": [], "1291": [], "2697": []}
+   },
+   "retrieved_at": "2026-10-16T14:11:41.584422+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "f9d32fffe0faf14a96b25b49eae0a90eeae6936e",
+   "answer": {
+    "candidates": {
+     "cand_667aa6f5d1": {
+      "reason": "DigiKey lists the part as a 'MFR Recommended' substitute, indicating it is a recommended replacement by the manufacturer. DigiKey reports 4000 units available, suggesting current stock availability.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["What are the published specifications for supply_voltage_range, temperature_range, and package for the STUSB4500LQTR?", "Is the STUSB4500LQTR a suitable replacement based on the published specifications?"]
+   },
+   "retrieved_at": "2026-10-16T14:12:07.976271+00:00"
+  }
+ ]
+}

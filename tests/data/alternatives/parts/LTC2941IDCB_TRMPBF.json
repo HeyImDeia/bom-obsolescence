@@ -1,0 +1,617 @@
+{
+ "subject": {"kind": "mpn", "value": "LTC2941IDCB#TRMPBF", "namespace": "Analog Devices Inc."},
+ "recorded_at": "2026-10-16T14:17:39.284740+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "LTC2941IDCB#TRMPBF", "namespace": "Analog Devices Inc."},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2024-12-22.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16). The last buy date 2024-12-22 has passed.",
+    "evidence_ids": ["ev_a479814442294ebb98d7a4ea7024f681"],
+    "last_buy_date": "2024-12-22",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_a479814442294ebb98d7a4ea7024f681",
+     "subject": {"kind": "mpn", "value": "LTC2941IDCB#TRMPBF", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2024-12-22T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC2941IDCB-TRMPBF/2238460",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:16:32.183978+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_41925ab6b9fe4b8d819d1f6ab99d7373",
+     "subject": {"kind": "mpn", "value": "LTC2941IDCB#TRMPBF", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:16:32.183978+00:00",
+     "published_on": "2023-12-27T14:18:31Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_cd7fd00a322d4fc6b8cb4056d49e7fb8",
+     "subject": {"kind": "mpn", "value": "LTC2941IDCB#TRMPBF", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - EOL 22/Dec/2023.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5772/ADI_PDN_23_0118_Rev_-_Form.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:16:32.183978+00:00",
+     "published_on": "2026-09-28T12:17:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_148d3404957f4628a2267f19806f944f",
+     "subject": {"kind": "mpn", "value": "LTC2941IDCB#TRMPBF", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Design/Specification - Mult Dev Wire Chgs Rev 9/Jun/2025.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7136/PCN_25_0043_Rev_A.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:16:32.183978+00:00",
+     "published_on": "2026-10-13T09:52:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["LTC2941IDCB#TRMPBF"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "LTC2941IDCB#TRMPBF",
+      "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC2941IDCB-TRMPBF/2238460",
+      "Description": {"ProductDescription": "IC BATT MON LI-ION 1CELL 6DFN", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 6-DFN (2x3)"},
+      "Parameters": [
+       {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+       {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+       {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+       {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+       {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "267679", "ValueText": "6-WFDFN Exposed Pad"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "266539", "ValueText": "6-DFN (2x3)"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2025,
+         "Name": "Power Management (PMIC)",
+         "ChildCategories": [
+          {"CategoryId": 713, "Name": "Battery Management", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:16:39.794829+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 713},
+    "retrieved_at": "2026-10-16T14:16:42.359739+00:00",
+    "answer_file": "categories/713.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["LTC2941IDCB#TRMPBF"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 1,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "ADBMS2950WCCSZ",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADBMS2950WCCSZ/22118755",
+       "DigiKeyProductNumber": "505-ADBMS2950WCCSZ-ND",
+       "Description": "IC BATT MON LI-ION 1CELL"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:16:46.643521+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 713,
+     "parametric_filters": {
+      "412": ["468225"],
+      "110": ["318459"],
+      "154": ["356918"],
+      "69": ["409393"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 158,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "BQ27421YZFR-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27421YZFR-G1A/4147298",
+       "QuantityAvailable": 3953,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27441DRZT-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27441DRZT-G1A/4733013",
+       "QuantityAvailable": 858,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 12SON", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 12-SON (2.5x4)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "87886", "ValueText": "12-VFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "87642", "ValueText": "12-SON (2.5x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MAX17260SEWL+T",
+       "Manufacturer": {"Id": 175, "Name": "Analog Devices Inc./Maxim Integrated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX17260SEWL-T/9833458",
+       "QuantityAvailable": 26802,
+       "Description": {"ProductDescription": "IC BATT MON LI-ION 1CELL 9WLP", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-WLP (1.47x1.45)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305615", "ValueText": "9-WFBGA, WLBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305667", "ValueText": "9-WLP (1.47x1.45)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MAX17260SETD+T",
+       "Manufacturer": {"Id": 175, "Name": "Analog Devices Inc./Maxim Integrated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX17260SETD-T/9833457",
+       "QuantityAvailable": 16193,
+       "Description": {"ProductDescription": "IC BATT MON LI-ION 1CELL 14TDFN", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 14-TDFN (3x3)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "97494", "ValueText": "14-WFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "97367", "ValueText": "14-TDFN (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MAX17260SETD+",
+       "Manufacturer": {"Id": 175, "Name": "Analog Devices Inc./Maxim Integrated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX17260SETD/9833456",
+       "QuantityAvailable": 7444,
+       "Description": {"ProductDescription": "IC BATT MON LI-ION 1CELL 14TDFN", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 14-TDFN (3x3)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "97494", "ValueText": "14-WFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "97367", "ValueText": "14-TDFN (3x3)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MAX17048G+T10",
+       "Manufacturer": {"Id": 175, "Name": "Analog Devices Inc./Maxim Integrated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX17048G-T10/3758921",
+       "QuantityAvailable": 23048,
+       "Description": {"ProductDescription": "IC BATT MON LI-ION 1CELL 8TDFN", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 8-TDFN-EP (2x2)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "139411", "ValueText": "-20°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295406", "ValueText": "8-WFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "295026", "ValueText": "8-TDFN-EP (2x2)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27220YZFR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27220YZFR/6024316",
+       "QuantityAvailable": 541,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27621YZFR-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27621YZFR-G1A/4696186",
+       "QuantityAvailable": 1816,
+       "Description": {"ProductDescription": "IC BATT FUEL GAUGE LIION 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27426YZFR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27426YZFR/5805002",
+       "QuantityAvailable": 3194,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27421YZFR-G1B",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27421YZFR-G1B/4147299",
+       "QuantityAvailable": 2758,
+       "Description": {"ProductDescription": "IC BATT FUEL GAUGE LICO2 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:17:36.119187+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 713,
+     "parametric_filters": {
+      "252": ["212621"],
+      "412": ["468225"],
+      "110": ["318459"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 209,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "BQ27421YZFR-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27421YZFR-G1A/4147298",
+       "QuantityAvailable": 3953,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27441DRZT-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27441DRZT-G1A/4733013",
+       "QuantityAvailable": 858,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 12SON", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 12-SON (2.5x4)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "87886", "ValueText": "12-VFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "87642", "ValueText": "12-SON (2.5x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27220YZFR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27220YZFR/6024316",
+       "QuantityAvailable": 541,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27621YZFR-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27621YZFR-G1A/4696186",
+       "QuantityAvailable": 1816,
+       "Description": {"ProductDescription": "IC BATT FUEL GAUGE LIION 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27426YZFR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27426YZFR/5805002",
+       "QuantityAvailable": 3194,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27421YZFR-G1B",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27421YZFR-G1B/4147299",
+       "QuantityAvailable": 2758,
+       "Description": {"ProductDescription": "IC BATT FUEL GAUGE LICO2 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ76922RSNR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ76922RSNR/18182162",
+       "QuantityAvailable": 1569,
+       "Description": {"ProductDescription": "PROTOTYPE", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 32-QFN (4x4)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "169448", "ValueText": "3 ~ 5"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "801900", "ValueText": "HDQ, I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "188879", "ValueText": "32-WFQFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "188722", "ValueText": "32-QFN (4x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27441DRZR-G1B",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27441DRZR-G1B/4626409",
+       "QuantityAvailable": 1151,
+       "Description": {"ProductDescription": "IC BATT FUEL GAUGE LI-ION 12SON", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 12-SON (2.5x4)"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "87886", "ValueText": "12-VFDFN Exposed Pad"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "87642", "ValueText": "12-SON (2.5x4)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27621YZFT-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27621YZFT-G1A/4764650",
+       "QuantityAvailable": 3057,
+       "Description": {"ProductDescription": "IC BATT FUEL GAUGE LIION 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "BQ27421YZFT-G1A",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/BQ27421YZFT-G1A/4212801",
+       "QuantityAvailable": 2809,
+       "Description": {"ProductDescription": "IC FUEL GAUGE LI-ION 1CL 9DSBGA", "DetailedDescription": "Battery Battery Monitor IC Lithium Ion 9-DSBGA"},
+       "Parameters": [
+        {"ParameterId": 110, "ParameterText": "Function", "ParameterType": "String", "ValueId": "318459", "ValueText": "Battery Monitor"},
+        {"ParameterId": 412, "ParameterText": "Battery Chemistry", "ParameterType": "String", "ValueId": "468225", "ValueText": "Lithium Ion"},
+        {"ParameterId": 36, "ParameterText": "Number of Cells", "ParameterType": "String", "ValueId": "39665", "ValueText": "1"},
+        {"ParameterId": 1818, "ParameterText": "Fault Protection", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 154, "ParameterText": "Interface", "ParameterType": "String", "ValueId": "356918", "ValueText": "I2C"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212621", "ValueText": "-40°C ~ 85°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "305465", "ValueText": "9-UFBGA, DSBGA"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "305044", "ValueText": "9-DSBGA"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:17:39.282680+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "7726b6206dfcfd2c45b31195cdd1c774b13e328b",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:16:38.249960+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "6a52c42f05abc4721a9656d062b2d852b267ffd8",
+   "answer": {
+    "filters": {"412": [], "1818": [], "110": [], "1977": [], "154": [], "69": []}
+   },
+   "retrieved_at": "2026-10-16T14:16:45.112413+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "9bc60fd5ff0107dcd59bc324c2f0df5b84b605ab",
+   "answer": {
+    "candidates": {
+     "cand_888cbe6e3e": {
+      "reason": "DigiKey lists the part ADBMS2950WCCSZ as a 'MFR Recommended' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     }
+    },
+    "unresolved_questions": ["Is the 'MFR Recommended' status sufficient for the application?", "Is the part ADBMS2950WCCSZ available in the required package or unit?", "Are there any additional specifications required for the application that are not provided in the evidence?"]
+   },
+   "retrieved_at": "2026-10-16T14:17:09.882631+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "603a5912077dca28bc73a65dfff092fd365a78a7",
+   "answer": {
+    "filters": {"252": [], "16": [], "1291": [], "412": [], "1818": [], "110": []}
+   },
+   "retrieved_at": "2026-10-16T14:17:13.884477+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "bbf33d5294ff331d6ea52592a90d2ad26435a88d",
+   "answer": {
+    "candidates": {
+     "cand_888cbe6e3e": {
+      "reason": "DigiKey lists the part ADBMS2950WCCSZ as a 'MFR Recommended' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     }
+    },
+    "unresolved_questions": ["Is the supply_voltage_range of the part acceptable for the application?", "Is the temperature_range of the part acceptable for the application?", "Is the package of the part acceptable for the application?"]
+   },
+   "retrieved_at": "2026-10-16T14:17:32.951543+00:00"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+ "recorded_at": "2026-10-16T14:28:20.071301+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+    "state": "known",
+    "lifecycle_label": "ACTIVE",
+    "risk_level": "Low",
+    "risk_summary": "Low: DigiKey lists this part as Active.",
+    "explanation": "DigiKey lists this part as Active (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_527a12e2c7b5482ca24cc037560a6ad1"],
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_527a12e2c7b5482ca24cc037560a6ad1",
+     "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:28:01.441137+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_0d7ca34a3ffc48548461e97670062489",
+     "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Packaging - Box Label Chg 28/Jul/2016.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/853/CRP-16-9871.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:28:01.441137+00:00",
+     "published_on": "2026-10-15T08:48:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_c2fcf640801c46739919df1ec016a7be",
+     "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Mult Dev 13/Sep/2023.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5559/AMS-23-14285.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:28:01.441137+00:00",
+     "published_on": "2026-09-23T08:54:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_638425f13a034287b1465187a0ae0163",
+     "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Design/Specification - IPG/14/9008 11/Dec/2014.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1069/IPG-14-9008.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:28:01.441137+00:00",
+     "published_on": "2026-08-19T06:27:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_fcb602a79d4048599b14a2b80a7b1ef2",
+     "subject": {"kind": "mpn", "value": "L7805CV", "namespace": "STMicroelectronics"},
+     "claim": "DigiKey published a product change notification: PCN Design/Specification - Back Metal Conversion 21/Jun/2016.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/985/AMG-16-9855.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:28:01.441137+00:00",
+     "published_on": "2026-09-28T09:46:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["L7805CV"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyDuplicateProducts", "code": "digikey_duplicate_products", "message": "DigiKey lists this part number under several manufacturers."},
+    "retrieved_at": "2026-10-16T14:28:16.409165+00:00"
+   },
+   {
+    "call": "substitutions",
+    "args": ["L7805CV"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyNoRecord", "code": "digikey_no_record", "message": "DigiKey returned no matching record."},
+    "retrieved_at": "2026-10-16T14:28:17.640773+00:00"
+   },
+   {
+    "call": "product_details",
+    "args": ["IPG/14/9008"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyNoRecord", "code": "digikey_no_record", "message": "DigiKey returned no matching record."},
+    "retrieved_at": "2026-10-16T14:28:20.067972+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "8d8af551e0e4302bfa2571062a08d455e13dcbfa",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:28:14.358986+00:00"
+  }
+ ]
+}

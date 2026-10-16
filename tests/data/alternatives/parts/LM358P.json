@@ -1,0 +1,824 @@
+{
+ "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+ "recorded_at": "2026-10-16T14:26:43.784116+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+    "state": "known",
+    "lifecycle_label": "ACTIVE",
+    "risk_level": "Low",
+    "risk_summary": "Low: DigiKey lists this part as Active.",
+    "explanation": "DigiKey lists this part as Active (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_c76fbbd957104001b920edb688c88bad"],
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_c76fbbd957104001b920edb688c88bad",
+     "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+     "claim": "DigiKey reports ProductStatus='Active', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM358P/277042",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:24:07.983063+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_7388c99c95634733a977d0d5afcc6146",
+     "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Design/Specification - LM158/LM258/LM358/LM2904 03/Oct/2018.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/785/PCN20181002001.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:24:07.983063+00:00",
+     "published_on": "2026-09-02T08:43:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_84c25b66724a4900a70ffe314f9d916c",
+     "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult Dev A/T 22/Jul/2021.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210720001.1.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:24:07.983063+00:00",
+     "published_on": "2026-09-02T08:43:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_9f5963448255444981a086964358c219",
+     "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Mold Compound 24/Feb/2021.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCN20210114000.1.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:24:07.983063+00:00",
+     "published_on": "2026-10-12T14:03:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_148f8e2be60c42218e8987c558e2bfc5",
+     "subject": {"kind": "mpn", "value": "LM358P", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Design/Specification - Material Set 30/Mar/2017.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2220/PCN20170310000.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T14:24:07.983063+00:00",
+     "published_on": "2026-10-14T14:18:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["LM358P"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "LM358P",
+      "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+      "ProductStatus": {"Status": "Active"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358P/277042",
+      "QuantityAvailable": 9971,
+      "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+      "Parameters": [
+       {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+       {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+       {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+       {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+       {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+       {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+       {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+       {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+       {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2018,
+         "Name": "Linear",
+         "ChildCategories": [
+          {
+           "CategoryId": 2034,
+           "Name": "Amplifiers",
+           "ChildCategories": [
+            {"CategoryId": 687, "Name": "Instrumentation, Op Amps, Buffer Amps", "ChildCategories": []}
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T14:24:16.279481+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 687},
+    "retrieved_at": "2026-10-16T14:24:20.521539+00:00",
+    "answer_file": "categories/687.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["LM358P"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 14,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358DR",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358DR/276658",
+       "DigiKeyProductNumber": "296-LM358DRTR-ND",
+       "QuantityAvailable": 85000,
+       "Description": "IC OP AMP 2CH 8-SOIC"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358DR",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358DR/276658",
+       "DigiKeyProductNumber": "296-LM358DRCT-ND",
+       "QuantityAvailable": 352,
+       "Description": "IC OP AMP 2CH 8-SOIC"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358DR",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358DR/276658",
+       "DigiKeyProductNumber": "296-LM358DRDKR-ND",
+       "Description": "IC OP AMP 2CH 8-SOIC"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358N/NOPB",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358N-NOPB/6264",
+       "DigiKeyProductNumber": "LM358NNS/NOPB-ND",
+       "QuantityAvailable": 42523,
+       "Description": "IC OP AMP 2CH 8-PDIP"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358DR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/LM358DR2G/661123",
+       "DigiKeyProductNumber": "LM358DR2GOSTR-ND",
+       "QuantityAvailable": 33740,
+       "Description": "IC OP AMP 2CH 8-SOIC"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358DR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/LM358DR2G/661123",
+       "DigiKeyProductNumber": "LM358DR2GOSCT-ND",
+       "QuantityAvailable": 165,
+       "Description": "IC OP AMP 2CH 8-SOIC"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358DR2G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/LM358DR2G/661123",
+       "DigiKeyProductNumber": "LM358DR2GOSDKR-ND",
+       "Description": "IC OP AMP 2CH 8-SOIC"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358AN/NOPB",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358AN-NOPB/54928",
+       "DigiKeyProductNumber": "LM358ANNS/NOPB-ND",
+       "QuantityAvailable": 16376,
+       "Description": "IC OP AMP 2CH 8-PDIP"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358PWRG3",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358PWRG3/2338401",
+       "DigiKeyProductNumber": "296-LM358PWRG3TR-ND",
+       "QuantityAvailable": 6000,
+       "Description": "IC OP AMP 2CH 8-TSSOP"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358PWRG3",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM358PWRG3/2338401",
+       "DigiKeyProductNumber": "296-LM358PWRG3CT-ND",
+       "QuantityAvailable": 1256,
+       "Description": "IC OP AMP 2CH 8-TSSOP"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358FJ-GE2",
+       "Manufacturer": {"Name": "Rohm Semiconductor"},
+       "ProductUrl": "/en/products/detail/rohm-semiconductor/LM358FJ-GE2/10385519",
+       "DigiKeyProductNumber": "846-LM358FJ-GE2TR-ND",
+       "Description": "IC OP AMP 2CH 8-SOP-J"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358FJ-GE2",
+       "Manufacturer": {"Name": "Rohm Semiconductor"},
+       "ProductUrl": "/en/products/detail/rohm-semiconductor/LM358FJ-GE2/10385519",
+       "DigiKeyProductNumber": "846-LM358FJ-GE2CT-ND",
+       "QuantityAvailable": 1801,
+       "Description": "IC OP AMP 2CH 8-SOP-J"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LM358FJ-GE2",
+       "Manufacturer": {"Name": "Rohm Semiconductor"},
+       "ProductUrl": "/en/products/detail/rohm-semiconductor/LM358FJ-GE2/10385519",
+       "DigiKeyProductNumber": "846-LM358FJ-GE2DKR-ND",
+       "Description": "IC OP AMP 2CH 8-SOP-J"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "NJM3404AD",
+       "Manufacturer": {"Name": "Nisshinbo Micro Devices Inc."},
+       "ProductUrl": "/en/products/detail/nisshinbo-micro-devices-inc/NJM3404AD/673764",
+       "DigiKeyProductNumber": "2129-NJM3404AD-ND",
+       "Description": "IC OP AMP 2CH 8-DIP"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:24:24.410048+00:00"
+   },
+   {
+    "call": "product_details",
+    "args": ["LM158/LM258/LM358/LM2904"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyNoRecord", "code": "digikey_no_record", "message": "DigiKey returned no matching record."},
+    "retrieved_at": "2026-10-16T14:26:38.008368+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 687,
+     "parametric_filters": {
+      "161": ["863824"],
+      "974": ["20 nA"],
+      "2115": ["40 mA"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 317,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "LM2904DR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM2904DR/555718",
+       "QuantityAvailable": 24286,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-SOIC", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-SOIC"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "26 V", "ValueText": "26 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212479", "ValueText": "-40°C ~ 125°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294926", "ValueText": "8-SOIC"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358DR",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/276658",
+       "QuantityAvailable": 85352,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-SOIC", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-SOIC"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294926", "ValueText": "8-SOIC"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358P",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358P/277042",
+       "QuantityAvailable": 9971,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM224PT",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/LM224PT/591650",
+       "QuantityAvailable": 78227,
+       "Description": {"ProductDescription": "IC OP AMP 4CH 14-TSSOP", "DetailedDescription": "Standard (General Purpose) Amplifier 4 Circuit 14-TSSOP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "4", "ValueText": "4"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "25155", "ValueText": "0.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.3 MHz", "ValueText": "1.3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "55281", "ValueText": "1.5mA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212434", "ValueText": "-40°C ~ 105°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "97381", "ValueText": "14-TSSOP (0.173\", 4.40mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "97379", "ValueText": "14-TSSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "TS321ILT",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/TS321ILT/720952",
+       "QuantityAvailable": 13540,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "25155", "ValueText": "0.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "800 kHz", "ValueText": "800 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "500 µV", "ValueText": "500 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "255684", "ValueText": "600µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212478", "ValueText": "-40°C ~ 125°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM158DT",
+       "Manufacturer": {"Id": 497, "Name": "STMicroelectronics"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/stmicroelectronics/LM158DT/1880180",
+       "QuantityAvailable": 143732,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-SOIC", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Single-Ended 8-SOIC"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "403090", "ValueText": "Single-Ended"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "31459", "ValueText": "0.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.1 MHz", "ValueText": "1.1 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "5 mV", "ValueText": "5 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483819", "ValueText": "700µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242918", "ValueText": "-55°C ~ 125°C"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294926", "ValueText": "8-SOIC"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LT1638CMS8#TRPBF",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT1638CMS8-TRPBF/958692",
+       "QuantityAvailable": 3651,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-MSOP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Rail-to-Rail 8-MSOP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "25155", "ValueText": "0.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.2 MHz", "ValueText": "1.2 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "400 µV", "ValueText": "400 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483840", "ValueText": "205µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 V", "ValueText": "2.5 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "44 V", "ValueText": "44 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295061", "ValueText": "8-TSSOP, 8-MSOP (0.118\", 3.00mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294620", "ValueText": "8-MSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LT1638CMS8#PBF",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT1638CMS8-PBF/890003",
+       "QuantityAvailable": 3171,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-MSOP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Rail-to-Rail 8-MSOP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "25155", "ValueText": "0.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.2 MHz", "ValueText": "1.2 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "400 µV", "ValueText": "400 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483840", "ValueText": "205µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 V", "ValueText": "2.5 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "44 V", "ValueText": "44 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295061", "ValueText": "8-TSSOP, 8-MSOP (0.118\", 3.00mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294620", "ValueText": "8-MSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LT1638CS8#PBF",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT1638CS8-PBF/889801",
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-SO", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Rail-to-Rail 8-SO"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "25155", "ValueText": "0.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.2 MHz", "ValueText": "1.2 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "250 µV", "ValueText": "250 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483840", "ValueText": "205µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 V", "ValueText": "2.5 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "44 V", "ValueText": "44 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294918", "ValueText": "8-SO"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LT1638IS8#PBF",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT1638IS8-PBF/889910",
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-SO", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Rail-to-Rail 8-SO"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "25155", "ValueText": "0.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.2 MHz", "ValueText": "1.2 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "250 µV", "ValueText": "250 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483840", "ValueText": "205µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 V", "ValueText": "2.5 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "44 V", "ValueText": "44 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294918", "ValueText": "8-SO"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:26:41.060296+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 687,
+     "parametric_filters": {
+      "2610": ["30 V"],
+      "2609": ["3 V"],
+      "252": ["38985"],
+      "16": ["294032"],
+      "1291": ["294755"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 6,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "LM358P",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358P/277042",
+       "QuantityAvailable": 9971,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358AP",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358AP/379836",
+       "QuantityAvailable": 1720,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "15 nA", "ValueText": "15 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358PE3",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358PE3/2426171",
+       "QuantityAvailable": 271132,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358APG4",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Discontinued at DigiKey"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358APG4/1510260",
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "15 nA", "ValueText": "15 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358PE4",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Discontinued at DigiKey"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358PE4/1510269",
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "20 nA", "ValueText": "20 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "3 mV", "ValueText": "3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LM358APE4",
+       "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358APE4/18159207",
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Push-Pull 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "390971", "ValueText": "Push-Pull"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "21929", "ValueText": "0.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "700 kHz", "ValueText": "700 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "15 nA", "ValueText": "15 nA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "483791", "ValueText": "500µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "30 mA", "ValueText": "30 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "3 V", "ValueText": "3 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "30 V", "ValueText": "30 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T14:26:43.782430+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "947353acd0788e4f55bf026f124deee688969710",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T14:24:14.665324+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "112c72a39258d7f70b35df8c15b7e800d795642f",
+   "answer": {
+    "filters": {"2153": [], "161": [], "974": [], "2115": [], "449": [], "658": []}
+   },
+   "retrieved_at": "2026-10-16T14:24:23.103101+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "17456ff8f367f210c21b0cc9ac58fd5e3b67f986",
+   "answer": {
+    "candidates": {
+     "cand_2c8a1b0ce7": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 16376 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_4021651905": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 85000 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_5ffb80e001": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 33740 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_360a036ac0": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 1801 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_9155c77de3": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 42523 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_5b2e4cb90c": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 6000 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_f2b3095bc4": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Are the 'Similar' substitutes technically equivalent to the original part?", "What is the lifecycle status of each candidate?", "What are the published specifications for each candidate?", "Are there any additional requirements that need to be considered for part selection?"]
+   },
+   "retrieved_at": "2026-10-16T14:25:24.111042+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cf49cf0d9c0c915c0eed9b2437adc0c8f10d1962",
+   "answer": {
+    "filters": {"2610": [], "2609": [], "449": [], "252": [], "16": [], "1291": []}
+   },
+   "retrieved_at": "2026-10-16T14:25:28.591969+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "78a31385fbf3a21cd39d2c0d37dd789b405bc53b",
+   "answer": {
+    "candidates": {
+     "cand_2c8a1b0ce7": {
+      "reason": "DigiKey lists LM358AN/NOPB as a 'Similar' substitute and reports 16376 units available.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_4021651905": {
+      "reason": "DigiKey lists LM358DR as a 'Similar' substitute and reports 85000 units available.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_5ffb80e001": {
+      "reason": "DigiKey lists LM358DR2G as a 'Similar' substitute and reports 33740 units available.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_360a036ac0": {
+      "reason": "DigiKey lists LM358FJ-GE2 as a 'Similar' substitute and reports 1801 units available.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_9155c77de3": {
+      "reason": "DigiKey lists LM358N/NOPB as a 'Similar' substitute and reports 42523 units available.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_5b2e4cb90c": {
+      "reason": "DigiKey lists LM358PWRG3 as a 'Similar' substitute and reports 6000 units available.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_f2b3095bc4": {
+      "reason": "DigiKey lists NJM3404AD as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Do the candidates meet the supply_voltage_range requirement?", "Do the candidates meet the temperature_range requirement?", "Do the candidates meet the package requirement?"]
+   },
+   "retrieved_at": "2026-10-16T14:26:36.365928+00:00"
+  }
+ ]
+}
