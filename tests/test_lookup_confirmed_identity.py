@@ -149,7 +149,7 @@ class LookupConfirmedIdentityTests(unittest.TestCase):
     def test_one_of_two_manufacturers_matching_the_prefix_rule_resolves(self):
         lookup = search("LM358DR", fixture("keyword_search_two_manufacturers.json"))
         self.assertEqual([r["subject"]["namespace"] for r in lookup["value"]],
-                         ["Texas Instruments", "onsemi"])
+                         ["Texas Instruments", "Rohm Semiconductor"])
         confirmed = confirm_manufacturer(prepare_identity(part_line("LM358DR"), []), lookup)
         value = confirmed["value"]
         self.assertEqual(value["state"], "resolved")
@@ -186,7 +186,7 @@ class LookupConfirmedIdentityTests(unittest.TestCase):
         value = confirmed["value"]
         self.assertEqual(value["state"], "ambiguous")
         self.assertEqual([c["namespace"] for c in value["candidates"]],
-                         ["STMicroelectronics", "Texas Instruments", "onsemi"])
+                         ["STMicroelectronics", "Texas Instruments", "Rohm"])
         self.assertIn("manufacturer_conflict", issue_codes(confirmed))
         self.assertIn("the BOM states STMicroelectronics", value["explanation"])
 
@@ -241,6 +241,10 @@ class LookupMeasureTests(unittest.TestCase):
                          {"confirmed": 1, "no_record": 1, "conflict": 1, "error": 1, "other": 0})
         self.assertEqual(measures.errors, {"digikey_unavailable": 1})
         self.assertEqual(measures.files["b.csv"], {"no_record": 1})
+        self.assertEqual(measures.queries,
+                         {"CC2400-RTB1": "confirmed", "W4-NO-SUCH-PART-0000": "no_record",
+                          "1N5819": "conflict", "ERROR-1234": "error"})
+        self.assertEqual(measures.manufacturers, {"CC2400-RTB1": "Texas Instruments"})
 
     def test_identical_part_numbers_are_asked_once(self):
         asked = []

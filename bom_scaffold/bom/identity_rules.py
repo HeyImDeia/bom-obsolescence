@@ -957,19 +957,20 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
             notes.append(f'The line\'s unused columns name several part numbers '
                          f'({", ".join(token for *_, token, _c, _h in recovered)}), so none is taken as the candidate.')
 
-    # A line with only a distributor number: Mouser's numbering embeds the
-    # manufacturer's part number, and that is worth reading. It is still only a
-    # candidate, confirmed by an exact part-number lookup; every other distributor
-    # number states nothing, and the explanation says which cross-reference it
-    # would need (bom_scaffold/bom/distributor_numbers.py).
+    # A line whose only usable identifier is a distributor number: Mouser's
+    # numbering embeds the manufacturer's part number, and that is worth reading.
+    # It is still only a candidate, confirmed by an exact part-number lookup; every
+    # other distributor number states nothing, and the explanation says which
+    # cross-reference it would need (bom_scaffold/bom/distributor_numbers.py).
     from_distributor: tuple[str, str] | None = None   # (distributor, part number)
-    if kind.category == "unresolved" and kind.code == "distributor_only" and sku:
+    if kind.category == "unresolved" and sku and (kind.code in RECOVERY_CODES
+                                                  or kind.code == "distributor_only"):
         carried = _distributor_number_candidate(sku)
         if carried:
             from_distributor = carried
             raw_identifier = identifier = carried[1]
             kind = _Class("mpn")
-        else:
+        elif kind.code == "distributor_only":
             needed = catalogue_note(sku)
             if needed:
                 notes.append(f"This line gives only a distributor number, and {needed}.")

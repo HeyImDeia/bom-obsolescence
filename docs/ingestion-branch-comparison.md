@@ -300,9 +300,10 @@ for anything below: the only thing that has not been done is the live run itself
 
 The three offline measures keep their meaning; `measure_lookup_confirmed` adds a
 fourth that counts what one lookup per distinct part number does to the lines a
-lookup can settle (`lookup_subject` with no namespace: 265 eligible lines, 156
-unique part numbers today). Each eligible line lands in one bucket — confirmed,
-no_record, conflict, error, other — and errors are reported by code. The function
+lookup can settle (`lookup_subject` with no namespace: 302 eligible lines, 193
+unique part numbers at the final revision). Each eligible line lands in one bucket
+— confirmed, no_record, conflict, error, other — and errors are reported by code,
+one line per part number, so a run can be reviewed rather than trusted. The function
 takes the lookup as an argument, so the fixture tests and the live script share it
 and their numbers are comparable.
 
@@ -311,11 +312,9 @@ lists the unique part numbers and calls nothing; with `--live` it spends one Dig
 search per unique part number through `lifecycle.service.lookup_manufacturers`, so
 one client and one OAuth token are reused. It prints the date, the
 sandbox/production setting, the eligible and unique counts, the cache state (the
-client caches its OAuth token, not responses) and the bucket counts, and it states
-that the offline guard constants are not affected. **No live run was made from this
-branch**: `python scripts/corpus_lookup_measure.py` was run in its default mode, so
-the 302-eligible/105-confirmed observation in the handoff is still the only live
-figure anyone has, and it was taken before either fix.
+client caches its OAuth token, not responses), the bucket counts and one line per
+part number, and it states that the offline guard constants are not affected. The
+live figures are in their own section below, labelled with the day they were taken.
 
 The old `digikey_duplicate_products` observation is why the fixture set now covers
 the tie cases: `tests/fixtures/digikey/keyword_search.json` (recorded live on
@@ -337,23 +336,33 @@ place. Only Mouser's numbering can be read: Mouser writes
 `<supplier prefix>-<manufacturer part number>`, so `579-TC2117-3.3VDBTR` carries
 `TC2117-3.3VDBTR`. That part now becomes a candidate under the new reason
 `identifier_from_distributor_number`, which a lookup can settle, instead of the line
-stopping at `distributor_only`. The candidate is never selected, and the distributor
-number is still listed as a distributor identity.
+stopping at `distributor_only`. It applies to a line with no usable part number of
+its own — the identifier cell is empty, or holds only a value or a description.
+The candidate is never selected, a usable part number is never replaced, and the
+distributor number is still listed as a distributor identity.
+
+The first cut of this rule only fired when the identifier cell was *empty*, and the
+live run below showed why that is wrong for the file that motivated the workstream:
+in `vesc-bldc-4.12-bom.ods` the part number is only in the `Order Number` column
+(Mouser), while `Value` holds `8MHz` or `4.7ohm` — so the line was `value_only` and
+never consulted the number. Reading the number there too took the file from 9 rows
+to 37 of its 46 lines. The 28 that the broadened rule adds were reviewed one by one
+and every candidate matches the row's own description and package
+(`8MHz` → `ABM3B-8.0-10-1UT`, `1mOhm` / `WSLP2726` → `WSLP27261L000FEA`,
+`60V 240A` / `D2PAK-7` → `IRFS7530TRL7PP`, `4.7nF, 50V` / `SMD-0603` →
+`GRM39X472J50D`, `4.7ohm` / `SMD-0603` → `RK73H1JTTD4R70F`).
 
 `vesc-bldc-4.12-bom.ods` is the only file the change moves:
 
 | | before | after |
 |---|---|---|
-| resolved / ambiguous / unresolved | 0 / 1 / 45 | 0 / 10 / 36 |
-| lookup subjects | 1 | 10 |
+| resolved / ambiguous / unresolved | 0 / 1 / 45 | 0 / 38 / 8 |
+| lookup subjects | 1 | 37 |
 
-Corpus-wide: measure 2 961 -> **970**, measures 1 and 3 unchanged (696), and every
+Corpus-wide: measure 2 961 -> **998**, measures 1 and 3 unchanged (696), and every
 other file keeps exactly the states it had. The guard floor for measure 2 was raised
-to 970. The nine lines carry nine distinct, real part numbers
-(`TC2117-3.3VDBTR`, `DRV8302DCA`, `SN65HVD232DR`, `NCP18XH103F03RB`,
-`SDR0805-220ML`, `UX60R-MB-5ST`, `LTST-C191KGKT`, `LTST-C191KRKT`,
-`LBQ39GN1P1351`), each with a description that matches it (VREG, MOSFET Driver, CAN
-Transceiver, NTC resistor, Power Inductor, Mini-USB, and the three LEDs).
+to 998. All 37 lines are `unresolved` -> `ambiguous`, and none is resolved: a
+distributor number can propose a part number, never confirm one.
 
 Twelve distributor numbers in the corpus still yield nothing, on purpose: 7 Digi-Key
 `-ND` numbers and 1 Digi-Key column entry (`chipwhisperer-openadc-bom.xlsx`), 3
@@ -381,6 +390,87 @@ link yields only a candidate. `tests/test_public_corpus.py` now also asserts the
 corpus has no `part_url` column, so if one is ever added the guard question is
 raised on purpose.
 
+### The live run, 2026-10-16, production
+
+None of the counts in the offline sections of this report change because of a live
+run; the figures here are labelled with the day they were taken. This is one run's
+answer from a live catalogue, not a test expectation.
+
+`python scripts/corpus_lookup_measure.py --live` against **production**
+(`api.digikey.com`) on 2026-10-16T08:04Z: 302 eligible lines, 193 unique part
+numbers, 193 searches, one client and one OAuth token for the run.
+
+| | handoff, before the fixes | this run |
+|---|---|---|
+| eligible lines | 302 | 302 |
+| unique part numbers asked | — | 193 |
+| **confirmed** | **105** | **135** |
+| no_record | — | 165 |
+| conflict | — | 2 |
+| error | — | 0 |
+
+The handoff's 302/105 was "an observation from one live run, not a stable test
+expectation", and so is this. The two runs are not the same corpus state — the fixes
+moved 135 lines from ambiguous to resolved before any lookup, and turned 133 more
+into candidates — so compare buckets, not the headline.
+
+Per file, where the candidates came from decides the result:
+
+| file | confirmed | no_record | conflict |
+|---|---|---|---|
+| `hackrf-jellybean-bom.ods` (WS2 `Footprint`) | **74** | 0 | 0 |
+| `odrive-v3.4-24v-bom.csv` (WS2 `LibRef`) | **21** | 1 | 0 |
+| `vesc-bldc-4.12-bom.ods` (WS4 Mouser) | **24** | 13 | 1 |
+| `open-book-c1-bom.csv` | 11 | 4 | 0 |
+| `pocketbeagle-bom.csv` | 2 | 1 | 0 |
+| `chipwhisperer-openadc-bom.xlsx` | 1 | 12 | 0 |
+| `libresolar-mppt-2420-hc-bom.csv` | 1 | 1 | 0 |
+| `olimex-a20-lime2-rev-m-bom.ods` | 1 | 99 | 1 |
+| `olimex-esp32-poe-rev-l-bom.ods` | 0 | 28 | 0 |
+| `mch2022-badge-bom.csv` | 0 | 6 | 0 |
+
+- **74 of 74 and 21 of 22**: every part number the two ingestion fixes recovered was
+  confirmed against the live catalogue, with the manufacturer the file's own cells
+  already stated (Panasonic, Murata, Yageo, KOA, TDK, Taiyo Yuden, Infineon, Vishay,
+  onsemi, Microchip, Hirose, Lite-On...). A wrong part number would have come back as
+  no-record or the wrong company; none did.
+- **The 28 lines the broadened distributor rule added** (see Workstream 4 above):
+  **16 confirmed, 11 no-record, 1 conflict**. The 16 are KOA `RK73H1JTTD…` resistors,
+  Panasonic `ERJ-3EKF3902V`, Infineon `IRFS7530TRL7PP`, Vishay `WSLP27261L000FEA`,
+  AVX `TPSB107K006R0400`, Taiyo Yuden `UMK316BBJ106ML-T` and `TMK107B7224KA-T`. The
+  11 that did not confirm are the interesting part: the extracted string is not the
+  full orderable code (`PMEG6020ER-115` where DigiKey lists `PMEG6020ER`,
+  `C1608X5R1C225M`, `CGA9P3X7S2A156M`, `GRM39X472J50D`, `GRM1885C2A150JA01`,
+  `GRM18R71H682KA01J`, `GRM18F51H223ZA01D`, `06035C104JAT2A`, `ABM3B-8.0-10-1UT`),
+  so they stayed ambiguous instead of resolving to a lookalike. That is the exact-match
+  rule doing its job. The one conflict is `SMAJ5.0A`, a multi-source TVS with no hint
+  to break the tie.
+- The remaining no-records are where they should be: 99 in `olimex-a20-lime2-rev-m-bom.ods`
+  and 28 in `olimex-esp32-poe-rev-l-bom.ods` — the EDA footprint and symbol names —
+  plus 6 in `mch2022-badge-bom.csv` that are module and family names rather than
+  orderable parts (`ESP32-WROVER`, `ESP-PSRAM64H`, `ICE40UP5K-SG48ITR`, two lines each).
+
+The run exposed one thing the first cut of Workstream 4 got wrong (the empty-cell
+condition, above), which is the reason the live measurement exists rather than the
+fixture tests alone: fixtures pin the rules you thought of, a live run shows you the
+file you did not.
+
+### What the eligible set is really made of
+
+Worth writing down before anyone treats measure 4 as a clean denominator: of the
+302 eligible lines (193 unique values), 103 lines — 55 unique values — are EDA
+footprint and symbol names, not ordering codes (`R-EU_R0402_TI`,
+`R-EU_R0603_5MIL_DWS`, `C-EUC0402_TI`, `R_MATRIX_4E`, `LEDLED-0603_TEST`,
+`PINHD-1X2/90`). 27 of those unique values are in `olimex-a20-lime2-rev-m-bom.ods`
+and 24 in `olimex-esp32-poe-rev-l-bom.ods`, whose `Value` and `Designation` columns
+mix values, symbol names and part numbers. They come from the older value-column
+rule, not from Workstream 2 (which refuses any value containing an underscore) and
+not from Workstream 4, and they stay ambiguous, which is exactly why measure 3, not
+measure 2, is the number a change must not lower. A lookup has to spend a call on
+each of them and will report them as no-records: that is the right answer, but it
+is a finding about the value-column rule, and fixing it is its own piece of work,
+not a footnote to this one.
+
 Files changed: `scripts/corpus_measures.py` (measure 4, `eligible_lookup_subjects`,
 `format_lookup_measures`), `scripts/corpus_lookup_measure.py` (new),
 `bom_scaffold/bom/distributor_numbers.py` (new; `distributor_name` and
@@ -388,10 +478,10 @@ Files changed: `scripts/corpus_measures.py` (measure 4, `eligible_lookup_subject
 `bom_scaffold/bom/identity_rules.py` (the distributor candidate and the new reason),
 `tests/test_lookup_confirmed_identity.py` (13 new tests),
 `tests/fixtures/digikey/` (two constructed fixtures and their README rows),
-`tests/test_prepare_identity.py` (7 new distributor-number tests, one existing
+`tests/test_prepare_identity.py` (9 new distributor-number tests, one existing
 expectation changed), `tests/test_corpus.py`, `tests/test_public_corpus.py`,
 `tests/sources/test_vendor_link.py`, `tests/data/raw/vendor_links.csv`,
 `tests/data/public_boms/README.md`, `docs/bom-ingestion-notes.md`,
-`docs/bom-ingestion-io-contract.md` (rule text). Full suite: 1,176 tests, OK. No
-network was used; the fixtures are the only DigiKey answers any test sees, and the
-live script made none.
+`docs/bom-ingestion-io-contract.md` (rule text). Full suite: 1,178 tests, OK. The
+only network any of this touches is the opt-in live script; the fixtures are the
+only DigiKey answers the tests see.

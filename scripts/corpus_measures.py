@@ -104,10 +104,14 @@ class LookupMeasures:
     other_lines: int = 0
     errors: dict[str, int] = None  # type: ignore[assignment]   # error code -> lines
     files: dict[str, dict[str, int]] = None  # type: ignore[assignment]
+    queries: dict[str, str] = None  # type: ignore[assignment]      # part number -> verdict
+    manufacturers: dict[str, str] = None  # type: ignore[assignment]  # confirmed part number -> name
 
     def __post_init__(self) -> None:
         self.errors = self.errors or {}
         self.files = self.files or {}
+        self.queries = self.queries or {}
+        self.manufacturers = self.manufacturers or {}
 
     @property
     def verdicts(self) -> dict[str, int]:
@@ -169,9 +173,14 @@ def measure_lookup_confirmed(
     error_codes: Counter = Counter()
     for name, identity, subject in eligible:
         answer = answers[subject["value"]]
-        verdict = _verdict(answer, confirm_manufacturer(identity, answer))
+        confirmed = confirm_manufacturer(identity, answer)
+        verdict = _verdict(answer, confirmed)
         verdicts[verdict] += 1
         measures.files.setdefault(name, Counter())[verdict] += 1
+        measures.queries[subject["value"]] = verdict
+        selected = confirmed["value"]["selected"] if confirmed["value"] else None
+        if verdict == "confirmed" and selected and selected.get("namespace"):
+            measures.manufacturers[subject["value"]] = selected["namespace"]
         if verdict == "error":
             error_codes.update(i["code"] for i in answer["issues"]
                                if isinstance(i, dict) and i["kind"] == "operational")
@@ -200,6 +209,11 @@ def format_lookup_measures(measures: LookupMeasures) -> str:
     for name, counts in sorted(measures.files.items()):
         lines.append(f"  {name}: " + ", ".join(f"{verdict} {count}"
                                                for verdict, count in sorted(counts.items())))
+    # One line per part number, so a live run can be reviewed rather than trusted.
+    for verdict in ("confirmed", "conflict", "no_record", "error", "other"):
+        for part in sorted(part for part, seen in measures.queries.items() if seen == verdict):
+            manufacturer = measures.manufacturers.get(part)
+            lines.append(f"  {verdict:<10} {part}" + (f"  ({manufacturer})" if manufacturer else ""))
     return "\n".join(lines)
 
 

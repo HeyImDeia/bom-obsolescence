@@ -1,20 +1,20 @@
 {
- "_note": "Not a recorded response. Built to the shape of the recorded keyword_search.json (Tests/fixtures/digikey/README.md) with the fields the manufacturer lookup reads, to pin the tie-break when DigiKey lists one part number under several manufacturers. LM358DR really is listed under several manufacturers: the client records the same observation from a live call on 2026-09-18 as the digikey_duplicate_products case.",
+ "_note": "Not a recorded response. Built to the shape of the recorded keyword_search.json (Tests/fixtures/digikey/README.md) with the fields the manufacturer lookup reads, to pin the tie-break when DigiKey lists one part number under several manufacturers. LM358DR really is listed under several manufacturers: the client records the same observation from a live call on 2026-09-18 as the digikey_duplicate_products case, and a live keyword search on 2026-10-16 named Texas Instruments and Rohm Semiconductor, which is what this fixture uses.",
  "AppliedParametricFiltersDto": [],
  "ExactMatches": [
   {
    "DigiKeyProductNumber": "296-1395-2-ND",
    "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
    "ManufacturerProductNumber": "LM358DR",
-   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/454251"
+   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/276658"
   }
  ],
  "Products": [
   {
-   "DigiKeyProductNumber": "LM358DR-ND",
-   "Manufacturer": {"Id": 67, "Name": "onsemi"},
+   "DigiKeyProductNumber": "LM358DRCT-ND",
+   "Manufacturer": {"Id": 800, "Name": "Rohm Semiconductor"},
    "ManufacturerProductNumber": "LM358DR",
-   "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/LM358DR/1234567"
+   "ProductUrl": "https://www.digikey.com/en/products/detail/rohm-semiconductor/LM358DR/1878950"
   },
   {
    "DigiKeyProductNumber": "296-1395-1-ND",

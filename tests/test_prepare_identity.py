@@ -568,6 +568,30 @@ class DistributorNumberTests(IdentityAssertions):
         self.assertEqual(result["candidates"], [])
         self.assertIn("follows no numbering this codebase can read", result["explanation"])
 
+    def test_a_value_only_line_reads_the_mouser_number_too(self):
+        # vesc-bldc-4.12-bom.ods: 'Value' holds '8MHz', so the part number is only
+        # in the Mouser order number. The value is still the identifier's reason.
+        headers = ["Part", "Value", "Package", "Description", "Distributor", "Order Number"]
+        roles = [accepted("reference_designators"), accepted("value"), accepted("package"),
+                 accepted("description"), accepted("distributor"), accepted("distributor_pn")]
+        line = make_line(headers, ["X2", "8MHz", "Crystal_5x3mm", "Crystal 8MHz, 10PPM",
+                                   "MOUSER", "815-ABM3B-8.0-10-1UT"], roles)
+        outcome = identify(line)
+        result = self.assertState(outcome, "ambiguous", "identifier_from_distributor_number")
+        self.assertEqual(result["candidates"], [{"kind": "mpn", "value": "ABM3B-8.0-10-1UT", "namespace": None}])
+        self.assertEqual(lookup_subject(outcome),
+                         {"kind": "mpn", "value": "ABM3B-8.0-10-1UT", "namespace": None})
+
+    def test_a_usable_identifier_is_never_replaced_by_a_mouser_number(self):
+        line = make_line(["Part Number", "Qty", "Distributor", "Order Number"],
+                         ["GCM1555C1H180FA6J", "1", "Mouser", "81-GRM188R71H104KA93D"],
+                         [accepted("part_identifier"), accepted("quantity"), accepted("distributor"),
+                          accepted("distributor_pn")])
+        result = self.assertState(identify(line), "ambiguous", "manufacturer_not_observed")
+        self.assertEqual(result["candidates"],
+                         [{"kind": "mpn", "value": "GCM1555C1H180FA6J", "namespace": None}])
+        self.assertNotIn("identifier_from_distributor_number", issue_codes(identify(line)))
+
     def test_a_digikey_number_needs_the_catalogue(self):
         outcome = identify(self.distributor_line("445-7438-1-ND", supplier="Digi-Key"))
         result = self.assertState(outcome, "unresolved", "distributor_only")

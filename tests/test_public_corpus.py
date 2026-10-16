@@ -16,7 +16,7 @@ except ImportError:
 
 # Recorded with scripts/corpus_measures.py; update both when a change raises them.
 FILES_WITH_COLUMNS = 11   # of 20 files
-LOOKUP_LINES = 970        # of 1334 BOM Lines
+LOOKUP_LINES = 998        # of 1334 BOM Lines
 RESOLVED_LINES = 696      # of 1334 BOM Lines
 
 
