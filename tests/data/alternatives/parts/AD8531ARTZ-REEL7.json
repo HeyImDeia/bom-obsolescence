@@ -1,0 +1,356 @@
+{
+ "subject": {"kind": "mpn", "value": "AD8531ARTZ-REEL7", "namespace": "Analog Devices Inc."},
+ "recorded_at": "2026-10-16T11:48:15.605037+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "AD8531ARTZ-REEL7", "namespace": "Analog Devices Inc."},
+    "state": "known",
+    "lifecycle_label": "EOL",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Last Time Buy; last buy date 2027-07-29 (in 9 months).",
+    "explanation": "DigiKey lists this part as Last Time Buy (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_27a1e6e1e2d34d1d82f0053553ec257a"],
+    "last_buy_date": "2027-07-29",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_27a1e6e1e2d34d1d82f0053553ec257a",
+     "subject": {"kind": "mpn", "value": "AD8531ARTZ-REEL7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey reports ProductStatus='Last Time Buy', EndOfLife=True, Discontinued=False, DateLastBuyChance='2027-07-29T05:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARTZ-REEL7/671108",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:46:06.185781+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_92380eb7667c461abd352446860034ce",
+     "subject": {"kind": "mpn", "value": "AD8531ARTZ-REEL7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - Assembly Site 11/Oct/2022.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4741/ADI_PCN_22_0253_Rev_-_Form.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:46:06.185781+00:00",
+     "published_on": "2026-10-12T14:03:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_a92d0565ff39408586be1c01b251ed75",
+     "subject": {"kind": "mpn", "value": "AD8531ARTZ-REEL7", "namespace": "Analog Devices Inc."},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:46:06.185781+00:00",
+     "published_on": "2026-08-25T09:46:05Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["AD8531ARTZ-REEL7"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "AD8531ARTZ-REEL7",
+      "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+      "ProductStatus": {"Status": "Last Time Buy"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARTZ-REEL7/671108",
+      "QuantityAvailable": 20742,
+      "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+      "Parameters": [
+       {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+       {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+       {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+       {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+       {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+       {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+       {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+       {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+       {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+       {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2018,
+         "Name": "Linear",
+         "ChildCategories": [
+          {
+           "CategoryId": 2034,
+           "Name": "Amplifiers",
+           "ChildCategories": [
+            {"CategoryId": 687, "Name": "Instrumentation, Op Amps, Buffer Amps", "ChildCategories": []}
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:46:13.863205+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 687},
+    "retrieved_at": "2026-10-16T11:46:16.710468+00:00",
+    "answer_file": "categories/687.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["AD8531ARTZ-REEL7"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 15,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "ADA4505-1ACBZ-R7",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADA4505-1ACBZ-R7/2606418",
+       "DigiKeyProductNumber": "505-ADA4505-1ACBZ-R7TR-ND",
+       "QuantityAvailable": 18000,
+       "Description": "IC OP AMP 1CH 6-WLCSP"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "ADA4505-1ACBZ-R7",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADA4505-1ACBZ-R7/2606418",
+       "DigiKeyProductNumber": "505-ADA4505-1ACBZ-R7CT-ND",
+       "QuantityAvailable": 1338,
+       "Description": "IC OP AMP 1CH 6-WLCSP"
+      },
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "ADA4505-1ACBZ-R7",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/ADA4505-1ACBZ-R7/2606418",
+       "DigiKeyProductNumber": "505-ADA4505-1ACBZ-R7DKR-ND",
+       "Description": "IC OP AMP 1CH 6-WLCSP"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "MCP6L71T-E/OT",
+       "Manufacturer": {"Name": "Microchip Technology"},
+       "ProductUrl": "/en/products/detail/microchip-technology/MCP6L71T-E-OT/2059759",
+       "DigiKeyProductNumber": "MCP6L71T-E/OTTR-ND",
+       "QuantityAvailable": 15000,
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "MCP6L71T-E/OT",
+       "Manufacturer": {"Name": "Microchip Technology"},
+       "ProductUrl": "/en/products/detail/microchip-technology/MCP6L71T-E-OT/2059759",
+       "DigiKeyProductNumber": "MCP6L71T-E/OTCT-ND",
+       "QuantityAvailable": 421,
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "MCP6L71T-E/OT",
+       "Manufacturer": {"Name": "Microchip Technology"},
+       "ProductUrl": "/en/products/detail/microchip-technology/MCP6L71T-E-OT/2059759",
+       "DigiKeyProductNumber": "MCP6L71T-E/OTDKR-ND",
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/250",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-250/266138",
+       "DigiKeyProductNumber": "OPA340NATR-ND",
+       "QuantityAvailable": 10250,
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/250",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-250/266138",
+       "DigiKeyProductNumber": "OPA340NACT-ND",
+       "QuantityAvailable": 219,
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/250",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-250/266138",
+       "DigiKeyProductNumber": "OPA340NADKR-ND",
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/3K",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-3K/301251",
+       "DigiKeyProductNumber": "296-26275-2-ND",
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/3K",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-3K/301251",
+       "DigiKeyProductNumber": "296-26275-1-ND",
+       "QuantityAvailable": 2552,
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/3K",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-3K/301251",
+       "DigiKeyProductNumber": "296-26275-6-ND",
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/250G4",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-250G4/1572477",
+       "DigiKeyProductNumber": "296-52676-2-ND",
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/250G4",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-250G4/1572477",
+       "DigiKeyProductNumber": "296-52676-1-ND",
+       "QuantityAvailable": 4,
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "OPA340NA/3KG4",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/OPA340NA-3KG4/1572478",
+       "DigiKeyProductNumber": "296-52677-2-ND",
+       "Description": "IC OP AMP 1CH SOT-23-5"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:46:21.031934+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "0623d9cd2909337ea74044bce3c1e11cd6d2b4d0",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:46:12.229671+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "112c72a39258d7f70b35df8c15b7e800d795642f",
+   "answer": {
+    "filters": {"2153": [], "161": [], "974": [], "2115": [], "449": [], "658": []}
+   },
+   "retrieved_at": "2026-10-16T11:46:19.185286+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "9c9f501e2c347932f5c858af847df03fa88f18b1",
+   "answer": {
+    "candidates": {
+     "cand_192500b386": {
+      "reason": "DigiKey reported 18000 units available. DigiKey lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_c390385da5": {
+      "reason": "DigiKey reported 15000 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_044d3c193d": {
+      "reason": "DigiKey reported 10250 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_94854824b9": {
+      "reason": "DigiKey reported 4 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_8d884e535a": {
+      "reason": "DigiKey reported 2552 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_04515031f3": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     }
+    },
+    "unresolved_questions": ["What is the lifecycle status of each candidate?", "Are there any other specifications that are critical for the application and are missing from the sources?", "Is there any additional information required to determine the suitability of the candidates for the application?"]
+   },
+   "retrieved_at": "2026-10-16T11:47:17.249384+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cf49cf0d9c0c915c0eed9b2437adc0c8f10d1962",
+   "answer": {
+    "filters": {"2610": [], "2609": [], "449": [], "252": [], "16": [], "1291": []}
+   },
+   "retrieved_at": "2026-10-16T11:47:21.182549+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "8726d4f97d1396925cf1f2d1c9554c8f5b3b6aa5",
+   "answer": {
+    "candidates": {
+     "cand_192500b386": {
+      "reason": "DigiKey reported 18000 units available. DigiKey lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_c390385da5": {
+      "reason": "DigiKey reported 15000 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_044d3c193d": {
+      "reason": "DigiKey reported 10250 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_94854824b9": {
+      "reason": "DigiKey reported 4 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_8d884e535a": {
+      "reason": "DigiKey reported 2552 units available. DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_04515031f3": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Do any of the candidates meet the supply_voltage_range requirement?", "Do any of the candidates meet the temperature_range requirement?", "Do any of the candidates meet the package requirement?"]
+   },
+   "retrieved_at": "2026-10-16T11:48:15.601255+00:00"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "subject": {"kind": "mpn", "value": "NCP176AMX300TCG", "namespace": "onsemi"},
+ "recorded_at": "2026-10-16T11:46:04.644538+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "NCP176AMX300TCG", "namespace": "onsemi"},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2022-01-08.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16). The last buy date 2022-01-08 has passed.",
+    "evidence_ids": ["ev_8387737084114302ad122c59439e0e26"],
+    "last_buy_date": "2022-01-08",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_8387737084114302ad122c59439e0e26",
+     "subject": {"kind": "mpn", "value": "NCP176AMX300TCG", "namespace": "onsemi"},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2022-01-08T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/NCP176AMX300TCG/5817222",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:45:45.284938+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_208b9bb905114db1b79d6e8ab48613bf",
+     "subject": {"kind": "mpn", "value": "NCP176AMX300TCG", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:45:45.284938+00:00",
+     "published_on": "2023-04-28T17:19:55Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_35d54947b2b841f98a7a54acc864507d",
+     "subject": {"kind": "mpn", "value": "NCP176AMX300TCG", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult Dev EOL 08/Jul/2021.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4887/PD24134X.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:45:45.284938+00:00",
+     "published_on": "2026-06-12T11:00:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["NCP176AMX300TCG"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "NCP176AMX300TCG",
+      "Manufacturer": {"Id": 488, "Name": "onsemi"},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/NCP176AMX300TCG/5817222",
+      "QuantityAvailable": 180469,
+      "Description": {"ProductDescription": "IC REG LINEAR 3V 500MA 6-XDFN", "DetailedDescription": "Linear Voltage Regulator IC Positive Fixed 1 Output 500mA 6-XDFN (1.2x1.2)"},
+      "Parameters": [
+       {"ParameterId": 255, "ParameterText": "Output Configuration", "ParameterType": "String", "ValueId": "389019", "ValueText": "Positive"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "347431", "ValueText": "Fixed"},
+       {"ParameterId": 1065, "ParameterText": "Number of Regulators", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+       {"ParameterId": 573, "ParameterText": "Voltage - Input (Max)", "ParameterType": "String", "ValueId": "233086", "ValueText": "5.5V"},
+       {"ParameterId": 1779, "ParameterText": "Voltage - Output (Min/Fixed)", "ParameterType": "String", "ValueId": "202627", "ValueText": "3V"},
+       {"ParameterId": 1429, "ParameterText": "Voltage - Output (Max)", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2065, "ParameterText": "Voltage Dropout (Max)", "ParameterType": "String", "ValueId": "12606", "ValueText": "0.165V @ 500ma"},
+       {"ParameterId": 129, "ParameterText": "Current - Output", "ParameterType": "String", "ValueId": "236734", "ValueText": "500mA"},
+       {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "90 µA", "ValueText": "90 µA"},
+       {"ParameterId": 2064, "ParameterText": "PSRR", "ParameterType": "String", "ValueId": "277899", "ValueText": "75dB (1kHz)"},
+       {"ParameterId": 1880, "ParameterText": "Control Features", "ParameterType": "String", "ValueId": "344111", "ValueText": "Enable"},
+       {"ParameterId": 2066, "ParameterText": "Protection Features", "ParameterType": "String", "ValueId": "382816", "ValueText": "Over Current, Over Temperature"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "267802", "ValueText": "6-XFDFN Exposed Pad"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "267789", "ValueText": "6-XDFN (1.2x1.2)"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2025,
+         "Name": "Power Management (PMIC)",
+         "ChildCategories": [
+          {"CategoryId": 699, "Name": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:45:55.393341+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 699},
+    "retrieved_at": "2026-10-16T11:45:57.889869+00:00",
+    "answer_file": "categories/699.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["NCP176AMX300TCG"],
+    "kwargs": {},
+    "answer": {"ProductSubstitutes": []},
+    "retrieved_at": "2026-10-16T11:46:01.365940+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "5d47b478f1a0a504c96083b18439e2de059cc1ef",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:45:53.585506+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "a94497038d8310999c2b58841862bf9143f3c832",
+   "answer": {
+    "filters": {"1880": [], "129": [], "477": [], "2196": [], "1977": [], "69": []}
+   },
+   "retrieved_at": "2026-10-16T11:46:00.031980+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cdf797c84a31e4c5d34099269f77886582bb24c8",
+   "answer": {
+    "filters": {"2196": [], "252": [], "16": [], "1291": [], "573": [], "1429": []}
+   },
+   "retrieved_at": "2026-10-16T11:46:04.640260+00:00"
+  }
+ ]
+}

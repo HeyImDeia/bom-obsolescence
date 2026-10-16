@@ -1,0 +1,230 @@
+{
+ "subject": {"kind": "mpn", "value": "LM1117T-3.3", "namespace": "Texas Instruments"},
+ "recorded_at": "2026-10-16T11:41:31.538476+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "LM1117T-3.3", "namespace": "Texas Instruments"},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_97105c770aa2477bbb4170620c50f958"],
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_97105c770aa2477bbb4170620c50f958",
+     "subject": {"kind": "mpn", "value": "LM1117T-3.3", "namespace": "Texas Instruments"},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/texas-instruments/LM1117T-3-3/2602474",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:39:57.215721+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_e95283df65434974a7c6f4ee289c39a2",
+     "subject": {"kind": "mpn", "value": "LM1117T-3.3", "namespace": "Texas Instruments"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:39:57.215721+00:00",
+     "published_on": "1858-11-17T00:00:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["LM1117T-3.3"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "LM1117T-3.3",
+      "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM1117T-3-3/2602474",
+      "Description": {"ProductDescription": "IC REG LINEAR 3.3V 800MA TO220-3", "DetailedDescription": "Linear Voltage Regulator IC Positive Fixed 1 Output 800mA TO-220-3"},
+      "Parameters": [
+       {"ParameterId": 255, "ParameterText": "Output Configuration", "ParameterType": "String", "ValueId": "389019", "ValueText": "Positive"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "347431", "ValueText": "Fixed"},
+       {"ParameterId": 1065, "ParameterText": "Number of Regulators", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+       {"ParameterId": 573, "ParameterText": "Voltage - Input (Max)", "ParameterType": "String", "ValueId": "103542", "ValueText": "15V"},
+       {"ParameterId": 1779, "ParameterText": "Voltage - Output (Min/Fixed)", "ParameterType": "String", "ValueId": "174115", "ValueText": "3.3V"},
+       {"ParameterId": 1429, "ParameterText": "Voltage - Output (Max)", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2065, "ParameterText": "Voltage Dropout (Max)", "ParameterType": "String", "ValueId": "48818", "ValueText": "1.2V @ 800mA"},
+       {"ParameterId": 129, "ParameterText": "Current - Output", "ParameterType": "String", "ValueId": "286223", "ValueText": "800mA"},
+       {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "5 mA", "ValueText": "5 mA"},
+       {"ParameterId": 2196, "ParameterText": "Current - Supply (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "10 mA", "ValueText": "10 mA"},
+       {"ParameterId": 2064, "ParameterText": "PSRR", "ParameterType": "String", "ValueId": "277897", "ValueText": "75dB (120Hz)"},
+       {"ParameterId": 1880, "ParameterText": "Control Features", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2066, "ParameterText": "Protection Features", "ParameterType": "String", "ValueId": "382816", "ValueText": "Over Current, Over Temperature"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38908", "ValueText": "0°C ~ 125°C"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "413148", "ValueText": "TO-220-3"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "413148", "ValueText": "TO-220-3"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2025,
+         "Name": "Power Management (PMIC)",
+         "ChildCategories": [
+          {"CategoryId": 699, "Name": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:40:06.844675+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 699},
+    "retrieved_at": "2026-10-16T11:40:09.233607+00:00",
+    "answer_file": "categories/699.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["LM1117T-3.3"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 4,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LM1117T-3.3/NOPB",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LM1117T-3-3-NOPB/363593",
+       "DigiKeyProductNumber": "LM1117T-3.3/NOPB-ND",
+       "QuantityAvailable": 8791,
+       "Description": "IC REG LINEAR 3.3V 800MA TO220-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LD1117V33C",
+       "Manufacturer": {"Name": "STMicroelectronics"},
+       "ProductUrl": "/en/products/detail/stmicroelectronics/LD1117V33C/586013",
+       "DigiKeyProductNumber": "497-1492-5-ND",
+       "QuantityAvailable": 2156,
+       "Description": "IC REG LINEAR 3.3V 800MA TO220"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "MC33269T-3.3G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/MC33269T-3-3G/920880",
+       "DigiKeyProductNumber": "MC33269T-3.3GOS-ND",
+       "QuantityAvailable": 1283,
+       "Description": "IC REG LINEAR 3.3V 800MA TO220"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LD1117AV33",
+       "Manufacturer": {"Name": "STMicroelectronics"},
+       "ProductUrl": "/en/products/detail/stmicroelectronics/LD1117AV33/586006",
+       "DigiKeyProductNumber": "497-1485-5-ND",
+       "Description": "IC REG LINEAR 3.3V 1A TO220"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:40:14.022580+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "88c2a46b77757eefec3ea890316c586e87388c50",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:40:05.108679+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "a94497038d8310999c2b58841862bf9143f3c832",
+   "answer": {
+    "filters": {"1880": [], "129": [], "477": [], "2196": [], "1977": [], "69": []}
+   },
+   "retrieved_at": "2026-10-16T11:40:11.350685+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "cd5cb36fca234630d2b702a94bbecd15d03b26fa",
+   "answer": {
+    "candidates": {
+     "cand_becbe7bcb4": {
+      "reason": "DigiKey reported 8791 units available and lists this part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_5b3d6b9520": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status", "lifecycle status"]
+     },
+     "cand_de3b95ec4f": {
+      "reason": "DigiKey reported 2156 units available and lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_114cc7cd44": {
+      "reason": "DigiKey reported 1283 units available and lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     }
+    },
+    "unresolved_questions": ["What is the lifecycle status of each candidate?", "Are there any other specifications required for the application that are not provided in the evidence?", "Is there any additional information needed to determine if the candidates are suitable for the application?"]
+   },
+   "retrieved_at": "2026-10-16T11:40:53.313089+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cdf797c84a31e4c5d34099269f77886582bb24c8",
+   "answer": {
+    "filters": {"2196": [], "252": [], "16": [], "1291": [], "573": [], "1429": []}
+   },
+   "retrieved_at": "2026-10-16T11:40:56.408836+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "ab415a8fc143f4c083b31ce2fa6c8916740a8685",
+   "answer": {
+    "candidates": {
+     "cand_becbe7bcb4": {
+      "reason": "DigiKey lists this part as a 'Direct' substitute and reports 8791 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_5b3d6b9520": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status", "lifecycle status"]
+     },
+     "cand_de3b95ec4f": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute and reports 2156 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_114cc7cd44": {
+      "reason": "DigiKey lists this part as a 'Similar' substitute and reports 1283 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     }
+    },
+    "unresolved_questions": ["What is the supply voltage range for each candidate?", "What is the temperature range for each candidate?", "What is the package type for each candidate?"]
+   },
+   "retrieved_at": "2026-10-16T11:41:31.535976+00:00"
+  }
+ ]
+}

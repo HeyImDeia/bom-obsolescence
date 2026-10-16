@@ -1,0 +1,280 @@
+{
+ "subject": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+ "recorded_at": "2026-10-16T11:37:06.933464+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+    "state": "known",
+    "lifecycle_label": "NRND",
+    "risk_level": "Medium",
+    "risk_summary": "Medium: DigiKey lists this part as Not For New Designs.",
+    "explanation": "DigiKey lists this part as Not For New Designs (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_8c72eca459504c189fc445a7671a8eb4"],
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_8c72eca459504c189fc445a7671a8eb4",
+     "subject": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+     "claim": "DigiKey reports ProductStatus='Not For New Designs', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/tdk/C1005X6S1E224K050BC/2732797",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:35:14.329384+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_a01dec0e2172494882252d84ae413fb6",
+     "subject": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+     "claim": "DigiKey published a product change notification: PCN Part Status Change - Multiple Devices Life Cycle Status Change 10/Jan/2020.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/59/PCN_01102020.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:35:14.329384+00:00",
+     "published_on": "2026-10-15T15:43:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_40cc6be3a32040d5a84f6b8bc97a3c7b",
+     "subject": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Mult Dev EOL/NRND 1/Oct/2020.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/3604/EOL_MLCCs_10-2-2020_.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:35:14.329384+00:00",
+     "published_on": "2026-10-15T15:43:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_473c810c1ef24febb94cab2661d21a9b",
+     "subject": {"kind": "mpn", "value": "C1005X6S1E224K050BC", "namespace": "TDK"},
+     "claim": "DigiKey published a product change notification: PCN Part Number - MLCC Part Number Change 30/Nov/2012.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4844/PCN_445_Part_Number_Change.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:35:14.329384+00:00",
+     "published_on": "2026-10-15T15:43:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["C1005X6S1E224K050BC"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "C1005X6S1E224K050BC",
+      "Manufacturer": {"Id": 445, "Name": "TDK"},
+      "ProductStatus": {"Status": "Not For New Designs"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/tdk/C1005X6S1E224K050BC/2732797",
+      "QuantityAvailable": 33675,
+      "Description": {"ProductDescription": "CAP CER 0.22UF 25V X6S 0402", "DetailedDescription": "0.22 µF ±10% 25V Ceramic Capacitor X6S 0402 (1005 Metric)"},
+      "Parameters": [
+       {"ParameterId": 2049, "ParameterText": "Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "0.22 µF", "ValueText": "0.22 µF"},
+       {"ParameterId": 3, "ParameterText": "Tolerance", "ParameterType": "String", "ValueId": "1340", "ValueText": "±10%"},
+       {"ParameterId": 14, "ParameterText": "Voltage - Rated", "ParameterType": "String", "ValueId": "159247", "ValueText": "25V"},
+       {"ParameterId": 17, "ParameterText": "Temperature Coefficient", "ParameterType": "String", "ValueId": "422413", "ValueText": "X6S"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242904", "ValueText": "-55°C ~ 105°C"},
+       {"ParameterId": 5, "ParameterText": "Features", "ParameterType": "String", "ValueId": "366832", "ValueText": "Low ESL"},
+       {"ParameterId": 707, "ParameterText": "Ratings", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "350483", "ValueText": "General Purpose"},
+       {"ParameterId": 1531, "ParameterText": "Failure Rate", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409416", "ValueText": "Surface Mount, MLCC"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "39158", "ValueText": "0402 (1005 Metric)"},
+       {"ParameterId": 46, "ParameterText": "Size / Dimension", "ParameterType": "String", "ValueId": "6310", "ValueText": "0.039\" L x 0.020\" W (1.00mm x 0.50mm)"},
+       {"ParameterId": 1500, "ParameterText": "Height - Seated (Max)", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 1501, "ParameterText": "Thickness (Max)", "ParameterType": "String", "ValueId": "5314", "ValueText": "0.022\" (0.55mm)"},
+       {"ParameterId": 508, "ParameterText": "Lead Spacing", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 4, "ParameterText": "Lead Style", "ParameterType": "String", "ValueId": "1", "ValueText": "-"}
+      ],
+      "Category": {
+       "CategoryId": 3,
+       "Name": "Capacitors",
+       "ChildCategories": [
+        {"CategoryId": 60, "Name": "Ceramic Capacitors", "ChildCategories": []}
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:35:23.422778+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 60},
+    "retrieved_at": "2026-10-16T11:35:28.286645+00:00",
+    "answer_file": "categories/60.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["C1005X6S1E224K050BC"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 9,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C1005X7R1E224K050BB",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/C1005X7R1E224K050BB/4931428",
+       "DigiKeyProductNumber": "445-174421-2-ND",
+       "QuantityAvailable": 190000,
+       "Description": "CAP CER 0.22UF 25V X7R 0402"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C1005X7R1E224K050BB",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/C1005X7R1E224K050BB/4931428",
+       "DigiKeyProductNumber": "445-174421-1-ND",
+       "QuantityAvailable": 4027,
+       "Description": "CAP CER 0.22UF 25V X7R 0402"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C1005X7R1E224K050BB",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/C1005X7R1E224K050BB/4931428",
+       "DigiKeyProductNumber": "445-174421-6-ND",
+       "Description": "CAP CER 0.22UF 25V X7R 0402"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C1005X7R1V224K050BC",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/C1005X7R1V224K050BC/4931432",
+       "DigiKeyProductNumber": "445-174211-2-ND",
+       "QuantityAvailable": 150000,
+       "Description": "CAP CER 0.22UF 35V X7R 0402"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C1005X7R1V224K050BC",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/C1005X7R1V224K050BC/4931432",
+       "DigiKeyProductNumber": "445-174211-1-ND",
+       "QuantityAvailable": 9909,
+       "Description": "CAP CER 0.22UF 35V X7R 0402"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C1005X7R1V224K050BC",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/C1005X7R1V224K050BC/4931432",
+       "DigiKeyProductNumber": "445-174211-6-ND",
+       "Description": "CAP CER 0.22UF 35V X7R 0402"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "GRT155C81E224KE01D",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRT155C81E224KE01D/5416667",
+       "DigiKeyProductNumber": "490-12245-2-ND",
+       "Description": "CAP CER 0.22UF 25V X6S 0402"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "GRT155C81E224KE01D",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRT155C81E224KE01D/5416667",
+       "DigiKeyProductNumber": "490-12245-1-ND",
+       "QuantityAvailable": 2638,
+       "Description": "CAP CER 0.22UF 25V X6S 0402"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "GRT155C81E224KE01D",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRT155C81E224KE01D/5416667",
+       "DigiKeyProductNumber": "490-12245-6-ND",
+       "Description": "CAP CER 0.22UF 25V X6S 0402"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:35:32.292801+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "7308464f9571f5ad9fd2ccbc7708158beb93cd1f",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:35:21.765852+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "ca81e2745e68eb7e0fc943bf71d03d907694f49d",
+   "answer": {
+    "filters": {"405": [], "2049": [], "1531": [], "5": [], "1500": [], "508": []}
+   },
+   "retrieved_at": "2026-10-16T11:35:30.572419+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "9640ca2c619bb37e5a7968d24e51a9afb882138a",
+   "answer": {
+    "candidates": {
+     "cand_65960913b7": {
+      "reason": "DigiKey reports 2638 units available and lists this part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_181182ae76": {
+      "reason": "DigiKey reports 190000 units available and lists this part as a 'Upgrade' substitute.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_05c67f4683": {
+      "reason": "DigiKey reports 150000 units available and lists this part as a 'Upgrade' substitute.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["What is the lifecycle status of each candidate?", "What are the published specifications for each candidate?", "Are the 'Direct' and 'Upgrade' substitute designations based on technical equivalence or marketing classification?", "What are the exact electrical characteristics of each candidate?"]
+   },
+   "retrieved_at": "2026-10-16T11:36:08.361035+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "6602a530d56ae60e55ac7d0a9976ea9ed556d781",
+   "answer": {
+    "filters": {"252": [], "16": [], "17": [], "14": [], "405": [], "2049": []}
+   },
+   "retrieved_at": "2026-10-16T11:36:11.548464+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "e81a25f929c9ec8f37f7d17b791673cf09d0d543",
+   "answer": {
+    "candidates": {
+     "cand_65960913b7": {
+      "reason": "DigiKey reported 2638 units available and lists this part as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_181182ae76": {
+      "reason": "DigiKey reported 190000 units available and lists this part as a 'Upgrade' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_05c67f4683": {
+      "reason": "DigiKey reported 150000 units available and lists this part as a 'Upgrade' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["What is the supply_voltage_range for GRT155C81E224KE01D?", "What is the temperature_range for GRT155C81E224KE01D?", "What is the package for GRT155C81E224KE01D?", "What is the supply_voltage_range for C1005X7R1E224K050BB?", "What is the temperature_range for C1005X7R1E224K050BB?"]
+   },
+   "retrieved_at": "2026-10-16T11:37:06.931003+00:00"
+  }
+ ]
+}

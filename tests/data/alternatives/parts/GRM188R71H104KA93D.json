@@ -1,0 +1,923 @@
+{
+ "subject": {"kind": "mpn", "value": "GRM188R71H104KA93D", "namespace": "Murata Electronics"},
+ "recorded_at": "2026-10-16T11:35:12.815511+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "GRM188R71H104KA93D", "namespace": "Murata Electronics"},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete; last buy date passed 2019-03-31.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16). The last buy date 2019-03-31 has passed.",
+    "evidence_ids": ["ev_2fa4760e5186499dbb3dcc73bb1630df"],
+    "last_buy_date": "2019-03-31",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_2fa4760e5186499dbb3dcc73bb1630df",
+     "subject": {"kind": "mpn", "value": "GRM188R71H104KA93D", "namespace": "Murata Electronics"},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False, DateLastBuyChance='2019-03-31T05:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587143",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:31:46.536138+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_7ed0ce7fdbaa4b048adb48fc3f4a6526",
+     "subject": {"kind": "mpn", "value": "GRM188R71H104KA93D", "namespace": "Murata Electronics"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - GR ZRA Series 26/Mar/2018.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2590/HEMCG2-2681b%203.26.2018.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:31:46.536138+00:00",
+     "published_on": "2026-10-15T15:44:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_571c0c04ce2e43b7b4dc74508cce1fac",
+     "subject": {"kind": "mpn", "value": "GRM188R71H104KA93D", "namespace": "Murata Electronics"},
+     "claim": "DigiKey published a product change notification: PCN Assembly/Origin - GRM Series Production Capacity 31/Jul/2023.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5507/D06517-A-A2127.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:31:46.536138+00:00",
+     "published_on": "2025-04-05T04:55:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_8095151420b04697919693134c321cf9",
+     "subject": {"kind": "mpn", "value": "GRM188R71H104KA93D", "namespace": "Murata Electronics"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:31:46.536138+00:00",
+     "published_on": "2018-04-05T13:27:15Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["GRM188R71H104KA93D"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "GRM188R71H104KA93D",
+      "Manufacturer": {"Id": 490, "Name": "Murata Electronics"},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71H104KA93D/587143",
+      "Description": {"ProductDescription": "CAP CER 0.1UF 50V X7R 0603", "DetailedDescription": "0.1 µF ±10% 50V Ceramic Capacitor X7R 0603 (1608 Metric)"},
+      "Parameters": [
+       {"ParameterId": 2049, "ParameterText": "Capacitance", "ParameterType": "UnitOfMeasure", "ValueId": "0.1 µF", "ValueText": "0.1 µF"},
+       {"ParameterId": 3, "ParameterText": "Tolerance", "ParameterType": "String", "ValueId": "1340", "ValueText": "±10%"},
+       {"ParameterId": 14, "ParameterText": "Voltage - Rated", "ParameterType": "String", "ValueId": "238738", "ValueText": "50V"},
+       {"ParameterId": 17, "ParameterText": "Temperature Coefficient", "ParameterType": "String", "ValueId": "422415", "ValueText": "X7R"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242918", "ValueText": "-55°C ~ 125°C"},
+       {"ParameterId": 5, "ParameterText": "Features", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 707, "ParameterText": "Ratings", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 405, "ParameterText": "Applications", "ParameterType": "String", "ValueId": "350483", "ValueText": "General Purpose"},
+       {"ParameterId": 1531, "ParameterText": "Failure Rate", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409416", "ValueText": "Surface Mount, MLCC"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "39246", "ValueText": "0603 (1608 Metric)"},
+       {"ParameterId": 46, "ParameterText": "Size / Dimension", "ParameterType": "String", "ValueId": "7802", "ValueText": "0.063\" L x 0.031\" W (1.60mm x 0.80mm)"},
+       {"ParameterId": 1500, "ParameterText": "Height - Seated (Max)", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 1501, "ParameterText": "Thickness (Max)", "ParameterType": "String", "ValueId": "6031", "ValueText": "0.035\" (0.90mm)"},
+       {"ParameterId": 508, "ParameterText": "Lead Spacing", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 4, "ParameterText": "Lead Style", "ParameterType": "String", "ValueId": "1", "ValueText": "-"}
+      ],
+      "Category": {
+       "CategoryId": 3,
+       "Name": "Capacitors",
+       "ChildCategories": [
+        {"CategoryId": 60, "Name": "Ceramic Capacitors", "ChildCategories": []}
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:32:03.651625+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 60},
+    "retrieved_at": "2026-10-16T11:32:07.059374+00:00",
+    "answer_file": "categories/60.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["GRM188R71H104KA93D"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 81,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CC0603KRX7R9BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KRX7R9BB104/2103082",
+       "DigiKeyProductNumber": "311-1344-2-ND",
+       "QuantityAvailable": 4515404,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CC0603KRX7R9BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KRX7R9BB104/2103082",
+       "DigiKeyProductNumber": "311-1344-1-ND",
+       "QuantityAvailable": 26,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CC0603KRX7R9BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KRX7R9BB104/2103082",
+       "DigiKeyProductNumber": "311-1344-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RACTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RACTU/1465594",
+       "DigiKeyProductNumber": "399-C0603C104K5RACTUTR-ND",
+       "QuantityAvailable": 4081785,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RACTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RACTU/1465594",
+       "DigiKeyProductNumber": "399-C0603C104K5RACTUCT-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RACTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RACTU/1465594",
+       "DigiKeyProductNumber": "399-C0603C104K5RACTUDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RAC7411",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RAC7411/3317013",
+       "DigiKeyProductNumber": "399-C0603C104K5RAC7411TR-ND",
+       "QuantityAvailable": 1585000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RAC7411",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RAC7411/3317013",
+       "DigiKeyProductNumber": "399-C0603C104K5RAC7411CT-ND",
+       "QuantityAvailable": 488,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RAC7411",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RAC7411/3317013",
+       "DigiKeyProductNumber": "399-C0603C104K5RAC7411DKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CC0603KRX7R0BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KRX7R0BB104/3476111",
+       "DigiKeyProductNumber": "311-1523-2-ND",
+       "QuantityAvailable": 1115305,
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CC0603KRX7R0BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KRX7R0BB104/3476111",
+       "DigiKeyProductNumber": "311-1523-1-ND",
+       "QuantityAvailable": 122,
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CC0603KRX7R0BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KRX7R0BB104/3476111",
+       "DigiKeyProductNumber": "311-1523-6-ND",
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "KGM15BR71H104JT",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104JT/1600043",
+       "DigiKeyProductNumber": "478-KGM15BR71H104JTTR-ND",
+       "QuantityAvailable": 552000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "KGM15BR71H104JT",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104JT/1600043",
+       "DigiKeyProductNumber": "478-KGM15BR71H104JTCT-ND",
+       "QuantityAvailable": 2464,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "KGM15BR71H104JT",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104JT/1600043",
+       "DigiKeyProductNumber": "478-KGM15BR71H104JTDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C0603C104J5RACTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104J5RACTU/2199772",
+       "DigiKeyProductNumber": "399-C0603C104J5RACTUTR-ND",
+       "QuantityAvailable": 364000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C0603C104J5RACTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104J5RACTU/2199772",
+       "DigiKeyProductNumber": "399-C0603C104J5RACTUCT-ND",
+       "QuantityAvailable": 3356,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C0603C104J5RACTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104J5RACTU/2199772",
+       "DigiKeyProductNumber": "399-C0603C104J5RACTUDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "GRM188R72A104KA35D",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRM188R72A104KA35D/702549",
+       "DigiKeyProductNumber": "490-3285-2-ND",
+       "QuantityAvailable": 311000,
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "GRM188R72A104KA35D",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRM188R72A104KA35D/702549",
+       "DigiKeyProductNumber": "490-3285-1-ND",
+       "QuantityAvailable": 584,
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "GRM188R72A104KA35D",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRM188R72A104KA35D/702549",
+       "DigiKeyProductNumber": "490-3285-6-ND",
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CC0603KPX7R9BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KPX7R9BB104/5883700",
+       "DigiKeyProductNumber": "311-3567-2-ND",
+       "QuantityAvailable": 255000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CC0603KPX7R9BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KPX7R9BB104/5883700",
+       "DigiKeyProductNumber": "311-3567-1-ND",
+       "QuantityAvailable": 7448,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CC0603KPX7R9BB104",
+       "Manufacturer": {"Name": "YAGEO"},
+       "ProductUrl": "/en/products/detail/yageo/CC0603KPX7R9BB104/5883700",
+       "DigiKeyProductNumber": "311-3567-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "GRM188R72A104KA35J",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRM188R72A104KA35J/2612562",
+       "DigiKeyProductNumber": "490-6439-2-ND",
+       "QuantityAvailable": 160000,
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "GRM188R72A104KA35J",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRM188R72A104KA35J/2612562",
+       "DigiKeyProductNumber": "490-6439-1-ND",
+       "QuantityAvailable": 1419,
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "GRM188R72A104KA35J",
+       "Manufacturer": {"Name": "Murata Electronics"},
+       "ProductUrl": "/en/products/detail/murata-electronics/GRM188R72A104KA35J/2612562",
+       "DigiKeyProductNumber": "490-6439-6-ND",
+       "Description": "CAP CER 0.1UF 100V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LD035C104KAB2A",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/LD035C104KAB2A/1564845",
+       "DigiKeyProductNumber": "478-5794-2-ND",
+       "QuantityAvailable": 88000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LD035C104KAB2A",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/LD035C104KAB2A/1564845",
+       "DigiKeyProductNumber": "478-5794-1-ND",
+       "QuantityAvailable": 569,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LD035C104KAB2A",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/LD035C104KAB2A/1564845",
+       "DigiKeyProductNumber": "478-5794-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RACTM",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RACTM/3317023",
+       "DigiKeyProductNumber": "399-C0603C104K5RAC7013TR-ND",
+       "QuantityAvailable": 68000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RACTM",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RACTM/3317023",
+       "DigiKeyProductNumber": "399-C0603C104K5RAC7013CT-ND",
+       "QuantityAvailable": 1586,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RACTM",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RACTM/3317023",
+       "DigiKeyProductNumber": "399-C0603C104K5RAC7013DKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "885012206095",
+       "Manufacturer": {"Name": "Würth Elektronik"},
+       "ProductUrl": "/en/products/detail/würth-elektronik/885012206095/5453868",
+       "DigiKeyProductNumber": "732-8013-2-ND",
+       "QuantityAvailable": 47090,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "885012206095",
+       "Manufacturer": {"Name": "Würth Elektronik"},
+       "ProductUrl": "/en/products/detail/würth-elektronik/885012206095/5453868",
+       "DigiKeyProductNumber": "732-8013-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "885012206095",
+       "Manufacturer": {"Name": "Würth Elektronik"},
+       "ProductUrl": "/en/products/detail/würth-elektronik/885012206095/5453868",
+       "DigiKeyProductNumber": "732-8013-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "VJ0603Y104KXAAC",
+       "Manufacturer": {"Name": "Vishay Vitramon"},
+       "ProductUrl": "/en/products/detail/vishay-vitramon/VJ0603Y104KXAAC/8305314",
+       "DigiKeyProductNumber": "720-1848-2-ND",
+       "QuantityAvailable": 44000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "VJ0603Y104KXAAC",
+       "Manufacturer": {"Name": "Vishay Vitramon"},
+       "ProductUrl": "/en/products/detail/vishay-vitramon/VJ0603Y104KXAAC/8305314",
+       "DigiKeyProductNumber": "720-1848-1-ND",
+       "QuantityAvailable": 943,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "VJ0603Y104KXAAC",
+       "Manufacturer": {"Name": "Vishay Vitramon"},
+       "ProductUrl": "/en/products/detail/vishay-vitramon/VJ0603Y104KXAAC/8305314",
+       "DigiKeyProductNumber": "720-1848-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "KGM15BR71H104KM",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104KM/1600047",
+       "DigiKeyProductNumber": "478-KGM15BR71H104KMTR-ND",
+       "QuantityAvailable": 15000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "KGM15BR71H104KM",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104KM/1600047",
+       "DigiKeyProductNumber": "478-KGM15BR71H104KMCT-ND",
+       "QuantityAvailable": 28364,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "KGM15BR71H104KM",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104KM/1600047",
+       "DigiKeyProductNumber": "478-KGM15BR71H104KMDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RALTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RALTU/1850252",
+       "DigiKeyProductNumber": "399-C0603C104K5RALTUTR-ND",
+       "QuantityAvailable": 32000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RALTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RALTU/1850252",
+       "DigiKeyProductNumber": "399-C0603C104K5RALTUCT-ND",
+       "QuantityAvailable": 1954,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "C0603C104K5RALTU",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104K5RALTU/1850252",
+       "DigiKeyProductNumber": "399-C0603C104K5RALTUDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C0603C104J5RACTM",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104J5RACTM/3317000",
+       "DigiKeyProductNumber": "399-7336-2-ND",
+       "QuantityAvailable": 20000,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C0603C104J5RACTM",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104J5RACTM/3317000",
+       "DigiKeyProductNumber": "399-7336-1-ND",
+       "QuantityAvailable": 2961,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "C0603C104J5RACTM",
+       "Manufacturer": {"Name": "KEMET"},
+       "ProductUrl": "/en/products/detail/kemet/C0603C104J5RACTM/3317000",
+       "DigiKeyProductNumber": "399-7336-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "0603BB104K500YT",
+       "Manufacturer": {"Name": "Knowles Novacap"},
+       "ProductUrl": "/en/products/detail/knowles-novacap/0603BB104K500YT/7304093",
+       "DigiKeyProductNumber": "1763-1174-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "0603BB104K500YT",
+       "Manufacturer": {"Name": "Knowles Novacap"},
+       "ProductUrl": "/en/products/detail/knowles-novacap/0603BB104K500YT/7304093",
+       "DigiKeyProductNumber": "1763-1174-1-ND",
+       "QuantityAvailable": 3596,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "0603BB104K500YT",
+       "Manufacturer": {"Name": "Knowles Novacap"},
+       "ProductUrl": "/en/products/detail/knowles-novacap/0603BB104K500YT/7304093",
+       "DigiKeyProductNumber": "1763-1174-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "KGM15BR71H104KT",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104KT/1600046",
+       "DigiKeyProductNumber": "478-KGM15BR71H104KTTR-ND",
+       "QuantityAvailable": 142,
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "KGM15BR71H104KT",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104KT/1600046",
+       "DigiKeyProductNumber": "478-KGM15BR71H104KTCT-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "KGM15BR71H104KT",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/KGM15BR71H104KT/1600046",
+       "DigiKeyProductNumber": "478-KGM15BR71H104KTDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "06035C104KAJ2A",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/06035C104KAJ2A/1600044",
+       "DigiKeyProductNumber": "478-06035C104KAJ2ATR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "AU035C104KA76A",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/AU035C104KA76A/3082739",
+       "DigiKeyProductNumber": "AU035C104KA76A-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NFNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NFNC/3887592",
+       "DigiKeyProductNumber": "1276-1934-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NFNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NFNC/3887592",
+       "DigiKeyProductNumber": "1276-1934-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NFNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NFNC/3887592",
+       "DigiKeyProductNumber": "1276-1934-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNC/3886658",
+       "DigiKeyProductNumber": "1276-1000-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNC/3886658",
+       "DigiKeyProductNumber": "1276-1000-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNC/3886658",
+       "DigiKeyProductNumber": "1276-1000-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNND",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNND/3894273",
+       "DigiKeyProductNumber": "1276-CL10B104KB8NNNDTR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNND",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNND/3894273",
+       "DigiKeyProductNumber": "1276-CL10B104KB8NNNDCT-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNND",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNND/3894273",
+       "DigiKeyProductNumber": "1276-CL10B104KB8NNNDDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNNL",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNL/3894274",
+       "DigiKeyProductNumber": "1276-CL10B104KB8NNNLTR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNNL",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNL/3894274",
+       "DigiKeyProductNumber": "1276-CL10B104KB8NNNLCT-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNNL",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNNL/3894274",
+       "DigiKeyProductNumber": "1276-CL10B104KB8NNNLDKR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNWC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNWC/3887593",
+       "DigiKeyProductNumber": "1276-1935-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNWC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNWC/3887593",
+       "DigiKeyProductNumber": "1276-1935-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "CL10B104KB8NNWC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104KB8NNWC/3887593",
+       "DigiKeyProductNumber": "1276-1935-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "TDCP500W104K1GV001T",
+       "Manufacturer": {"Name": "Johanson Dielectrics Inc."},
+       "ProductUrl": "/en/products/detail/johanson-dielectrics-inc/TDCP500W104K1GV001T/1859406",
+       "DigiKeyProductNumber": "709-TDCP500W104K1GV001TTR-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "UMK107B7104KA-T",
+       "Manufacturer": {"Name": "Taiyo Yuden"},
+       "ProductUrl": "/en/products/detail/taiyo-yuden/UMK107B7104KA-T/930595",
+       "DigiKeyProductNumber": "587-1243-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "UMK107B7104KA-T",
+       "Manufacturer": {"Name": "Taiyo Yuden"},
+       "ProductUrl": "/en/products/detail/taiyo-yuden/UMK107B7104KA-T/930595",
+       "DigiKeyProductNumber": "587-1243-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "UMK107B7104KA-T",
+       "Manufacturer": {"Name": "Taiyo Yuden"},
+       "ProductUrl": "/en/products/detail/taiyo-yuden/UMK107B7104KA-T/930595",
+       "DigiKeyProductNumber": "587-1243-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "AU035C104JA72A",
+       "Manufacturer": {"Name": "KYOCERA AVX"},
+       "ProductUrl": "/en/products/detail/kyocera-avx/AU035C104JA72A/3082738",
+       "DigiKeyProductNumber": "AU035C104JA72A-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CGJ3E2X7R1H104K080AA",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/CGJ3E2X7R1H104K080AA/2812542",
+       "DigiKeyProductNumber": "445-8122-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CGJ3E2X7R1H104K080AA",
+       "Manufacturer": {"Name": "TDK"},
+       "ProductUrl": "/en/products/detail/tdk/CGJ3E2X7R1H104K080AA/2812542",
+       "DigiKeyProductNumber": "445-8122-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CL10B104JB8NNNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104JB8NNNC/3886691",
+       "DigiKeyProductNumber": "1276-1033-2-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CL10B104JB8NNNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104JB8NNNC/3886691",
+       "DigiKeyProductNumber": "1276-1033-1-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      },
+      {
+       "SubstituteType": "Upgrade",
+       "ManufacturerProductNumber": "CL10B104JB8NNNC",
+       "Manufacturer": {"Name": "Samsung Electro-Mechanics"},
+       "ProductUrl": "/en/products/detail/samsung-electro-mechanics/CL10B104JB8NNNC/3886691",
+       "DigiKeyProductNumber": "1276-1033-6-ND",
+       "Description": "CAP CER 0.1UF 50V X7R 0603"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:32:11.350047+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "d81176749d080802eef8173b6506c30e9079f16e",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:32:00.248757+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "ca81e2745e68eb7e0fc943bf71d03d907694f49d",
+   "answer": {
+    "filters": {"405": [], "2049": [], "1531": [], "5": [], "1500": [], "508": []}
+   },
+   "retrieved_at": "2026-10-16T11:32:09.845793+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "7b8a098c289e69986b39891d8a292b5008322ebd",
+   "answer": {
+    "candidates": {
+     "cand_1c01ce99d1": {
+      "reason": "DigiKey lists the part as a 'Direct' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     },
+     "cand_de21fe1cfe": {
+      "reason": "DigiKey reported 3596 units available and lists the part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_9803e6b6a7": {
+      "reason": "DigiKey reported 47090 units available and lists the part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_d3b39af413": {
+      "reason": "DigiKey lists the part as a 'Direct' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     },
+     "cand_366293da44": {
+      "reason": "DigiKey reported 1585000 units available and lists the part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_c794f9c5d2": {
+      "reason": "DigiKey reported 68000 units available and lists the part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_489f5c999e": {
+      "reason": "DigiKey reported 4081785 units available and lists the part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_1694ad3643": {
+      "reason": "DigiKey reported 32000 units available and lists the part as a 'Direct' substitute.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     }
+    },
+    "unresolved_questions": ["What is the lifecycle status of each candidate?", "Are there any additional specifications or parameters that are critical for the application and are missing from the sources?", "Are there any package or unit name differences that may affect compatibility?"]
+   },
+   "retrieved_at": "2026-10-16T11:33:16.281937+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "6602a530d56ae60e55ac7d0a9976ea9ed556d781",
+   "answer": {
+    "filters": {"252": [], "16": [], "17": [], "14": [], "405": [], "2049": []}
+   },
+   "retrieved_at": "2026-10-16T11:33:20.626389+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "fc6fe5b9e44d67b756263b6208e23b91b266eb7e",
+   "answer": {
+    "candidates": {
+     "cand_1c01ce99d1": {
+      "reason": "DigiKey lists the part 06035C104KAJ2A from KYOCERA AVX as a 'Direct' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     },
+     "cand_de21fe1cfe": {
+      "reason": "DigiKey reported 3596 units available for the part 0603BB104K500YT from Knowles Novacap and lists it as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_9803e6b6a7": {
+      "reason": "DigiKey reported 47090 units available for the part 885012206095 from Würth Elektronik and lists it as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_d3b39af413": {
+      "reason": "DigiKey lists the part AU035C104KA76A from KYOCERA AVX as a 'Direct' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     },
+     "cand_366293da44": {
+      "reason": "DigiKey reported 1585000 units available for the part C0603C104K5RAC7411 from KEMET and lists it as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_c794f9c5d2": {
+      "reason": "DigiKey reported 68000 units available for the part C0603C104K5RACTM from KEMET and lists it as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_489f5c999e": {
+      "reason": "DigiKey reported 4081785 units available for the part C0603C104K5RACTU from KEMET and lists it as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     },
+     "cand_1694ad3643": {
+      "reason": "DigiKey reported 32000 units available for the part C0603C104K5RALTU from KEMET and lists it as a 'Direct' substitute.",
+      "missing_information": ["published specifications", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["What are the supply voltage range, temperature range, and package specifications for each candidate?", "Are the supply voltage range, temperature range, and package specifications of the candidates compatible with the original part?", "Are there any other specifications that may affect compatibility that are not included in the evidence?"]
+   },
+   "retrieved_at": "2026-10-16T11:35:12.814466+00:00"
+  }
+ ]
+}

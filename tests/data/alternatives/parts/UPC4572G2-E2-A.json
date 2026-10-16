@@ -1,0 +1,220 @@
+{
+ "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+ "recorded_at": "2026-10-16T11:50:31.290517+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+    "state": "known",
+    "lifecycle_label": "EOL",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Last Time Buy; last buy date 2027-01-31 (in 3 months).",
+    "explanation": "DigiKey lists this part as Last Time Buy (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_09d796eda64e44288fc96f9cef543f8c"],
+    "last_buy_date": "2027-01-31",
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_09d796eda64e44288fc96f9cef543f8c",
+     "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+     "claim": "DigiKey reports ProductStatus='Last Time Buy', EndOfLife=True, Discontinued=False, DateLastBuyChance='2027-01-31T06:00:00+00:00'.",
+     "source_locator": "https://www.digikey.com/en/products/detail/renesas-electronics-corporation/UPC4572G2-E2-A/16008827",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:49:21.435362+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_46807bbbf60f452b95e955365ae2dceb",
+     "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+     "claim": "DigiKey published a product change notification: PCN Packaging - Mult Devs Label Update 08/Dec/2025.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/PA230003_R1.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:49:21.435362+00:00",
+     "published_on": "2026-10-15T17:17:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_784c2c70e0264f32a769fad88993c729",
+     "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - OBS 20/JUL/2026.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9017/EOL260017.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:49:21.435362+00:00",
+     "published_on": "2026-10-12T14:03:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_54cfc454e90346b3ac981e990898c0aa",
+     "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+     "claim": "DigiKey published a product change notification: PCN Other - Label Implementation 02/DEC/2025.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8286/RAA-A-25-0001.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:49:21.435362+00:00",
+     "published_on": "2026-10-08T03:53:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_a867a819e6d1444095f9295ce47cfe03",
+     "subject": {"kind": "mpn", "value": "UPC4572G2-E2-A", "namespace": "Renesas Electronics Corporation"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:49:21.435362+00:00",
+     "published_on": "2026-08-12T13:22:36Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["UPC4572G2-E2-A"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "UPC4572G2-E2-A",
+      "Manufacturer": {"Id": 20, "Name": "Renesas Electronics Corporation"},
+      "ProductStatus": {"Status": "Last Time Buy"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/renesas-electronics-corporation/UPC4572G2-E2-A/16008827",
+      "QuantityAvailable": 2497,
+      "Description": {"ProductDescription": "IC OP AMP 2CH 8-SOP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Push-Pull 8-SOP"},
+      "Parameters": [
+       {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+       {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "390971", "ValueText": "Push-Pull"},
+       {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "267597", "ValueText": "6V/µs"},
+       {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "16 MHz", "ValueText": "16 MHz"},
+       {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "100 nA", "ValueText": "100 nA"},
+       {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "300 µV", "ValueText": "300 µV"},
+       {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "484112", "ValueText": "2.25mA (x2 Channels)"},
+       {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "20 mA", "ValueText": "20 mA"},
+       {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4 V", "ValueText": "4 V"},
+       {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "14 V", "ValueText": "14 V"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "139425", "ValueText": "-20°C ~ 80°C (TA)"},
+       {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294931", "ValueText": "8-SOIC (0.173\", 4.40mm Width)"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294976", "ValueText": "8-SOP"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2018,
+         "Name": "Linear",
+         "ChildCategories": [
+          {
+           "CategoryId": 2034,
+           "Name": "Amplifiers",
+           "ChildCategories": [
+            {"CategoryId": 687, "Name": "Instrumentation, Op Amps, Buffer Amps", "ChildCategories": []}
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:49:29.031814+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 687},
+    "retrieved_at": "2026-10-16T11:49:33.839263+00:00",
+    "answer_file": "categories/687.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["UPC4572G2-E2-A"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 1,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "MFR Recommended",
+       "ManufacturerProductNumber": "UPC4572G2-E2-AP",
+       "Manufacturer": {"Name": "Renesas Electronics Corporation"},
+       "ProductUrl": "/en/products/detail/renesas-electronics-corporation/UPC4572G2-E2-AP/29275792",
+       "DigiKeyProductNumber": "559-UPC4572G2-E2-APTR-ND",
+       "Description": "IC OP AMP 2CH 8-SOP"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:49:41.120952+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "e5254f59beb956ec4aee995791d42777f6d46d01",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:49:27.097651+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "112c72a39258d7f70b35df8c15b7e800d795642f",
+   "answer": {
+    "filters": {"2153": [], "161": [], "974": [], "2115": [], "449": [], "658": []}
+   },
+   "retrieved_at": "2026-10-16T11:49:35.823430+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "f395f37e752b26a8c6f4d46c0012f756cee2df6d",
+   "answer": {
+    "candidates": {
+     "cand_e86f509780": {
+      "reason": "DigiKey lists the part UPC4572G2-E2-AP as a 'MFR Recommended' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     }
+    },
+    "unresolved_questions": ["Is the 'MFR Recommended' status sufficient for the application?", "Is the part UPC4572G2-E2-AP available in the required package or quantity?", "Are there any other specifications required that are not provided in the evidence?"]
+   },
+   "retrieved_at": "2026-10-16T11:50:04.149026+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cf49cf0d9c0c915c0eed9b2437adc0c8f10d1962",
+   "answer": {
+    "filters": {"2610": [], "2609": [], "449": [], "252": [], "16": [], "1291": []}
+   },
+   "retrieved_at": "2026-10-16T11:50:08.635310+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "46c66c8d586d0cd5d89c45c834a1f29e7528469b",
+   "answer": {
+    "candidates": {
+     "cand_e86f509780": {
+      "reason": "DigiKey lists this part as a 'MFR Recommended' substitute.",
+      "missing_information": ["distributor stock", "distributor stock", "distributor stock"]
+     }
+    },
+    "unresolved_questions": ["What is the supply_voltage_range for the part UPC4572G2-E2-AP?", "What is the temperature_range for the part UPC4572G2-E2-AP?", "What is the package for the part UPC4572G2-E2-AP?"]
+   },
+   "retrieved_at": "2026-10-16T11:50:31.289357+00:00"
+  }
+ ]
+}

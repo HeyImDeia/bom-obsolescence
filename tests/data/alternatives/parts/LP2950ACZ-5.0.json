@@ -1,0 +1,301 @@
+{
+ "subject": {"kind": "mpn", "value": "LP2950ACZ-5.0", "namespace": "onsemi"},
+ "recorded_at": "2026-10-16T11:44:08.011159+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "LP2950ACZ-5.0", "namespace": "onsemi"},
+    "state": "known",
+    "lifecycle_label": "OBSOLETE",
+    "risk_level": "High",
+    "risk_summary": "High: DigiKey lists this part as Obsolete.",
+    "explanation": "DigiKey lists this part as Obsolete (retrieved 2026-10-16).",
+    "evidence_ids": ["ev_162127f8b01d487a92969498f00f221b"],
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_162127f8b01d487a92969498f00f221b",
+     "subject": {"kind": "mpn", "value": "LP2950ACZ-5.0", "namespace": "onsemi"},
+     "claim": "DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/onsemi/LP2950ACZ-5-0/597732",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:41:33.067523+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    },
+    {
+     "evidence_id": "ev_960e3bf9307e4c7eac8ac8f03a47bbdd",
+     "subject": {"kind": "mpn", "value": "LP2950ACZ-5.0", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - UNKNOWN.",
+     "source_locator": "UNKNOWN",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:41:33.067523+00:00",
+     "published_on": "1858-11-17T00:00:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    },
+    {
+     "evidence_id": "ev_0c41f69c6d434698a7b373a65e2e4b43",
+     "subject": {"kind": "mpn", "value": "LP2950ACZ-5.0", "namespace": "onsemi"},
+     "claim": "DigiKey published a product change notification: PCN Obsolescence/EOL - Multiple Devices 27/Jun/2007.",
+     "source_locator": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/974/PD16004.pdf",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:41:33.067523+00:00",
+     "published_on": "2026-10-09T07:42:00Z",
+     "effective_on": null,
+     "limitations": ["The PCN release date is not necessarily the change's effective date."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["LP2950ACZ-5.0"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "LP2950ACZ-5.0",
+      "Manufacturer": {"Id": 488, "Name": "onsemi"},
+      "ProductStatus": {"Status": "Obsolete"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/LP2950ACZ-5-0/597732",
+      "Description": {"ProductDescription": "IC REG LINEAR 5V 100MA TO92", "DetailedDescription": "Linear Voltage Regulator IC Positive Fixed 1 Output 100mA TO-92 (TO-226)"},
+      "Parameters": [
+       {"ParameterId": 255, "ParameterText": "Output Configuration", "ParameterType": "String", "ValueId": "389019", "ValueText": "Positive"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "347431", "ValueText": "Fixed"},
+       {"ParameterId": 1065, "ParameterText": "Number of Regulators", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+       {"ParameterId": 573, "ParameterText": "Voltage - Input (Max)", "ParameterType": "String", "ValueId": "184598", "ValueText": "30V"},
+       {"ParameterId": 1779, "ParameterText": "Voltage - Output (Min/Fixed)", "ParameterType": "String", "ValueId": "249171", "ValueText": "5V"},
+       {"ParameterId": 1429, "ParameterText": "Voltage - Output (Max)", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2065, "ParameterText": "Voltage Dropout (Max)", "ParameterType": "String", "ValueId": "23897", "ValueText": "0.45V @ 100mA"},
+       {"ParameterId": 129, "ParameterText": "Current - Output", "ParameterType": "String", "ValueId": "68833", "ValueText": "100mA"},
+       {"ParameterId": 477, "ParameterText": "Current - Quiescent (Iq)", "ParameterType": "UnitOfMeasure", "ValueId": "120 µA", "ValueText": "120 µA"},
+       {"ParameterId": 2196, "ParameterText": "Current - Supply (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "12 mA", "ValueText": "12 mA"},
+       {"ParameterId": 2064, "ParameterText": "PSRR", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 1880, "ParameterText": "Control Features", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 2066, "ParameterText": "Protection Features", "ParameterType": "String", "ValueId": "382816", "ValueText": "Over Current, Over Temperature"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212478", "ValueText": "-40°C ~ 125°C"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "413306", "ValueText": "TO-226-3, TO-92-3 Long Body"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "413705", "ValueText": "TO-92 (TO-226)"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2025,
+         "Name": "Power Management (PMIC)",
+         "ChildCategories": [
+          {"CategoryId": 699, "Name": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators", "ChildCategories": []}
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:41:45.665319+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 699},
+    "retrieved_at": "2026-10-16T11:41:50.395762+00:00",
+    "answer_file": "categories/699.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["LP2950ACZ-5.0"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 9,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LP2950ACZ-5.0/NOPB",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LP2950ACZ-5-0-NOPB/148221",
+       "DigiKeyProductNumber": "LP2950ACZ-5.0NS/NOPB-ND",
+       "QuantityAvailable": 16719,
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "LP2950CZ-5.0/NOPB",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/LP2950CZ-5-0-NOPB/148222",
+       "DigiKeyProductNumber": "LP2950CZ-5.0/NOPB-ND",
+       "QuantityAvailable": 15574,
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "L78L05ABZ",
+       "Manufacturer": {"Name": "STMicroelectronics"},
+       "ProductUrl": "/en/products/detail/stmicroelectronics/L78L05ABZ/585533",
+       "DigiKeyProductNumber": "497-1009-ND",
+       "QuantityAvailable": 15120,
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LP2950ACZ-5.0G",
+       "Manufacturer": {"Name": "onsemi"},
+       "ProductUrl": "/en/products/detail/onsemi/LP2950ACZ-5-0G/918531",
+       "DigiKeyProductNumber": "LP2950ACZ-5.0GOS-ND",
+       "QuantityAvailable": 5481,
+       "Description": "IC REG LINEAR 5V 100MA TO92"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "UA78L05ACLPME3",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/UA78L05ACLPME3/9685990",
+       "DigiKeyProductNumber": "296-50712-1-ND",
+       "QuantityAvailable": 820,
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "UA78L05ACLPME3",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/UA78L05ACLPME3/9685990",
+       "DigiKeyProductNumber": "296-50712-3-ND",
+       "QuantityAvailable": 4000,
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "UA78L05ACLPM",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/UA78L05ACLPM/3504851",
+       "DigiKeyProductNumber": "296-31447-1-ND",
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "UA78L05ACLPM",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/UA78L05ACLPM/3504851",
+       "DigiKeyProductNumber": "2156-UA78L05ACLPM-ND",
+       "QuantityAvailable": 4000,
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      },
+      {
+       "SubstituteType": "Similar",
+       "ManufacturerProductNumber": "UA78L05ACLPM",
+       "Manufacturer": {"Name": "Texas Instruments"},
+       "ProductUrl": "/en/products/detail/texas-instruments/UA78L05ACLPM/3504851",
+       "DigiKeyProductNumber": "296-31447-3-ND",
+       "Description": "IC REG LINEAR 5V 100MA TO92-3"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:41:54.067154+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "30a6e8e581cb4931a5c57b7f4dccf350d62bd173",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:41:42.704993+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "a94497038d8310999c2b58841862bf9143f3c832",
+   "answer": {
+    "filters": {"1880": [], "129": [], "477": [], "2196": [], "1977": [], "69": []}
+   },
+   "retrieved_at": "2026-10-16T11:41:52.526494+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "4049b43c3b23d1e5eb52b8e1ba6a4cf1f4a67817",
+   "answer": {
+    "candidates": {
+     "cand_489a3c7172": {
+      "reason": "DigiKey lists LP2950ACZ-5.0/NOPB as a 'Direct' substitute and reports 16719 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_9021a1b288": {
+      "reason": "DigiKey lists LP2950ACZ-5.0G as a 'Direct' substitute and reports 5481 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_b041d15d9f": {
+      "reason": "DigiKey lists L78L05ABZ as a 'Similar' substitute and reports 15120 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_13eaff20a7": {
+      "reason": "DigiKey lists LP2950CZ-5.0/NOPB as a 'Similar' substitute and reports 15574 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_b0d9965535": {
+      "reason": "DigiKey lists UA78L05ACLPM as a 'Similar' substitute and reports 4000 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     },
+     "cand_73ae9f5454": {
+      "reason": "DigiKey lists UA78L05ACLPME3 as a 'Similar' substitute and reports 4000 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["What is the lifecycle status of each candidate?", "What are the published specifications for each candidate?", "Are there any differences in electrical characteristics between the candidates and the original part?", "Are there any differences in mechanical or thermal characteristics between the candidates and the original part?", "Are there any differences in packaging or unit names between the candidates and the original part?"]
+   },
+   "retrieved_at": "2026-10-16T11:43:12.505810+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cdf797c84a31e4c5d34099269f77886582bb24c8",
+   "answer": {
+    "filters": {"2196": [], "252": [], "16": [], "1291": [], "573": [], "1429": []}
+   },
+   "retrieved_at": "2026-10-16T11:43:16.112621+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "0535aec0aa2648978289dad1300bd5fca45786f0",
+   "answer": {
+    "candidates": {
+     "cand_489a3c7172": {
+      "reason": "DigiKey lists the part as a 'Direct' substitute and reports 16719 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_9021a1b288": {
+      "reason": "DigiKey lists the part as a 'Direct' substitute and reports 5481 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_b041d15d9f": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 15120 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_13eaff20a7": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 15574 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_b0d9965535": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 4000 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     },
+     "cand_73ae9f5454": {
+      "reason": "DigiKey lists the part as a 'Similar' substitute and reports 4000 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     }
+    },
+    "unresolved_questions": ["What is the supply voltage range for each candidate?", "What is the temperature range for each candidate?", "What is the package type for each candidate?"]
+   },
+   "retrieved_at": "2026-10-16T11:44:08.010386+00:00"
+  }
+ ]
+}

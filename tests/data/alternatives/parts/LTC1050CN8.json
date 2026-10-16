@@ -1,0 +1,172 @@
+{
+ "subject": {"kind": "mpn", "value": "LTC1050CN8", "namespace": "Analog Devices"},
+ "recorded_at": "2026-10-16T11:49:19.915052+00:00",
+ "lifecycle": {
+  "source": "assess_lifecycle",
+  "outcome": {
+   "status": "partial",
+   "value": {
+    "subject": {"kind": "mpn", "value": "LTC1050CN8", "namespace": "Analog Devices"},
+    "state": "unknown",
+    "lifecycle_label": "UNKNOWN",
+    "risk_level": "Unknown",
+    "risk_summary": "Unknown: DigiKey stopped selling this part; the manufacturer may still make it.",
+    "explanation": "DigiKey lists this part as Discontinued at DigiKey (retrieved 2026-10-16). This means only DigiKey stopped selling it, not necessarily the manufacturer.",
+    "evidence_ids": ["ev_ef8a125549cd4f078e00fb96c6dd9468"],
+    "ai_evidence_ids": [],
+    "pcn_classifications": []
+   },
+   "issues": [
+    {"kind": "operational", "code": "evidence_researcher_not_configured", "message": "No Evidence Researcher runtime is configured.", "scope": "invoke_evidence_researcher"}
+   ],
+   "evidence": [
+    {
+     "evidence_id": "ev_ef8a125549cd4f078e00fb96c6dd9468",
+     "subject": {"kind": "mpn", "value": "LTC1050CN8", "namespace": "Analog Devices"},
+     "claim": "DigiKey reports ProductStatus='Discontinued at DigiKey', EndOfLife=False, Discontinued=False.",
+     "source_locator": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CN8/118106",
+     "publisher": "DigiKey",
+     "retrieved_at": "2026-10-16T11:48:17.124037+00:00",
+     "published_on": null,
+     "effective_on": null,
+     "limitations": ["DigiKey is a distributor; its status may differ from the manufacturer's lifecycle status."]
+    }
+   ]
+  }
+ },
+ "health": {"digikey": "configured", "nexar": "w4_nexar_disabled", "model": "Qwen/Qwen3-8B-AWQ", "model_reachable": true},
+ "calls": {
+  "digikey": [
+   {
+    "call": "product_details",
+    "args": ["LTC1050CN8"],
+    "kwargs": {},
+    "answer": {
+     "Product": {
+      "ManufacturerProductNumber": "LTC1050CN8",
+      "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+      "ProductStatus": {"Status": "Discontinued at DigiKey"},
+      "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CN8/118106",
+      "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-PDIP"},
+      "Parameters": [
+       {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+       {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+       {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+       {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+       {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+       {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+       {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+       {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+       {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+       {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+       {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+       {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+       {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+       {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+      ],
+      "Category": {
+       "CategoryId": 32,
+       "Name": "Integrated Circuits (ICs)",
+       "ChildCategories": [
+        {
+         "CategoryId": 2018,
+         "Name": "Linear",
+         "ChildCategories": [
+          {
+           "CategoryId": 2034,
+           "Name": "Amplifiers",
+           "ChildCategories": [
+            {"CategoryId": 687, "Name": "Instrumentation, Op Amps, Buffer Amps", "ChildCategories": []}
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "retrieved_at": "2026-10-16T11:48:27.190148+00:00"
+   },
+   {
+    "call": "category_filter_options",
+    "args": [""],
+    "kwargs": {"category_id": 687},
+    "retrieved_at": "2026-10-16T11:48:29.036222+00:00",
+    "answer_file": "categories/687.json"
+   },
+   {
+    "call": "substitutions",
+    "args": ["LTC1050CN8"],
+    "kwargs": {},
+    "answer": {
+     "ProductSubstitutesCount": 1,
+     "ProductSubstitutes": [
+      {
+       "SubstituteType": "Direct",
+       "ManufacturerProductNumber": "LTC1050CN8#PBF",
+       "Manufacturer": {"Name": "Analog Devices Inc."},
+       "ProductUrl": "/en/products/detail/analog-devices-inc/LTC1050CN8-PBF/890807",
+       "DigiKeyProductNumber": "LTC1050CN8#PBF-ND",
+       "QuantityAvailable": 1047,
+       "Description": "IC OP AMP 1CH 8-PDIP"
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T11:48:32.553012+00:00"
+   }
+  ],
+  "nexar": []
+ },
+ "model": [
+  {
+   "schema_name": "w4_successors",
+   "key": "8c521a8c74529420f0eb661aab4a9ac38deceffd",
+   "answer": {"successors": []},
+   "retrieved_at": "2026-10-16T11:48:25.547903+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "112c72a39258d7f70b35df8c15b7e800d795642f",
+   "answer": {
+    "filters": {"2153": [], "161": [], "974": [], "2115": [], "449": [], "658": []}
+   },
+   "retrieved_at": "2026-10-16T11:48:30.841860+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "78779ee0a25bbb08f9c2b94106f7c9ece17ee5ab",
+   "answer": {
+    "candidates": {
+     "cand_a670d02cb7": {
+      "reason": "DigiKey lists LTC1050CN8#PBF as a 'Direct' substitute and reports 1047 units available.",
+      "missing_information": ["lifecycle status", "published specifications"]
+     }
+    },
+    "unresolved_questions": ["Is the 'Direct' substitute designation from DigiKey indicative of technical compatibility?", "What are the published specifications for LTC1050CN8#PBF?", "What is the lifecycle status of LTC1050CN8#PBF?"]
+   },
+   "retrieved_at": "2026-10-16T11:48:55.937500+00:00"
+  },
+  {
+   "schema_name": "w4_filters",
+   "key": "cf49cf0d9c0c915c0eed9b2437adc0c8f10d1962",
+   "answer": {
+    "filters": {"2610": [], "2609": [], "449": [], "252": [], "16": [], "1291": []}
+   },
+   "retrieved_at": "2026-10-16T11:48:59.212964+00:00"
+  },
+  {
+   "schema_name": "w4_explanations",
+   "key": "13d6ab1ddcc64b6584b352533467669972505933",
+   "answer": {
+    "candidates": {
+     "cand_a670d02cb7": {
+      "reason": "DigiKey lists LTC1050CN8#PBF as a 'Direct' substitute, and reports 1047 units available.",
+      "missing_information": ["lifecycle status", "lifecycle status"]
+     }
+    },
+    "unresolved_questions": ["Does the lifecycle status of LTC1050CN8#PBF meet the required lifecycle status?", "Is the lifecycle status of LTC1050CN8#PBF known?"]
+   },
+   "retrieved_at": "2026-10-16T11:49:19.913870+00:00"
+  }
+ ]
+}
