@@ -8,7 +8,7 @@ docs/replacement-checks-reporting-contract.md for the agreed shape.
 import html as _html
 import re
 
-from .assessment import NOT_CHECKED, REQUIREMENTS
+from .assessment import NOT_CHECKED, REQUIREMENTS, went_through_no_check
 from .contracts import (
     Evidence, Issue, LifecycleResult, Outcome, PartResult, PcnClassification, RunResult,
 )
@@ -218,7 +218,11 @@ def _render_part_markdown(part: PartResult, index: int) -> list[str]:
         assessment = outcome["value"]
         if assessment is None:
             continue
-        lines.append(f"- Technical: {assessment['technical_status']} · Availability: {assessment['availability_status']}")
+        # An Unchecked Candidate went through no check: "undetermined" would read as a verdict.
+        technical = (
+            "not checked" if went_through_no_check(assessment) else assessment["technical_status"]
+        )
+        lines.append(f"- Technical: {technical} · Availability: {assessment['availability_status']}")
         cand_evidence = _index_evidence(part["evidence"], candidate["specifications"] if candidate else [], outcome["evidence"])
         for label, entries in (
             ("Passed", assessment["checks_passed"]),

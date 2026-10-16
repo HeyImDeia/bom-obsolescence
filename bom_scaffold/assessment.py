@@ -208,6 +208,14 @@ def _explain(scope: str, checked: int, passed: int, failed: int, unknown: int, n
     return " ".join(sentences)
 
 
+def went_through_no_check(assessment: CandidateAssessment) -> bool:
+    """No check passed or failed: for want of requirements or of published data.
+
+    Availability and lifecycle are not checks; callers that weigh them do so apart.
+    """
+    return not assessment["checks_passed"] and not assessment["checks_failed"]
+
+
 def check_candidate(
     candidate: ReplacementCandidate, context: AssessmentContext,
     evidence: list[Evidence], candidate_lifecycle: Outcome[LifecycleResult],

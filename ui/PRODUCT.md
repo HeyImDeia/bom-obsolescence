@@ -37,7 +37,7 @@ Every finding carries its evidence, sources, conflicts and unknowns, and Python 
 - States the UI must be able to show:
   - Identity: resolved, ambiguous, unresolved, unsupported.
   - Lifecycle: known, unknown, conflicting, unsupported.
-  - Technical status: compatible, incompatible, undetermined, unsupported.
+  - Technical status: compatible, incompatible, undetermined, unsupported, and "not checked" for an Unchecked Candidate (no check passed or failed).
   - Availability: available, unavailable, unknown, not_checked.
   - Outcome: complete, partial, failed, unsupported, not_attempted.
 - Truth rules the UI must not violate: missing specifications are not confirmed mismatches, stock is not compatibility, an assessment is not engineering approval, and an AI explanation cannot override a failed Python check.

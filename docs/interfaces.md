@@ -32,9 +32,12 @@ Use these handoffs while coding. [Contracts](contracts.md) define fields. Studen
   check (`include_notices=True`, research if needed); the others get the light
   check (no PCN call, no Evidence Researcher). `check_candidate` checks each.
   A candidate passes when it is technically `compatible`, not `unavailable`
-  and not itself High risk. When none passes, the Alternative Finder's
-  near-miss pass runs once and each explanation is carried as a
-  candidate-scoped `alternatives_near_miss` issue (with
+  and not itself High risk. When none passes, a candidate with no check
+  passed or failed (an Unchecked Candidate: no requirements, or no published
+  data) is kept as found but not checked, with one `alternatives_unchecked`
+  issue on the line saying why. For the candidates that went through checks,
+  the Alternative Finder's near-miss pass runs once and each explanation is
+  carried as a candidate-scoped `alternatives_near_miss` issue (with
   `alternatives_none_passed` on the line); finder questions and gaps become
   `alternatives_question` / `alternatives_missing_information` issues.
   Unknown risk gives `alternatives_flagged_unknown_risk` and no search; Low

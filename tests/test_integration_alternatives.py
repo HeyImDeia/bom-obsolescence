@@ -47,6 +47,9 @@ def evidence(evidence_id, mpn, claim):
     }
 
 
+ORIGINAL_RANGE = evidence("ev-orig-temp", ORIGINAL, "Operating temperature -40°C to 85°C")
+
+
 class _LifecycleDigiKey:
     """W3's DigiKey double: one status per MPN, PCN requests counted."""
 
@@ -303,8 +306,11 @@ class NearMissTests(unittest.TestCase):
     def tearDown(self):
         configure_evidence_researcher(None)
 
-    def test_near_miss_runs_once_when_no_candidate_passed(self):
-        finder = _FakeFinder(["NEW1", "NEW2"])
+    def test_near_miss_runs_once_for_the_candidates_that_failed_a_check(self):
+        # NEW1 fails the temperature check; NEW2 publishes nothing, so it went through none.
+        finder = _FakeFinder(["NEW1", "NEW2"], specifications={"NEW1": [
+            evidence("ev-new1-temp", "NEW1", "Operating temperature 0°C to 70°C"),
+        ]}, extra_evidence=[ORIGINAL_RANGE])
         run, _ = run_bom(
             [(MAKER, ORIGINAL)], {ORIGINAL: "Obsolete"}, finder,
             requirements=["temperature_range"],
@@ -313,19 +319,51 @@ class NearMissTests(unittest.TestCase):
         self.assertEqual(len(finder.first_pass), 1)
         self.assertEqual(len(finder.near_miss), 1)
         request = finder.near_miss[0]
-        self.assertEqual(
-            [c["candidate_id"] for c in request["candidates"]], ["cand_NEW1", "cand_NEW2"],
-        )
-        self.assertEqual(sorted(request["checks"]), ["cand_NEW1", "cand_NEW2"])
+        self.assertEqual([c["candidate_id"] for c in request["candidates"]], ["cand_NEW1"])
+        self.assertEqual(sorted(request["checks"]), ["cand_NEW1"])
         part = run["parts"][0]
-        near = [i for i in part["candidates"]["issues"] if i["code"] == "alternatives_near_miss"]
-        self.assertEqual([i["scope"] for i in near], ["candidate:cand_NEW1", "candidate:cand_NEW2"])
+        issues = part["candidates"]["issues"]
+        near = [i for i in issues if i["code"] == "alternatives_near_miss"]
+        self.assertEqual([i["scope"] for i in near], ["candidate:cand_NEW1"])
         self.assertEqual(
             [c["reason"] for c in part["candidates"]["value"]],
             ["NEW1 is a DigiKey cross.", "NEW2 is a DigiKey cross."],
             "the first-pass reasons stay; explanations travel as issues",
         )
-        self.assertIn("alternatives_question", codes(part["candidates"]["issues"]))
+        self.assertIn("alternatives_question", codes(issues))
+        none_passed = next(i for i in issues if i["code"] == "alternatives_none_passed")
+        self.assertIn("None of the 1 candidate passed", none_passed["message"])
+        unchecked = next(i for i in issues if i["code"] == "alternatives_unchecked")
+        self.assertIn("NEW2", unchecked["message"])
+        self.assertIn("no data", unchecked["message"])
+
+    def test_without_requirements_candidates_are_found_but_not_checked(self):
+        finder = _FakeFinder(["NEW1", "NEW2"])
+        run, _ = run_bom([(MAKER, ORIGINAL)], {ORIGINAL: "Obsolete"}, finder)
+
+        part = run["parts"][0]
+        issues = part["candidates"]["issues"]
+        self.assertEqual(finder.near_miss, [], "nothing failed, so there is no near miss")
+        self.assertNotIn("alternatives_none_passed", codes(issues))
+        unchecked = next(i for i in issues if i["code"] == "alternatives_unchecked")
+        self.assertIn("No requirements were given", unchecked["message"])
+        self.assertIn("NEW1, NEW2", unchecked["message"])
+        self.assertEqual(
+            [c["candidate_id"] for c in part["candidates"]["value"]], ["cand_NEW1", "cand_NEW2"],
+            "the candidates are still shown",
+        )
+
+    def test_candidates_without_data_are_unchecked_not_near_misses(self):
+        finder = _FakeFinder(["NEW1"])
+        run, _ = run_bom(
+            [(MAKER, ORIGINAL)], {ORIGINAL: "Obsolete"}, finder,
+            requirements=["temperature_range"],
+        )
+
+        issues = run["parts"][0]["candidates"]["issues"]
+        self.assertEqual(finder.near_miss, [])
+        self.assertNotIn("alternatives_none_passed", codes(issues))
+        self.assertIn("alternatives_unchecked", codes(issues))
 
     def test_no_near_miss_when_a_candidate_passed(self):
         original_range = evidence("ev-orig-temp", ORIGINAL, "Operating temperature -40°C to 85°C")
@@ -342,6 +380,21 @@ class NearMissTests(unittest.TestCase):
         self.assertNotIn(
             "alternatives_near_miss", codes(run["parts"][0]["candidates"]["issues"]),
         )
+        unchecked = [
+            i for i in run["parts"][0]["candidates"]["issues"] if i["code"] == "alternatives_unchecked"
+        ]
+        self.assertEqual(len(unchecked), 1, "NEW1 is still explained though NEW2 passed")
+        self.assertIn("(NEW1)", unchecked[0]["message"])
+
+    def test_an_obsolete_candidate_with_no_checks_is_a_near_miss_not_unchecked(self):
+        # Itself High risk is a failure the product counts, though no check ran.
+        finder = _FakeFinder(["NEW1"])
+        run, _ = run_bom([(MAKER, ORIGINAL)], {ORIGINAL: "Obsolete", "NEW1": "Obsolete"}, finder)
+
+        issues = run["parts"][0]["candidates"]["issues"]
+        self.assertEqual(len(finder.near_miss), 1)
+        self.assertIn("alternatives_none_passed", codes(issues))
+        self.assertNotIn("alternatives_unchecked", codes(issues))
 
     def test_a_failed_search_gets_no_checks_and_no_near_miss(self):
         def failing_finder(request):
@@ -367,7 +420,11 @@ class ReportTests(unittest.TestCase):
         configure_evidence_researcher(None)
 
     def test_candidates_checks_and_near_misses_reach_both_formats(self):
-        finder = _FakeFinder(["NEW1", "NEW2", "NEW3"])
+        narrow = "Operating temperature 0°C to 70°C"
+        finder = _FakeFinder(["NEW1", "NEW2", "NEW3"], specifications={
+            "NEW2": [evidence("ev-new2-temp", "NEW2", narrow)],
+            "NEW3": [evidence("ev-new3-temp", "NEW3", narrow)],
+        }, extra_evidence=[ORIGINAL_RANGE])
         run, _ = run_bom(
             [(MAKER, ORIGINAL)], {ORIGINAL: "Obsolete"}, finder,
             requirements=["temperature_range"],
@@ -383,6 +440,9 @@ class ReportTests(unittest.TestCase):
             "- Near miss: Near miss for cand_NEW2: no temperature data.",
             "Is a wider package acceptable?",
             "alternatives_none_passed",
+            "alternatives_unchecked",
+            "- Technical: not checked",
+            "- Technical: incompatible",
         ):
             with self.subTest(text=text):
                 self.assertIn(text, markdown)
@@ -406,7 +466,7 @@ class RealFinderTests(unittest.TestCase):
     def tearDown(self):
         configure_evidence_researcher(None)
 
-    def test_the_real_finder_runs_both_passes_offline(self):
+    def test_the_real_finder_runs_offline_and_unchecked_candidates_get_no_near_miss(self):
         crosses = {
             "ProductSubstitutesCount": 4,
             "ProductSubstitutes": [{
@@ -452,14 +512,16 @@ class RealFinderTests(unittest.TestCase):
         self.assertEqual([c["candidate_id"] for c in part["candidates"]["value"]], ids)
         self.assertEqual(sorted(part["assessments"]), sorted(ids))
         self.assertEqual(len(digikey.pcn_calls), 1)
+        # No candidate publishes a temperature range: none went through a check.
         self.assertEqual(
-            [r["schema_name"] for r in model.requests],
-            ["w4_successors", "w4_explanations", "w4_near_misses"],
+            [r["schema_name"] for r in model.requests], ["w4_successors", "w4_explanations"],
         )
-        near = [i for i in part["candidates"]["issues"] if i["code"] == "alternatives_near_miss"]
-        self.assertEqual(len(near), 3)
+        self.assertEqual(
+            codes(part["candidates"]["issues"]).count("alternatives_unchecked"), 1,
+        )
+        self.assertNotIn("alternatives_near_miss", codes(part["candidates"]["issues"]))
         markdown = render_report(run, "markdown")["value"]
-        self.assertIn("- Near miss: ", markdown)
+        self.assertIn("- Technical: not checked", markdown)
         self.assertIn("NEW3", markdown)
         self.assertNotIn("### Candidate " + candidate_id(original, "NEW4", MAKER), markdown)
 

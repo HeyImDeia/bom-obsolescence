@@ -33,8 +33,14 @@
     compatible: { i: "check", t: "ok", l: "Compatible" },
     incompatible: { i: "cross", t: "risk", l: "Incompatible" },
     undetermined: { i: "help", t: "neutral", l: "Undetermined" },
-    unsupported: { i: "dash", t: "neutral", l: "Unsupported" }
+    unsupported: { i: "dash", t: "neutral", l: "Unsupported" },
+    // An Unchecked Candidate: no check passed or failed, for want of requirements or data.
+    unchecked: { i: "dash", t: "neutral", l: "Not checked" }
   };
+  // The same rule as assessment.went_through_no_check.
+  function techOf(a) {
+    return !a.checks_passed.length && !a.checks_failed.length ? "unchecked" : a.technical_status;
+  }
   const AVAIL = {
     available: { i: "check", t: "ok", l: "Available" },
     unavailable: { i: "cross", t: "risk", l: "Unavailable" },
@@ -90,16 +96,17 @@
     if (c.status === "complete" || (c.status === "partial" && (c.value || []).length)) {
       const list = c.value || [];
       if (!list.length) return { i: "dash", t: "neutral", l: "None found", sub: "Search completed", rank: 2, tag: "none" };
-      const counts = { compatible: 0, undetermined: 0, incompatible: 0 };
+      const counts = { compatible: 0, undetermined: 0, unchecked: 0, incompatible: 0 };
       list.forEach((cd) => {
         const a = p.assessments[cd.candidate_id];
-        const t = a && a.value ? a.value.technical_status : "undetermined";
+        const t = a && a.value ? techOf(a.value) : "undetermined";
         counts[t === "unsupported" ? "undetermined" : t] += 1;
       });
-      const sub = ["compatible", "undetermined", "incompatible"].filter((k) => counts[k]).map((k) => counts[k] + " " + k).concat(c.status === "partial" ? "search partial" : "").filter(Boolean).join(" · ");
+      const sub = Object.keys(counts).filter((k) => counts[k]).map((k) => counts[k] + " " + TECH[k].l.toLowerCase()).concat(c.status === "partial" ? "search partial" : "").filter(Boolean).join(" · ");
       const l = list.length + (list.length === 1 ? " candidate" : " candidates");
       if (counts.compatible) return { i: "check", t: "ok", l: l, sub: sub, rank: 1, tag: "found" };
       if (counts.undetermined) return { i: "help", t: "neutral", l: l, sub: sub, rank: 2, tag: "found" };
+      if (counts.unchecked) return { i: "dash", t: "neutral", l: l, sub: sub, rank: 2, tag: "found" };
       return { i: "cross", t: "risk", l: l, sub: sub, rank: 3, tag: "found" };
     }
     if (lc.tag === "active") return { plain: "Not needed", rank: 0, tag: "notneeded" };
@@ -877,7 +884,7 @@
     const lc = a.lifecycle && a.lifecycle.value;
     const lcv = lc ? lifecycleView({ lifecycle: a.lifecycle }) : null;
     return '<div class="cand"><h4><span class="part">' + esc(cd.proposed.value) + '</span><span class="muted" style="font-weight:400;font-size:var(--t-sm)">' + esc(cd.reason) + "</span></h4>" +
-      '<div class="row2"><span><span class="lbl">Technical fit</span>' + st(TECH[a.technical_status]) + '</span><span><span class="lbl">Availability</span>' + st(AVAIL[a.availability_status]) + "</span>" +
+      '<div class="row2"><span><span class="lbl">Technical fit</span>' + st(TECH[techOf(a)]) + '</span><span><span class="lbl">Availability</span>' + st(AVAIL[a.availability_status]) + "</span>" +
       (lcv ? '<span><span class="lbl">Lifecycle</span>' + st(lcv) + "</span>" : "") + "</div>" +
       '<ul class="checks">' + checksList("ok", "check", a.checks_passed) + checksList("bad", "cross", a.checks_failed) + checksList("unk", "help", a.checks_unknown) + checksList("unk", "dash", a.checks_not_run || []) + "</ul>" +
       "<p>" + esc(a.explanation) + "</p>" +

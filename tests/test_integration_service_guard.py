@@ -94,10 +94,21 @@ class _Researcher:
         return outcome(status="failed", issues=[issue(self.code)])
 
 
+def temperature(evidence_id, mpn, claim):
+    return {
+        "evidence_id": evidence_id, "subject": identity(mpn), "claim": claim,
+        "source_locator": f"https://example.test/{mpn}", "publisher": "DigiKey",
+        "retrieved_at": "2026-09-19T00:00:00+00:00", "published_on": None,
+        "effective_on": None, "limitations": [],
+    }
+
+
 class _Finder:
     """Alternative Finder double: one candidate per original from ``replacements``.
 
     ``issues`` are added to every pass, as W4 reports a degraded source or model.
+    Each candidate's temperature range is narrower than its original's, so under a
+    temperature requirement it fails that check and goes to the near-miss pass.
     """
 
     def __init__(self, replacements=None, issues=()):
@@ -120,12 +131,19 @@ class _Finder:
         original = request["original"]
         self.first_pass.append(original["value"])
         mpn = self.replacements.get(original["value"])
+        narrow = [temperature(
+            f"ev-{mpn}-temp", mpn, "Operating temperature 0°C to 70°C",
+        )] if mpn else []
         candidates = [{
             "candidate_id": f"cand_{mpn}", "original": original,
             "proposed": identity(mpn), "reason": f"{mpn} is a cross.",
-            "specifications": [], "evidence_ids": [],
+            "specifications": narrow, "evidence_ids": [narrow[0]["evidence_id"]],
         }] if mpn else []
-        return outcome(status=status, issues=list(self.issues), value={
+        wide = [temperature(
+            f"ev-{original['value']}-temp", original["value"],
+            "Operating temperature -40°C to 85°C",
+        )] if mpn else []
+        return outcome(status=status, issues=list(self.issues), evidence=narrow + wide, value={
             "candidates": candidates,
             "explanations": {c["candidate_id"]: c["reason"] for c in candidates},
             "missing_information": {c["candidate_id"]: [] for c in candidates},
@@ -256,7 +274,9 @@ class ModelTests(unittest.TestCase):
         researcher = _Researcher("evidence_researcher_transport_failed")
         finder = _Finder({A: "NEW1", B: "NEW2", C: "NEW3"})
 
-        run = run_bom([A, B, C], digikey, finder, researcher=researcher)
+        run = run_bom(
+            [A, B, C], digikey, finder, researcher=researcher, requirements=["temperature_range"],
+        )
 
         self.assertEqual(researcher.subjects, ["NEW1", "NEW2"])
         # Line 2's near-miss pass came after the second failure.

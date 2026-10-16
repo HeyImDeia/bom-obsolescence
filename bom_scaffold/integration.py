@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from .alternatives.finder import build_sources, invoke_alternative_finder
-from .assessment import check_candidate
+from .assessment import REQUIREMENTS, check_candidate, went_through_no_check
 from .clients.digikey import DigiKeyClient, DigiKeyError
 from .contracts import (
     AlternativeSearchRequest, AlternativeSearchResult, AssessmentContext, BomLine,
@@ -369,7 +369,12 @@ def _search_alternatives(
     line: BomLine, original: PartIdentity, lifecycle: Outcome[LifecycleResult],
     context: AssessmentContext, finder: AlternativeFinder, guard: "ServiceGuard",
 ) -> PartAlternatives:
-    """Find, check and, when nothing passed, explain up to three candidates."""
+    """Find, check and, when nothing passed, explain up to three candidates.
+
+    A candidate that went through no check (an Unchecked Candidate) has neither
+    passed nor failed: it is reported as found but not checked, with the reason.
+    When none passed, only the others get the near-miss pass.
+    """
     request = AlternativeSearchRequest(
         original=deepcopy(original),
         lifecycle=deepcopy(lifecycle),
@@ -407,18 +412,30 @@ def _search_alternatives(
         )
 
     status = found["status"]
-    if candidates and not any(_candidate_passed(a) for a in assessments.values()):
+    unchecked = [c for c in candidates if _unchecked(assessments[c["candidate_id"]])]
+    if unchecked:
         issues.append(_part_issue(
-            "alternatives_none_passed", line,
-            f"None of the {len(candidates)} candidates passed its checks; the "
-            "Alternative Finder explains each near miss.",
+            "alternatives_unchecked", line, _unchecked_message(unchecked, context),
         ))
-        near_issues, near_status = _explain_near_misses(
-            line, request, candidates, assessments, finder, asked=_asked(issues),
-        )
-        issues.extend(near_issues)
-        if near_status != "complete" and status == "complete":
-            status = "partial"
+    if candidates and not any(_candidate_passed(a) for a in assessments.values()):
+        near = {
+            cid: assessment for cid, assessment in assessments.items()
+            if not _unchecked(assessment)
+        }
+        if near:
+            count = len(near)
+            issues.append(_part_issue(
+                "alternatives_none_passed", line,
+                f"None of the {count} candidate{'s' if count != 1 else ''} passed "
+                "its checks; the Alternative Finder explains each near miss.",
+            ))
+            near_issues, near_status = _explain_near_misses(
+                line, request, [c for c in candidates if c["candidate_id"] in near], near,
+                finder, asked=_asked(issues),
+            )
+            issues.extend(near_issues)
+            if near_status != "complete" and status == "complete":
+                status = "partial"
 
     outcome: Outcome[list[ReplacementCandidate]] = Outcome(
         status=status,
@@ -427,6 +444,40 @@ def _search_alternatives(
         evidence=evidence,
     )
     return outcome, assessments, _merge_evidence(evidence, checked)
+
+
+def _unchecked(assessment: Outcome[CandidateAssessment]) -> bool:
+    """An Unchecked Candidate: no check passed or failed, and nothing else failed.
+
+    Unavailable or itself High risk is a failure `_candidate_passed` counts, so
+    such a candidate is a near miss, not merely unchecked.
+    """
+    value = assessment["value"]
+    if value is None or not went_through_no_check(value):
+        return False
+    candidate_lifecycle = value["lifecycle"]["value"]
+    return value["availability_status"] != "unavailable" and (
+        candidate_lifecycle is None or candidate_lifecycle["risk_level"] != "High"
+    )
+
+
+def _unchecked_message(
+    candidates: list[ReplacementCandidate], context: AssessmentContext,
+) -> str:
+    count = len(candidates)
+    found = (
+        f"{count} candidate{'s were' if count != 1 else ' was'} found but not checked "
+        f"({', '.join(c['proposed']['value'] for c in candidates)})"
+    )
+    requirements = context.get("requirements") or []
+    if not requirements:
+        return f"No requirements were given, so {found}. Add requirements to check them."
+    if not any(requirement in REQUIREMENTS for requirement in requirements):
+        return (
+            f"None of the requirements given can be checked automatically, so {found}. "
+            "Add one of the suggested requirements to check them."
+        )
+    return f"{found}: the sources publish no data for the requirements given."
 
 
 def _candidate_passed(assessment: Outcome[CandidateAssessment]) -> bool:
