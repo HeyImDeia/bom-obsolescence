@@ -137,7 +137,7 @@ The research code lives in `lifecycle/`:
 | `sources.py` | The source adapter that fetches records for the researcher |
 | `evidence_records.py` | Internal source records and the JSON shape checks for model output |
 | `pcn_documents.py` | Downloads change-notice PDFs from DigiKey's document host and extracts header fields and a details excerpt |
-| `pcn_classifier.py` | Sorts each change notice into a category, then verifies the model's quote |
+| `pcn_classifier.py` | Sorts each change notice into a category, asks about technical facts behind a routine or unclear answer, then verifies the model's quote |
 
 After a full lookup, the Evidence Researcher reviews gaps, conflicts, and change notices. The current source adapter uses DigiKey product information and the change notices DigiKey lists. The model has no open web access.
 

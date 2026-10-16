@@ -70,7 +70,15 @@ The four categories remain `end_of_life`, `design_or_part_change`,
 Python-owned and are excluded from the model state.
 
 For each notice, Nimble chooses a category, then a supporting sentence from Python's
-candidates. Each quote request includes at most 25 sentences plus `none`.
+candidates. A `routine_change` or `unclear` answer is followed by one request with
+four questions, `NIMBLE_TECHNICAL_FACTS`. Three are yes/no/unknown questions:
+die or design change, specification change, and part-number or marking change.
+The fourth asks what impact the notice states. A yes to any of the three makes the
+notice `design_or_part_change`, because a "no form, fit or function impact"
+statement does not cancel a real technical change. Impact is recorded nowhere and
+cannot cancel a fact. The upgraded notice still needs its own design-change
+quote and still meets the end-of-life guard below. Its note names the facts and
+the original answer. Each quote request includes at most 25 sentences plus `none`.
 Further requests compare group winners until one remains. Long notices can need
 more than two calls. No quote leaves the notice unclear.
 

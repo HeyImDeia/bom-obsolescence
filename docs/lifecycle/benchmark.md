@@ -110,6 +110,34 @@ All changes are in `bom_scaffold/lifecycle/pcn_classifier.py`.
 `benchmark.py`'s oracle and `FakeNimble` answer `noul` questions, and quote-probability
 recording accepts questions without criteria.
 
+6. **Technical facts (2026-10-16).** After a routine or unclear category, one request
+   asks `NIMBLE_TECHNICAL_FACTS`: die/design, specification and identity changes,
+   plus stated impact. Any yes makes the notice a design change. Measured on Modal L4
+   (Ollama 0.40.5, Nimble Q8_0 `6aa3fde9…`) against the same holdout as above, twice:
+
+   | | Before | With facts |
+   |---|---:|---:|
+   | Real acceptable category | 80/98 | 90/98 |
+   | Real strict | 66/98 | 76/98 |
+   | Synthetic strict | 286/348 | 291/348 |
+   | Synthetic accepted quotes | 294/342 | 291/344 |
+   | Rule 1 and 2 violations | 0 | 0 |
+   | Part label and risk matching the oracle | 70/70 | 70/70 |
+   | Median seconds per part | 3.7 | 7.9 |
+
+   It **failed the declared gate**. `synthetic_planted_end3_PTN-SIL-015-2026-REV-0`
+   became unclear in one of the two repeats, which is a new failed synthetic case,
+   though not a rule violation. The owner adopted it anyway for the real-notice
+   gain. Replaying all 446 saved holdout answers through the production code gives
+   the same requests and decisions as the measured candidate. The oracle and
+   `FakeNimble` answer every fact no, which leaves their category unchanged; NE555P
+   now takes 10 calls rather than 8.
+
+   The gain is not yet established on the Lightning Studio. Its [model setup](../model-tunnel.md)
+   lists Ollama 0.40.3 and `nimble:latest` `9b953de7…`, not the measured
+   `6aa3fde9…`. Check the Studio's digest and run the PCN benchmark there before
+   relying on these figures.
+
 ### Which leads worked on held-out data
 
 A per-answer diff of the baseline and improved held-out runs attributes the gains
