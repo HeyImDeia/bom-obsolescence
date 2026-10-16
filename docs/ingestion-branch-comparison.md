@@ -224,3 +224,69 @@ fallback and the conflict note), `tests/test_prepare_identity.py` (11 new tests)
 `tests/test_public_corpus.py` (raised floors), this report and
 `docs/bom-ingestion-notes.md` (rule text). Full suite: 1,142 tests, OK (one
 `test_ui_server` flake on one run that passes in isolation, unrelated).
+
+## Follow-up, 2026-10-16: part numbers recovered from non-identifier cells
+
+Workstream 2 of the same handoff, on top of the row-level manufacturer fallback
+(commit `e6ca983`). Measured on the branch, no network. A whole value in a column
+the identity does not read may supply a candidate part number when the
+part-number cell is empty, absent or only a value: a column accepted as
+`package`, or a column the mapper rated `maybe` as part number or package. The
+candidate stays ambiguous for an exact part-number lookup to confirm.
+
+`hackrf-jellybean-bom.ods` (`Footprint` holds the ordering code) and
+`odrive-v3.4-24v-bom.csv` (`LibRef`, a `maybe` part-number column at 0.78) are the
+only two files the change moves:
+
+| file | | before | after |
+|---|---|---|---|
+| hackrf-jellybean-bom.ods | resolved / ambiguous / unresolved | 0 / 18 / 94 | 0 / 92 / 20 |
+| | lookup subjects | 0 | 74 |
+| odrive-v3.4-24v-bom.csv | resolved / ambiguous / unresolved | 0 / 3 / 38 | 0 / 25 / 16 |
+| | lookup subjects | 0 | 22 |
+
+Corpus-wide: measure 2 865 -> **961**, measures 1 (11/20 files) and 3 (696)
+unchanged, and every other file keeps exactly the states it had. The guard floor
+for measure 2 in `tests/test_public_corpus.py` was raised to 961. All 96
+transitions are `unresolved` -> `ambiguous`; nothing was resolved by this change,
+which is the point: a recovered value is a candidate, never an identity.
+
+False-positive review of all 96 changed lines:
+
+- hackrf: 74 rows, 18 distinct part numbers, each an orderable code and the file's
+  own `Manufacturer` cell agreeing with the prefix rule (`ERJ-3GEYJ101V` /
+  Panasonic, `GRM188R71C104KA01D` / Murata, `BLM21PG221SN1D` / Murata).
+- odrive: 22 rows, 22 distinct part numbers, all real (`GRM188R61C225KE15D`,
+  `EEEFP1E471AP`, `MBR140SFT1G`, `RC0603FR-0722RL`, `NCP15XH103F03RC`,
+  `STM32F405RGT6`, `AD8418WBRZ`). This file has no manufacturer column, so all 22
+  also carry `manufacturer_not_observed` and wait on a lookup.
+- The scan that motivated the workstream counted 77 prefix-rule cells in the
+  hackrf `Footprint` column and 24 in the odrive `LibRef` column; 74 and 22 become
+  candidates. The hackrf three: two rows (`U5`, `U3`) keep the part number their
+  `Value` cell already gives (`TPS62410`, `W25Q80BV`) although the footprint reads
+  the fuller `TPS62410DRCR` / `W25Q80BVSSIG`, and one row (`C6`,
+  `LMK212BJ475KD-T`, Taiyo Yuden) is left alone because the `LM` rule is two
+  letters long and filed for Texas Instruments. The odrive two are the same
+  `STM32F405RGT6` and `AD8418WBRZ` rows, whose `LibRef` value is unhinted.
+- Negative cases, unit-tested: `MICRO_JST_7`, `microUSB3B_SM_v2`,
+  `R-EU_R0402_TI_0R`, `MX25U1635EM1I-10G_SOP8_150mil` (EDA footprint and symbol
+  names), `SOT-23-5`, `0402`, `12V`, `C12`, `4.7uF`, `10k`, `SOD-123FL`, `5x3.2mm`
+  (packages, ratings, values, dimensions, designators), `BAT54` (the `BAT` rule is
+  a `Multi-source` entry, which never corroborates), and notes, quantity,
+  designator and link cells, which are never read.
+
+Known limits: nothing is recovered when the only hint is a two-letter rule; a
+footprint that hides an MPN behind an underscore or a package suffix
+(`W25Q40EWUXIE_8-USON`, `MX25U1635EM1I-10G_SOP8_150mil`) is left alone, which is
+the price of keeping EDA names out; a usable part-number cell is never overridden;
+and lines with only a distributor number are untouched, which is where Workstream 4
+belongs.
+
+Files changed: `bom_scaffold/bom/identity_rules.py` (the recovery rule, the new
+`identifier_from_other_column` reason and its addition to the lookup-settles set),
+`scripts/corpus_measures.py` (per-state counts, so transitions are readable),
+`tests/test_prepare_identity.py` (10 new tests), `tests/test_public_corpus.py`
+(raised floor), `docs/bom-ingestion-notes.md` and
+`docs/bom-ingestion-io-contract.md` (rule text). Full suite: 1,152 tests, with one
+`test_ui_server` failure (`test_rejected_uploads`) that passes in isolation and is
+the same flake the Workstream 1 run saw.

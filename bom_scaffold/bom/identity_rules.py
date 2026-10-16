@@ -334,6 +334,75 @@ def part_numbers_in_text(view: _View, cells: Sequence[tuple[str, str]]) -> list[
     return list(found.values())
 
 
+# -- part numbers recovered from cells the identity does not read -----------------
+# Some BOMs keep the ordering code somewhere other than a part-number column: in
+# the footprint column (hackrf-jellybean-bom.ods: 'Footprint' = 'ERJ-3GEY0R00V'),
+# or in a column the mapper rated only 'maybe' (odrive-v3.4-24v-bom.csv: 'LibRef'
+# = 'GRM188R61C225KE15D' at 0.78). The recovery is deliberately narrow, because
+# the whole column is a footprint or a symbol name in other files:
+#
+# - only the cells the identity does not already read: a column accepted as
+#   'package', and a column the mapper rated 'maybe' as part number or package.
+#   The description and value cells are read by the rule above, which accepts any
+#   part number, so extending this rule to them would loosen it, not tighten it;
+# - the whole cell must be the part number (no space, no '_': EDA footprint and
+#   symbol names are written with underscores, 'MICRO_JST_7', 'microUSB3B_SM_v2',
+#   'R-EU_R0402_TI_0R', 'MX25U1635EM1I-10G_SOP8_150mil'), and it must pass the
+#   electrical-value, rating, package, dimension and designator filters;
+# - a prefix rule must corroborate it: three or more characters (the two- and
+#   three-letter entries cover several makers: 'LM' alone is filed for Texas
+#   Instruments, 'MIC' matches the footprint 'MICRO_JST_7') and a single named
+#   company, never a 'Multi-source' entry.
+#
+# A prefix rule is a hint, not identity proof, so the candidate stays ambiguous
+# for an exact part-number lookup to confirm (docs/bom-ingestion-notes.md).
+_RECOVERY_ACCEPTED = ("package",)
+_RECOVERY_MAYBE = ("part_identifier", "package")
+_MIN_PREFIX = 3
+RECOVERY_CODES = ("value_only", "description_only", "missing_identifier", "no_identifier_column")
+
+
+def _corroborating_hint(token: str) -> tuple[str, str] | None:
+    """The prefix rule for a candidate, when that rule is specific enough to count."""
+    hint = prefix_hint(token.upper())
+    if hint is None or len(hint[0]) < _MIN_PREFIX or GENERIC_MANUFACTURER.match(hint[1]):
+        return None
+    return hint
+
+
+def _recovery_cells(view: _View) -> list[tuple[int, str, str, str, float | None]]:
+    """(index, header, field, role status, role confidence) for the cells a part number
+    may be recovered from: an accepted package column, and a maybe part-number or
+    package column. Notes, quantities, designators and links are never read."""
+    found: list[tuple[int, str, str, str, float | None]] = []
+    for index, role in enumerate(view.line.get("column_roles") or []):
+        if not role:
+            continue
+        field, status = role.get("field"), role.get("status")
+        if status == "accepted" and field in _RECOVERY_ACCEPTED:
+            found.append((index, _header_at(view.line, index), field, status, None))
+        elif status == "maybe" and field in _RECOVERY_MAYBE:
+            found.append((index, _header_at(view.line, index), field, status, role.get("confidence")))
+    return found
+
+
+def _recovered_part_numbers(view: _View) -> list[tuple[int, str, str, str, float | None, str]]:
+    """(index, header, cell text, token, maybe confidence, hint) for each recoverable cell
+    whose whole value is a part number with a corroborating prefix rule."""
+    found: dict[str, tuple[int, str, str, str, float | None, str]] = {}
+    cells = view.line["raw_cells"]
+    for index, header, _field, _status, confidence in _recovery_cells(view):
+        text = norm_text(cells[index] or "")
+        if not text or re.search(r"\s", text) or "_" in text or not _part_number_token(text):
+            continue
+        hint = _corroborating_hint(text)
+        if hint is None:
+            continue
+        found.setdefault(norm_mpn(text),
+                         (index, header, text, text, confidence, f'{hint[0]} is listed for {hint[1]}'))
+    return list(found.values())
+
+
 def split_part_numbers(text: str) -> list[str]:
     """'LM358DR / LM358DT' -> ['LM358DR', 'LM358DT'], each once; [] unless every piece is a part number.
 
@@ -863,6 +932,7 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
     # it can name the part itself ('1N5817 diode').
     from_text: tuple[str, str, str] | None = None
     from_url: tuple[str, str, str] | None = None   # (identifier, manufacturer slug, URL)
+    from_cell: tuple[str, str, str] | None = None  # (column, cell text, token)
     if kind.category == "unresolved":
         url_cell = norm_text(view.cell("part_url"))
         url_identifier, url_slug, url_kind = identifier_from_url(url_cell)
@@ -891,6 +961,23 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
             notes.append(f"The line's text names several part numbers "
                          f"({', '.join(token for _, _, token in found)}), so none is taken as the candidate.")
 
+    # Nothing in the line's own text: a whole value in a column the identity does
+    # not read may still be the ordering code, kept ambiguous for a lookup.
+    if kind.category == "unresolved" and kind.code in RECOVERY_CODES:
+        recovered = _recovered_part_numbers(view)
+        if len(recovered) == 1:
+            _index, header, text, token, confidence, hint = recovered[0]
+            from_cell = (f'the "{header}" column', text, token)
+            rated = f' (rated "maybe" as a part-number column at {confidence:.2f})' if confidence is not None else ""
+            notes.append(f'{kind.reason[0].upper()}{kind.reason[1:]}, so the "{header}" column{rated} was read: '
+                         f'"{token}" is a part number whose prefix rule {hint}, but a prefix rule is not '
+                         "identity proof, so only a lookup can confirm it.")
+            raw_identifier = identifier = token
+            kind = _Class("mpn")
+        elif recovered:
+            notes.append(f'The line\'s unused columns name several part numbers '
+                         f'({", ".join(token for *_, token, _c, _h in recovered)}), so none is taken as the candidate.')
+
     if kind.category == "mpn":
         value = norm_mpn(identifier)
         candidate: PartIdentity = {"kind": "mpn", "value": value,
@@ -908,6 +995,10 @@ def identify_line(line: BomLine, evidence: list[Evidence]) -> Outcome[IdentityRe
             reasons.append(("identifier_from_description",
                             f'"{value}" was found in {from_text[0]} "{from_text[1]}"{clause}, '
                             "so only a lookup can confirm it"))
+        elif from_cell:
+            reasons.append(("identifier_from_other_column",
+                            f'"{value}" was read from {from_cell[0]} "{from_cell[1]}", which the identity does not use for '
+                            "this line, so only a lookup can confirm it"))
         elif identifier_field == "value":
             reasons.append(("identifier_from_value_column", "the identifier comes from a value column, which mixes values and part numbers"))
         if re.search(r"\s", raw_identifier):
@@ -1059,10 +1150,11 @@ AMBIGUITY_CODES = {
     "manufacturer_not_observed", "multiple_manufacturers", "identifier_whitespace_removed",
     "identifier_from_value_column", "cells_without_header", "identifier_is_distributor_number",
     "identity_mismatch_reported", "manufacturer_conflict", "identifier_from_description",
-    "identifier_from_url",
+    "identifier_from_url", "identifier_from_other_column",
 }
 # Doubts a lookup by part number alone can settle.
-LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description", "identifier_from_url"}
+LOOKUP_SETTLES = {"manufacturer_not_observed", "identifier_from_description", "identifier_from_url",
+                  "identifier_from_other_column"}
 
 
 def _is_outcome(identity: object) -> bool:

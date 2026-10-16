@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bom_scaffold.bom.ingestion import ingest_bom, prepare_identity
+from bom_scaffold.bom.ingestion import confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity
 from bom_scaffold.bom.identity_rules import VERIFIED_JOIN_SOURCES
 from tests.support import RAW, accepted, build_workbook, by_line_id, evidence_record, issue_codes, make_line, maybe
 
@@ -402,6 +402,109 @@ class AlternateManufacturerTests(IdentityAssertions):
         line = make_line(headers, ["LM358DR", "Texas Instruments", "1"], roles)
         result = self.assertState(identify(line), "ambiguous", "manufacturer_not_observed")
         self.assertIn("no column is accepted as manufacturer", result["explanation"])
+
+
+class RecoveredPartNumberTests(IdentityAssertions):
+    """A whole value in a column the identity does not read can be the ordering code.
+
+    hackrf-jellybean-bom.ods keeps its parts in 'Footprint'; odrive-v3.4-24v-bom.csv
+    keeps them in 'LibRef', which the mapper rates only 'maybe'. Both are recovered as
+    candidates, never selected, and only a lookup can confirm them.
+    """
+
+    def footprint_line(self, footprint, manufacturer="Panasonic", value="0",
+                       details="RES 0.0 OHM 1/10W 0603 SMD"):
+        headers = ["Ref", "Value", "Manufacturer", "Footprint", "Details"]
+        roles = [accepted("reference_designators"), accepted("value"), accepted("manufacturer"),
+                 accepted("package"), accepted("description")]
+        return make_line(headers, ["R1", value, manufacturer, footprint, details], roles)
+
+    def test_a_footprint_cell_supplies_the_part_number(self):
+        outcome = identify(self.footprint_line("ERJ-3GEY0R00V"))
+        result = self.assertState(outcome, "ambiguous", "identifier_from_other_column")
+        self.assertEqual(result["candidates"],
+                         [{"kind": "mpn", "value": "ERJ-3GEY0R00V", "namespace": "Panasonic"}])
+        self.assertIn('so the "Footprint" column was read: "ERJ-3GEY0R00V" is a part number '
+                      "whose prefix rule ERJ is listed for Panasonic", result["explanation"])
+        self.assertEqual(lookup_subject(outcome),
+                         {"kind": "mpn", "value": "ERJ-3GEY0R00V", "namespace": None})
+
+    def test_a_maybe_part_number_column_supplies_the_part_number(self):
+        headers = ["Quantity", "Designator", "Description", "Comment", "LibRef"]
+        roles = [accepted("quantity"), accepted("reference_designators"), accepted("description"),
+                 accepted("value"), maybe("part_identifier", 0.78)]
+        line = make_line(headers, ["14", "C1, C4", "CAP CER 2.2UF 16V X5R 0603", "2.2uF", "GRM188R61C225KE15D"],
+                         roles)
+        outcome = identify(line)
+        result = self.assertState(outcome, "ambiguous", "identifier_from_other_column")
+        self.assertEqual(result["candidates"],
+                         [{"kind": "mpn", "value": "GRM188R61C225KE15D", "namespace": None}])
+        self.assertIn('the "LibRef" column (rated "maybe" as a part-number column at 0.78) was read',
+                      result["explanation"])
+        self.assertEqual(lookup_subject(outcome),
+                         {"kind": "mpn", "value": "GRM188R61C225KE15D", "namespace": None})
+
+    def test_eda_footprint_and_symbol_names_are_not_candidates(self):
+        for footprint in ("MICRO_JST_7", "microUSB3B_SM_v2", "R-EU_R0402_TI_0R",
+                          "MX25U1635EM1I-10G_SOP8_150mil", "CONN_01X02", "SOT-23-5", "0402",
+                          "12V", "C12", "4.7uF", "10k", "SOD-123FL", "5x3.2mm", "DNP"):
+            with self.subTest(footprint=footprint):
+                outcome = identify(self.footprint_line(footprint))
+                self.assertNotIn("identifier_from_other_column", issue_codes(outcome))
+                self.assertEqual((outcome["value"]["candidates"] or []), [],
+                                 outcome["value"]["explanation"])
+
+    def test_a_two_letter_prefix_rule_is_not_enough(self):
+        # 'LM' is filed for Texas Instruments but covers several makers, and a
+        # Taiyo Yuden part number takes that prefix: it is left alone (known limit).
+        self.assertState(identify(self.footprint_line("LMK212BJ475KD-T", manufacturer="Taiyo Yuden")),
+                         "unresolved", "value_only")
+
+    def test_a_multi_source_prefix_rule_does_not_corroborate(self):
+        self.assertState(identify(self.footprint_line("BAT54", manufacturer="Nexperia")),
+                         "unresolved", "value_only")
+
+    def test_several_recoverable_part_numbers_take_none(self):
+        headers = ["Ref", "Value", "Footprint", "LibRef"]
+        roles = [accepted("reference_designators"), accepted("value"), accepted("package"),
+                 maybe("part_identifier", 0.7)]
+        line = make_line(headers, ["X1", "0", "ERJ-3GEY0R00V", "GRM188R71H104KA93D"], roles)
+        result = self.assertState(identify(line), "unresolved", "value_only")
+        self.assertEqual(result["candidates"], [])
+        self.assertIn("unused columns name several part numbers "
+                      "(ERJ-3GEY0R00V, GRM188R71H104KA93D)", result["explanation"])
+
+    def test_notes_quantities_and_designators_are_never_read(self):
+        headers = ["Qty", "Ref", "Notes", "Value"]
+        roles = [accepted("quantity"), accepted("reference_designators"), accepted("notes"), accepted("value")]
+        line = make_line(headers, ["1", "U1", "ERJ-3GEY0R00V", "0"], roles)
+        outcome = identify(line)
+        self.assertState(outcome, "unresolved", "value_only")
+        self.assertNotIn("identifier_from_other_column", issue_codes(outcome))
+
+    def test_a_not_fitted_row_is_left_alone(self):
+        self.assertState(identify(self.footprint_line("ERJ-3GEY0R00V", value="DNP")),
+                         "unsupported", "not_populated")
+
+    def test_the_candidate_is_not_selected_until_a_lookup_confirms_it(self):
+        outcome = identify(self.footprint_line("ERJ-3GEY0R00V"))
+        self.assertIsNone(self.assertState(outcome, "ambiguous", "identifier_from_other_column")["selected"])
+        record = evidence_record("ev-1", "mpn", "erj-3gey0r00v", "Panasonic - ECG")
+        confirmed = confirm_manufacturer(outcome, {"status": "complete", "value": [record],
+                                                   "issues": [], "evidence": []})
+        value = confirmed["value"]
+        expected = {"kind": "mpn", "value": "ERJ-3GEY0R00V", "namespace": "Panasonic"}
+        self.assertEqual((value["state"], value["selected"]), ("resolved", expected))
+
+    def test_a_usable_part_number_cell_keeps_its_own_candidate(self):
+        # hackrf U5: 'Value' reads 'TPS62410' while 'Footprint' reads the fuller
+        # 'TPS62410DRCR'. The part-number cell wins; the footprint is not consulted.
+        line = make_line(["Part Number", "Manufacturer", "Footprint"],
+                         ["TPS62410", "Texas Instruments", "TPS62410DRCR"],
+                         [accepted("part_identifier"), accepted("manufacturer"), accepted("package")])
+        result = self.assertState(identify(line), "resolved")
+        self.assertEqual(result["selected"]["value"], "TPS62410")
+        self.assertNotIn("identifier_from_other_column", issue_codes(identify(line)))
 
 
 class RawFixtureIdentityTests(IdentityAssertions):

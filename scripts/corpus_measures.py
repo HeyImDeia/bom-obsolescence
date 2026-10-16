@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,10 +39,16 @@ class FileMeasures:
     columns_accepted: bool
     lookup_lines: int
     resolved_lines: int
+    states: dict[str, int]
 
 
 def corpus_files(folder: Path = CORPUS_DIR) -> list[Path]:
     return sorted(p for p in folder.iterdir() if p.suffix.lower() in BOM_SUFFIXES)
+
+
+def _state_of(identity) -> str:
+    value = identity["value"]
+    return value["state"] if value else "failed"
 
 
 def measure_file(path: Path) -> FileMeasures:
@@ -52,9 +59,9 @@ def measure_file(path: Path) -> FileMeasures:
         for line in lines)
     identities = [prepare_identity(line, []) for line in lines]
     lookup_lines = sum(1 for identity in identities if lookup_subject(identity) is not None)
-    resolved_lines = sum(1 for identity in identities
-                         if identity["value"] and identity["value"]["state"] == "resolved")
-    return FileMeasures(path.name, len(lines), columns_accepted, lookup_lines, resolved_lines)
+    states = Counter(_state_of(identity) for identity in identities)
+    return FileMeasures(path.name, len(lines), columns_accepted, lookup_lines,
+                        states["resolved"], dict(states))
 
 
 def measure_corpus(folder: Path = CORPUS_DIR) -> list[FileMeasures]:
@@ -67,17 +74,22 @@ def main() -> None:
     folder = Path(parser.parse_args().folder)
     results = measure_corpus(folder)
     width = max((len(r.name) for r in results), default=4)
-    print(f"{'file':<{width}}  lines  columns  lookup  resolved")
+    print(f"{'file':<{width}}  lines  columns  lookup  resolved  ambiguous  unresolved  unsupported")
     for r in results:
+        states = r.states
         print(f"{r.name:<{width}}  {r.lines:>5}  {'yes' if r.columns_accepted else 'no':>7}  "
-              f"{r.lookup_lines:>6}  {r.resolved_lines:>8}")
+              f"{r.lookup_lines:>6}  {r.resolved_lines:>8}  {states.get('ambiguous', 0):>9}  "
+              f"{states.get('unresolved', 0):>10}  {states.get('unsupported', 0):>11}")
     files = sum(1 for r in results if r.columns_accepted)
     lines = sum(r.lines for r in results)
     lookup = sum(r.lookup_lines for r in results)
     resolved = sum(r.resolved_lines for r in results)
+    states = Counter({state: sum(r.states.get(state, 0) for r in results)
+                      for state in ("resolved", "ambiguous", "unresolved", "unsupported", "failed")})
     print(f"\nMeasure 1: {files}/{len(results)} files have accepted part-number and manufacturer columns")
     print(f"Measure 2: {lookup}/{lines} BOM Lines can be looked up")
     print(f"Measure 3: {resolved}/{lines} BOM Lines resolve from the BOM's own data")
+    print("States: " + ", ".join(f"{state} {count}" for state, count in states.items() if count))
 
 
 if __name__ == "__main__":
