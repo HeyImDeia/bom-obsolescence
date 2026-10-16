@@ -1,0 +1,33 @@
+# Live DigiKey lookup measurement, production (api.digikey.com), 2026-10-16T07:56Z.
+# Output of:  python scripts/corpus_lookup_measure.py --live   (from commit 977e878)
+# This is the FIRST capture, taken before the distributor-number rule was widened:
+# 274 eligible lines, 165 unique part numbers, 119 confirmed. It is kept because it
+# is what showed the rule was too narrow (the vesc-bldc file keeps its part numbers
+# in the Mouser column while "Value" holds a value), which is why the final figures
+# come from the second capture. Not a fixture and not a test expectation.
+# The per-part-number detail the script prints was added after this run, so this
+# file carries the summary and the per-file buckets only.
+# No alteration was needed: the only non-ASCII bytes were the byte-order mark.
+
+date: 2026-10-16T07:56:15+00:00
+corpus: D:\GitHub\bom-obsolescence\tests\data\public_boms
+environment: production (api.digikey.com)
+eligible BOM Lines: 274; unique part numbers: 165
+cache: one DigiKey client and its OAuth token are reused for the run; product searches are not cached, so each unique part number is one request
+
+Measure 4: lookup-confirmed identity: 119 of 274 eligible BOM Lines resolved
+  unique part numbers asked: 165
+  confirmed 119, no_record 154, conflict 1, error 0, other 0
+  chipwhisperer-openadc-bom.xlsx: confirmed 1, no_record 12
+  hackrf-jellybean-bom.ods: confirmed 74
+  libresolar-mppt-2420-hc-bom.csv: confirmed 1, no_record 1
+  mch2022-badge-bom.csv: no_record 6
+  odrive-v3.4-24v-bom.csv: confirmed 21, no_record 1
+  olimex-a20-lime2-rev-m-bom.ods: confirmed 1, conflict 1, no_record 99
+  olimex-esp32-poe-rev-l-bom.ods: no_record 28
+  open-book-c1-bom.csv: confirmed 11, no_record 4
+  pocketbeagle-bom.csv: confirmed 2, no_record 1
+  vesc-bldc-4.12-bom.ods: confirmed 8, no_record 2
+
+requests made: 165 for 165 unique part numbers
+The offline measures and the guard constants in tests/test_public_corpus.py are unchanged by this run.

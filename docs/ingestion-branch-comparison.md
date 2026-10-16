@@ -398,7 +398,10 @@ answer from a live catalogue, not a test expectation.
 
 `python scripts/corpus_lookup_measure.py --live` against **production**
 (`api.digikey.com`) on 2026-10-16T08:04Z: 302 eligible lines, 193 unique part
-numbers, 193 searches, one client and one OAuth token for the run.
+numbers, 193 searches, one client and one OAuth token for the run. The raw output of
+both this run and the first capture that exposed the widened-rule gap is kept in
+`docs/measurements/`, with each file's own header stating where it came from and
+what, if anything, was amended in it.
 
 | | handoff, before the fixes | this run |
 |---|---|---|
@@ -482,6 +485,7 @@ Files changed: `scripts/corpus_measures.py` (measure 4, `eligible_lookup_subject
 expectation changed), `tests/test_corpus.py`, `tests/test_public_corpus.py`,
 `tests/sources/test_vendor_link.py`, `tests/data/raw/vendor_links.csv`,
 `tests/data/public_boms/README.md`, `docs/bom-ingestion-notes.md`,
-`docs/bom-ingestion-io-contract.md` (rule text). Full suite: 1,178 tests, OK. The
-only network any of this touches is the opt-in live script; the fixtures are the
-only DigiKey answers the tests see.
+`docs/bom-ingestion-io-contract.md` (rule text), `docs/measurements/` (the two live
+run outputs and their README). Full suite: 1,178 tests, OK. The only network any of
+this touches is the opt-in live script; the fixtures are the only DigiKey answers the
+tests see.
