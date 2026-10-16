@@ -1,0 +1,310 @@
+[
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "GRM188R71H104KA93D",
+   "namespace": "Murata Electronics"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A commodity 0603 X7R capacitor gone obsolete: DigiKey should list many direct substitutes, so an empty result points at the finder."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C1005X6S1E224K050BC",
+   "namespace": "TDK"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "The NRND case: a 0402 X6S capacitor DigiKey lists as Not For New Designs (lifecycle recording, tests/data/lifecycle/pcn)."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MC7805CT",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Saved run 20260924-175424: 23 candidates found, then W5 ran no checks. The case that motivated the benchmark."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM1117T-3.3",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A fixed LDO in TO-220 with many second sources; tests the parametric path on a crowded category."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LP2950ACZ-5.0",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A TO-92 LDO: package is the deciding requirement, so the all-keys scenario should narrow it."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "L6986HTR",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A switching regulator in Last Time Buy; DigiKey cross lists for buck converters tend to be short."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP176AMX300TCG",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A small-package LDO (XDFN): few exact package matches, so tests how package checks thin the set."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AD8531ARTZ-REEL7",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A single op-amp in SOT-23-5, a very common footprint; expected to keep candidates through every stage."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC1050CN8",
+   "namespace": "Analog Devices"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "A precision chopper op-amp in DIP: a niche part with few true equivalents."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPC4572G2-E2-A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A dual low-noise op-amp from a Japanese line; tests crosses that span manufacturers."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "XC9572-10PC84C",
+   "namespace": "AMD"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A CPLD in PLCC-84: programmable logic has no drop-in cross, so zero candidates is the honest answer."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MC74HC112ADR2G",
+   "namespace": "onsemi"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A standard 74HC flip-flop: many manufacturers make it, so the finder should find candidates."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F51118ADLF#UA",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A RX111 microcontroller with '#' in its MPN; MCUs rarely have crosses, so parametric carries the load."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STM32W108CZU73TR",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A wireless MCU with an ST successor family; tests whether a PCN names a successor."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BGS13GA14E6327XTSA1",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "An RF switch with a long Infineon ordering code; DigiKey substitutes are likely in-family."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TDA8037TT/C1J",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A smart-card interface IC, a narrow category; '/' in its MPN."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TJA1050T/CM,118",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A CAN transceiver with many pin-compatible parts (TJA1051, MCP2551); ',' and '/' in its MPN."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STUSB4500LBJR",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A USB PD sink controller: a young category where crosses are rare."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM3914N-1/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Saved run 20260924-175424: zero candidates (no substitutes, Nexar not configured, parametric empty)."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "IR2011PBF",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "A high-side/low-side gate driver in DIP-8; a category with several second sources."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ADP1649ACBZ-R7",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A camera-flash LED driver in WLCSP: an application-specific part, expected to lose candidates early."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SQ3585EV-T1_GE3",
+   "namespace": "Vishay Siliconix"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "An automotive MOSFET pair; '_' in its MPN; discrete crosses are usually plentiful."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC2941IDCB#TRMPBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "A battery gas gauge with '#' in its MPN; a niche function with few equivalents."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "GRM1885C1H330GA01D",
+   "namespace": "Murata Electronics"
+  },
+  "category": "passive",
+  "role": "control",
+  "expect": "Active",
+  "why": "Healthy control: an active 0603 C0G capacitor; the finder should find many candidates."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "RC0402FR-0710KL",
+   "namespace": "Yageo"
+  },
+  "category": "passive",
+  "role": "control",
+  "expect": "Active",
+  "why": "Healthy control: the most common 0402 resistor; any loss here affects the finder as a whole."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM358P",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "control",
+  "expect": "Active",
+  "why": "Healthy control: a ubiquitous dual op-amp with second sources from every analog vendor."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74HC595N",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Healthy control: a standard shift register made by several manufacturers."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "L7805CV",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "regulator",
+  "role": "control",
+  "expect": "Active",
+  "why": "Healthy control: the active counterpart of MC7805CT, same function and package."
+ }
+]
