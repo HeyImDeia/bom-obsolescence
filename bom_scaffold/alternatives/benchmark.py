@@ -2,7 +2,15 @@
 
 Benchmark and test support; nothing in production imports this module. Every source
 and the model are the replay of `recording`, so no network call is possible. Each
-recorded part runs under every requirement scenario; the finder's structured stage
+recorded part runs under every requirement scenario and with every model variant:
+
+- `none`    no model; Python templates only, so no successor or parametric search.
+- `qwen`    the recorded Qwen answers.
+- `oracle`  the oracle (`oracle.py`): the original's own published values as filters,
+            every part number in the notice text as successors.
+
+A loss with Qwen that disappears with the oracle points at the model; a loss that
+stays points at the data or at option pruning. The finder's structured stage
 records give the per-stage counts, and the candidates the integration would check
 (the first three) go through the replacement checks (`check_candidate`) as the last
 stage. `scripts/alternatives/benchmark.py` writes the results and the report.
@@ -42,15 +50,19 @@ from . import stages as stage
 from .cache import W4Cache
 from .discovery import now_iso
 from .finder import Sources, invoke_alternative_finder
-from .recording import SCENARIOS, FinderRecording, NotRecorded, PartChoice, finder_request
+from .oracle import NAME as ORACLE
+from .recording import (
+    SCENARIOS, FinderRecording, NotRecorded, PartChoice, finder_request,
+)
 from .stages import StageRecord
 
 
-VERSION = 1
+VERSION = 2
 FUNNEL = ("sources", "merge", "cap", "integration_cap", "passed")
 GAP = "recording gap"
 UNCHECKED = "unchecked"
 HEADLINE_SCENARIO = "all"
+HEADLINE_MODEL = "qwen"
 ROLES = ("at_risk", "control")
 _SOURCE_STAGES = (stage.SUBSTITUTIONS, stage.NEXAR, stage.PARAMETRIC)
 # Candidate lifecycles are not recorded, so the checks run without one; only the
@@ -60,39 +72,57 @@ _NO_LIFECYCLE: Outcome[Any] = {"status": "not_attempted", "value": None, "issues
 ModelFor = Callable[[FinderRecording, PartChoice], Any]
 
 
+def no_model(recording: FinderRecording, choice: PartChoice) -> Any:
+    """Python only."""
+    return None
+
+
 def recorded_model(recording: FinderRecording, choice: PartChoice) -> Any:
     """The recorded Qwen answers for one part."""
     return recording.replay_model(choice.subject)
+
+
+def oracle_model(recording: FinderRecording, choice: PartChoice) -> Any:
+    """The oracle, built from the part's recorded ProductDetails and notices."""
+    return recording.oracle(choice.subject)
+
+
+VARIANTS: dict[str, ModelFor] = {"none": no_model, "qwen": recorded_model, ORACLE: oracle_model}
 
 
 def run_benchmark(
     recording: FinderRecording,
     parts: Sequence[PartChoice],
     *,
-    model_for: ModelFor = recorded_model,
-    model_name: str = "qwen",
+    variants: Mapping[str, ModelFor] = VARIANTS,
     now: Callable[[], str] = now_iso,
 ) -> dict[str, Any]:
-    """Every recorded part under every scenario: the rows, health, totals and headline."""
+    """Every recorded part under every scenario and model variant.
+
+    Gives the rows, source health, totals per scenario, model and role, and the
+    headline (the Qwen variant when it ran, otherwise the first one).
+    """
     recorded = [part for part in parts if recording.has_part(part.subject)]
     rows = [
         run_part(
             recording, part, scenario, requirements,
-            model=model_for(recording, part), model_name=model_name,
+            model=model_for(recording, part), model_name=name,
         )
+        for name, model_for in variants.items()
         for part in recorded
         for scenario, requirements in SCENARIOS.items()
     ]
+    models = list(variants)
     return {
         "version": VERSION,
         "generated_at": now(),
-        "model": model_name,
+        "models": models,
         "parts": len(parts),
         "not_recorded": [part.subject["value"] for part in parts if part not in recorded],
         "rows": rows,
         "health": [_health(recording, part) for part in recorded],
-        "totals": _totals(rows),
-        "headline": _headline(rows, model_name),
+        "totals": _totals(rows, models),
+        "headline": _headline(rows, HEADLINE_MODEL if HEADLINE_MODEL in models else models[0]),
     }
 
 
@@ -246,28 +276,45 @@ def _with_passed(rows: Sequence[Mapping[str, Any]]) -> int:
     return sum(1 for row in rows if (row["funnel"]["passed"] or 0) > 0)
 
 
-def _totals(rows: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, dict[str, Any]]]:
-    """Per scenario and role: parts, parts with candidates, with a passed one, and losses."""
-    totals: dict[str, dict[str, dict[str, Any]]] = {}
+def _totals(
+    rows: Sequence[Mapping[str, Any]], models: Sequence[str]
+) -> dict[str, dict[str, dict[str, dict[str, Any]]]]:
+    """Per scenario, model and role: parts, parts still holding candidates after
+    each funnel step and how many candidates that is, gaps and losses."""
+    totals: dict[str, dict[str, dict[str, dict[str, Any]]]] = {}
     for scenario in SCENARIOS:
         totals[scenario] = {}
-        for role in ROLES:
-            group = [row for row in rows if row["scenario"] == scenario and row["role"] == role]
-            totals[scenario][role] = {
-                "parts": len(group),
-                "with_candidates": sum(1 for row in group if (row["funnel"]["cap"] or 0) > 0),
-                "with_passed": _with_passed(group),
-                "gaps": sum(1 for row in group if row["gap"] is not None),
-                "lost_at": dict(sorted(Counter(
-                    row["lost_at"] for row in group if row["lost_at"] is not None
-                ).items())),
-            }
+        for model in models:
+            totals[scenario][model] = {}
+            for role in ROLES:
+                group = [
+                    row for row in rows
+                    if row["scenario"] == scenario and row["model"] == model and row["role"] == role
+                ]
+                totals[scenario][model][role] = {
+                    "parts": len(group),
+                    "with_candidates": sum(1 for row in group if (row["funnel"]["cap"] or 0) > 0),
+                    "with_passed": _with_passed(group),
+                    "parts_after": {
+                        name: sum(1 for row in group if (row["funnel"][name] or 0) > 0)
+                        for name in FUNNEL
+                    },
+                    "candidates_after": {
+                        name: sum(row["funnel"][name] or 0 for row in group) for name in FUNNEL
+                    },
+                    "gaps": sum(1 for row in group if row["gap"] is not None),
+                    "lost_at": dict(sorted(Counter(
+                        row["lost_at"] for row in group if row["lost_at"] is not None
+                    ).items())),
+                }
     return totals
 
 
 def _headline(rows: Sequence[Mapping[str, Any]], model_name: str) -> dict[str, Any]:
     group = [
-        row for row in rows if row["scenario"] == HEADLINE_SCENARIO and row["role"] == "at_risk"
+        row for row in rows
+        if row["scenario"] == HEADLINE_SCENARIO and row["model"] == model_name
+        and row["role"] == "at_risk"
     ]
     return {
         "scenario": HEADLINE_SCENARIO,
@@ -289,53 +336,87 @@ _COLUMNS = (
 
 
 def render_report(results: Mapping[str, Any]) -> str:
-    """The Markdown report: headline, totals, a funnel table per scenario, source health."""
+    """The Markdown report: headline, the variants compared, lost at by model, a
+    funnel table per scenario and model, and source health."""
     headline = results["headline"]
+    models = results["models"]
     lines = [
         "# Alternative Finder benchmark",
         "",
-        f"Generated {results['generated_at']}; model: {results['model']}; "
+        f"Generated {results['generated_at']}; models: {', '.join(models)}; "
         f"{len(results['health'])} of {results['parts']} parts recorded.",
         "",
         f"**Headline:** {headline['passed']} of {headline['parts']} at-risk parts have at least "
         f"one candidate that passed its checks (scenario `{headline['scenario']}`, "
         f"model {headline['model']}).",
         "",
-        "## Totals",
+        "## Variants compared",
         "",
-        "| Scenario | Role | Parts | With candidates | With a passed one | Gaps | Lost at |",
-        "|---|---|---|---|---|---|---|",
+        "Each step: parts still holding a candidate after it (candidates in all).",
     ]
-    for scenario, roles in results["totals"].items():
-        for role, total in roles.items():
-            lost = ", ".join(f"{name} {count}" for name, count in total["lost_at"].items()) or "-"
-            lines.append(
-                f"| {scenario} | {role} | {total['parts']} | {total['with_candidates']} | "
-                f"{total['with_passed']} | {total['gaps']} | {lost} |"
-            )
+    for scenario, by_model in results["totals"].items():
+        lines += [
+            "",
+            f"### Scenario `{scenario}`",
+            "",
+            "| Model | Role | Parts | Sources | Merge | Cap | Checked | Passed | Gaps | Lost at |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
+        for model, roles in by_model.items():
+            for role, total in roles.items():
+                steps = " | ".join(
+                    f"{total['parts_after'][name]} ({total['candidates_after'][name]})"
+                    for name in FUNNEL
+                )
+                lost = ", ".join(f"{name} {count}" for name, count in total["lost_at"].items()) or "-"
+                lines.append(
+                    f"| {model} | {role} | {total['parts']} | {steps} | {total['gaps']} | {lost} |"
+                )
+    lines += _lost_at_table(results["rows"], models)
     for scenario in SCENARIOS:
-        lines += _funnel_table(results["rows"], scenario)
+        for model in models:
+            lines += _funnel_table(results["rows"], scenario, model)
     lines += _health_table(results["health"])
     if results["not_recorded"]:
         lines += ["", "## Not recorded", "", ", ".join(results["not_recorded"])]
     gaps = [row for row in results["rows"] if row["gap"]]
     if gaps:
         lines += ["", "## Recording gaps", ""]
-        lines += [f"- {row['part']} ({row['scenario']}): {row['gap']}" for row in gaps]
+        lines += [
+            f"- {row['part']} ({row['scenario']}, {row['model']}): {row['gap']}" for row in gaps
+        ]
     return "\n".join(lines) + "\n"
 
 
-def _funnel_table(rows: Sequence[Mapping[str, Any]], scenario: str) -> list[str]:
+def _lost_at_table(rows: Sequence[Mapping[str, Any]], models: Sequence[str]) -> list[str]:
+    """Each part and scenario with every variant's "lost at" side by side."""
+    lost: dict[tuple[str, str], dict[str, str]] = {}
+    for row in rows:
+        lost.setdefault((row["part"], row["scenario"]), {})[row["model"]] = row["lost_at"] or "-"
+    return [
+        "",
+        "## Lost at, by model",
+        "",
+        "| Part | Scenario | " + " | ".join(models) + " |",
+        "|---|---|" + "---|" * len(models),
+        *(
+            f"| {part} | {scenario} | " + " | ".join(by_model.get(m, "-") for m in models) + " |"
+            for (part, scenario), by_model in lost.items()
+        ),
+    ]
+
+
+def _funnel_table(rows: Sequence[Mapping[str, Any]], scenario: str, model: str) -> list[str]:
     lines = [
         "",
-        f"## Funnel: scenario `{scenario}`",
+        f"## Funnel: scenario `{scenario}`, model {model}",
         "",
         "| Part | Role | Risk | " + " | ".join(name for name, _ in _COLUMNS)
         + " | Merge | Cap | Checked | Passed | Lost at |",
         "|---|---|---|" + "---|" * (len(_COLUMNS) + 5),
     ]
     for row in rows:
-        if row["scenario"] != scenario:
+        if row["scenario"] != scenario or row["model"] != model:
             continue
         by_stage = {record["stage"]: record for record in row["stages"]}
         funnel = row["funnel"]

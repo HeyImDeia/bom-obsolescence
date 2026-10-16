@@ -257,6 +257,404 @@
      ]
     },
     "retrieved_at": "2026-10-16T11:46:21.031934+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 687,
+     "parametric_filters": {
+      "161": ["863824"],
+      "974": ["5 pA"],
+      "658": ["3 MHz"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 54,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "AD8531ARTZ-REEL7",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARTZ-REEL7/671108",
+       "QuantityAvailable": 20742,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8531AKSZ-REEL7",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531AKSZ-REEL7/996024",
+       "QuantityAvailable": 15686,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SC-70-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SC-70-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "249155", "ValueText": "5-TSSOP, SC-70-5, SOT-353"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "400198", "ValueText": "SC-70-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8591ARTZ-REEL7",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8591ARTZ-REEL7/621365",
+       "QuantityAvailable": 19285,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-6", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-6"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "47371", "ValueText": "1.25mA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 V", "ValueText": "2.5 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405431", "ValueText": "SOT-23-6"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405431", "ValueText": "SOT-23-6"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "NCS20071XV53T2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/NCS20071XV53T2G/9829039",
+       "QuantityAvailable": 8218,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-553", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-553"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "130339", "ValueText": "2.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "1.3 mV", "ValueText": "1.3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "225096", "ValueText": "480µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "65 mA", "ValueText": "65 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "36 V", "ValueText": "36 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212479", "ValueText": "-40°C ~ 125°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405539", "ValueText": "SOT-553"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405539", "ValueText": "SOT-553"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "NCV20071XV53T2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/NCV20071XV53T2G/9829038",
+       "QuantityAvailable": 10148,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-553", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-553"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "130339", "ValueText": "2.4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "1.3 mV", "ValueText": "1.3 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "225096", "ValueText": "480µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "65 mA", "ValueText": "65 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "36 V", "ValueText": "36 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212479", "ValueText": "-40°C ~ 125°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "405539", "ValueText": "SOT-553"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405539", "ValueText": "SOT-553"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "NCV272DMR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/NCV272DMR2G/13145345",
+       "QuantityAvailable": 15092,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-MSOP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Rail-to-Rail 8-MSOP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "136348", "ValueText": "2.8V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "500 µV", "ValueText": "500 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "484252", "ValueText": "465µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "65 mA", "ValueText": "65 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "36 V", "ValueText": "36 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212479", "ValueText": "-40°C ~ 125°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295061", "ValueText": "8-TSSOP, 8-MSOP (0.118\", 3.00mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294620", "ValueText": "8-MSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "TLV272DMR2G",
+       "Manufacturer": {"Id": 488, "Name": "onsemi"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/TLV272DMR2G/13145375",
+       "QuantityAvailable": 3965,
+       "Description": {"ProductDescription": "IC OP AMP 2CH 8-MSOP", "DetailedDescription": "Standard (General Purpose) Amplifier 2 Circuit Rail-to-Rail 8-MSOP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "2", "ValueText": "2"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "136348", "ValueText": "2.8V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "500 µV", "ValueText": "500 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "484252", "ValueText": "465µA (x2 Channels)"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "65 mA", "ValueText": "65 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "36 V", "ValueText": "36 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212479", "ValueText": "-40°C ~ 125°C (TA)"},
+        {"ParameterId": 1977, "ParameterText": "Grade", "ParameterType": "String", "ValueId": "316912", "ValueText": "Automotive"},
+        {"ParameterId": 2700, "ParameterText": "Qualification", "ParameterType": "String", "ValueId": "312102", "ValueText": "AEC-Q100"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "295061", "ValueText": "8-TSSOP, 8-MSOP (0.118\", 3.00mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294620", "ValueText": "8-MSOP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8531ARZ-REEL",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARZ-REEL/699374",
+       "QuantityAvailable": 2339,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-SOIC", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail 8-SOIC"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294926", "ValueText": "8-SOIC"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8531ARTZ-REEL",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARTZ-REEL/994110",
+       "QuantityAvailable": 2038,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8531ARZ",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARZ/699517",
+       "QuantityAvailable": 1862,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-SOIC", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail 8-SOIC"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294926", "ValueText": "8-SOIC"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T13:30:10.305394+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 687,
+     "parametric_filters": {
+      "2610": ["6 V"],
+      "2609": ["2.7 V"],
+      "252": ["212617"],
+      "16": ["400230"],
+      "1291": ["405420"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 4,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "MCP601T-I/OT",
+       "Manufacturer": {"Id": 150, "Name": "Microchip Technology"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/MCP601T-I-OT/418617",
+       "QuantityAvailable": 43881,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "128840", "ValueText": "2.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.8 MHz", "ValueText": "2.8 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "700 µV", "ValueText": "700 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "150473", "ValueText": "230µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "22 mA", "ValueText": "22 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8531ARTZ-REEL7",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARTZ-REEL7/671108",
+       "QuantityAvailable": 20742,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "MCP601RT-I/OT",
+       "Manufacturer": {"Id": 150, "Name": "Microchip Technology"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/MCP601RT-I-OT/691584",
+       "QuantityAvailable": 4675,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "128840", "ValueText": "2.3V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.8 MHz", "ValueText": "2.8 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "700 µV", "ValueText": "700 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "150473", "ValueText": "230µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "22 mA", "ValueText": "22 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "AD8531ARTZ-REEL",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/AD8531ARTZ-REEL/994110",
+       "QuantityAvailable": 2038,
+       "Description": {"ProductDescription": "IC OP AMP 1CH SOT-23-5", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail SOT-23-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "249570", "ValueText": "5V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "3 MHz", "ValueText": "3 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "5 pA", "ValueText": "5 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "25 mV", "ValueText": "25 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "277307", "ValueText": "750µA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "250 mA", "ValueText": "250 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2.7 V", "ValueText": "2.7 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "6 V", "ValueText": "6 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212617", "ValueText": "-40°C ~ 85°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "400230", "ValueText": "SC-74A, SOT-753"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "405420", "ValueText": "SOT-23-5"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T13:30:12.792728+00:00"
    }
   ],
   "nexar": []

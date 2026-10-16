@@ -3,11 +3,14 @@
 Run from the repository root with -m:
     python -m scripts.alternatives.benchmark
     python -m scripts.alternatives.benchmark --only MC7805CT --name mc7805 --out /tmp/bench
+    python -m scripts.alternatives.benchmark --model qwen --model oracle
 
 No network and no model endpoint: DigiKey, Nexar and Qwen are the replay of the
 recording in tests/data/alternatives (made with `scripts.alternatives.record`). Each
 recorded part runs with no requirements and with every requirement the replacement
-checks have a rule for. Writes runs/alternatives/<name>-results.json (for diffing two
+checks have a rule for, and with each model variant: none (Python only), qwen (the
+recorded answers) and oracle (the original's own values as filters, every part number
+in the notice text as successors). All three by default. Writes runs/alternatives/<name>-results.json (for diffing two
 runs) and runs/alternatives/<name>-report.md, and refuses to replace an existing
 results file without --overwrite.
 """
@@ -18,7 +21,7 @@ import json
 from pathlib import Path
 import sys
 
-from bom_scaffold.alternatives.benchmark import render_report, run_benchmark
+from bom_scaffold.alternatives.benchmark import VARIANTS, render_report, run_benchmark
 from bom_scaffold.alternatives.recording import DATA, PART_SET, FinderRecording, load_part_set
 
 
@@ -31,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--recording", type=Path, default=DATA, help="the recorded set (default: tests/data/alternatives)")
     parser.add_argument("--parts", type=Path, default=PART_SET, help="the part set (default: the recording's parts.json)")
     parser.add_argument("--only", action="append", default=[], metavar="MPN", help="only this part (repeatable)")
+    parser.add_argument("--model", action="append", choices=list(VARIANTS), default=[],
+                        help="run only this model variant (repeatable; default: all)")
     parser.add_argument("--out", type=Path, default=RESULTS_FOLDER, help="folder for the results and the report")
     parser.add_argument("--name", default=NAME, help=f"file name stem (default {NAME})")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing results file")
@@ -49,7 +54,8 @@ def main(argv: list[str] | None = None) -> int:
         print("No part to run.", file=sys.stderr)
         return 2
 
-    results = run_benchmark(FinderRecording(args.recording), parts)
+    variants = {name: VARIANTS[name] for name in VARIANTS if not args.model or name in args.model}
+    results = run_benchmark(FinderRecording(args.recording), parts, variants=variants)
     args.out.mkdir(parents=True, exist_ok=True)
     results_path.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     report_path.write_text(render_report(results), encoding="utf-8")

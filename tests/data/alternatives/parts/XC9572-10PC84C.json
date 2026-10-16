@@ -136,6 +136,255 @@
      ]
     },
     "retrieved_at": "2026-10-16T11:50:48.684728+00:00"
+   },
+   {
+    "call": "product_details",
+    "args": ["XC9500"],
+    "kwargs": {},
+    "error": {"type": "DigiKeyNoRecord", "code": "digikey_no_record", "message": "DigiKey returned no matching record."},
+    "retrieved_at": "2026-10-16T13:30:30.761533+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 695,
+     "parametric_filters": {
+      "459": ["10 ns"],
+      "2697": ["750491"],
+      "69": ["409393"],
+      "151": ["1600"]
+     }
+    },
+    "answer": {"Products": []},
+    "retrieved_at": "2026-10-16T13:30:32.400944+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 695,
+     "parametric_filters": {
+      "1339": ["209941"],
+      "252": ["38985"],
+      "16": ["290191"],
+      "1291": ["290263"],
+      "459": ["10 ns"],
+      "2697": ["750491"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 22,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "EPX780LC84-10Z",
+       "Manufacturer": {"Id": 544, "Name": "Altera"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/EPX780LC84-10Z/12132811",
+       "QuantityAvailable": 3830,
+       "Description": {"ProductDescription": "IC CPLD 80MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "344573", "ValueText": "EPLD"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "16", "ValueText": "16"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "80", "ValueText": "80"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "1600", "ValueText": "1600"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "EPM7096LC84-10",
+       "Manufacturer": {"Id": 544, "Name": "Altera"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/altera/EPM7096LC84-10/4161884",
+       "Description": {"ProductDescription": "IC CPLD 96MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "343194", "ValueText": "EE PLD"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "6", "ValueText": "6"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "96", "ValueText": "96"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "1800", "ValueText": "1800"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "68", "ValueText": "68"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "CY37064P84-125JXC",
+       "Manufacturer": {"Id": 448, "Name": "Infineon Technologies"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/infineon-technologies/CY37064P84-125JXC/1205138",
+       "Description": {"ProductDescription": "IC CPLD 64MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "359088", "ValueText": "In-System Reprogrammable™ (ISR™) CMOS"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "69", "ValueText": "69"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "EPM7064LC84-10",
+       "Manufacturer": {"Id": 544, "Name": "Altera"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/altera/EPM7064LC84-10/1468845",
+       "Description": {"ProductDescription": "IC CPLD 64MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "343194", "ValueText": "EE PLD"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "4", "ValueText": "4"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "1250", "ValueText": "1250"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "68", "ValueText": "68"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "EPM7160ELC84-10",
+       "Manufacturer": {"Id": 544, "Name": "Altera"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/altera/EPM7160ELC84-10/1468876",
+       "Description": {"ProductDescription": "IC CPLD 160MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "343194", "ValueText": "EE PLD"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "10", "ValueText": "10"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "160", "ValueText": "160"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "3200", "ValueText": "3200"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "EPM7160SLC84-10N",
+       "Manufacturer": {"Id": 544, "Name": "Altera"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/altera/EPM7160SLC84-10N/1468880",
+       "Description": {"ProductDescription": "IC CPLD 160MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "358276", "ValueText": "In System Programmable"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "10", "ValueText": "10"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "160", "ValueText": "160"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "3200", "ValueText": "3200"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ISPLSI 1032E-100LJ",
+       "Manufacturer": {"Id": 220, "Name": "Lattice Semiconductor Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/ISPLSI-1032E-100LJ/2773978",
+       "Description": {"ProductDescription": "IC CPLD 128MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "358276", "ValueText": "In System Programmable"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "32", "ValueText": "32"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "128", "ValueText": "128"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "6000", "ValueText": "6000"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ISPLSI 1032E-100LJN",
+       "Manufacturer": {"Id": 220, "Name": "Lattice Semiconductor Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/ISPLSI-1032E-100LJN/3079032",
+       "Description": {"ProductDescription": "IC CPLD 128MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "358276", "ValueText": "In System Programmable"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 1338, "ParameterText": "Number of Logic Elements/Blocks", "ParameterType": "Double", "ValueId": "32", "ValueText": "32"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "128", "ValueText": "128"},
+        {"ParameterId": 151, "ParameterText": "Number of Gates", "ParameterType": "Double", "ValueId": "6000", "ValueText": "6000"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ATF1504AS-10JC84",
+       "Manufacturer": {"Id": 150, "Name": "Microchip Technology"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/ATF1504AS-10JC84/334622",
+       "Description": {"ProductDescription": "IC CPLD 64MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "358278", "ValueText": "In System Programmable (min 10K program/erase cycles)"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ATF1508AS-10JC84",
+       "Manufacturer": {"Id": 150, "Name": "Microchip Technology"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/ATF1508AS-10JC84/334644",
+       "Description": {"ProductDescription": "IC CPLD 128MC 10NS 84PLCC", "DetailedDescription": ""},
+       "Parameters": [
+        {"ParameterId": 2697, "ParameterText": "DigiKey Programmable", "ParameterType": "String", "ValueId": "750491", "ValueText": "Not Verified"},
+        {"ParameterId": 150, "ParameterText": "Programmable Type", "ParameterType": "String", "ValueId": "358278", "ValueText": "In System Programmable (min 10K program/erase cycles)"},
+        {"ParameterId": 459, "ParameterText": "Delay Time tpd(1) Max", "ParameterType": "UnitOfMeasure", "ValueId": "10 ns", "ValueText": "10 ns"},
+        {"ParameterId": 1339, "ParameterText": "Voltage Supply - Internal", "ParameterType": "String", "ValueId": "209941", "ValueText": "4.75V ~ 5.25V"},
+        {"ParameterId": 152, "ParameterText": "Number of Macrocells", "ParameterType": "Double", "ValueId": "128", "ValueText": "128"},
+        {"ParameterId": 2208, "ParameterText": "Number of I/O", "ParameterType": "Double", "ValueId": "64", "ValueText": "64"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38985", "ValueText": "0°C ~ 70°C (TA)"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "290191", "ValueText": "84-LCC (J-Lead)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "290263", "ValueText": "84-PLCC (29.31x29.31)"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T13:30:35.486620+00:00"
    }
   ],
   "nexar": []

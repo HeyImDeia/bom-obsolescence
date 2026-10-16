@@ -9,6 +9,11 @@ Each part runs once per requirement scenario (``SCENARIOS``) on a fresh
 and that answer would be missing from the recording. Replay stands in for the
 same three clients, so the real finder then runs on saved data with no network.
 
+Each part then runs once more per scenario with the oracle (``oracle.py``) in
+place of the model, so the DigiKey calls only the oracle's answers lead to (its
+filters' KeywordSearch, a ProductDetails per notice part number) are recorded too.
+The oracle's own answers are not saved: they are rebuilt from the recording.
+
 One folder holds the set (tests/data/alternatives):
 
 - `parts.json`             the part set: each part's identity, category, role and why it was chosen.
@@ -38,6 +43,7 @@ from ..contracts import AlternativeSearchRequest, Outcome, PartIdentity
 from .cache import W4Cache, normalize_query
 from .discovery import now_iso
 from .finder import Sources, invoke_alternative_finder
+from .oracle import OracleModel, published_values
 
 
 DATA = Path(__file__).resolve().parents[2] / "tests/data/alternatives"
@@ -322,6 +328,8 @@ def record_part(
                 model=recording_model,
                 cache=cache,
             )
+        if digikey is not None:
+            _run_oracle(choice, lifecycle, sources, oracle_for(choice.subject, lifecycle, digikey_calls))
     finally:
         cache.close()
 
@@ -341,6 +349,37 @@ def record_part(
         "calls": {"digikey": digikey_calls, "nexar": nexar_calls},
         "model": answers,
     }
+
+
+def oracle_for(
+    subject: Mapping[str, Any], lifecycle: Outcome[Any], digikey_calls: Sequence[Mapping[str, Any]]
+) -> OracleModel:
+    """The oracle for one part, from its recorded ProductDetails and lifecycle evidence."""
+    details = next(
+        (
+            call["answer"] for call in digikey_calls
+            if call["call"] == "product_details" and call["args"][:1] == [subject["value"]]
+            and "answer" in call
+        ),
+        None,
+    )
+    return OracleModel(
+        original=str(subject["value"]),
+        published=published_values(details),
+        evidence=list(lifecycle.get("evidence") or []),
+    )
+
+
+def _run_oracle(
+    choice: PartChoice, lifecycle: Outcome[Any], sources: Sources, oracle: OracleModel
+) -> None:
+    for requirements in SCENARIOS.values():
+        invoke_alternative_finder(
+            finder_request(choice.subject, lifecycle, requirements),
+            sources=sources,
+            model=oracle,
+            cache=sources.cache,
+        )
 
 
 # --------------------------------------------------------------------------
@@ -422,6 +461,38 @@ class FinderRecording:
             return None
         return ReplayModel(part["model"], part["health"]["model"])
 
+    def oracle(self, subject: Mapping[str, Any]) -> OracleModel:
+        """The oracle for one recorded part."""
+        part = self.part(subject)
+        return oracle_for(subject, part["lifecycle"]["outcome"], part["calls"]["digikey"])
+
+    def add_oracle_calls(
+        self, choice: PartChoice, *, digikey: Any, now: Callable[[], str] = now_iso
+    ) -> int:
+        """Record the DigiKey calls the oracle leads to for a part already recorded.
+
+        Recorded answers are served first; only a call the recording lacks goes to
+        ``digikey``. Returns how many calls were added.
+        """
+        part = self.part(choice.subject)
+        added: list[dict[str, Any]] = []
+        live = RecordingClient(digikey, DIGIKEY_CALLS, added, now)
+        _, lifecycle = self.lifecycle(choice.subject)
+        cache = W4Cache(":memory:")
+        try:
+            sources = Sources(
+                cache=cache,
+                digikey=_TopUpClient(self.replay_digikey(choice.subject), live),  # type: ignore[arg-type]
+                nexar=self.replay_nexar(choice.subject),  # type: ignore[arg-type]
+            )
+            _run_oracle(choice, lifecycle, sources, self.oracle(choice.subject))
+        finally:
+            cache.close()
+        if added:
+            part["calls"]["digikey"].extend(added)
+            self.save_part(part)
+        return len(added)
+
     def size_bytes(self) -> int:
         return sum(path.stat().st_size for path in self.folder.rglob("*.json"))
 
@@ -456,6 +527,25 @@ class ReplayClient:
             if "answer_file" in entry:
                 return json.loads((self._folder / entry["answer_file"]).read_text(encoding="utf-8"))
             return entry["answer"]
+
+        return call
+
+
+class _TopUpClient:
+    """The recorded answer where there is one, otherwise a live call that is recorded."""
+
+    def __init__(self, replay: ReplayClient, live: RecordingClient) -> None:
+        self._replay = replay
+        self._live = live
+
+    def __getattr__(self, name: str) -> Any:
+        recorded = getattr(self._replay, name)
+
+        def call(*args: Any, **kwargs: Any) -> Any:
+            try:
+                return recorded(*args, **kwargs)
+            except NotRecorded:
+                return getattr(self._live, name)(*args, **kwargs)
 
         return call
 

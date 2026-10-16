@@ -113,6 +113,471 @@
      ]
     },
     "retrieved_at": "2026-10-16T11:48:32.553012+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 687,
+     "parametric_filters": {
+      "161": ["329552"],
+      "974": ["10 pA"],
+      "449": ["120434"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 8,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "LTC1050CH",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CH/296955",
+       "Description": {"ProductDescription": "IC OP AMP 1CH TO-5", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit TO-5"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "413035", "ValueText": "TO-205-8, TO-5-8 Metal Can"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "413665", "ValueText": "TO-5"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050AMJ8",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050AMJ8/296954",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-CERDIP", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-CERDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "242918", "ValueText": "-55°C ~ 125°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "293906", "ValueText": "8-CDIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "293912", "ValueText": "8-CERDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050CN8",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Discontinued at DigiKey"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CN8/118106",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050CS8",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CS8/149688",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-SO", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-SO"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294918", "ValueText": "8-SO"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050ACN8",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Discontinued at DigiKey"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050ACN8/259317",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050HS8",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050HS8/296957",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-SO", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-SO"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212478", "ValueText": "-40°C ~ 125°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294918", "ValueText": "8-SO"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050CS8#TR",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050CS8-TR/694133",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-SO", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-SO"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294918", "ValueText": "8-SO"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "LTC1050HS8#TR",
+       "Manufacturer": {"Id": 505, "Name": "Analog Devices Inc."},
+       "ProductStatus": {"Status": "Discontinued at DigiKey"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC1050HS8-TR/694135",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-SO", "DetailedDescription": "Chopper (Zero-Drift) Amplifier 1 Circuit 8-SO"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "329552", "ValueText": "Chopper (Zero-Drift)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "228822", "ValueText": "4V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "2.5 MHz", "ValueText": "2.5 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "10 pA", "ValueText": "10 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "0.5 µV", "ValueText": "0.5 µV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "4.75 V", "ValueText": "4.75 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "212478", "ValueText": "-40°C ~ 125°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "409393", "ValueText": "Surface Mount"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294928", "ValueText": "8-SOIC (0.154\", 3.90mm Width)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294918", "ValueText": "8-SO"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T13:30:17.581627+00:00"
+   },
+   {
+    "call": "keyword_search",
+    "args": [""],
+    "kwargs": {
+     "limit": 10,
+     "category_id": 687,
+     "parametric_filters": {
+      "2610": ["16 V"],
+      "449": ["120434"],
+      "252": ["38976"],
+      "16": ["294032"],
+      "1291": ["294755"]
+     }
+    },
+    "answer": {
+     "ProductsCount": 25,
+     "Products": [
+      {
+       "ManufacturerProductNumber": "ICL7611DCPAZ",
+       "Manufacturer": {"Id": 20, "Name": "Renesas Electronics Corporation"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/renesas-electronics-corporation/ICL7611DCPAZ/821481",
+       "QuantityAvailable": 8544,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Single-Ended 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "403090", "ValueText": "Single-Ended"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "15 mV", "ValueText": "15 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7612DCPAZ",
+       "Manufacturer": {"Id": 20, "Name": "Renesas Electronics Corporation"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/renesas-electronics-corporation/ICL7612DCPAZ/1063190",
+       "QuantityAvailable": 4688,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Single-Ended 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "403090", "ValueText": "Single-Ended"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "15 mV", "ValueText": "15 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2115, "ParameterText": "Current - Output / Channel", "ParameterType": "UnitOfMeasure", "ValueId": "40 mA", "ValueText": "40 mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7611BCPA+",
+       "Manufacturer": {"Id": 175, "Name": "Analog Devices Inc./Maxim Integrated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/ICL7611BCPA/1303032",
+       "QuantityAvailable": 139,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "5 mV", "ValueText": "5 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7611DCPA+",
+       "Manufacturer": {"Id": 175, "Name": "Analog Devices Inc./Maxim Integrated"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/ICL7611DCPA/1303017",
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit Rail-to-Rail 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "15 mV", "ValueText": "15 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7611BCPA",
+       "Manufacturer": {"Id": 600010, "Name": "Intersil"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/ICL7611BCPA/11547016",
+       "QuantityAvailable": 13851,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "5 mV", "ValueText": "5 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7611ACPA",
+       "Manufacturer": {"Id": 600026, "Name": "Harris Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/ICL7611ACPA/11554156",
+       "QuantityAvailable": 1880,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7612ACPAR2207",
+       "Manufacturer": {"Id": 600026, "Name": "Harris Corporation"},
+       "ProductStatus": {"Status": "Active"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/ICL7612ACPAR2207/12602572",
+       "QuantityAvailable": 1953,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "CMOS Amplifier 1 Circuit Rail-to-Rail 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "331587", "ValueText": "CMOS"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7612BCPA",
+       "Manufacturer": {"Id": 600010, "Name": "Intersil"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/ICL7612BCPA/11522208",
+       "QuantityAvailable": 789,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "CMOS Amplifier 1 Circuit Rail-to-Rail 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "331587", "ValueText": "CMOS"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "392450", "ValueText": "Rail-to-Rail"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "5 mV", "ValueText": "5 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "TC7652CPA",
+       "Manufacturer": {"Id": 150, "Name": "Microchip Technology"},
+       "ProductStatus": {"Status": "Last Time Buy"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/microchip-technology/TC7652CPA/115293",
+       "QuantityAvailable": 119,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Zero-Drift Amplifier 1 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "423554", "ValueText": "Zero-Drift"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "121206", "ValueText": "1V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "400 kHz", "ValueText": "400 kHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "30 pA", "ValueText": "30 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "5 V", "ValueText": "5 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      },
+      {
+       "ManufacturerProductNumber": "ICL7612ACPA",
+       "Manufacturer": {"Id": 600026, "Name": "Harris Corporation"},
+       "ProductStatus": {"Status": "Obsolete"},
+       "ProductUrl": "https://www.digikey.com/en/products/detail/rochester-electronics-llc/ICL7612ACPA/11549661",
+       "QuantityAvailable": 613,
+       "Description": {"ProductDescription": "IC OP AMP 1CH 8-PDIP", "DetailedDescription": "Standard (General Purpose) Amplifier 1 Circuit 8-PDIP"},
+       "Parameters": [
+        {"ParameterId": 161, "ParameterText": "Amplifier Type", "ParameterType": "String", "ValueId": "863824", "ValueText": "Standard (General Purpose)"},
+        {"ParameterId": 2094, "ParameterText": "Number of Circuits", "ParameterType": "Double", "ValueId": "1", "ValueText": "1"},
+        {"ParameterId": 41, "ParameterText": "Output Type", "ParameterType": "String", "ValueId": "1", "ValueText": "-"},
+        {"ParameterId": 511, "ParameterText": "Slew Rate", "ParameterType": "String", "ValueId": "57844", "ValueText": "1.6V/µs"},
+        {"ParameterId": 658, "ParameterText": "Gain Bandwidth Product", "ParameterType": "UnitOfMeasure", "ValueId": "1.4 MHz", "ValueText": "1.4 MHz"},
+        {"ParameterId": 974, "ParameterText": "Current - Input Bias", "ParameterType": "UnitOfMeasure", "ValueId": "1 pA", "ValueText": "1 pA"},
+        {"ParameterId": 975, "ParameterText": "Voltage - Input Offset", "ParameterType": "UnitOfMeasure", "ValueId": "2 mV", "ValueText": "2 mV"},
+        {"ParameterId": 449, "ParameterText": "Current - Supply", "ParameterType": "String", "ValueId": "120434", "ValueText": "1mA"},
+        {"ParameterId": 2609, "ParameterText": "Voltage - Supply Span (Min)", "ParameterType": "UnitOfMeasure", "ValueId": "2 V", "ValueText": "2 V"},
+        {"ParameterId": 2610, "ParameterText": "Voltage - Supply Span (Max)", "ParameterType": "UnitOfMeasure", "ValueId": "16 V", "ValueText": "16 V"},
+        {"ParameterId": 252, "ParameterText": "Operating Temperature", "ParameterType": "String", "ValueId": "38976", "ValueText": "0°C ~ 70°C"},
+        {"ParameterId": 69, "ParameterText": "Mounting Type", "ParameterType": "String", "ValueId": "411897", "ValueText": "Through Hole"},
+        {"ParameterId": 16, "ParameterText": "Package / Case", "ParameterType": "String", "ValueId": "294032", "ValueText": "8-DIP (0.300\", 7.62mm)"},
+        {"ParameterId": 1291, "ParameterText": "Supplier Device Package", "ParameterType": "String", "ValueId": "294755", "ValueText": "8-PDIP"}
+       ]
+      }
+     ]
+    },
+    "retrieved_at": "2026-10-16T13:30:20.987066+00:00"
    }
   ],
   "nexar": []

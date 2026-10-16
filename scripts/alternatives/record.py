@@ -17,6 +17,11 @@ successor) and up to three model calls. A part with no full-check lifecycle resu
 endpoint's 50 per window shared by the team) and, when it needs research, one Evidence
 Researcher run. Run it again to resume: recorded parts are skipped without a call.
 
+Each part is also run with the oracle in place of the model, so the DigiKey calls
+its answers lead to are recorded. --oracle adds just those calls to parts already
+recorded: recorded answers are reused, only the missing calls go to DigiKey, and
+neither the model nor the lifecycle check is asked.
+
 The fixtures (tests/data/alternatives) are replayed with
 `bom_scaffold.alternatives.recording.FinderRecording`.
 """
@@ -30,7 +35,7 @@ from typing import Any
 
 from bom_scaffold.alternatives.finder import NEXAR_ENABLED
 from bom_scaffold.alternatives.recording import (
-    DATA, PART_SET, RUNS, FinderRecording, identity_key, lifecycle_for, load_part_set,
+    DATA, PART_SET, RUNS, FinderRecording, PartChoice, identity_key, lifecycle_for, load_part_set,
     record_part, saved_lifecycles,
 )
 from bom_scaffold.clients.digikey import DigiKeyClient, DigiKeyError
@@ -50,6 +55,20 @@ def full_lifecycle(subject: PartIdentity) -> Outcome[Any]:
     return assess_lifecycle(subject, lookup, research_if_needed(subject, lookup))
 
 
+def record_oracle_calls(recording: FinderRecording, choices: list[PartChoice], *, pause: float) -> None:
+    recorded = [choice for choice in choices if recording.has_part(choice.subject)]
+    print(f"Adding the oracle's calls to {len(recorded)} recorded parts.")
+    try:
+        digikey = DigiKeyClient.from_environment()
+    except DigiKeyError as exc:
+        sys.exit(f"DigiKey is not configured: {exc.code}: {exc}")
+    for choice in recorded:
+        added = recording.add_oracle_calls(choice, digikey=digikey)
+        print(f"{choice.subject['value']}: {added} DigiKey calls added", flush=True)
+        if added:
+            time.sleep(pause)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--parts", type=Path, default=PART_SET, help="the part set (default: the recorded one)")
@@ -59,7 +78,9 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="record parts again that are already recorded")
     parser.add_argument("--pause", type=float, default=1.5, help="seconds between parts (default 1.5)")
     parser.add_argument("--no-model", action="store_true",
-                        help="record without the model (the recording then serves only the no-model variant)")
+                        help="record without the model (the recording then serves the no-model and oracle variants)")
+    parser.add_argument("--oracle", action="store_true",
+                        help="add the oracle's DigiKey calls to parts already recorded, and stop")
     parser.add_argument("--plan", action="store_true", help="print what would be recorded and stop, with no call")
     args = parser.parse_args()
 
@@ -71,6 +92,9 @@ def main() -> int:
         sys.exit("No part to record.")
 
     recording = FinderRecording(args.out)
+    if args.oracle:
+        record_oracle_calls(recording, choices, pause=args.pause)
+        return 0
     saved = saved_lifecycles(args.runs)
     todo = [choice for choice in choices if args.force or not recording.has_part(choice.subject)]
     live_checks = [choice for choice in todo if identity_key(choice.subject) not in saved]
