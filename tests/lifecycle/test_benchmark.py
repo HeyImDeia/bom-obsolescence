@@ -142,9 +142,10 @@ class BenchmarkRunTests(unittest.TestCase):
             [("oracle", 1, part) for part in PARTS]
             + [(runner, run, part) for runner in ("nimble", "qwen") for run in (1, 2) for part in PARTS]))
         oracle = {p.part: (p.label, p.risk, p.calls) for p in saved.part_results if p.runner == "oracle"}
-        # A perfect classifier: NE555P has design changes only, which leave it Low (8 calls for 4 notices);
+        # A perfect classifier: NE555P has design and routine changes only, which leave it Low (10 calls for 4 notices:
+        # category and quote each, and the technical facts for the two routine ones);
         # LM3914N-1/NOPB has a discontinuance notice.
-        self.assertEqual(oracle["NE555P"], ("ACTIVE", "Low", 8))
+        self.assertEqual(oracle["NE555P"], ("ACTIVE", "Low", 10))
         self.assertEqual(oracle["LM3914N-1/NOPB"][1], "High")
         for row in saved.part_results:
             self.assertIsNone(row.error)
@@ -172,8 +173,8 @@ class BenchmarkRunTests(unittest.TestCase):
         self.assertEqual(row["quote_probability"], 0.8)
         self.assertEqual(row["final_category"], "design_or_part_change")
         part = next(p for p in results["part_results"] if p["runner"] == "nimble" and p["part"] == "NE555P")
-        self.assertEqual(part["calls"], 8)
-        self.assertEqual(len(part["raw_calls"]), 8)
+        self.assertEqual(part["calls"], 10)
+        self.assertEqual(len(part["raw_calls"]), 10)
         self.assertEqual(part["research_status"], "complete")
         self.assertNotIn("qwen", {row["model"] for row in results["notice_answers"]})
 

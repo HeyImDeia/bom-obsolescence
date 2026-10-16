@@ -8,13 +8,16 @@ from bom_scaffold.clients.model_client import ModelClientError
 from bom_scaffold.lifecycle import configure_evidence_researcher, invoke_evidence_researcher
 from bom_scaffold.lifecycle.evidence_records import SourceBatch
 from bom_scaffold.lifecycle.nimble_researcher import NimbleResearcher
+from bom_scaffold.lifecycle.pcn_classifier import NIMBLE_TECHNICAL_FACTS
 from bom_scaffold.lifecycle.pcn_documents import NoticeUnreadable, PdfReaderMissing
 from bom_scaffold.lifecycle.sources import DIGIKEY_SOURCE_HOSTS, DigiKeyLifecycleSources
 
 from .test_lifecycle import DuplicateClient
-from .test_pcn_classifier import DESIGN_QUOTE, DIE_QUOTE, picks, status_record
+from .test_pcn_classifier import DESIGN_QUOTE, DIE_QUOTE, no_facts, picks, status_record
 from .test_pcn_documents import NOW, PCN_DIR, PcnClient, ne555p_product, pcn_list
 
+
+FACTS = list(NIMBLE_TECHNICAL_FACTS)
 
 SUBJECT = {"kind": "mpn", "value": "NE555P", "namespace": "Texas Instruments"}
 QUESTIONS = ["What lifecycle status does DigiKey report for this exact part?",
@@ -38,11 +41,13 @@ NE555P_ANSWERS = {
 class TitledDecisions:
     """A fake decision model: answers by the start of the notice title; records every call.
 
-    `outage=(n, error)` raises `error` on call number `n` (from 0).
+    `outage=(n, error)` raises `error` on call number `n` (from 0). The supply question is
+    answered `ends_supply`.
     """
-    def __init__(self, answers, outage=None):
+    def __init__(self, answers, outage=None, ends_supply=0.0):
         self.answers = answers
         self.outage = outage
+        self.ends_supply = ends_supply
         self.calls = []
 
     def __call__(self, state, questions):
@@ -52,6 +57,10 @@ class TitledDecisions:
         category, quote = next(answer for title, answer in self.answers.items() if state["title"].startswith(title))
         if "category" in questions:
             return picks(category=category)
+        if "die_design_change" in questions:
+            return no_facts()
+        if "ends_supply" in questions:
+            return {"ends_supply": {"type": "noul", "noul": self.ends_supply}}
         return picks(**{name: next((key for key, sentence in question["criteria"].items() if sentence == quote), "none")
                         for name, question in questions.items()})
 
@@ -87,7 +96,7 @@ class NimbleResearcherTests(unittest.TestCase):
             "subject": subject, "lookup": {"status": "complete", "value": [], "issues": [], "evidence": []},
             "known_evidence": [], "questions": QUESTIONS, **changes})
 
-    def test_ne555p_end_to_end_with_two_decision_calls_per_notice(self):
+    def test_ne555p_end_to_end_with_facts_asked_only_for_routine_notices(self):
         outcome = self.research(pcn_list("NE555P_pcns.json"), TitledDecisions(NE555P_ANSWERS))
         self.assertEqual((outcome["status"], outcome["issues"]), ("complete", []))
         self.assertEqual(self.searched, [SUBJECT])
@@ -119,9 +128,11 @@ class NimbleResearcherTests(unittest.TestCase):
             "Manufacturer notice retrieved from DigiKey's document host.",
             "Distributor status is distributor-scoped, not a manufacturer lifecycle declaration.",
             "Stock and orderability describe availability, not lifecycle status."])
-        # No tool request and no analysis: a category and a quote question per notice, nothing else.
-        self.assertEqual([list(questions) for _, questions in self.model.calls], [["category"], ["quote_0"]] * 4)
-        self.assertEqual([sorted(state) for state, _ in self.model.calls], [["text", "title"]] * 8)
+        # No tool request and no analysis: a category and a quote question per notice, and the
+        # technical facts in between for the two routine ones.
+        self.assertEqual([list(questions) for _, questions in self.model.calls],
+                         [["category"], ["quote_0"]] * 2 + [["category"], FACTS, ["quote_0"]] * 2)
+        self.assertEqual([sorted(state) for state, _ in self.model.calls], [["text", "title"]] * 10)
         asked = json.dumps(self.model.calls)
         self.assertNotIn("PCN Design/Specification", asked)
         self.assertNotIn("mm.digikey.com", asked)
@@ -135,7 +146,9 @@ class NimbleResearcherTests(unittest.TestCase):
                  (ConnectionError("secret=PRIVATE"), "evidence_researcher_transport_failed",
                   "The model endpoint did not return a usable response.")]
         for error, code, message in cases:
-            for call in (0, 5):  # The first category question, and a quote question after two notices.
+            # The first category question; after two design notices, the first routine notice's
+            # technical facts; and the quote question after them.
+            for call in (0, 5, 6):
                 with self.subTest(error=error, call=call):
                     outcome = self.research(pcn_list("NE555P_pcns.json"),
                                             TitledDecisions(NE555P_ANSWERS, outage=(call, error)))
@@ -273,6 +286,8 @@ class NimbleResearcherTests(unittest.TestCase):
         # Only the notice with a document was put to the model.
         self.assertEqual([(state["title"], list(questions)) for state, questions in self.model.calls], [
             ("Discontinuance of Select Dual Row Leadframe Devices", ["category"]),
+            ("Discontinuance of Select Dual Row Leadframe Devices", FACTS),
+            ("Discontinuance of Select Dual Row Leadframe Devices", ["ends_supply"]),
             ("Discontinuance of Select Dual Row Leadframe Devices", ["quote_0"])])
 
     def test_only_a_documentless_end_of_life_notice_makes_no_model_call_and_leaves_question_3_open(self):

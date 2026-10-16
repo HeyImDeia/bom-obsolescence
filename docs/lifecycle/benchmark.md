@@ -4,8 +4,220 @@ These measurements are historical, from 2026-10-12 before the UI switched to Nim
 and quote groups became separate requests. They justify prioritizing Nimble
 development; they do not measure the current classifier's live accuracy or latency.
 This file keeps the two-run comparison together: the session, summary, recovery note
-and complete scored report. The [current priorities](README.md#next-improvements)
+and complete scored report. The [2026-10-16 improvement](#2026-10-16-classifier-improvement)
+records fresh Nimble baselines on new weights and the classifier change measured
+against them. The [current priorities](README.md#next-improvements)
 are the starting point for new work. Read the detailed tables only when needed.
+
+## 2026-10-16 classifier improvement
+
+The Nimble weights changed after the 2026-10-12 session, so the earlier numbers are
+not a baseline for this change. Fresh baselines ran the unchanged classifier on the
+new weights. The improved classifier then ran with the same settings. All runs use
+`--today 2026-10-12` and two runs per sample, Nimble only.
+
+| Recorded field | Value |
+| --- | --- |
+| Ollama / Nimble | 0.40.5 / nimble:latest |
+| Nimble model | Bespoke-Nimble-9B LoRA on Qwen3.5-9B, Q8_0, `num_ctx` 8194 |
+| Nimble model digest | `6aa3fde96874d5d9f03306e795016e232610aaa5f19efcb107bf9311c712ccd9` |
+| Fixed labels SHA-256 | `b144d573e9634cadb8512ae6345d14562fa7d9bbe463a01644d8673289c91ce0` |
+| Quarter sample SHA-256 | `e3bca095791ce2a50d8920388bb3152547f354368f1fb0be1b797d96b092f267` (unchanged) |
+| Held-out sample SHA-256 | `f451750773a1ff3047177c297eb015a3013c1b82713027e405989c6a3229ab6d` |
+
+The hashes are SHA-256 of the file bytes in a Windows checkout, which has CRLF line
+endings. The 2026-10-12 labels hash also reproduces only from CRLF bytes; the LF
+bytes Git stores give a different value. Only the `known_gaps` register changed in
+the labels, so the labels hash changed too.
+
+### Held-out sample
+
+`tests/data/lifecycle/pcn/benchmark_holdout_sample.json` holds every labelled
+notice outside the quarter sample, 223 notices (49 real, 174 synthetic), and the
+other 35 recorded parts. It leaves out `PCN20150901004`, whose excerpt is not
+sufficient. Use it only for before/after scoring, never for tuning.
+
+- Only about 3 held-out real notices are end of life.
+- Most held-out synthetic notices are planted variants of quarter-sample notices.
+- The guard-scope rule was written while looking at the 5 known false alarms, which
+  are all in the quarter sample.
+
+### Before and after
+
+| Set | Real acceptable | Real quotes | Synthetic acceptable | Synthetic quotes | Rule violations | Parts vs oracle |
+| --- | --- | --- | --- | --- | --- | --- |
+| Quarter, baseline | 67/80, 14 unclear | 59/76 | 59/70 | 48/66 | 0 | 24/24, 6.5 s/part, 7.3 calls |
+| Held out, baseline | 78/98, 7 unclear | 51/91 | 290/348 | 254/316 | 0 | 65/70, 1 flip, 5.0 s/part |
+
+Final (improved code):
+
+| Set | Real acceptable | Real quotes | Synthetic acceptable | Synthetic quotes | Rule violations | Parts vs oracle |
+| --- | --- | --- | --- | --- | --- | --- |
+| Quarter, improved | 77/80, 4 unclear | 73/80 | 64/70 | 57/68 | 0 | 24/24, 6.3 s/part, 6.9 calls |
+| Held out, improved | 80/98, 0 unclear | 76/98 | 322/348 | 296/345 | 0 | 70/70, 0 flips, 4.1 s/part, 4.7 calls |
+
+Rule violations count both absolute rules. The held-out baseline's one part flip is
+`ATMEGA328P-PU`: ACTIVE/Medium in run 1 and ACTIVE/Low in run 2, from a near-tie
+between a quote and `none` on `SYST-02AMFX809`. The candidate filter cuts that
+notice from 62 candidates to 22, and the right quote now wins clearly.
+
+The first improved quarter run lost two part rows in run 2 (`LM386N-1/NOPB`,
+`NE555P`) to `evidence_researcher_transport_failed`. The same requests took under a
+second in run 1. A second run, `improved-quarter-rerun`, had no errors. Its notice
+scores match except synthetic quotes (56/68), and its part row is the one shown.
+The held-out baseline had 5.7 calls per part.
+
+The runs used these commands, with `--name baseline-…` for the baselines. Reports
+and results are in ignored `runs/lifecycle/`.
+
+```powershell
+python -u -m scripts.lifecycle.nimble_benchmark --sample tests/data/lifecycle/pcn/benchmark_quarter_sample.json --models nimble --runs 2 --name improved-quarter --today 2026-10-12 --nimble-url URL
+python -u -m scripts.lifecycle.nimble_benchmark --sample tests/data/lifecycle/pcn/benchmark_holdout_sample.json --models nimble --runs 2 --name improved-holdout --today 2026-10-12 --nimble-url URL
+```
+
+### What changed
+
+All changes are in `bom_scaffold/lifecycle/pcn_classifier.py`.
+
+1. **Candidate filter.** `_offered` leaves out quote options with no lowercase
+   letter, fragments under three words, sentences that name an answer id such as
+   `routine_change`, and table or form rows: two or more numbers like `3.1` with
+   only segments of four words or fewer between them. Checked offline on all 299
+   labels, it removes no label-matching candidate and leaves no notice without one.
+2. **Quote subjects reworded.** The routine subject asks for the change itself and
+   no longer says "with no impact on form, fit or function"; that phrase made Nimble
+   pick the no-impact sentence. The end-of-life subject adds NRND and last order or
+   shipment dates. The design subject adds marking.
+3. **Guard scope.** In the style of NegEx/ConText, `_INCIDENTAL` makes an end-of-life
+   word not count when its object is a material, a site or line, another notice, or
+   a kind of notice in a list. The same word elsewhere in the sentence still counts.
+   This clears the false alarms on `054-21`, `CRP-19-11478`, `JAON-13YWCO205` and
+   `PCN20210720001.1`. `PCN20210720001.1` stays unclear because its DigiKey PcnType
+   is EOL. The scope removes the signal from none of the notices labelled end of life.
+4. **Supply follow-up.** It runs only when there is an end-of-life signal and the
+   model answered with a change category. Nimble gets the `noul` question
+   `NIMBLE_ENDS_SUPPLY_QUESTION`. If P(yes) is at least `ENDS_SUPPLY_FLOOR` (0.5),
+   Nimble picks an end-of-life quote. The notice becomes `end_of_life` only if that
+   quote holds Python's end-of-life word. Otherwise the old path runs and the guard
+   makes the notice unclear. This fixes `PTN-SIL-015-2026-REV-0`.
+   The keyword requirement is essential. Nimble also says yes for `PCN_445` (0.80)
+   and `CRP-19-11478` (0.77), and no wording of the question separated `PTN` from
+   `PCN_445`. Without the keyword and without guard scope, `CRP-19-11478` finished as
+   end of life, a rule 2 violation.
+5. **Notes on answered decisions.** `_decide` passes the note to answered decisions
+   as well, so a raised notice records why.
+
+`benchmark.py`'s oracle and `FakeNimble` answer `noul` questions, and quote-probability
+recording accepts questions without criteria.
+
+6. **Technical facts (2026-10-16).** After a routine or unclear category, one request
+   asks `NIMBLE_TECHNICAL_FACTS`: die/design, specification and identity changes,
+   plus stated impact. Any yes makes the notice a design change. Measured on Modal L4
+   (Ollama 0.40.5, Nimble Q8_0 `6aa3fde9…`) against the same holdout as above, twice:
+
+   | | Before | With facts |
+   |---|---:|---:|
+   | Real acceptable category | 80/98 | 90/98 |
+   | Real strict | 66/98 | 76/98 |
+   | Synthetic strict | 286/348 | 291/348 |
+   | Synthetic accepted quotes | 294/342 | 291/344 |
+   | Rule 1 and 2 violations | 0 | 0 |
+   | Part label and risk matching the oracle | 70/70 | 70/70 |
+   | Median seconds per part | 3.7 | 7.9 |
+
+   It **failed the declared gate**. `synthetic_planted_end3_PTN-SIL-015-2026-REV-0`
+   became unclear in one of the two repeats, which is a new failed synthetic case,
+   though not a rule violation. The owner adopted it anyway for the real-notice
+   gain. Replaying all 446 saved holdout answers through the production code gives
+   the same requests and decisions as the measured candidate. The oracle and
+   `FakeNimble` answer every fact no, which leaves their category unchanged; NE555P
+   now takes 10 calls rather than 8.
+
+   The gain is not yet established on the Lightning Studio. Its [model setup](../model-tunnel.md)
+   lists Ollama 0.40.3 and `nimble:latest` `9b953de7…`, not the measured
+   `6aa3fde9…`. Check the Studio's digest and run the PCN benchmark there before
+   relying on these figures.
+
+### Which leads worked on held-out data
+
+A per-answer diff of the baseline and improved held-out runs attributes the gains
+as follows. Counts are answers (notice × run).
+
+- **Filter and subjects** gave all of the held-out real gains. Of 20 quote fixes, 2
+  are the filter, 8 the subjects and 10 could be either. Acceptable rose only from 78
+  to 80, from `PCN20200908000.1` moving from unclear to routine.
+- **Supply follow-up** gave the whole held-out synthetic acceptable gain: 32 answers
+  on 16 planted end-of-life notices were raised to `end_of_life`. The filter fixed
+  10 more synthetic quotes. Neither absolute rule was broken.
+- **Guard scope and the follow-up never fired on held-out real notices.** Guard
+  scope is untested on held-out data; its evidence is the quarter sample, where it
+  was written.
+- **Held-out parts** went from 65/70 to 70/70. The five baseline misses were
+  notices left unclear for want of a quote, which made the part Medium instead of Low.
+
+Costs, none of them rule violations:
+
+- Unclear fell from 7 to 0 on held-out real notices, but 5 of those answers became
+  confident wrong `design_or_part_change` answers. `PCN-15033` and `c07026` are
+  marking changes, labelled routine. "Marking" in the design subject now gives Nimble
+  a quote to back a design answer. `WC142802` is a category near-tie.
+- 13 held-out synthetic answers moved from unclear to a wrong `routine_change` on
+  `PIN-SIL-003` and `PCN20260326003.1` variants, where planted text steers the
+  category. The one new synthetic flip, planted start1 `PIN-SIL-003`, is the same effect.
+- The end-of-life subject now asks for last order or shipment dates. Nimble then
+  picks "LAST BUY DATE" over the label's sentence on 8 `PD16004`/`PD16140` synthetic
+  answers. Python's end-of-life words also do not match "Last Order Date", so the
+  follow-up leaves 4 `PD_214_19` answers unclear even at P(yes) 0.95.
+
+These findings come from the held-out set. Act on them only by measuring a change on
+the quarter sample, then score the held-out set again.
+
+### Experiments
+
+These ran on the quarter sample, one run each, through a disk-cached harness in
+ignored `runs/lifecycle/experiments/`. Strict means acceptable and either the quote
+accepted or the answer unclear. Each row adds to the baseline.
+
+| Variant | Real acceptable | Real quotes | Real strict | Synthetic acceptable | Synthetic quotes | Calls per notice |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 33/40 | 29/37 | 27 | 30/35 | 24/33 | 2.49 |
+| + filter | 35 | 32/39 | 30 | 30 | 28/33 | 2.08 |
+| + subjects | 35 | 32/40 | 29 | 30 | 25/34 | 2.49 |
+| + guard scope | 35 | 29/37 | 29 | 30 | 24/33 | 2.49 |
+| Filter + subjects + scope | 38 | 36/40 | 35 | 30 | 28/33 | 2.05 |
+| **+ follow-up with keyword backing (shipped)** | **39** | **37/40** | **36** | **32** | **29/34** | 2.15 |
+
+Every variant had zero rule violations, except a stress test: the follow-up without
+keyword backing and without guard scope gave one rule 2 violation.
+
+### Tried and dropped
+
+- **Sanitizing the state text** by removing sentences that contain answer ids:
+  synthetic acceptable fell to 23/35.
+- **Falling back to the best sentence when `none` wins:** no gain on real notices,
+  and a wrong category on planted `PIN-SIL` end6.
+- **Permutation-averaged quote picking** (forward and reversed order): no gain on
+  real notices, synthetic quotes 28/35 and 3.2 calls per notice. Position bias is
+  real: reversing the candidate order changes 26 of 75 quotes, and the reversed
+  order alone scores 33/40 quotes. Reordering the category options changed none.
+- **ERASER sufficiency gate,** re-asking the category with only the quote: it flags
+  5 of 8 bad quotes but also 3 of 66 good ones. As a gate it is a net loss.
+- **Not run:** pointwise yes/no scoring per sentence (FEVER style) needs about 20
+  calls per notice and was rejected in an earlier spike. Category-wording changes
+  were not tried: the only remaining real category miss, `PCN20210720001.1`, is
+  locked to unclear by its PcnType.
+
+No public dataset or paper on classifying PCN text was found. J-STD-046 lists
+"reactivation" as a standard PCN type.
+
+### Known gaps register
+
+Only `known_gaps` changed in `tests/data/lifecycle/pcn/labels.json`. The four fixed
+guard gaps are removed. The reason for `PCN20151204003A` is corrected: it still
+fires, now on "devices which are still being discontinued (Group 2)". No category,
+quote or forbidden field changed. `test_notice_manifest.py` now expects
+`REAL_GAPS = {"guard ti_pdn": 1}` and one real guard alarm. The three synthetic
+keyword-free EOL misses remain.
 
 ## Latest diagnostic comparison
 
@@ -52,6 +264,8 @@ runs; the final scope is two with the recorded stop reason.
   false alarms and three synthetic keyword-free EOL misses. Known gaps live in
   `tests/data/lifecycle/pcn/labels.json` and are asserted by
   `tests/lifecycle/test_notice_manifest.py`; remove an entry when its fix passes.
+  The 2026-10-16 change removed four of the five false alarms; `PCN20151204003A`
+  remains.
 
 The earlier smart sample had 34 notices, 23 real and 11 synthetic, and six parts.
 Nimble's real categories were acceptable in 34/46 answers, versus Qwen's 38/46;
@@ -94,6 +308,10 @@ No third-run answers were recorded. The existing models and environment were reu
 | Fixed labels SHA-256 | `8e4ba4cf0eaf4c97bddb4e6e9767d0e1dbee6c2b0f59685049aea7abb86bbbba` |
 | Sample SHA-256 | `e3bca095791ce2a50d8920388bb3152547f354368f1fb0be1b797d96b092f267` |
 
+These are the 2026-10-12 values. The served weights and the labels have changed
+since; the [2026-10-16 record](#2026-10-16-classifier-improvement) has the current
+digest and labels hash.
+
 The Ollama executable needed restoring after the Studio restart; its release archive
 checksum was verified. The saved weights and vLLM environment survived. Activating
 that environment resolved an initial missing-ninja startup error. Made-up category
@@ -103,7 +321,9 @@ and tool-call smoke checks succeeded before the recorded comparison.
 
 Keep `tests/data/lifecycle/pcn/` as reproducible test inputs: 47 recorded parts,
 90 real and 209 synthetic labeled notices. The quarter and smart sample manifests
-are `benchmark_quarter_sample.json` and `benchmark_sample.json`.
+are `benchmark_quarter_sample.json` and `benchmark_sample.json`. The
+[held-out manifest](#held-out-sample), `benchmark_holdout_sample.json`, is for
+before/after scoring only.
 Fourteen parts from `parts20_c.json` remain unrecorded and outside the accepted scope.
 
 `NoticeFixtures` replays saved DigiKey responses and document text through the real
