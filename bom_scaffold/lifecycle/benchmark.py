@@ -38,8 +38,8 @@ from .nimble_researcher import NimbleResearcher
 from .notice_labels import NoticeLabel, quote_matches
 from .notice_recording import NoticeFixtures
 from .pcn_classifier import (
-    CATEGORIES, MAX_NOTICES, PcnDecision, PcnNotice, candidate_sentences, classify_notices,
-    classify_notices_nimble, unclear_reason,
+    CATEGORIES, MAX_NOTICES, NIMBLE_TECHNICAL_FACTS, PcnDecision, PcnNotice, candidate_sentences,
+    classify_notices, classify_notices_nimble, unclear_reason,
 )
 from .pcn_documents import parse_notice
 from .research_steps import ResearchFailure, model_call
@@ -67,7 +67,8 @@ class OracleDecisions:
 
     The category is the label's first acceptable one; the quote is the first offered sentence
     that `quote_matches` accepts, else `none`; the supply question is yes exactly on an
-    end-of-life label. A notice is recognized by its excerpt, which
+    end-of-life label. The technical facts, asked only after a routine or unclear category,
+    are all no, so that category stands. A notice is recognized by its excerpt, which
     is what the classifier sends as `text`; an unknown text is a `LookupError`. `only` limits
     it to those notice ids, which saves parsing the other texts.
     """
@@ -94,10 +95,18 @@ class OracleDecisions:
                 answers[name] = {"type": "noul", "noul": 1.0 if label.acceptable[0] == "end_of_life" else 0.0}
                 continue
             options = question["criteria"]
-            choice = label.acceptable[0] if name == "category" else next(
-                (key for key, sentence in options.items() if key != "none" and quote_matches(sentence, label)), "none")
+            if name in NIMBLE_TECHNICAL_FACTS:
+                choice = _NO_FACT[name]
+            else:
+                choice = label.acceptable[0] if name == "category" else next(
+                    (key for key, sentence in options.items() if key != "none" and quote_matches(sentence, label)),
+                    "none")
             answers[name] = _choice_answer(choice, {key: 1.0 if key == choice else 0.0 for key in options})
         return answers
+
+
+# The answer that leaves a routine or unclear category as it is.
+_NO_FACT = {name: "unstated" if name == "stated_impact" else "no" for name in NIMBLE_TECHNICAL_FACTS}
 
 
 def _choice_answer(choice: str, probabilities: dict[str, float]) -> dict[str, Any]:
@@ -116,8 +125,9 @@ def _fake_category(text: str) -> str:
 
 
 class FakeNimble:
-    """Stands in for Nimble: a keyword category at 0.9, the first sentence offered at 0.8, and a
-    yes to the supply question (0.9) exactly when the keyword category is end of life."""
+    """Stands in for Nimble: a keyword category at 0.9, the first sentence offered at 0.8, a
+    yes to the supply question (0.9) exactly when the keyword category is end of life, and no
+    to every technical fact (0.8), which keeps the keyword category."""
     def __call__(self, state: Any, questions: dict[str, Any]) -> dict[str, Any]:
         answers = {}
         for name, question in questions.items():
@@ -125,7 +135,8 @@ class FakeNimble:
                 answers[name] = {"type": "noul", "noul": 0.9 if _FAKE_EOL.search(state["text"]) else 0.1}
                 continue
             options = list(question["criteria"])
-            choice, share = (_fake_category(state["text"]), 0.9) if name == "category" else (options[0], 0.8)
+            choice, share = ((_fake_category(state["text"]), 0.9) if name == "category" else
+                             (_NO_FACT[name], 0.8) if name in NIMBLE_TECHNICAL_FACTS else (options[0], 0.8))
             rest = round((1 - share) / max(1, len(options) - 1), 4)
             answers[name] = _choice_answer(choice, {key: share if key == choice else rest for key in options})
         return answers
