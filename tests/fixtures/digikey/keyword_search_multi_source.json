@@ -1,0 +1,34 @@
+{
+ "_note": "Not a recorded response. Built to the shape of the recorded keyword_search.json (Tests/fixtures/digikey/README.md) with the fields the manufacturer lookup reads, to pin the multi-source case: several companies make 1N5819, and the prefix table's 1N58 entry is a Multi-source entry, so no hint can break that tie.",
+ "AppliedParametricFiltersDto": [],
+ "ExactMatches": [
+  {
+   "DigiKeyProductNumber": "1N5819-E3/54GICT-ND",
+   "Manufacturer": {"Id": 111, "Name": "Vishay General Semiconductor"},
+   "ManufacturerProductNumber": "1N5819",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-general-semiconductor/1N5819/1234571"
+  }
+ ],
+ "Products": [
+  {
+   "DigiKeyProductNumber": "1N5819CT-ND",
+   "Manufacturer": {"Id": 67, "Name": "onsemi"},
+   "ManufacturerProductNumber": "1N5819",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/1N5819/1234572"
+  },
+  {
+   "DigiKeyProductNumber": "1655-1N5819CT-ND",
+   "Manufacturer": {"Id": 712, "Name": "Vishay General Semiconductor"},
+   "ManufacturerProductNumber": "1N5819",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-general-semiconductor/1N5819/1234571"
+  },
+  {
+   "DigiKeyProductNumber": "1N5819SCT-ND",
+   "Manufacturer": {"Id": 712, "Name": "Vishay General Semiconductor"},
+   "ManufacturerProductNumber": "1N5819S",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/vishay-general-semiconductor/1N5819S/1234573"
+  }
+ ],
+ "ProductsCount": 3,
+ "SearchLocaleUsed": {"Currency": "USD", "Language": "en", "Site": "US"}
+}

@@ -16,5 +16,14 @@ HTTP 401 `"clientId invalid for requested resource"`.
 | `category_filter_options.json` | category 879, empty keywords | Parametric call 1: 21 filters over 5179 products, value lists up to 250 entries. Kept at full size because M5's pruning has to be tested at real scale |
 | `keyword_search_parametric.json` | category 879 + one filter | Parametric call 2: the filter cut 5179 products to 1, while `AppliedParametricFiltersDto` stayed empty |
 | `not_found.json` | `W4-NO-SUCH-PART-0000` | `DKProblemDetails` 404 body behind `DigiKeyNoRecord` |
+| `keyword_search_two_manufacturers.json` | `LM358DR` | **Constructed, not recorded**: one part number under two manufacturers, for the tie-break rule |
+| `keyword_search_multi_source.json` | `1N5819` | **Constructed, not recorded**: a multi-source part, where the `1N58` prefix rule names no single company and so cannot decide |
+
+The last two are fixtures, not recordings: they are built to the shape of
+`keyword_search.json` with only the fields the manufacturer lookup reads
+(`ExactMatches`/`Products`, each with `ManufacturerProductNumber`, `Manufacturer.Name`
+and `ProductUrl`), and each carries a `_note` saying so. They exist to pin behaviour
+that a recording cannot be relied on to reproduce on demand; they are never evidence
+about a part. Everything above them was recorded live.
 
 `AccountIdUsed` and `CustomerIdUsed` in `product_details.json` are zeroed: DigiKey echoes the caller's own account number back in the response, and that is not ours to publish. Nothing else is altered.

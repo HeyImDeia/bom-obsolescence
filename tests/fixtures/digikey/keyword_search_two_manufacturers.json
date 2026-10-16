@@ -1,0 +1,28 @@
+{
+ "_note": "Not a recorded response. Built to the shape of the recorded keyword_search.json (Tests/fixtures/digikey/README.md) with the fields the manufacturer lookup reads, to pin the tie-break when DigiKey lists one part number under several manufacturers. LM358DR really is listed under several manufacturers: the client records the same observation from a live call on 2026-09-18 as the digikey_duplicate_products case.",
+ "AppliedParametricFiltersDto": [],
+ "ExactMatches": [
+  {
+   "DigiKeyProductNumber": "296-1395-2-ND",
+   "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+   "ManufacturerProductNumber": "LM358DR",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DR/454251"
+  }
+ ],
+ "Products": [
+  {
+   "DigiKeyProductNumber": "LM358DR-ND",
+   "Manufacturer": {"Id": 67, "Name": "onsemi"},
+   "ManufacturerProductNumber": "LM358DR",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/onsemi/LM358DR/1234567"
+  },
+  {
+   "DigiKeyProductNumber": "296-1395-1-ND",
+   "Manufacturer": {"Id": 296, "Name": "Texas Instruments"},
+   "ManufacturerProductNumber": "LM358DRG4",
+   "ProductUrl": "https://www.digikey.com/en/products/detail/texas-instruments/LM358DRG4/454250"
+  }
+ ],
+ "ProductsCount": 3,
+ "SearchLocaleUsed": {"Currency": "USD", "Language": "en", "Site": "US"}
+}

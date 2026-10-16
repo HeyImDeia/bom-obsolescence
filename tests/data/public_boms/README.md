@@ -34,3 +34,9 @@ the files unchanged.
 
 Spreadsheet files need `openpyxl` and `python-calamine`; the corpus test is
 skipped without them.
+
+The three measures above are offline. Measure 4, lookup-confirmed identity, needs a
+network lookup and is measured on purpose elsewhere: `scripts/corpus_lookup_measure.py`
+(lists the part numbers and calls nobody unless passed `--live`) and
+`tests/test_lookup_confirmed_identity.py` (the recorded and constructed DigiKey
+fixtures in `tests/fixtures/digikey/`).
