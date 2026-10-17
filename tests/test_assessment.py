@@ -114,6 +114,29 @@ class CheckCandidateTests(unittest.TestCase):
         outcome = check_candidate(candidate, _context([]), [], _no_lifecycle())
         self.assertEqual(outcome["value"]["availability_status"], "unavailable")
 
+    def test_availability_ignores_negated_fields(self):
+        # "Discontinued=False, EndOfLife=False" is a live part; the field names in the
+        # status claim must not trip the unavailable keywords.
+        candidate = ReplacementCandidate(
+            candidate_id="cand-18", original=ORIGINAL, proposed=PROPOSED,
+            reason="n/a", evidence_ids=[],
+            specifications=[
+                _evidence("ev-181", PROPOSED, "DigiKey reports ProductStatus='Active', Discontinued=False, EndOfLife=False."),
+                _evidence("ev-182", PROPOSED, "DigiKey lists the part as a 'Direct' substitute and reports 15738 units available."),
+            ],
+        )
+        outcome = check_candidate(candidate, _context([]), [], _no_lifecycle())
+        self.assertEqual(outcome["value"]["availability_status"], "available")
+
+    def test_availability_still_reads_a_stated_status(self):
+        candidate = ReplacementCandidate(
+            candidate_id="cand-19", original=ORIGINAL, proposed=PROPOSED,
+            reason="n/a", evidence_ids=[],
+            specifications=[_evidence("ev-19", PROPOSED, "DigiKey reports ProductStatus='Discontinued', Discontinued=True.")],
+        )
+        outcome = check_candidate(candidate, _context([]), [], _no_lifecycle())
+        self.assertEqual(outcome["value"]["availability_status"], "unavailable")
+
     def test_lifecycle_carried_unchanged(self):
         lifecycle = Outcome(
             status="complete",

@@ -26,6 +26,7 @@
     <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.9.7-.9 1.3M8 11.3v.01"/></symbol>
     <symbol id="i-cross" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="m5.7 5.7 4.6 4.6M10.3 5.7l-4.6 4.6"/></symbol>
     <symbol id="i-dash" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M5.3 8h5.4"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2" class="fill"/></symbol>
     <symbol id="i-differ" viewBox="0 0 16 16"><path d="M8 2.2 14.3 13H1.7z"/><path d="M5.6 9.2h4.8M5.6 11.4h4.8"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></symbol>
     <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 4l-4 4 4 4"/></symbol>
@@ -203,7 +204,7 @@
           </div>
           <div data-tip="3" hidden>
             <h3>What you get</h3>
-            <p>A table with one row per BOM line: identity, lifecycle, replacement candidates and issues. Open a row for its sources, dates and limits.</p>
+            <p>A table with one row per BOM line: the part number, lifecycle, replacement candidates and issues. Open a row for its sources, dates and limits.</p>
           </div>
         </aside>
       </div>
@@ -259,6 +260,10 @@
         </aside>
       </div>
       <div class="scrim" id="scrim" hidden></div>
+      <div class="pop" id="cmp-pop" hidden>
+        <div class="pop-scrim" data-cmp-close></div>
+        <section class="pop-card cand" role="dialog" aria-modal="true" aria-labelledby="cmp-title" id="cmp-card"></section>
+      </div>
 
       <p class="foot-note">Lines start sorted by risk level: High, Unknown, not assessed, Medium, Low. Python sets each level from the evidence listed under it in the line's details. Evidence marked <span class="ai-badge">AI</span> was found or classified by the Evidence Researcher, a language model.</p>
       <p class="foot-note">Assessment support only, not engineering approval. Missing specifications are unknown, not mismatches, and stock does not show compatibility.</p>
@@ -271,7 +276,7 @@
       <div class="results-head">
         <div>
           <h1 id="h-dash" tabindex="-1">Dashboard</h1>
-          <p class="dash-lede">Lifecycle risk, part identity and replacement coverage for one run, from the evidence each line carries.</p>
+          <p class="dash-lede">Lifecycle risk, part numbers and replacement coverage for one run, from the evidence each line carries.</p>
           <p class="meta" id="dash-meta"></p>
         </div>
         <div class="head-actions">

@@ -21,14 +21,29 @@
   const icon = (n) => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   const partHtml = (v) => esc(v).split(" ").map((t) => '<span class="nb">' + t + "</span>").join(" ");
   const st = (v) => '<span class="st ' + v.t + '">' + icon(v.i) + esc(v.l) + "</span>";
+  // The good state is the quiet default, not a badge: pinning down a part number is not a result
+  // to celebrate, and a chip for it competes with the rows that do have a problem. A state marked
+  // quiet renders as its word alone; every problem state keeps its glyph and its word.
+  const idHtml = (v) => (v && v.quiet ? '<span class="muted">' + esc(v.l) + "</span>" : st(v));
 
   /* ---------- state vocabulary: glyph + word, colour only reinforces ---------- */
+  // Words, not verdicts: the column answers "did we pin down one part number for this row?"
+  // "Resolved" with a checkmark read as "we found a replacement". A resolved part number still
+  // says nothing about risk, so the good state is the quiet word Identified, with no glyph.
   const IDENTITY = {
-    // Neutral, not green: a resolved part number says nothing about risk, and green beside a red risk misleads.
-    resolved: { i: "check", t: "neutral", l: "Resolved", rank: 0 },
+    resolved: { i: "dot", t: "neutral", l: "Identified", rank: 0, quiet: true },
     ambiguous: { i: "half", t: "warn", l: "Ambiguous", rank: 3 },
-    unresolved: { i: "help", t: "warn", l: "Unresolved", rank: 3 },
+    unresolved: { i: "help", t: "warn", l: "Not identified", rank: 3 },
     unsupported: { i: "dash", t: "neutral", l: "Unsupported", rank: 2 }
+  };
+  // Python writes the identity explanation as "<State>: ..." in its own words ("Resolved:",
+  // "Unresolved (missing_identifier):"), and the badge above it already names the state, so the
+  // head word is read back into the badge's vocabulary instead of contradicting it.
+  const readIdentity = (text) => {
+    const s = String(text == null ? "" : text);
+    const m = /^([A-Za-z]+)( \([a-z_]+\))?: /.exec(s);
+    const v = m && IDENTITY[m[1].toLowerCase()];
+    return v ? v.l + ": " + s.slice(m[0].length) : s;
   };
   const TECH = {
     compatible: { i: "check", t: "ok", l: "Compatible" },
@@ -70,7 +85,7 @@
 
   function lifecycleView(p) {
     const o = p.lifecycle;
-    if (o.status === "not_attempted") return { i: "dash", t: "neutral", l: "Blocked", sub: "Waiting on part identity", rank: 2, tag: "blocked" };
+    if (o.status === "not_attempted") return { i: "dash", t: "neutral", l: "Blocked", sub: "Waiting on the part number", rank: 2, tag: "blocked" };
     if (o.status === "unsupported") return { i: "dash", t: "neutral", l: "Unsupported", sub: "Category not supported", rank: 2, tag: "unsupported" };
     if (o.status === "failed" || !o.value) return { i: "cross", t: "risk", l: "Failed", sub: "", rank: 4, tag: "failed" };
     const v = o.value;
@@ -157,7 +172,7 @@
     { key: "all", label: "All lines", test: () => true },
     { key: "risk", label: "Lifecycle risk", test: (r) => r.risk.key === "high" || r.risk.key === "medium" },
     { key: "uncertain", label: "Conflicting or unknown", test: (r) => r.lc.tag === "conflicting" || r.lc.tag === "unknown" || r.risk.key === "unknown" },
-    { key: "identity", label: "Identity problems", test: (r) => r.idState === "ambiguous" || r.idState === "unresolved" },
+    { key: "identity", label: "Part number problems", test: (r) => r.idState === "ambiguous" || r.idState === "unresolved" },
     { key: "failed", label: "Failed or unsupported", test: (r) => r.cv.tag === "failed" || r.lc.tag === "unsupported" || r.lc.tag === "failed" },
     { key: "clear", label: "No action", test: (r) => r.lc.tag === "active" }
   ];
@@ -165,7 +180,7 @@
     { key: "line", label: "Line", cls: "c-line", rank: (r) => r.order },
     { key: "part", label: "Part as read", cls: "c-part", val: (r) => r.part || "~" },
     { key: "risk", label: "Risk", cls: "c-risk", rank: (r) => r.risk.rank },
-    { key: "identity", label: "Identity", cls: "c-id", rank: (r) => r.idv.rank },
+    { key: "identity", label: "Part number", cls: "c-id", rank: (r) => r.idv.rank },
     { key: "lifecycle", label: "Lifecycle", cls: "c-lc", rank: (r) => r.lc.rank },
     { key: "cand", label: "Replacements", cls: "c-cand", rank: (r) => r.cv.rank },
     { key: "issues", label: "Issues", cls: "c-issues num", rank: (r) => r.issues.length }
@@ -178,15 +193,15 @@
       '<tr class="' + (r.id === "L02" ? "is-on" : "") + '" style="--i:' + i + '">' +
       "<td><span class=\"line-id\">" + esc(r.label) + '</span><span class="desc">' + where(r) + "</span></td>" +
       '<td><span class="part">' + (r.part ? partHtml(r.part) : "No part number") + "</span></td>" +
-      "<td>" + st(r.idv) + "</td>" +
+      "<td>" + idHtml(r.idv) + "</td>" +
       "<td>" + st(r.lc) + "</td></tr>"
     ).join("");
     const l02 = MOCK_ROWS[1].p;
     const cand = l02.candidates.value[0];
     const a = l02.assessments[cand.candidate_id].value;
     $("#demo").innerHTML =
-      "<table><thead><tr><th>Line</th><th>Part as read</th><th>Identity</th><th>Lifecycle</th></tr></thead><tbody>" + rows + "</tbody></table>" +
-      '<div class="mini"><h4>L02 · ' + esc(MOCK_ROWS[1].part) + "</h4><p>" + esc(l02.evidence[0].claim) + "</p>" +
+      "<table><thead><tr><th>Line</th><th>Part as read</th><th>Part number</th><th>Lifecycle</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      '<div class="mini"><h4>L02 · ' + esc(MOCK_ROWS[1].part) + "</h4><p>" + esc(readClaim(l02.evidence[0].claim).text) + "</p>" +
       "<h4>Candidate " + esc(cand.proposed.value) + "</h4>" + st(TECH[a.technical_status]) +
       '<ul class="checks">' + checksList("ok", "check", a.checks_passed.slice(0, 2)) + "</ul></div>";
   }
@@ -285,6 +300,9 @@
   ];
   const NOT_CHECKED = "not checked automatically";
   const reqKnown = (r) => REQUIREMENTS.find((q) => q.key === r);
+  // A requirement named by its key reads back as the label the UI offered; text typed by hand
+  // is shown as it was typed, because there is no label to give it.
+  const reqLabel = (r) => { const q = reqKnown(r); return q ? q.label : r; };
   const reqHtml = (r) => { const q = reqKnown(r); return q ? esc(q.label) : esc(r) + ' <span class="muted">(' + NOT_CHECKED + ")</span>"; };
   let STAGES = ["Reading the file", "Preparing part identities", "Looking up lifecycle status", "Researching gaps and conflicts", "Finding replacement candidates", "Running checks and building the report"];
   let MAX_BYTES = 10 * 1024 * 1024;
@@ -376,7 +394,7 @@
     const list = $("#req-list");
     list.hidden = !U.reqs.length;
     list.innerHTML = U.reqs.map((r, i) =>
-      "<li><span>" + reqHtml(r) + '</span><button type="button" class="icon-btn" data-remove="' + i + '" aria-label="Remove requirement: ' + esc(reqKnown(r) ? reqKnown(r).label : r) + '">' + icon("close") + "</button></li>"
+      "<li><span>" + reqHtml(r) + '</span><button type="button" class="icon-btn" data-remove="' + i + '" aria-label="Remove requirement: ' + esc(reqLabel(r)) + '">' + icon("close") + "</button></li>"
     ).join("");
     const left = REQUIREMENTS.filter((q) => U.reqs.indexOf(q.key) < 0);
     $("#req-suggest").innerHTML = left.map((q) => '<button type="button" class="chip" data-suggest="' + esc(q.key) + '">' + icon("plus") + esc(q.label) + "</button>").join("");
@@ -615,7 +633,7 @@
   }
 
   /* ---------- results ---------- */
-  const R = { noticesOpen: false, filter: "all", q: "", sort: { key: "risk", dir: -1 }, open: null, lastFocus: null };
+  const R = { noticesOpen: false, filter: "all", q: "", sort: { key: "risk", dir: -1 }, open: null, lastFocus: null, cmp: null, cmpFocus: null };
 
   function visibleRows() {
     const f = FILTERS.find((x) => x.key === R.filter);
@@ -655,7 +673,7 @@
         (!r.part && r.unread ? '<span class="sub unread" title="Column “' + esc(r.unread.header) + '” was not recognised as a part number column">' + icon("help") + "Not read as a part number</span>" : "") +
         '<span class="desc">' + esc(r.desc) + "</span></td>" +
       '<td class="c-risk" data-label="Risk">' + st(r.risk) + "</td>" +
-      '<td class="c-id" data-label="Identity">' + st(r.idv) + "</td>" +
+      '<td class="c-id" data-label="Part number">' + idHtml(r.idv) + "</td>" +
       '<td class="c-lc" data-label="Lifecycle">' + st(r.lc) + (r.lc.sub ? '<span class="sub">' + esc(r.lc.sub) + "</span>" : "") + "</td>" +
       '<td class="c-cand" data-label="Replacements">' + (r.cv.plain ? '<span class="muted">' + esc(r.cv.plain) + "</span>" : st(r.cv) + (r.cv.sub ? '<span class="sub">' + esc(r.cv.sub) + "</span>" : "")) + "</td>" +
       '<td class="c-issues num" data-label="Issues">' + (r.issues.length ? "<strong>" + r.issues.length + "</strong>" : '<span class="muted">None</span>') + "</td>" +
@@ -839,7 +857,7 @@
   /* ---------- dashboard (ui/dashboard.js draws it) ---------- */
   // The dashboard's model: each line's states exactly as the results table shows them.
   function dashboardModel() {
-    const v = (o, key) => ({ key: key, l: o.l, t: o.t, i: o.i });
+    const v = (o, key) => ({ key: key, l: o.l, t: o.t, i: o.i, q: !!o.quiet });
     return {
       meta: {
         file: LIVE ? RUN_META.filename : RUN.input_source, runId: LIVE ? RUN_META.run_id : RUN.run_id, mock: !LIVE,
@@ -992,8 +1010,6 @@
   }
 
   /* ---------- drawer ---------- */
-  function fmtDate(d) { return d || null; }
-
   function evidenceRefs(ids) {
     return ids.map((id) => '<a class="eref" href="#ev-' + esc(id) + '" data-ev="' + esc(id) + '">' + esc(id) + "</a>").join(" ");
   }
@@ -1003,6 +1019,14 @@
     return /^https?:\/\//i.test(locator || "")
       ? '<a href="' + esc(locator) + '" target="_blank" rel="noopener noreferrer">' + esc(locator) + "</a>"
       : esc(locator);
+  }
+
+  // "UNKNOWN" and "urn:mpn:..." are provider placeholders for a document that has no address.
+  // Showing them as written reads as a broken link, so the fact is said in words instead.
+  function locatorHtml(locator) {
+    const s = String(locator || "").trim();
+    if (!s || /^unknown$/i.test(s) || /^urn:mpn:/i.test(s)) return '<span class="muted">No source address was recorded.</span>';
+    return sourceHtml(s);
   }
 
   function aiIds(lc) {
@@ -1017,6 +1041,171 @@
       (n.reason ? " (" + esc(UNCLEAR_REASONS[n.reason] || n.reason) + ")" : "") + "</span>";
   }
 
+  /* ---------- reading a claim ---------- */
+  // Python writes a claim straight out of the source's own data, so it reaches the UI as a
+  // machine sentence: "DigiKey reports ProductStatus='Obsolete', EndOfLife=False,
+  // Discontinued=False." The shapes are fixed and closed, so each one is read back into a
+  // sentence a person can check, and a shape that is not known is shown exactly as written.
+  // service.py and resolve.py write a value with repr(), so the quotes are read off and put back
+  // as double quotes, which is how the rest of the UI writes a quoted value. An escaped quote
+  // inside the value survives.
+  const quoted = (s) => '"' + String(s).replace(/\\'/g, "'").replace(/\\\\/g, "\\") + '"';
+
+  const CLAIM_RULES = [
+    // DigiKey reports ProductStatus='Obsolete', EndOfLife=False, Discontinued=False.
+    { re: /^DigiKey reports ProductStatus=('|")([^'"]+)\1(.*)\.$/,
+      read: (m) => {
+        const fields = [];
+        if (/EndOfLife=(True|true)/.test(m[3])) fields.push(["End of life", "yes"]);
+        if (/Discontinued=(True|true)/.test(m[3])) fields.push(["Discontinued", "yes"]);
+        const lastBuy = /DateLastBuyChance=('|")([^'"]+)\1/.exec(m[3]);
+        if (lastBuy) fields.push(["Last buy date", niceDate(lastBuy[2]) || lastBuy[2]]);
+        return { text: "DigiKey lists this part as " + m[2] + ".", fields: fields };
+      } },
+    // DigiKey reports QuantityAvailable=1234 at retrieval time.
+    { re: /^DigiKey reports QuantityAvailable=(\d+) at retrieval time\.$/,
+      read: (m) => ({ text: "DigiKey had " + fmtNum(m[1]) + " units when this was checked." }) },
+    // <publisher> reported 15738 units available   (DigiKey, or Nexar behind the same finder)
+    { re: /^(\S.*?) reported (\d+) units available$/,
+      read: (m) => ({ text: m[1] + " reported " + fmtNum(m[2]) + " units available." }) },
+    // DigiKey lists this part as a "Direct" substitute
+    { re: /^DigiKey lists this part as a "([^"]+)" substitute$/,
+      read: (m) => ({ text: 'DigiKey lists this part as a "' + m[1] + '" substitute.' }) },
+    // <publisher> lists <attribute> = "<value>"
+    { re: /^(\S.*?) lists (.+?) = "(.*)"$/,
+      read: (m) => ({ text: m[1] + " lists " + m[2].trim() + " as " + m[3] + "." }) },
+    // DigiKey lists the product status as "Active"
+    { re: /^(\S.*?) lists the product status as "(.*)"$/,
+      read: (m) => ({ text: m[1] + " lists the product status as " + m[2] + "." }) },
+    // DigiKey lists change notice <label>.
+    { re: /^(\S.*?) lists change notice (.*)\.$/,
+      read: (m) => ({ text: m[1] + " lists a change notice: " + m[2] + "." }) },
+    // DigiKey published a product change notification: <label>.
+    { re: /^(\S.*?) published a product change notification: (.*)\.$/,
+      read: (m) => ({ text: m[1] + " published a change notice: " + m[2] + "." }) },
+    // DigiKey keyword search lists 'IN1234' under manufacturer 'Texas Instruments'.   (service.py)
+    { re: /^(\S.*?) keyword search lists '(.*)' under manufacturer '(.*)'\.$/,
+      read: (m) => ({ text: m[1] + " found " + quoted(m[2]) + " in its keyword search, under the manufacturer " + quoted(m[3]) + "." }) },
+    // DigiKey keyword search matches the listing 'X' to 'Y'.   (resolve.py)
+    { re: /^(\S.*?) keyword search matches the listing '(.*)' to '(.*)'\.$/,
+      read: (m) => ({ text: m[1] + " matched the listing " + quoted(m[2]) + " to " + quoted(m[3]) + " in its keyword search." }) },
+    // The vendor page names the product 'TPS54620RHLR'.   (integration.py)
+    { re: /^The vendor page names the product '(.*)'\.$/,
+      read: (m) => ({ text: "The vendor page names the product " + quoted(m[1]) + "." }) },
+    // DigiKey PCN without description (PCN date unknown): <text>
+    // The text DigiKey gives may already end in a full stop, so it is not doubled.
+    { re: /^(\S.*?) PCN without description \(PCN date unknown\): (.*)$/,
+      read: (m) => ({ text: m[1] + " lists a change notice with no readable document (" + m[2].replace(/\.$/, "") + ")." }) },
+    // <publisher> PCN <number> (PCN date <date>): <category> [conflict] [quote]   (pcn_classifier._claim)
+    // The category is an internal word (design_or_part_change, end_of_life, unclear); it is read
+    // back in English, and the quote, when there is one, becomes the fact worth reading.
+    // This rule sits last because its number slot would otherwise swallow "without description".
+    { re: /^(\S.*?) PCN (.*?) \(PCN date (.*?)\): ([a-z_]+)(.*)$/,
+      read: (m) => {
+        const pub = m[1], number = m[2], rest = m[5];
+        const fields = [];
+        if (number && !/^unknown$/i.test(number)) fields.push(["Notice number", number]);
+        if (niceDate(m[3])) fields.push(["Notice date", niceDate(m[3])]);
+        const conflict = /\(model answered (\w+); Python end-of-life signal: (\w+)\)/.exec(rest);
+        if (conflict) {
+          fields.push(["The model answered", PCN_WORDS[conflict[1]] || conflict[1]]);
+          fields.push(["Python saw", PCN_WORDS[conflict[2]] || conflict[2]]);
+        }
+        const quote = /Quote: "(.*)"$/.exec(rest);
+        if (quote) fields.push(["From the notice", quote[1]]);
+        const text = pub + " classified this change notice as " + (PCN_WORDS[m[4]] || m[4]) + ".";
+        if (!quote) {
+          return { text: text, fields: fields.concat([["Notice text", /no notice document was available/.test(rest)
+            ? "no notice document was available" : "no verified quote was found"]]) };
+        }
+        return { text: text, fields: fields };
+      } }
+  ];
+
+  // The question a record answers, so a page of records reads as a few answers.
+  const CLAIM_GROUPS = {
+    status: "Lifecycle status", notice: "Change notices", spec: "Published specifications",
+    substitute: "Substitute type", stock: "Stock", other: "Other records"
+  };
+  const CLAIM_GROUP_ORDER = ["status", "notice", "spec", "substitute", "stock", "other"];
+
+  function claimGroup(claim) {
+    const s = String(claim || "").toLowerCase();
+    if (/change notification|change notice|pcn|pdn/.test(s)) return "notice";
+    if (/substitute/.test(s)) return "substitute";
+    if (/lists .+ = "/.test(s)) return "spec";
+    if (/productstatus|product status|lifecycle|end of life|obsolete|discontinued/.test(s)) return "status";
+    if (/units available|quantityavailable|in stock/.test(s)) return "stock";
+    return "other";
+  }
+
+  function readClaim(claim) {
+    const s = String(claim == null ? "" : claim);
+    for (const rule of CLAIM_RULES) {
+      const m = rule.re.exec(s);
+      if (m) {
+        const read = rule.read(m);
+        read.group = claimGroup(s);
+        read.fields = read.fields || [];
+        return read;
+      }
+    }
+    return { text: s, fields: [], group: claimGroup(s) };
+  }
+
+  const fmtNum = (n) => Number(n).toLocaleString();
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  // "2026-10-05T16:16:11.998845+00:00" and "2026-09-18" both become "5 Oct 2026".
+  // A year before 1990 is a provider placeholder, not a date: DigiKey sends 1858-11-17 for a
+  // notice it has no publication date for, and printing that is worse than printing nothing.
+  function niceDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value == null ? "" : value));
+    if (!m) return null;
+    const year = Number(m[1]), month = Number(m[2]);
+    if (year < 1990 || year > 2200 || month < 1 || month > 12) return null;
+    return Number(m[3]) + " " + MONTHS[month - 1] + " " + year;
+  }
+
+  // Where a record came from: the publisher, when we asked, and the date the publisher gives.
+  function bylineHtml(e) {
+    const bits = [esc(e.publisher || "Unknown publisher")];
+    const checked = niceDate(e.retrieved_at);
+    const published = niceDate(e.published_on);
+    const effective = niceDate(e.effective_on);
+    if (checked) bits.push("checked " + esc(checked));
+    if (published) bits.push("published " + esc(published));
+    if (effective) bits.push("effective " + esc(effective));
+    return '<span class="src">' + bits.join(" · ") + "</span>";
+  }
+
+  // Limits are the reason a record is not the whole story, so they never read as more evidence:
+  // they get their own word, not only a tint.
+  function limitsHtml(e) {
+    const limits = e.limitations || [];
+    if (!limits.length) return "";
+    return '<p class="limits-head">Limit' + (limits.length === 1 ? "" : "s") + "</p>" +
+      '<ul class="limits">' + limits.map((l) => "<li>" + esc(l) + "</li>").join("") + "</ul>";
+  }
+
+  // The record in a person's words, plus any fact its claim carried beyond the sentence.
+  function recordHtml(e) {
+    const read = readClaim(e.claim);
+    const facts = read.fields.length
+      ? '<dl class="fact">' + read.fields.map((f) => "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>").join("") + "</dl>"
+      : "";
+    return '<span class="claim">' + esc(read.text) + "</span>" + facts;
+  }
+
+  function evidenceItem(e, ai, setLevel) {
+    return '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" +
+      (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") +
+      (setLevel.indexOf(e.evidence_id) >= 0 ? '<span class="set-level">Set the risk level</span>' : "") +
+      recordHtml(e) + bylineHtml(e) +
+      '<span class="src">' + locatorHtml(e.source_locator) + "</span>" +
+      limitsHtml(e) + "</li>";
+  }
+
   // Each record that set the risk level, with what the AI contributed marked.
   function whyHtml(lc, byId) {
     if (!lc.evidence_ids.length) return '<p class="muted">No evidence record set this level.</p>';
@@ -1025,10 +1214,9 @@
     (lc.pcn_classifications || []).forEach((n) => { notices[n.evidence_id] = n; });
     return '<ul class="why">' + lc.evidence_ids.map((id) => {
       const e = byId[id];
+      if (!e) return "<li>" + evidenceRefs([id]) + '<span class="claim muted">This record was not carried with the run.</span></li>';
       return "<li>" + evidenceRefs([id]) + (ai.indexOf(id) >= 0 ? AI_BADGE : "") +
-        '<span class="claim">' + (e ? esc(e.claim) : '<span class="muted">This record was not carried with the run.</span>') + "</span>" +
-        (e ? '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · " + esc(e.published_on || e.retrieved_at) + "</span>" : "") +
-        (notices[id] ? classificationHtml(notices[id]) : "") + "</li>";
+        recordHtml(e) + bylineHtml(e) + (notices[id] ? classificationHtml(notices[id]) : "") + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -1036,40 +1224,164 @@
     return items.map((c) => '<li class="' + cls + '">' + icon(icn) + "<span>" + esc(c) + "</span></li>").join("");
   }
 
+  // A check message is built by Python and already holds both values:
+  // "Same package: '0603' matches required '0603'"
+  // "Same or wider voltage range: 1.8V-3.6V within required 1.8V-3.6V"
+  // The two values are read back for a side-by-side row; when a message carries no pair
+  // (a missing side, or "not checked automatically") the message itself is shown instead.
+  // A row that was not checked leads with the requirement key, so reqKnown turns it back into
+  // the label the UI offered; text typed by hand is shown as it was typed.
+  function checkRow(text, cls, icn, word) {
+    const s = String(text == null ? "" : text);
+    const cut = s.indexOf(": ");
+    // A message with no ": " has no label and no values, so it is shown as one wide note rather
+    // than being repeated as a heading too.
+    if (cut < 0) return '<tr class="' + cls + '"><td colspan="3" class="muted">' + esc(s) + "</td></tr>";
+    const label = reqLabel(s.slice(0, cut));
+    const detail = s.slice(cut + 2);
+    let mine = null, theirs = null, m;
+    if ((m = /^(.*?) (?:within|does not cover) required (.*)$/.exec(detail))) { theirs = m[1]; mine = m[2]; }
+    else if ((m = /^'(.*)' (?:matches|does not match) required '(.*)'$/.exec(detail))) { theirs = m[1]; mine = m[2]; }
+    else if ((m = /^candidate '(.*?)' and original '(.*?)' come from different sources or fields, so they cannot be compared$/.exec(detail))) { theirs = m[1]; mine = m[2]; }
+    const value = (v) => v === null || v === "" ? '<span class="muted">not published</span>' : '<span class="mono">' + esc(v) + "</span>";
+    const cells = mine === null && theirs === null
+      ? '<td colspan="2" class="muted">' + esc(detail) + "</td>"
+      : "<td>" + value(mine) + "</td><td>" + value(theirs) + "</td>";
+    // The verdict is carried by its word, not by the glyph or the row colour alone.
+    return '<tr class="' + cls + '"><th scope="row">' + icon(icn) + '<span class="req">' + esc(label) + "</span>" +
+      '<span class="verdict">' + esc(word) + "</span></th>" + cells + "</tr>";
+  }
+
+  // "Package / Case" (DigiKey) and "Case/Package" (Octopart) name one attribute, as in
+  // assessment.py's _attribute_key, so the two sides align on the same row.
+  function attrKey(name) {
+    const words = String(name || "").toLowerCase().match(/[a-z0-9]+/g);
+    return words ? words.sort().join(" ") : "";
+  }
+
+  function sameSubject(a, b) {
+    return !!a && !!b && a.kind === b.kind && a.value === b.value && (a.namespace || null) === (b.namespace || null);
+  }
+
+  // Attribute and value pairs a side publishes, by attribute name. Only the named record
+  // shape 'DigiKey lists Package / Case = "0603"' can be matched; nothing else is guessed at.
+  function namedSpecs(records, subject) {
+    const out = {};
+    records.forEach((e) => {
+      if (!sameSubject(e.subject, subject)) return;
+      const m = /^(\S.*?) lists (.+?) = "(.*)"$/.exec(e.claim || "");
+      if (!m) return;
+      const key = attrKey(m[2]);
+      if (!key) return;
+      const slot = out[key] = out[key] || { label: m[2].trim(), values: [] };
+      slot.values.push({ value: m[3].trim(), publisher: e.publisher, id: e.evidence_id });
+    });
+    return out;
+  }
+
+  // What each side publishes for the same attribute. A value one side does not publish says
+  // so; it is never assumed to match.
+  function specTableHtml(p, cd) {
+    const pool = [].concat(p.evidence || [], (p.lifecycle && p.lifecycle.evidence) || [],
+      (p.candidates && p.candidates.evidence) || [], cd.specifications || []);
+    const mine = namedSpecs(pool, cd.original);
+    const theirs = namedSpecs(pool, cd.proposed);
+    const keys = Object.keys(mine).concat(Object.keys(theirs).filter((k) => !(k in mine)));
+    if (!keys.length) return "";
+    // Every distinct value that side published, not just the first: two sources can disagree, and
+    // showing one of them would read as a single agreed value.
+    const cell = (slot) => {
+      if (!slot) return '<span class="muted">not published</span>';
+      const seen = [];
+      slot.values.forEach((v) => { if (seen.indexOf(v.value) < 0) seen.push(v.value); });
+      return seen.map((v) => '<span class="mono">' + esc(v) + "</span>").join('<span class="sep"> · </span>');
+    };
+    return '<table class="compare"><caption>Published specifications</caption>' +
+      '<thead><tr><th scope="col">Attribute</th><th scope="col">Your part</th><th scope="col">This candidate</th></tr></thead><tbody>' +
+      keys.map((k) => '<tr><th scope="row"><span>' + esc((mine[k] || theirs[k]).label) + "</span></th><td>" +
+        cell(mine[k]) + "</td><td>" + cell(theirs[k]) + "</td></tr>").join("") + "</tbody></table>";
+  }
+
+  // What Python compared, one row per requirement, both sides beside each other. Both tables
+  // come from the run as it stands: nothing here is parsed out of prose or invented.
+  function compareHtml(p, cd, a) {
+    const rows = a.checks_passed.map((c) => checkRow(c, "ok", "check", "Passed"))
+      .concat(a.checks_failed.map((c) => checkRow(c, "bad", "cross", "Failed")))
+      .concat(a.checks_unknown.map((c) => checkRow(c, "unk", "help", "Unknown")))
+      .concat((a.checks_not_run || []).map((c) => checkRow(c, "unk", "dash", "Not checked")));
+    const asked = ((p.context && p.context.requirements) || []).length;
+    if (!rows.length && !asked) {
+      return '<p class="muted">No requirements were selected for this run, so nothing was compared. '
+        + "Pick requirements and run again to get checks.</p>" + specTableHtml(p, cd);
+    }
+    const table = rows.length
+      ? '<table class="compare"><caption>What was compared</caption>' +
+        '<thead><tr><th scope="col">Requirement</th><th scope="col">Your part</th><th scope="col">This candidate</th></tr></thead><tbody>' +
+        rows.join("") + "</tbody></table>"
+      : '<p class="muted">No requirement could be checked for this candidate: the data was missing.</p>';
+    return table + specTableHtml(p, cd);
+  }
+
+  // The candidate's header is a real disclosure button; opening it shows the comparison.
+  // That changed: the comparison now opens in a centred dialog over the page, because the
+  // drawer body was too narrow for a three-column table to read well. The drawer keeps one
+  // compact row per candidate and `candidatePopupHtml` renders the dialog it opens.
   function candidateHtml(p, cd) {
     const o = p.assessments[cd.candidate_id];
     const a = o && o.value;
-    if (!a) return '<div class="cand"><h4><span class="part">' + esc(cd.proposed.value) + "</span></h4><p class=\"muted\">" + esc(cd.reason) + "</p><p class=\"muted\">Not assessed.</p></div>";
+    // A heading wrapped around the button keeps the candidates in the drawer's heading outline,
+    // so heading navigation still reaches them; the button stays the thing that is operated.
+    const verdict = a ? st(TECH[a.technical_status]) : '<span class="muted">Not assessed</span>';
+    return '<div class="cand"><h4 class="cand-h"><button type="button" class="cand-head" data-cand="' + esc(cd.candidate_id) + '" aria-haspopup="dialog">' +
+      icon("arrow") + '<span class="part">' + esc(cd.proposed.value) + "</span>" + verdict +
+      '<span class="reason">' + esc(cd.reason) + "</span></button></h4></div>";
+  }
+
+  // The dialog body for one candidate, rebuilt from the run's own values on every open, so a
+  // rerun answers in place. The head repeats the verdict so it survives scrolling away in the
+  // long table; the last note is the same line the drawer closes on.
+  function candidatePopupHtml(p, cd, label) {
+    const o = p.assessments[cd.candidate_id];
+    const a = o && o.value;
+    const head = '<h2 id="cmp-title" tabindex="-1"><span class="part">' + esc(cd.proposed.value) + "</span> " +
+      (a ? st(TECH[a.technical_status]) : '<span class="muted">Not assessed</span>') + "</h2>" +
+      '<div class="pop-tools"><button type="button" class="icon-btn" data-cmp-close aria-label="Close comparison">' + icon("close") + "</button></div>" +
+      '<p class="d-sub">For ' + esc(label) + " · your part " + esc(cd.original.value) + "</p>" +
+      "<p>" + esc(cd.reason) + "</p>";
+    if (!a) return '<div class="d-head">' + head + '</div><div class="d-body"><p class="muted">This candidate was not assessed, so there is nothing to compare.</p></div>';
     const lc = a.lifecycle && a.lifecycle.value;
     const lcv = lc ? lifecycleView({ lifecycle: a.lifecycle }) : null;
-    return '<div class="cand"><h4><span class="part">' + esc(cd.proposed.value) + '</span><span class="muted" style="font-weight:400;font-size:var(--t-sm)">' + esc(cd.reason) + "</span></h4>" +
-      '<div class="row2"><span><span class="lbl">Technical fit</span>' + st(TECH[a.technical_status]) + '</span><span><span class="lbl">Availability</span>' + st(AVAIL[a.availability_status]) + "</span>" +
+    return '<div class="d-head">' + head + "</div>" +
+      '<div class="d-body">' +
+      '<div class="row2"><span><span class="lbl">Availability</span>' + st(AVAIL[a.availability_status]) + "</span>" +
       (lcv ? '<span><span class="lbl">Lifecycle</span>' + st(lcv) + "</span>" : "") + "</div>" +
-      '<ul class="checks">' + checksList("ok", "check", a.checks_passed) + checksList("bad", "cross", a.checks_failed) + checksList("unk", "help", a.checks_unknown) + checksList("unk", "dash", a.checks_not_run || []) + "</ul>" +
+      compareHtml(p, cd, a) +
       "<p>" + esc(a.explanation) + "</p>" +
       (a.checks_failed.length ? '<div class="callout">A failed check stands. An explanation cannot override it.</div>' : "") +
-      (a.missing_information.length ? '<p class="subhead">Missing information</p><ul class="plain">' + a.missing_information.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") +
-      (a.limitations.length ? '<p class="subhead">Limits</p><ul class="plain">' + a.limitations.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") + "</div>";
+      (a.missing_information.length ? '<p class="subhead">Missing information</p><ul class="plain">' + a.missing_information.map((m) => "<li>" + esc(reqLabel(m)) + "</li>").join("") + "</ul>" : "") +
+      (a.limitations.length ? '<p class="subhead">Limits</p><ul class="plain">' + a.limitations.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") +
+      '<div class="d-sec"><p class="muted">Assessment support, not engineering approval.</p></div>' +
+      "</div>";
   }
 
   const EVIDENCE_SHORT = 2;
   const evidenceHref = (lineId, evId) => withRun("#/evidence", ["line=" + encodeURIComponent(lineId)].concat(evId ? "ev=" + encodeURIComponent(evId) : []));
 
-  // Every evidence record of a line, in full: sources, dates and limits.
+  // Every evidence record of a line, in full: the record, where it came from and its limits.
+  // Grouped by the question each record answers, so a wall of records reads as a few answers.
   function evidenceList(r) {
     const p = r.p, lc = p.lifecycle.value, c = p.candidates;
     const byId = {};
     const evid = p.evidence.concat(p.lifecycle.evidence || [], c.evidence || []).filter((e) => (byId[e.evidence_id] ? false : (byId[e.evidence_id] = e)));
     const ai = lc ? aiIds(lc) : [];
     const setLevel = lc ? lc.evidence_ids : [];
-    return { evid: evid, html: evid.length
-      ? '<ol class="evid">' + evid.map((e) =>
-        '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" + (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") +
-        (setLevel.indexOf(e.evidence_id) >= 0 ? '<span class="set-level">Set the risk level</span>' : "") + '<span class="claim">' + esc(e.claim) + "</span>" +
-        '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · retrieved " + esc(e.retrieved_at) + (fmtDate(e.published_on) ? " · published " + esc(e.published_on) : "") + (fmtDate(e.effective_on) ? " · effective " + esc(e.effective_on) : "") + "</span>" +
-        '<span class="src">' + sourceHtml(e.source_locator) + "</span>" +
-        e.limitations.map((l) => '<span class="lim">Limit: ' + esc(l) + "</span>").join("") + "</li>").join("") + "</ol>"
-      : '<p class="muted">No evidence was gathered for this line.</p>' };
+    if (!evid.length) return { evid: evid, html: '<p class="muted">No evidence was gathered for this line.</p>' };
+    const groups = {};
+    evid.forEach((e) => { const g = readClaim(e.claim).group; (groups[g] = groups[g] || []).push(e); });
+    const html = CLAIM_GROUP_ORDER.filter((g) => groups[g]).map((g) =>
+      '<section class="evid-group"><h3>' + esc(CLAIM_GROUPS[g]) + '<span class="count">' + groups[g].length + "</span></h3>" +
+      '<ol class="evid">' + groups[g].map((e) => evidenceItem(e, ai, setLevel)).join("") + "</ol></section>").join("");
+    return { evid: evid, html: html };
   }
 
   function drawerHtml(r, idx, total) {
@@ -1079,9 +1391,9 @@
     const head = p.line.headers || (p.line.column_roles ? [] : HEAD);
     const kv = p.line.raw_cells.map((c, i) => "<dt>" + esc(head[i] || "Column " + (i + 1)).replace(/([\/_])/g, "$1<wbr>") + "</dt><dd>" + (c === "" || c == null ? '<span class="muted">(empty)</span>' : '<span class="mono">' + esc(c) + "</span>") + "</dd>").join("");
 
-    let identity = "<p>" + st(r.idv) + "</p>";
+    let identity = "<p>" + idHtml(r.idv) + "</p>";
     if (idv) {
-      identity += "<p>" + esc(idv.explanation) + "</p>";
+      identity += "<p>" + esc(readIdentity(idv.explanation)) + "</p>";
       if (idv.selected) identity += '<dl class="kv" style="margin-top:10px"><dt>Selected</dt><dd class="mono">' + esc(idv.selected.value) + "</dd></dl>";
       if (idv.candidates.length) identity += '<dl class="kv" style="margin-top:10px"><dt>Candidates</dt><dd>' + idv.candidates.map((c) => '<span class="mono">' + esc(c.value) + "</span>").join("<br>") + "</dd></dl>";
       // Approved alternates are listed by the BOM and never assessed, so no verdict is shown.
@@ -1105,9 +1417,15 @@
 
     let repl;
     if (c.status !== "failed" && (c.value || []).length) {
+      // R.cands is what the comparison dialog opens from: candidate id to its part, detail and
+      // row label at the moment this drawer was rendered, so the popup never guesses a row.
+      R.cands = {};
       repl = (c.status === "partial"
         ? "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">The search partially completed; the candidates found are shown below.</div>'
-        : "") + c.value.map((cd) => candidateHtml(p, cd)).join("");
+        : "") + '<p class="muted">Open a candidate and it opens beside your part.</p>' + c.value.map((cd) => {
+          R.cands[cd.candidate_id] = { p: p, cd: cd, label: r.label };
+          return candidateHtml(p, cd);
+        }).join("");
     } else if (c.status === "failed") {
       repl = "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">Try again later. No candidates were assessed for this line.</div>';
     } else if (c.status === "complete" && !(c.value || []).length) {
@@ -1120,8 +1438,8 @@
     const shown = evid.slice(0, EVIDENCE_SHORT);
     const evidence = evid.length
       ? '<ul class="evid evid-short">' + shown.map((e) =>
-        '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" + (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") + '<span class="claim">' + esc(e.claim) + "</span>" +
-        '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · " + esc(e.published_on || e.retrieved_at) + "</span></li>").join("") + "</ul>" +
+        '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" + (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") + recordHtml(e) +
+        '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · " + esc(niceDate(e.published_on) || niceDate(e.retrieved_at) || "no date recorded") + "</span></li>").join("") + "</ul>" +
         '<a class="btn btn-secondary btn-sm ev-more" href="' + evidenceHref(r.id) + '">' +
         (evid.length > shown.length ? "See all " + evid.length + " evidence records" : "Open the evidence page") + icon("arrow") + "</a>"
       : '<p class="muted">No evidence was gathered for this line.</p>';
@@ -1135,7 +1453,7 @@
       '<p class="d-sub">' + [r.ref, r.loc && r.loc.indexOf(p.line.source_file) >= 0 ? "" : p.line.source_file, r.loc].filter(Boolean).map(esc).join(" · ") + "</p></div>" +
       '<div class="d-body">' +
       '<div class="d-sec"><h3>Original row</h3><dl class="kv">' + kv + "</dl></div>" +
-      '<div class="d-sec"><h3>Identity</h3>' + identity + "</div>" +
+      '<div class="d-sec"><h3>Part number</h3>' + identity + "</div>" +
       '<div class="d-sec"><h3>Lifecycle</h3>' + lifecycle + "</div>" +
       '<div class="d-sec"><h3>Replacement candidates</h3>' + repl + "</div>" +
       '<div class="d-sec"><h3>Evidence</h3>' + evidence + "</div>" + issues +
@@ -1148,7 +1466,10 @@
     if (on) { d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); } else { d.removeAttribute("role"); d.removeAttribute("aria-modal"); }
   }
 
-  function openDrawer(id, focus) {
+  function openDrawer(id, focus, keepCmp) {
+    // A rerender (search typing, breakpoint flip) must not leave the dialog pointing at
+    // replaced content; when the caller wants it kept (breakpoint flip) it passes keepCmp.
+    if (R.cmp && !keepCmp) closeCmp(false);
     const rows = visibleRows();
     let idx = rows.findIndex((r) => r.id === id);
     let row = rows[idx];
@@ -1192,6 +1513,40 @@
     const idx = rows.findIndex((r) => r.id === R.open);
     const next = rows[idx + delta];
     if (next) openDrawer(next.id, true);
+  }
+
+  /* ---------- candidate comparison dialog ---------- */
+  function openCmp(cid) {
+    const entry = R.cands && R.cands[cid];
+    if (!entry) return;
+    R.cmp = cid;
+    R.cmpFocus = document.activeElement;
+    const card = $("#cmp-card");
+    card.innerHTML = candidatePopupHtml(entry.p, entry.cd, entry.label);
+    card.scrollTop = 0;
+    $("#cmp-pop").hidden = false;
+    $("#drawer").inert = true;
+    setBackgroundInert(true);
+    // Same beat as the drawer: focus after the fade has started, so the heading is the
+    // first thing a screen reader reaches and focus never lands mid-transition.
+    window.setTimeout(() => $("#cmp-title").focus({ preventScroll: true }), 30);
+  }
+
+  function closeCmp(restore) {
+    if (!R.cmp) return;
+    const was = R.cmp;
+    R.cmp = null;
+    $("#cmp-pop").hidden = true;
+    // The drawer goes live again for its own use, and the background only when the drawer
+    // is still the dialog on top; in sidebar mode no part of the page needs inerting.
+    $("#drawer").inert = false;
+    setBackgroundInert(overlayMode());
+    if (!overlayMode()) $("#scrim").hidden = true;
+    if (restore !== false) {
+      const btn = $('[data-cand="' + (window.CSS && CSS.escape ? CSS.escape(was) : was) + '"]');
+      const back = R.cmpFocus || $("#drawer-title");
+      (btn || back || document.body).focus({ preventScroll: true });
+    }
   }
 
   /* ---------- events ---------- */
@@ -1261,6 +1616,8 @@
       if (e.target.closest("[data-close]")) { closeDrawer(true); return; }
       const nav = e.target.closest("[data-nav-row]");
       if (nav) { stepRow(Number(nav.dataset.navRow)); return; }
+      const cand = e.target.closest("[data-cand]");
+      if (cand) { openCmp(cand.dataset.cand); return; }
       const ref = e.target.closest("[data-ev]");
       if (ref) {
         e.preventDefault();
@@ -1270,8 +1627,16 @@
       }
     });
     $("#scrim").addEventListener("click", () => closeDrawer(true));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && R.open) { e.preventDefault(); closeDrawer(true); } });
-    window.matchMedia("(max-width: 1279px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false); else setBackgroundInert(false); });
+    $("#cmp-pop").addEventListener("click", (e) => {
+      if (e.target.closest("[data-cmp-close]")) closeCmp(true);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      // The dialog sits on top of the drawer, so it gets Escape first.
+      if (R.cmp) { e.preventDefault(); closeCmp(true); return; }
+      if (R.open) { e.preventDefault(); closeDrawer(true); }
+    });
+    window.matchMedia("(max-width: 1279px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false, R.cmp != null); else setBackgroundInert(false); if (R.cmp) { $("#drawer").inert = true; setBackgroundInert(true); } });
   }
 
   /* ---------- init ---------- */

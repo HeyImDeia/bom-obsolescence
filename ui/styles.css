@@ -529,13 +529,47 @@ a.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px
 .checks .ok .i { color: var(--ok); }
 .checks .bad .i { color: var(--risk); }
 .checks .unk .i { color: var(--neutral); }
-.cand { padding: 14px 0; }
+/* ---------- candidate comparison: the drawer keeps one row per candidate and the row opens a centred dialog ---------- */
+.cand { padding: 12px 0; }
 .cand + .cand { border-top: 1px solid var(--rule); }
-.cand h4 { margin: 0 0 4px; font-size: var(--t-base); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
-.cand .row2 { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 4px; font-size: var(--t-sm); }
+.cand-h { margin: 0; font-size: var(--t-base); font-weight: 400; }
+.cand-head { display: grid; grid-template-columns: 16px auto 1fr; align-items: baseline; gap: 4px 8px; width: 100%; margin: 0; padding: 7px 8px; border: 1px solid transparent; border-radius: var(--radius); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.cand-head:hover { background: var(--hover); }
+.cand-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cand-head > .i { color: var(--faint); transform: translateY(2px); transition: transform 200ms var(--ease); }
+.cand-head .part { font-weight: 600; }
+.cand-head .st { white-space: nowrap; }
+.cand-head .reason { grid-column: 2 / -1; color: var(--muted); font-size: var(--t-sm); font-weight: 400; }
+.cand .row2 { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 4px; font-size: var(--t-sm); }
 .cand .lbl { display: block; color: var(--muted); font-size: var(--t-xs); font-weight: 500; }
 .cand .subhead { margin-top: 12px; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
 .cand ul.plain { margin-top: 4px; padding-left: 16px; list-style: disc; font-size: var(--t-sm); color: var(--muted); }
+
+/* ---------- candidate comparison popup: one candidate, centred over the page ---------- */
+.pop { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: 24px; }
+.pop-scrim { position: absolute; inset: 0; background: rgba(20, 32, 43, 0.32); animation: fade 200ms var(--ease) both; }
+/* The card scrolls itself and reuses the drawer's head and body blocks, which set their own padding. */
+.pop-card { position: relative; width: min(760px, 100%); max-height: min(80vh, 720px); overflow: auto; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--ground); scrollbar-gutter: stable; animation: vt-in 160ms var(--ease) both; }
+.pop-card.cand { padding: 0; }
+.pop-tools { display: flex; gap: 2px; grid-row: 1; grid-column: 2; }
+@media (max-width: 759px) {
+  .pop { padding: 12px; }
+}
+
+/* Both sides beside each other, one row per check. The verdict is its word plus its glyph; the
+   row tone only agrees with them, so no state is carried by colour or a bare icon. */
+.compare { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: var(--t-sm); }
+.compare caption { padding-bottom: 5px; text-align: left; color: var(--muted); font-size: var(--t-xs); font-weight: 700; }
+.compare th, .compare td { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.compare thead th { padding-bottom: 5px; border-bottom: 1px solid var(--rule-strong); color: var(--muted); font-size: var(--t-xs); font-weight: 600; }
+.compare tbody th { font-weight: 500; }
+.compare tbody th .i { margin-right: 5px; vertical-align: -2px; }
+.compare tbody th .verdict { margin-left: 6px; font-size: var(--t-xs); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.compare .sep { color: var(--faint); }
+.compare tr.ok .i, .compare tr.ok .verdict { color: var(--ok); }
+.compare tr.bad .i, .compare tr.bad .verdict { color: var(--risk); }
+.compare tr.unk .i, .compare tr.unk .verdict { color: var(--neutral); }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: none; }
 .callout { margin-top: 10px; padding: 8px 10px; border-radius: var(--radius); background: var(--panel); font-size: var(--t-sm); color: var(--muted); }
 .evid { display: grid; gap: 14px; margin-top: 8px; }
 .evid li { font-size: var(--t-sm); scroll-margin-top: 80px; padding: 0; border-radius: 4px; }
@@ -544,7 +578,20 @@ a.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px
 .evid .eid { font-family: var(--mono); font-size: var(--t-xs); color: var(--muted); }
 .evid .claim { display: block; margin: 2px 0; font-weight: 500; }
 .evid .src { color: var(--muted); font-size: var(--t-xs); display: block; overflow-wrap: anywhere; }
-.evid .lim { color: var(--warn); font-size: var(--t-xs); display: block; margin-top: 2px; }
+/* Limits, pinned apart from the record so they never read as more evidence, and named so the
+   amber tint is not the only thing saying these are caveats. */
+.limits-head { margin: 8px 0 2px; color: var(--warn); font-size: var(--t-xs); font-weight: 700; }
+.limits { padding: 6px 9px; border-left: 2px solid var(--warn-rule); border-radius: 0 var(--radius) var(--radius) 0; background: var(--warn-tint); list-style: none; }
+.limits li { color: var(--muted); font-size: var(--t-xs); }
+.limits li + li { margin-top: 3px; }
+/* Facts a claim carried beyond its sentence, such as a last-buy date. */
+.fact { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 2px 0 4px; font-size: var(--t-xs); }
+.fact dt { color: var(--muted); }
+.fact dd { font-family: var(--mono); }
+/* Records grouped by the question each one answers. */
+.evid-group + .evid-group { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.evid-group h3 { display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 700; }
+.evid-group h3 .count { margin: 0; padding: 0 7px; border: 1px solid var(--rule-strong); border-radius: 10px; color: var(--muted); font-size: var(--t-xs); font-weight: 600; }
 a.eref { font-family: var(--mono); font-size: var(--t-xs); text-decoration: none; padding: 0 3px; border-radius: 3px; background: var(--accent-tint-2); }
 a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
 
@@ -698,6 +745,7 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
 :root[data-theme="dark"] .btn-primary,
 :root[data-theme="dark"] .is-current .step-dot { color: #06121f; }
 :root[data-theme="dark"] .scrim { background: rgba(1, 4, 9, 0.7); }
+:root[data-theme="dark"] .pop-scrim { background: rgba(1, 4, 9, 0.7); }
 :root[data-theme="dark"] .demo { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
 :root[data-theme="dark"] input:focus-visible,
 :root[data-theme="dark"] textarea:focus-visible,

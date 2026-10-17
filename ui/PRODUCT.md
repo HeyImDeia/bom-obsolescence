@@ -35,7 +35,8 @@ Every finding carries its evidence, sources, conflicts and unknowns, and Python 
 
 - Data shapes are fixed in `bom_scaffold/contracts.py` and `docs/contracts.md`: `RunResult` → `PartResult` (line, identity, lifecycle, context, candidates, assessments, evidence), `Outcome` (status, value, issues, evidence) and `Issue`.
 - States the UI must be able to show:
-  - Identity: resolved, ambiguous, unresolved, unsupported.
+  - Identity: resolved, ambiguous, unresolved, unsupported. The UI shows them under a "Part number"
+    column as Identified, Ambiguous, Not identified and Unsupported.
   - Lifecycle: known, unknown, conflicting, unsupported.
   - Technical status: compatible, incompatible, undetermined, unsupported.
   - Availability: available, unavailable, unknown, not_checked.

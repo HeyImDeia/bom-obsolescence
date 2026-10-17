@@ -182,9 +182,16 @@ _UNAVAILABLE_KEYWORDS = (
 )
 
 
+_FALSE_FACT = re.compile(r"\b(?:EndOfLife|Discontinued)=(?:True|False)\b")
+
+
 def _assess_availability(records: list[tuple[str, str]]) -> str:
-    hit_available = any(any(k in claim.lower() for k in _AVAILABLE_KEYWORDS) for _, claim in records)
-    hit_unavailable = any(any(k in claim.lower() for k in _UNAVAILABLE_KEYWORDS) for _, claim in records)
+    # The status claim writes its facts as assignments ("Discontinued=False"), so the
+    # field name alone must not read as an end-of-life keyword. A status that actually
+    # says so, ProductStatus='Discontinued', still matches because the value stays.
+    claims = [_FALSE_FACT.sub(" ", claim) for _, claim in records]
+    hit_available = any(any(k in claim.lower() for k in _AVAILABLE_KEYWORDS) for claim in claims)
+    hit_unavailable = any(any(k in claim.lower() for k in _UNAVAILABLE_KEYWORDS) for claim in claims)
     if hit_available and hit_unavailable:
         return "unknown"
     if hit_unavailable:

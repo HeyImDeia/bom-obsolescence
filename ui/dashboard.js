@@ -9,6 +9,8 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = (n) => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   const st = (v) => '<span class="st ' + v.t + '">' + icon(v.i) + esc(v.l) + "</span>";
+  // A state marked quiet (see app.js IDENTITY) is the default, not a badge, so it shows its word only.
+  const idSt = (v) => (v && v.q ? '<span class="muted">' + esc(v.l) + "</span>" : st(v));
   const pct = (n, total) => (total ? Math.round((100 * n) / total) : 0);
   const lines = (n) => n + (n === 1 ? " line" : " lines");
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,8 +24,8 @@
         medium: { l: "Medium", t: "medium", i: "warn" }, low: { l: "Low", t: "ok", i: "check" } } },
     { key: "life", label: "Lifecycle", title: "Lifecycle status", sub: "What the sources say about each part.",
       order: ["obsolete", "nrnd", "conflicting", "unknown", "failed", "blocked", "unsupported", "active"],
-      words: { nrnd: "NRND or end of life", failed: "Lookup failed", blocked: "Blocked by identity" } },
-    { key: "identity", label: "Identity", title: "Part identity", sub: "Whether each line names one part number.",
+      words: { nrnd: "NRND or end of life", failed: "Lookup failed", blocked: "Blocked on the part number" } },
+    { key: "identity", label: "Part number", title: "Part number", sub: "Whether each line names one part number.",
       order: ["resolved", "ambiguous", "unresolved", "unsupported"] },
     { key: "repl", label: "Replacements", title: "Replacement search", sub: "Whether candidates were looked for and found.",
       order: ["found", "none", "failed", "notattempted", "notneeded"],
@@ -38,7 +40,7 @@
   const PAGE = 50;
   const COLUMNS = [
     { key: "line", label: "Line" }, { key: "part", label: "Part" }, { key: "risk", label: "Risk" },
-    { key: "life", label: "Lifecycle" }, { key: "identity", label: "Identity" }, { key: "repl", label: "Replacements" }
+    { key: "life", label: "Lifecycle" }, { key: "identity", label: "Part number" }, { key: "repl", label: "Replacements" }
   ];
 
   function token(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
@@ -98,9 +100,9 @@
           '<div class="cbar" role="img" data-k="cbar">' + offered.risk.map((c) => '<button type="button" class="cbar-seg fill-' + c.t + '" data-pick="risk:' + c.key + '" aria-label="' + esc(c.l) + '"></button>').join("") + "</div>" +
           '<ul class="kpi-legend">' + offered.risk.map((c) => '<li><button type="button" class="kpi-key" data-pick="risk:' + c.key + '" aria-pressed="false"><span class="kpi-pct" data-pct="' + c.key + '"></span>' +
             '<span class="kpi-word"><span class="sw fill-' + c.t + '" aria-hidden="true"></span>' + esc(c.l) + ' <span class="muted" data-n="' + c.key + '"></span></span></button></li>').join("") + "</ul></div>" +
-        '<div class="kpi"><dt>Part identity</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
-          '<button type="button" class="kpi-stat" data-pick="identity:resolved" aria-pressed="false"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>Resolved</span><span class="kpi-num" data-k="idOk"></span></button>' +
-          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-track" aria-hidden="true"></span>Not resolved</span><span class="kpi-num" data-k="idBad"></span><span class="kpi-sub" data-k="idWhy"></span></div>' +
+        '<div class="kpi"><dt>Part number</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
+          '<button type="button" class="kpi-stat" data-pick="identity:resolved" aria-pressed="false"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>Identified</span><span class="kpi-num" data-k="idOk"></span></button>' +
+          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-track" aria-hidden="true"></span>Not identified</span><span class="kpi-num" data-k="idBad"></span><span class="kpi-sub" data-k="idWhy"></span></div>' +
           "</dd>" + ring("id") + "</div></div>" +
         '<div class="kpi"><dt>Replacement coverage</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
           '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>At risk, candidates found</span><span class="kpi-num" data-k="covOk"></span></div>' +
@@ -160,14 +162,14 @@
         host.querySelector('.kpi-key[data-pick="risk:' + c.key + '"]').setAttribute("aria-pressed", String(filters.risk === c.key));
       });
       host.querySelector('[data-k="cbar"]').setAttribute("aria-label", "Lines by risk level: " + risk.map((c) => c.l + " " + c.n).join(", ") + ".");
-      // Identity ring: share of lines that name one part number.
+      // Part number ring: share of lines that name one part number.
       const by = (k, v) => rows.filter((r) => r[k].key === v).length;
       const ok = by("identity", "resolved"), amb = by("identity", "ambiguous"), unres = by("identity", "unresolved"), unsup = by("identity", "unsupported");
       set("idOk", share(ok, total) + " · " + ok);
       set("idBad", share(total - ok, total) + " · " + (total - ok));
-      set("idWhy", [amb ? amb + " ambiguous" : "", unres ? unres + " unresolved" : "", unsup ? unsup + " unsupported" : ""].filter(Boolean).join(" · "));
+      set("idWhy", [amb ? amb + " ambiguous" : "", unres ? unres + " not identified" : "", unsup ? unsup + " unsupported" : ""].filter(Boolean).join(" · "));
       host.querySelector('[data-pick="identity:resolved"]').setAttribute("aria-pressed", String(filters.identity === "resolved"));
-      setRing("id", ok, total, "Resolved: " + ok + " of " + lines(total) + " (" + share(ok, total) + ")");
+      setRing("id", ok, total, "Identified: " + ok + " of " + lines(total) + " (" + share(ok, total) + ")");
       // Coverage ring: of the lines at High or Medium risk, how many have candidates.
       const atRisk = rows.filter((r) => r.risk.key === "high" || r.risk.key === "medium");
       const covered = atRisk.filter((r) => r.repl.key === "found").length;
@@ -285,7 +287,7 @@
         const id = '<span class="line-id">' + esc(r.label) + "</span>";
         return "<tr" + (href ? ' class="is-link"' : "") + "><td>" + (href ? '<a href="' + esc(href) + '">' + id + "</a>" : id) + "</td>" +
           '<td><span class="part">' + (r.part ? esc(r.part) : '<span class="muted">No part number</span>') + "</span></td>" +
-          "<td>" + st(r.risk) + "</td><td>" + st(r.life) + "</td><td>" + st(r.identity) + "</td><td>" + st(r.repl) + "</td></tr>";
+          "<td>" + st(r.risk) + "</td><td>" + st(r.life) + "</td><td>" + idSt(r.identity) + "</td><td>" + st(r.repl) + "</td></tr>";
       }).join("") : '<tr><td colspan="6" class="muted">' + (q ? "No line matches “" + esc(table.q.trim()) + "”." : "No line matches these filters.") + "</td></tr>";
       host.querySelector(".dash-page-n").textContent = sorted.length ? "Showing " + (from + 1) + "–" + (from + slice.length) + " of " + sorted.length : "";
       host.querySelector(".dash-pager").hidden = pages === 1;
