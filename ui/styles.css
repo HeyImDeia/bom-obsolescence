@@ -393,7 +393,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .d-sec p { color: var(--ink); margin-top: 8px; }
 .d-sec p.muted, .muted { color: var(--muted); }
 .kv { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: var(--t-sm); }
-.kv dt { color: var(--muted); }
+.kv dt { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 .kv dd { min-width: 0; overflow-wrap: anywhere; }
 .d-empty { display: grid; place-content: center; justify-items: start; gap: 6px; height: 100%; padding: 32px; color: var(--muted); }
 .d-empty strong { color: var(--ink); }
@@ -498,6 +498,9 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
 [tabindex="-1"]:focus { outline: none; }
 .demo td:first-child .desc { white-space: nowrap; }
 #parts td .desc { overflow-wrap: anywhere; }
+#parts td .part .nb { white-space: normal; overflow-wrap: anywhere; }
+#parts td .unread { display: flex; gap: 4px; align-items: flex-start; color: var(--warn); }
+#parts td .unread .i { flex: none; width: 13px; height: 13px; margin-top: 1px; }
 .demo .checks { margin-top: 6px; }
 .demo .checks li { font-size: var(--t-xs); }
 

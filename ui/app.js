@@ -121,6 +121,15 @@
     return out;
   }
 
+  // A cell from a column the mapper did not accept but whose header names a part number
+  // (for example "Manufacturer/MPN"). Shown as read, never used as the line's identity.
+  const PART_HEADER = /\b(mpn|p\/?n|part)\b/i;
+  function unreadPart(line) {
+    const roles = line.column_roles || [];
+    const i = (line.headers || []).findIndex((h, k) => !(roles[k] && roles[k].status === "accepted") && PART_HEADER.test(h) && String(line.raw_cells[k] || "").trim());
+    return i < 0 ? null : { header: line.headers[i], value: String(line.raw_cells[i]).trim() };
+  }
+
   function derive(p, order) {
     const cells = p.line.raw_cells;
     const idv = p.identity.value;
@@ -129,11 +138,12 @@
     // Real lines say which column is which; the mock lines use fixed positions.
     const f = p.line.column_roles ? declared(p.line) : { reference_designators: cells[0], part_identifier: cells[2], description: cells[3] };
     const part = f.part_identifier || f.distributor_pn || (idv && idv.selected ? idv.selected.value : "");
+    const unread = !part && p.line.column_roles ? unreadPart(p.line) : null;
     const prefix = p.line.source_file + "#";
     const id = p.line.line_id;
     return {
       id: id, label: id.indexOf(prefix) === 0 ? "#" + id.slice(prefix.length) : id, order: order,
-      ref: f.reference_designators || "", part: part || "", desc: f.description || f.value || "", loc: p.line.source_location,
+      ref: f.reference_designators || "", part: part || "", unread: unread, desc: f.description || f.value || "", loc: p.line.source_location,
       p: p, idState: idState, idv: IDENTITY[idState], lc: lc, risk: riskView(p), cv: candidateView(p, lc), issues: issuesOf(p)
     };
   }
@@ -352,7 +362,9 @@
         (bad.length ? '<p class="preview-cap warn">' + bad.length + (bad.length === 1 ? " row has" : " rows have") + " a different number of cells than the header (row " + bad.slice(0, 4).map((b) => b.n).join(", ") + "). They will be listed as not read.</p>" : "");
     } else {
       $("#file-info").textContent = fmtSize(f.size) + " · " + f.ext.toUpperCase();
-      $("#preview").innerHTML = '<p class="preview-cap">A row preview is not available for this file type in the prototype. The file is accepted.</p>';
+      $("#preview").innerHTML = LIVE
+        ? '<p class="preview-cap">Spreadsheets have no row preview here. The local server reads every worksheet when the run starts, and lists any rows it cannot read in the results.</p>'
+        : '<p class="preview-cap">A row preview is not available for this file type in the prototype. The file is accepted.</p>';
     }
   }
 
@@ -604,7 +616,7 @@
   function visibleRows() {
     const f = FILTERS.find((x) => x.key === R.filter);
     const q = R.q.trim().toLowerCase();
-    const rows = ROWS.filter((r) => f.test(r) && (!q || (r.id + " " + r.ref + " " + r.part + " " + r.desc).toLowerCase().indexOf(q) >= 0));
+    const rows = ROWS.filter((r) => f.test(r) && (!q || (r.id + " " + r.ref + " " + r.part + " " + (r.unread ? r.unread.value : "") + " " + r.desc).toLowerCase().indexOf(q) >= 0));
     const col = COLUMNS.find((c) => c.key === R.sort.key);
     rows.sort((a, b) => {
       let d;
@@ -635,7 +647,9 @@
   function rowHtml(r, i, animate) {
     return '<tr tabindex="0" data-id="' + esc(r.id) + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="drawer" class="risk-' + r.risk.key + (animate ? " row-in" : "") + '" style="--i:' + i + '">' +
       '<td class="c-line"><span class="line-id">' + esc(r.label) + '</span><span class="desc">' + where(r) + "</span></td>" +
-      '<td class="c-part"><span class="part">' + (r.part ? partHtml(r.part) : '<span class="muted">No part number</span>') + '</span><span class="desc">' + esc(r.desc) + "</span></td>" +
+      '<td class="c-part"><span class="part">' + (r.part ? partHtml(r.part) : r.unread ? partHtml(r.unread.value) : '<span class="muted">No part number</span>') + "</span>" +
+        (!r.part && r.unread ? '<span class="sub unread" title="Column “' + esc(r.unread.header) + '” was not recognised as a part number column">' + icon("help") + "Not read as a part number</span>" : "") +
+        '<span class="desc">' + esc(r.desc) + "</span></td>" +
       '<td class="c-risk" data-label="Risk">' + st(r.risk) + "</td>" +
       '<td class="c-id" data-label="Identity">' + st(r.idv) + "</td>" +
       '<td class="c-lc" data-label="Lifecycle">' + st(r.lc) + (r.lc.sub ? '<span class="sub">' + esc(r.lc.sub) + "</span>" : "") + "</td>" +
@@ -891,7 +905,7 @@
     const idv = p.identity.value;
     const lc = p.lifecycle.value;
     const head = p.line.headers || (p.line.column_roles ? [] : HEAD);
-    const kv = p.line.raw_cells.map((c, i) => "<dt>" + esc(head[i] || "Column " + (i + 1)) + "</dt><dd>" + (c === "" || c == null ? '<span class="muted">(empty)</span>' : '<span class="mono">' + esc(c) + "</span>") + "</dd>").join("");
+    const kv = p.line.raw_cells.map((c, i) => "<dt>" + esc(head[i] || "Column " + (i + 1)).replace(/([\/_])/g, "$1<wbr>") + "</dt><dd>" + (c === "" || c == null ? '<span class="muted">(empty)</span>' : '<span class="mono">' + esc(c) + "</span>") + "</dd>").join("");
 
     let identity = "<p>" + st(r.idv) + "</p>";
     if (idv) {
@@ -944,7 +958,7 @@
 
     return '<div class="d-head"><h2 id="drawer-title" tabindex="-1"><span class="line-id">' + esc(r.label) + "</span> " + (r.part ? '<span class="part">' + esc(r.part) + "</span>" : '<span class="muted">No part number</span>') + "</h2>" +
       '<div class="d-tools"><button type="button" class="icon-btn" data-nav-row="-1" aria-label="Previous line"' + (idx <= 0 ? " disabled" : "") + ">" + icon("up") + '</button><button type="button" class="icon-btn" data-nav-row="1" aria-label="Next line"' + (idx >= total - 1 ? " disabled" : "") + ">" + icon("down") + '</button><button type="button" class="icon-btn" data-close aria-label="Close evidence">' + icon("close") + "</button></div>" +
-      '<p class="d-sub">' + [r.ref, p.line.source_file, r.loc].filter(Boolean).map(esc).join(" · ") + "</p></div>" +
+      '<p class="d-sub">' + [r.ref, r.loc && r.loc.indexOf(p.line.source_file) >= 0 ? "" : p.line.source_file, r.loc].filter(Boolean).map(esc).join(" · ") + "</p></div>" +
       '<div class="d-body">' +
       '<div class="d-sec"><h3>Original row</h3><dl class="kv">' + kv + "</dl></div>" +
       '<div class="d-sec"><h3>Identity</h3>' + identity + "</div>" +
