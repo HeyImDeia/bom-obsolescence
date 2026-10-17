@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=RESULTS_FOLDER, help="folder for the results and the report")
     parser.add_argument("--name", default=NAME, help=f"file name stem (default {NAME})")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing results file")
+    parser.add_argument("--no-labels", action="store_true", help="skip the answer key (labels.json) even when present")
     args = parser.parse_args(argv)
 
     results_path = args.out / f"{args.name}-results.json"
@@ -55,7 +56,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     variants = {name: VARIANTS[name] for name in VARIANTS if not args.model or name in args.model}
-    results = run_benchmark(FinderRecording(args.recording), parts, variants=variants)
+    labels_path = args.recording / "labels.json"
+    labels = None
+    if labels_path.exists() and not args.no_labels:
+        labels = json.loads(labels_path.read_text(encoding="utf-8"))
+    results = run_benchmark(FinderRecording(args.recording), parts, variants=variants, labels=labels)
     args.out.mkdir(parents=True, exist_ok=True)
     results_path.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     report_path.write_text(render_report(results), encoding="utf-8")
@@ -63,6 +68,10 @@ def main(argv: list[str] | None = None) -> int:
     headline = results["headline"]
     print(f"{headline['passed']} of {headline['parts']} at-risk parts have at least one candidate that passed its checks "
           f"(scenario {headline['scenario']}, model {headline['model']}).")
+    if results["labelled"]:
+        labelled = results["labelled"]["headline"]
+        print(f"{labelled['hits']} of {labelled['parts']} at-risk parts get a drop-in or functional replacement "
+              f"among the candidates checked ({labelled['with_a_replacement_in_pool']} have one in the pool).")
     if results["not_recorded"]:
         print(f"Not recorded: {len(results['not_recorded'])} parts.")
     print(f"Results: {results_path}\nReport:  {report_path}")

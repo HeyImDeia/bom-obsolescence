@@ -17,10 +17,13 @@ The oracle's own answers are not saved: they are rebuilt from the recording.
 One folder holds the set (tests/data/alternatives):
 
 - `parts.json`             the part set: each part's identity, category, role and why it was chosen.
-- `parts/<part>.json`      one part: its lifecycle input, every DigiKey and Nexar answer and
+- `parts/<part>.json.gz`   one part: its lifecycle input, every DigiKey and Nexar answer and
                            every model answer, each with `retrieved_at`, plus the source health
                            at recording time.
-- `categories/<id>.json`   one leaf category's parametric filter options, shared by its parts.
+- `categories/<id>.json.gz` one leaf category's parametric filter options, shared by its parts.
+
+Parts and categories are written gzipped: 250 parts take about 45 MB as plain JSON.
+Replay reads plain `.json` files too, so a file can be unpacked to read or edit it.
 
 Only the fields the finder reads are kept of each DigiKey answer; prices, images and
 locale data are dropped before anything is written.
@@ -29,6 +32,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+import gzip
 from hashlib import sha1
 import json
 from pathlib import Path
@@ -416,6 +420,37 @@ def _flat(value: Any) -> bool:
     return not isinstance(value, (dict, list)) or not value
 
 
+GZ = ".gz"
+
+
+def read_json(path: Path) -> Any:
+    """A fixture, gzipped or plain; a `.json` name also finds its `.json.gz` and back."""
+    path = Path(path)
+    if not path.exists():
+        twin = path.with_name(path.name[: -len(GZ)]) if path.name.endswith(GZ) else path.with_name(path.name + GZ)
+        if twin.exists():
+            path = twin
+    if path.name.endswith(GZ):
+        return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, value: Any) -> None:
+    """Write a fixture, gzipped when the name ends in `.gz`.
+
+    The gzip header carries no time or file name, so writing the same value twice
+    gives the same bytes and git sees no change.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = (dumps(value) + "\n").encode("utf-8")
+    if path.name.endswith(GZ):
+        with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as packed:
+            packed.write(text)
+    else:
+        path.write_bytes(text)
+
+
 class FinderRecording:
     """The recorded set in one folder."""
 
@@ -430,16 +465,19 @@ class FinderRecording:
         saved = json.loads(json.dumps(part))
         for call in saved["calls"]["digikey"]:
             if call["call"] == "category_filter_options" and "answer" in call:
-                name = f"categories/{call['kwargs'].get('category_id')}.json"
+                name = f"categories/{call['kwargs'].get('category_id')}.json{GZ}"
                 self._write(name, call.pop("answer"))
                 call["answer_file"] = name
-        self._write(f"parts/{part_file_name(part['subject'])}", saved)
+        plain = self.folder / "parts" / part_file_name(part["subject"])
+        if plain.exists():
+            plain.unlink()  # replaced by its gzipped form
+        self._write(f"parts/{part_file_name(part['subject'])}{GZ}", saved)
 
     def part(self, subject: Mapping[str, Any]) -> dict[str, Any]:
         path = self._part_path(subject)
         if not path.exists():
             raise NotRecorded(f"{subject.get('value')} is not in the recording.")
-        return json.loads(path.read_text(encoding="utf-8"))
+        return read_json(path)
 
     def lifecycle(self, subject: Mapping[str, Any]) -> tuple[str, Outcome[Any]]:
         entry = self.part(subject)["lifecycle"]
@@ -494,15 +532,65 @@ class FinderRecording:
         return len(added)
 
     def size_bytes(self) -> int:
-        return sum(path.stat().st_size for path in self.folder.rglob("*.json"))
+        return sum(
+            path.stat().st_size for path in self.folder.rglob("*")
+            if path.name.endswith((".json", ".json" + GZ))
+        )
 
     def _part_path(self, subject: Mapping[str, Any]) -> Path:
-        return self.folder / "parts" / part_file_name(subject)
+        """The part's file: gzipped, or a plain one left from before."""
+        packed = self.folder / "parts" / (part_file_name(subject) + GZ)
+        plain = self.folder / "parts" / part_file_name(subject)
+        return plain if plain.exists() and not packed.exists() else packed
 
     def _write(self, name: str, value: Any) -> None:
-        path = self.folder / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(dumps(value) + "\n", encoding="utf-8")
+        write_json(self.folder / name, value)
+
+
+class BudgetSpent(RuntimeError):
+    """A run reached its DigiKey call budget."""
+
+
+class CallBudget:
+    """Counts the DigiKey calls a recording run makes, and stops the run at a limit.
+
+    A run checks ``can_start`` before each part, with a reserve for what one part
+    usually costs, so it stops between parts. A part that still runs past the limit
+    raises ``BudgetSpent`` at the call that would exceed it; that part is not saved
+    and is recorded again on the next run.
+    """
+
+    def __init__(self, limit: int | None) -> None:
+        self.limit = limit
+        self.used = 0
+
+    def wrap(self, client: Any) -> "_Budgeted":
+        return _Budgeted(client, self)
+
+    def can_start(self, reserve: int) -> bool:
+        return self.limit is None or self.used + reserve <= self.limit
+
+    def spend(self, name: str) -> None:
+        if self.limit is not None and self.used >= self.limit:
+            raise BudgetSpent(f"DigiKey budget of {self.limit} calls spent before {name}.")
+        self.used += 1
+
+
+class _Budgeted:
+    def __init__(self, target: Any, budget: CallBudget) -> None:
+        self._target = target
+        self._budget = budget
+
+    def __getattr__(self, name: str) -> Any:
+        attribute = getattr(self._target, name)
+        if name not in DIGIKEY_CALLS:
+            return attribute
+
+        def call(*args: Any, **kwargs: Any) -> Any:
+            self._budget.spend(name)
+            return attribute(*args, **kwargs)
+
+        return call
 
 
 class ReplayClient:
@@ -525,7 +613,7 @@ class ReplayClient:
             if "error" in entry:
                 _raise(entry["error"])
             if "answer_file" in entry:
-                return json.loads((self._folder / entry["answer_file"]).read_text(encoding="utf-8"))
+                return read_json(self._folder / entry["answer_file"])
             return entry["answer"]
 
         return call

@@ -12,7 +12,9 @@ from bom_scaffold.alternatives.benchmark import FUNNEL, oracle_model, render_rep
 from bom_scaffold.alternatives.discovery import filter_options_for_model
 from bom_scaffold.alternatives.model import W4ModelError, choose_parametric_filters
 from bom_scaffold.alternatives.oracle import notice_part_numbers
-from bom_scaffold.alternatives.recording import DATA, FinderRecording, PartChoice, record_part
+from bom_scaffold.alternatives.recording import (
+    DATA, FinderRecording, PartChoice, read_json, record_part, write_json,
+)
 from tests.support import FakeDigiKey, FakeModel
 from tests.test_alternative_pipeline import fixture, substitutes
 
@@ -141,12 +143,12 @@ class BenchmarkTests(unittest.TestCase):
                 nexar_health="w4_nexar_disabled", now=stamp, **arguments,
             ))
         # Take the substitutions answer out of one part: a hole in the recording.
-        path = Path(cls.folder.name) / "parts" / "GAP-PART-1.json"
-        saved = json.loads(path.read_text(encoding="utf-8"))
+        path = Path(cls.folder.name) / "parts" / "GAP-PART-1.json.gz"
+        saved = read_json(path)
         saved["calls"]["digikey"] = [
             call for call in saved["calls"]["digikey"] if call["call"] != "substitutions"
         ]
-        path.write_text(json.dumps(saved), encoding="utf-8")
+        write_json(path, saved)
 
         cls.recording = recording
         cls.results = run_benchmark(recording, PARTS, now=lambda: GENERATED_AT)
@@ -191,6 +193,30 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(stages["nexar"]["status"], "skipped")
         self.assertEqual(stages["nexar"]["error_code"], "w4_nexar_disabled")
         self.assertEqual(stages["parametric"]["detail"]["filters_chosen"], 1)
+
+    def test_without_labels_no_row_is_scored(self) -> None:
+        self.assertIsNone(self.results["labelled"])
+        self.assertNotIn("labelled", self.row(FOUND, "all"))
+        self.assertNotIn("Against the labels", render_report(self.results))
+
+    def test_with_labels_every_row_is_scored_and_reported(self) -> None:
+        found = self.row(FOUND, "all")["found"]
+        self.assertEqual(len(found), 2)
+        labels = {"parts": {"CC2400-RTB1": {"labels": [
+            {"mpn": found[0], "grade": "drop_in", "tier": "digikey_typed"},
+            {"mpn": found[1], "grade": "wrong", "tier": "spec_rule"},
+        ]}}}
+        results = run_benchmark(self.recording, [FOUND, EMPTY], labels=labels, now=lambda: GENERATED_AT)
+
+        scored = next(r for r in results["rows"] if r["scenario"] == "all" and r["model"] == "qwen"
+                      and r["part"] == "CC2400-RTB1")
+        self.assertTrue(scored["labelled"]["cuts"]["integration_cap"]["hit"])
+        unlabelled_part = next(r for r in results["rows"] if r["part"] == EMPTY.subject["value"])
+        self.assertIsNone(unlabelled_part["labelled"], "a part with no labels is not scored")
+        headline = results["labelled"]["headline"]
+        self.assertEqual((headline["hits"], headline["parts"]), (1, 1))
+        self.assertEqual(results["labelled"]["by_category"]["rf"]["finder_cap"]["precision_drop_in"], 0.5)
+        self.assertIn("**Labelled headline:** 1 of 1 at-risk parts", render_report(results))
 
     def test_lost_at_names_the_first_stage_that_reached_zero(self) -> None:
         self.assertEqual(self.row(EMPTY, "all")["lost_at"], "sources")
@@ -346,8 +372,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(row["funnel"]["sources"], 1, "the substitute alone")
 
     def test_the_oracle_chooses_the_originals_own_values_from_a_recorded_category(self) -> None:
-        category = next(Path(self.folder.name, "categories").glob("*.json"))
-        options = filter_options_for_model(json.loads(category.read_text(encoding="utf-8")))
+        category = next(Path(self.folder.name, "categories").glob("*.json.gz"))
+        options = filter_options_for_model(read_json(category))
 
         chosen = choose_parametric_filters(
             oracle_model(self.recording, FOUND),
@@ -408,7 +434,7 @@ class OracleTests(unittest.TestCase):
         # MC7805CT in the regulator category 699, as DigiKey answered on recording.
         recording = FinderRecording(DATA)
         options = filter_options_for_model(
-            json.loads((DATA / "categories" / "699.json").read_text(encoding="utf-8"))
+            read_json(DATA / "categories" / "699.json.gz")
         )
 
         chosen = choose_parametric_filters(
@@ -437,12 +463,12 @@ class OracleTests(unittest.TestCase):
                 FOUND, digikey=digikey(), nexar=None, model=None,
                 lifecycle=lifecycle(FOUND.subject), lifecycle_source="assess_lifecycle",
             ))
-            path = Path(folder, "parts", "CC2400-RTB1.json")
-            saved = json.loads(path.read_text(encoding="utf-8"))
+            path = Path(folder, "parts", "CC2400-RTB1.json.gz")
+            saved = read_json(path)
             searches = [call for call in saved["calls"]["digikey"] if call["call"] == "keyword_search"]
             self.assertEqual(len(searches), 1, "recorded by the oracle pass: no model, no search")
             saved["calls"]["digikey"].remove(searches[0])
-            path.write_text(json.dumps(saved), encoding="utf-8")
+            write_json(path, saved)
 
             live = digikey()
             added = recording.add_oracle_calls(FOUND, digikey=live)

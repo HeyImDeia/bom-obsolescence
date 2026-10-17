@@ -245,6 +245,12 @@ class KeywordSearchTests(ClientTestCase):
         self.assertEqual(filters["SearchOptions"], ["InStock", "NormallyStocking"])
         self.assertEqual(filters["MinimumQuantityAvailable"], 100)
 
+    def test_lifecycle_status_filter(self) -> None:
+        _, transport = self.search(status_ids=[1, 7])
+
+        filters = transport.json_body(1)["FilterOptionsRequest"]
+        self.assertEqual(filters["StatusFilter"], [{"Id": "1"}, {"Id": "7"}])
+
     def test_unfiltered_search_omits_the_filter_block(self) -> None:
         _, transport = self.search()
         self.assertNotIn("FilterOptionsRequest", transport.json_body(1))

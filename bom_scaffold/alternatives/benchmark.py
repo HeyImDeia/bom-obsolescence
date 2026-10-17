@@ -44,6 +44,10 @@ candidate unchecked, with `check_status` saying so and `check_errors` counting i
 "Lost at" names the first funnel step that reached zero, with two finer words:
 `entry` when the identity was refused, and `unchecked` instead of `passed` when no
 checked candidate failed a check either.
+
+Given the answer key (`labels.json`), each row is also scored against it
+(`scoring.py`): the grades of what the finder returned, precision, recall per label
+tier, and the checks' outcomes against the grades.
 """
 from __future__ import annotations
 
@@ -63,10 +67,11 @@ from .oracle import NAME as ORACLE
 from .recording import (
     SCENARIOS, FinderRecording, NotRecorded, PartChoice, finder_request,
 )
+from .scoring import labelled_totals, render_labelled, score_row
 from .stages import StageRecord
 
 
-VERSION = 3
+VERSION = 4
 FUNNEL = ("sources", "merge", "cap", "integration_cap", "passed")
 GAP = "recording gap"
 PASSED = "passed"
@@ -107,12 +112,14 @@ def run_benchmark(
     parts: Sequence[PartChoice],
     *,
     variants: Mapping[str, ModelFor] = VARIANTS,
+    labels: Mapping[str, Any] | None = None,
     now: Callable[[], str] = now_iso,
 ) -> dict[str, Any]:
     """Every recorded part under every scenario and model variant.
 
     Gives the rows, source health, totals per scenario, model and role, and the
-    headline (the Qwen variant when it ran, otherwise the first one).
+    headline (the Qwen variant when it ran, otherwise the first one). With
+    ``labels`` (the answer key), every row is also scored against it.
     """
     recorded = [part for part in parts if recording.has_part(part.subject)]
     rows = [
@@ -125,6 +132,10 @@ def run_benchmark(
         for scenario, requirements in SCENARIOS.items()
     ]
     models = list(variants)
+    headline_model = HEADLINE_MODEL if HEADLINE_MODEL in models else models[0]
+    if labels is not None:
+        for row in rows:
+            row["labelled"] = score_row(row, labels["parts"].get(row["part"]))
     return {
         "version": VERSION,
         "generated_at": now(),
@@ -134,7 +145,35 @@ def run_benchmark(
         "rows": rows,
         "health": [_health(recording, part) for part in recorded],
         "totals": _totals(rows, models),
-        "headline": _headline(rows, HEADLINE_MODEL if HEADLINE_MODEL in models else models[0]),
+        "headline": _headline(rows, headline_model),
+        "labelled": _labelled(rows, models, headline_model) if labels is not None else None,
+    }
+
+
+def _labelled(rows: Sequence[Mapping[str, Any]], models: Sequence[str], headline_model: str) -> dict[str, Any]:
+    """Scores against the answer key: per scenario, model and role, per category for
+    the headline scenario and model, and the headline itself (at-risk parts)."""
+    def of(scenario: str, model: str) -> list[Mapping[str, Any]]:
+        return [row for row in rows if row["scenario"] == scenario and row["model"] == model]
+
+    headline_rows = of(HEADLINE_SCENARIO, headline_model)
+    at_risk = labelled_totals(headline_rows, "role").get("at_risk")
+    return {
+        "totals": {
+            scenario: {model: labelled_totals(of(scenario, model), "role") for model in models}
+            for scenario in SCENARIOS
+        },
+        "by_category": labelled_totals(
+            [row for row in headline_rows if row["role"] == "at_risk"], "category"
+        ),
+        "headline": {
+            "scenario": HEADLINE_SCENARIO,
+            "model": headline_model,
+            "parts": at_risk["parts"] if at_risk else 0,
+            "with_a_replacement_in_pool": at_risk["with_a_replacement_in_pool"] if at_risk else 0,
+            "hits": at_risk["integration_cap"]["hits"] if at_risk else 0,
+        },
+        "headline_verdicts": at_risk["verdicts"] if at_risk else {},
     }
 
 
@@ -193,6 +232,9 @@ def run_part(
         "outcomes": outcomes,
         "lost_at": GAP if gap is not None else _lost_at(records, funnel, checked),
         "gap": gap,
+        # Every candidate the finder returned, in its order (at most its cap).
+        "found": [c["proposed"]["value"] for c in (outcome["value"] or {}).get("candidates") or []]
+        if outcome is not None else [],
         "candidates": checked,
     }
 
@@ -411,6 +453,7 @@ def render_report(results: Mapping[str, Any]) -> str:
                     f"| {model} | {role} | {total['parts']} | {steps} | {outcomes['failed']} | "
                     f"{outcomes['unchecked']} | {total['partly_checked']} | {total['gaps']} | {lost} |"
                 )
+    lines += render_labelled(results)
     lines += _lost_at_table(results["rows"], models)
     for scenario in SCENARIOS:
         for model in models:

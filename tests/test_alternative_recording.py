@@ -14,6 +14,8 @@ from bom_scaffold.alternatives.finder import Sources, invoke_alternative_finder
 from bom_scaffold.alternatives.model import W4ModelError
 from bom_scaffold.alternatives.recording import (
     PART_SET,
+    BudgetSpent,
+    CallBudget,
     SCENARIOS,
     FinderRecording,
     NotRecorded,
@@ -21,8 +23,10 @@ from bom_scaffold.alternatives.recording import (
     finder_request,
     lifecycle_for,
     load_part_set,
+    read_json,
     record_part,
     saved_lifecycles,
+    write_json,
 )
 from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
 from tests.support import FakeDigiKey, FakeModel, FakeNexar
@@ -217,7 +221,7 @@ class FormatTests(RecordingTestCase):
     def test_only_the_fields_the_finder_reads_are_kept(self) -> None:
         self.record()
 
-        saved = json.loads(next(self.folder.glob("parts/*.json")).read_text("utf-8"))
+        saved = read_json(next(self.folder.glob("parts/*.json.gz")))
         details = next(c for c in saved["calls"]["digikey"] if c["call"] == "product_details")
         product = details["answer"]["Product"]
         self.assertNotIn("UnitPrice", product)
@@ -229,13 +233,13 @@ class FormatTests(RecordingTestCase):
     def test_a_category_filter_list_is_stored_once_and_referenced(self) -> None:
         self.record()
 
-        saved = json.loads(next(self.folder.glob("parts/*.json")).read_text("utf-8"))
+        saved = read_json(next(self.folder.glob("parts/*.json.gz")))
         options = next(
             c for c in saved["calls"]["digikey"] if c["call"] == "category_filter_options"
         )
         self.assertNotIn("answer", options)
-        self.assertEqual(options["answer_file"], "categories/879.json")
-        stored = json.loads((self.folder / "categories/879.json").read_text("utf-8"))
+        self.assertEqual(options["answer_file"], "categories/879.json.gz")
+        stored = read_json(self.folder / "categories/879.json.gz")
         self.assertEqual(len(stored["FilterOptions"]["ParametricFilters"]), 21)
         self.assertNotIn("Products", stored)
 
@@ -251,11 +255,34 @@ class FormatTests(RecordingTestCase):
         failed = [answer for answer in part["model"] if "error" in answer]
         self.assertEqual({answer["error"]["code"] for answer in failed}, {"model_unavailable"})
 
+    def test_parts_are_written_gzipped_and_a_plain_part_still_replays(self) -> None:
+        self.record()
+        packed = next(self.folder.glob("parts/*.json.gz"))
+        self.assertEqual(read_json(packed)["subject"], CHOICE.subject)
+
+        # Unpack it, as a person reading the file would: replay finds the plain file.
+        plain = packed.with_name(packed.name.removesuffix(".gz"))
+        write_json(plain, read_json(packed))
+        packed.unlink()
+        self.assertTrue(self.recording.has_part(CHOICE.subject))
+        self.assertEqual(self.recording.part(CHOICE.subject)["subject"], CHOICE.subject)
+
+        # Saving it again packs it and leaves no plain twin behind.
+        self.recording.save_part(self.recording.part(CHOICE.subject))
+        self.assertEqual([p.name for p in self.folder.glob("parts/*")], [packed.name])
+
+    def test_the_same_part_written_twice_gives_the_same_bytes(self) -> None:
+        self.record()
+        packed = next(self.folder.glob("parts/*.json.gz"))
+        before = packed.read_bytes()
+        self.recording.save_part(self.recording.part(CHOICE.subject))
+        self.assertEqual(packed.read_bytes(), before)
+
     def test_the_size_of_the_recording_is_reported(self) -> None:
         self.record()
 
         size = self.recording.size_bytes()
-        on_disk = sum(path.stat().st_size for path in self.folder.rglob("*.json"))
+        on_disk = sum(path.stat().st_size for path in self.folder.rglob("*.json.gz"))
         self.assertEqual(size, on_disk)
 
 
@@ -317,6 +344,27 @@ class LifecycleSourceTests(unittest.TestCase):
 
         self.assertEqual(source, "assess_lifecycle")
         self.assertEqual(outcome["status"], "partial")
+
+
+class CallBudgetTests(RecordingTestCase):
+    def test_every_digikey_call_is_counted(self) -> None:
+        budget = CallBudget(None)
+        part = self.record(digikey=budget.wrap(live_digikey()))
+        self.assertEqual(budget.used, len(part["calls"]["digikey"]))
+        self.assertTrue(budget.can_start(10_000), "no limit")
+
+    def test_a_run_stops_between_parts_with_a_reserve(self) -> None:
+        budget = CallBudget(10)
+        budget.used = 6
+        self.assertTrue(budget.can_start(4))
+        self.assertFalse(budget.can_start(5))
+
+    def test_a_part_that_runs_past_the_limit_raises_and_is_not_saved(self) -> None:
+        budget = CallBudget(1)
+        with self.assertRaises(BudgetSpent):
+            self.record(digikey=budget.wrap(live_digikey()))
+        self.assertFalse(self.recording.has_part(CHOICE.subject))
+        self.assertEqual(budget.used, 1)
 
 
 class PartSetTests(unittest.TestCase):

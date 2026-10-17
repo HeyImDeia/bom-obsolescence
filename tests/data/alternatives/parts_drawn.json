@@ -1,0 +1,2488 @@
+[
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ERJ-2RHD471X",
+   "namespace": "Panasonic Industry"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Obsolete, page at offset 17 of 92307."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ERJ-3RBD123V",
+   "namespace": "Panasonic Industry"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Obsolete, page at offset 17 of 92307."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ERA-3YED272V",
+   "namespace": "Panasonic Industry"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Obsolete, page at offset 17 of 92307."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TRR03EZPF1152",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Obsolete, page at offset 17 of 92307."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TFCR0603-10W-C-1004CT",
+   "namespace": "Venkel"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Obsolete, page at offset 17 of 92307."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ERJ-8ENF2210V",
+   "namespace": "Panasonic Industry"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Not For New Designs, page at offset 198 of 6527."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ESR18EZPF2001",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Not For New Designs, page at offset 198 of 6527."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SMM0204VC2430FB300",
+   "namespace": "Vishay"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Last Time Buy, page at offset 86 of 166."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CRCW06036K49FKEB",
+   "namespace": "Vishay Dale"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Discontinued at DigiKey, page at offset 49 of 12655."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CRCW08051K80FKEB",
+   "namespace": "Vishay Dale"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 52 (Chip Resistor - Surface Mount), status Discontinued at DigiKey, page at offset 49 of 12655."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ERA-6AEB103V",
+   "namespace": "Panasonic Industry"
+  },
+  "category": "passive",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 52 (Chip Resistor - Surface Mount), status Active, page at offset 189 of 1077297."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "RC0402JR-07100KL",
+   "namespace": "YAGEO"
+  },
+  "category": "passive",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 52 (Chip Resistor - Surface Mount), status Active, page at offset 189 of 1077297."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C0603C0G1E3R6B",
+   "namespace": "TDK"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Obsolete, page at offset 80 of 58219."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C0603CH1E150K030BA",
+   "namespace": "TDK"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Obsolete, page at offset 80 of 58219."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C1608C0G2A1R5C080AA",
+   "namespace": "TDK"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Obsolete, page at offset 80 of 58219."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C0603X7R1C151M",
+   "namespace": "TDK"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Obsolete, page at offset 80 of 58219."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "C1005JB1H221M050BA",
+   "namespace": "TDK"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Obsolete, page at offset 80 of 58219."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LMK105BJ105KV-F",
+   "namespace": "Taiyo Yuden"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Not For New Designs, page at offset 3 of 14242."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "GRM155R71C104JA88D",
+   "namespace": "Murata Electronics"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Not For New Designs, page at offset 3 of 14242."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "562R5GAT10TR",
+   "namespace": "Vishay Cera-Mite"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Last Time Buy, page at offset 33 of 152."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "12063C184JAT2P",
+   "namespace": "KYOCERA AVX"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Discontinued at DigiKey, page at offset 180 of 945."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "12065A331KAT2M",
+   "namespace": "KYOCERA AVX"
+  },
+  "category": "passive",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 60 (Ceramic Capacitors), status Discontinued at DigiKey, page at offset 180 of 945."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "KGM21NR71E104KT",
+   "namespace": "KYOCERA AVX"
+  },
+  "category": "passive",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 60 (Ceramic Capacitors), status Active, page at offset 66 of 878726."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CL21B104KACNNNC",
+   "namespace": "Samsung Electro-Mechanics"
+  },
+  "category": "passive",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 60 (Ceramic Capacitors), status Active, page at offset 66 of 878726."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPA1872BGR-9JG-E1-A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Obsolete, page at offset 172 of 2097."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NVDD5894NLT4G",
+   "namespace": "onsemi"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Obsolete, page at offset 172 of 2097."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPA1874BGR-9JG-E1-A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Obsolete, page at offset 172 of 2097."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FDMS3616S",
+   "namespace": "Fairchild Semiconductor"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Obsolete, page at offset 172 of 2097."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FW274-TL-E",
+   "namespace": "onsemi"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Obsolete, page at offset 172 of 2097."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "US6J2TR",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Not For New Designs, page at offset 58 of 172."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SH8K41GZETB",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Not For New Designs, page at offset 58 of 172."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SQJ844AEP-T1_GE3",
+   "namespace": "Vishay Siliconix"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Last Time Buy, page at offset 9 of 63."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BSS138DW-7",
+   "namespace": "Diodes Incorporated"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Discontinued at DigiKey, page at offset 5 of 103."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BSS8402DW-7",
+   "namespace": "Diodes Incorporated"
+  },
+  "category": "discrete",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 289 (FET, MOSFET Arrays), status Discontinued at DigiKey, page at offset 5 of 103."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SI3932DV-T1-GE3",
+   "namespace": "Vishay Siliconix"
+  },
+  "category": "discrete",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 289 (FET, MOSFET Arrays), status Active, page at offset 62 of 3936."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FDMA1029PZ",
+   "namespace": "onsemi"
+  },
+  "category": "discrete",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 289 (FET, MOSFET Arrays), status Active, page at offset 62 of 3936."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F12048ANA#20",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Obsolete, page at offset 65 of 22913."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F10Y47DSP#30",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Obsolete, page at offset 65 of 22913."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CY8C240093-24LTXI",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Obsolete, page at offset 65 of 22913."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MC908JL8MDWE",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Obsolete, page at offset 65 of 22913."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F11W68ASM#30",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Obsolete, page at offset 65 of 22913."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPD78F0763GB-GAH-AX",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Not For New Designs, page at offset 118 of 2556."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STM32L152RBT6",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Not For New Designs, page at offset 118 of 2556."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PIC32MZ2025DAB169-I/HF",
+   "namespace": "Microchip Technology"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Last Time Buy, page at offset 224 of 1190."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F564MJGDFP#31",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Discontinued at DigiKey, page at offset 84 of 2523."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "R5F564MFHDFP#31",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "mcu",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 685 (Microcontrollers), status Discontinued at DigiKey, page at offset 84 of 2523."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATMEGA328PB-AUR",
+   "namespace": "Microchip Technology"
+  },
+  "category": "mcu",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 685 (Microcontrollers), status Active, page at offset 99 of 52054."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PIC12F675T-I/SN",
+   "namespace": "Microchip Technology"
+  },
+  "category": "mcu",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 685 (Microcontrollers), status Active, page at offset 99 of 52054."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM358PWRG4-JF",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Obsolete, page at offset 54 of 10074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "RC4558DRG3",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Obsolete, page at offset 54 of 10074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM324PWRG3",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Obsolete, page at offset 54 of 10074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM201ADG",
+   "namespace": "onsemi"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Obsolete, page at offset 54 of 10074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BA4560FVM-GTR",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Obsolete, page at offset 54 of 10074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NJM3404AD",
+   "namespace": "Nisshinbo Micro Devices Inc."
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Not For New Designs, page at offset 135 of 200."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BA2904YFV-MGE2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Not For New Designs, page at offset 135 of 200."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ISL28130FEZ-T7A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Last Time Buy, page at offset 100 of 193."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TLC2201AMDG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Discontinued at DigiKey, page at offset 71 of 2642."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "THS4502CDGNG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Discontinued at DigiKey, page at offset 71 of 2642."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TSV911AILT",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "op_amp",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Active, page at offset 145 of 17888."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "INA186A1IDCKR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "op_amp",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 687 (Instrumentation, Op Amps, Buffer Amps), status Active, page at offset 145 of 17888."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATF1504AS-15AC100",
+   "namespace": "Microchip Technology"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATF1500A-10AI",
+   "namespace": "Microchip Technology"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "XC9572XV-7PC44C",
+   "namespace": "AMD"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATF2500C-20PC",
+   "namespace": "Microchip Technology"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "M4A3-32/32-7VNC",
+   "namespace": "Lattice Semiconductor Corporation"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SLG46200V",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Not For New Designs, page at offset 0 of 16."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SLG46400V",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Not For New Designs, page at offset 0 of 16."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LC4032V-10TN48I",
+   "namespace": "Lattice Semiconductor Corporation"
+  },
+  "category": "programmable_logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Active, page at offset 83 of 896."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ATF750CL-15JU",
+   "namespace": "Microchip Technology"
+  },
+  "category": "programmable_logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Active, page at offset 83 of 896."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "XCR3064XL-10PC44C",
+   "namespace": "AMD"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CY37032VP44-100AC",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "XCR3032XL-5PC44C",
+   "namespace": "AMD"
+  },
+  "category": "programmable_logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 695 (CPLDs (Complex Programmable Logic Devices)), status Obsolete, page at offset 118 of 3144."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP717CMX250TCG",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Obsolete, page at offset 185 of 15372."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP717AMX285TCG",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Obsolete, page at offset 185 of 15372."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP186BMX300TAG",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Obsolete, page at offset 185 of 15372."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP707CMX250TCG",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Obsolete, page at offset 185 of 15372."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCV8177BMX250TCG",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Obsolete, page at offset 185 of 15372."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BD60GA5MEFJ-LBH2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Not For New Designs, page at offset 165 of 2420."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BDJ2GA5MEFJ-LBH2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Not For New Designs, page at offset 165 of 2420."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MIC94310-GYMT-T5",
+   "namespace": "Microchip Technology"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Last Time Buy, page at offset 38 of 152."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LP2951-33DRG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Discontinued at DigiKey, page at offset 130 of 1962."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LP2951-50DRG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Discontinued at DigiKey, page at offset 130 of 1962."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCV8161ASN330T1G",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Active, page at offset 227 of 47436."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LP2980AIM5-5.0/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 699 (Voltage Regulators - Linear, Low Drop Out (LDO) Regulators), status Active, page at offset 227 of 47436."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74LVC1G80YZAR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Obsolete, page at offset 200 of 2895."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74ABT374ADB,118",
+   "namespace": "Nexperia USA Inc."
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Obsolete, page at offset 200 of 2895."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74AUP1G80GF,132",
+   "namespace": "Nexperia USA Inc."
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Obsolete, page at offset 200 of 2895."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD74HC112E",
+   "namespace": "Harris Corporation"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Obsolete, page at offset 200 of 2895."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74HC109D,652",
+   "namespace": "Nexperia USA Inc."
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Obsolete, page at offset 200 of 2895."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TC74ACT574FTEL",
+   "namespace": "Toshiba Semiconductor and Storage"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Not For New Designs, page at offset 0 of 19."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TC74VCX574FTEL",
+   "namespace": "Toshiba Semiconductor and Storage"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Not For New Designs, page at offset 0 of 19."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74ABT374ADWRE4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Discontinued at DigiKey, page at offset 150 of 501."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74ACT534PWRG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 706 (Flip Flops), status Discontinued at DigiKey, page at offset 150 of 501."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74HCS72DR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 706 (Flip Flops), status Active, page at offset 119 of 2838."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74LVC273PW,118",
+   "namespace": "Nexperia USA Inc."
+  },
+  "category": "logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 706 (Flip Flops), status Active, page at offset 119 of 2838."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD74HC109E",
+   "namespace": "Harris Corporation"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 706 (Flip Flops), status Obsolete, page at offset 200 of 2895."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FIN1017MX",
+   "namespace": "onsemi"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Obsolete, page at offset 193 of 7074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TRSF3221IPWR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Obsolete, page at offset 193 of 7074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "HIN207EIB",
+   "namespace": "Harris Corporation"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Obsolete, page at offset 193 of 7074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MAX232DW",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Obsolete, page at offset 193 of 7074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FIN1531M",
+   "namespace": "Fairchild Semiconductor"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Obsolete, page at offset 193 of 7074."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TPIC1021AQDRQ1",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Not For New Designs, page at offset 35 of 122."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "78Q2133S/F",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Not For New Designs, page at offset 35 of 122."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TJA1042T/3,118",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Last Time Buy, page at offset 9 of 189."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN65HVD231DRG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Discontinued at DigiKey, page at offset 216 of 1278."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN65LVDT2DG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 710 (Drivers, Receivers, Transceivers), status Discontinued at DigiKey, page at offset 216 of 1278."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "THVD1550DR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 710 (Drivers, Receivers, Transceivers), status Active, page at offset 198 of 8642."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TCAN1042HGVDRQ1",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 710 (Drivers, Receivers, Transceivers), status Active, page at offset 198 of 8642."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74HCT4015D,112",
+   "namespace": "Nexperia USA Inc."
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Obsolete, page at offset 77 of 788."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74AHCT595PW",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Obsolete, page at offset 77 of 788."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD74HCT299E",
+   "namespace": "Harris Corporation"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Obsolete, page at offset 77 of 788."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD4014BPW",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Obsolete, page at offset 77 of 788."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD4015BPW",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Obsolete, page at offset 77 of 788."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NLV14549BDWR2G",
+   "namespace": "onsemi"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Not For New Designs, page at offset 0 of 3."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NLV14559BDWR2G",
+   "namespace": "onsemi"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Not For New Designs, page at offset 0 of 3."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74HCT594D,112",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Discontinued at DigiKey, page at offset 153 of 220."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "74HCT597DB,118",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 712 (Shift Registers), status Discontinued at DigiKey, page at offset 153 of 220."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN74LV165ADR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 712 (Shift Registers), status Active, page at offset 111 of 1125."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD74HCT164M96",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 712 (Shift Registers), status Active, page at offset 111 of 1125."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD74HC595M",
+   "namespace": "Texas Instruments"
+  },
+  "category": "logic",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 712 (Shift Registers), status Obsolete, page at offset 77 of 788."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BQ2083DBT",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Obsolete, page at offset 134 of 1067."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ISL94208IRZ",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Obsolete, page at offset 134 of 1067."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC2941CMS8E#PBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Obsolete, page at offset 134 of 1067."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC2942IDCB#TRMPBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Obsolete, page at offset 134 of 1067."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC2942CDCB#TRMPBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Obsolete, page at offset 134 of 1067."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BQ29443DRBT",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Not For New Designs, page at offset 29 of 424."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BQ28Z560DRZT-R1",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Not For New Designs, page at offset 29 of 424."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BQ29410DCTT",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Last Time Buy, page at offset 5 of 89."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TPS65023RSBTG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Discontinued at DigiKey, page at offset 70 of 354."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TPS65012RGZRG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 713 (Battery Management), status Discontinued at DigiKey, page at offset 70 of 354."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BQ29706DSER",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 713 (Battery Management), status Active, page at offset 60 of 2807."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BQ29732DSER",
+   "namespace": "Texas Instruments"
+  },
+  "category": "power_management",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 713 (Battery Management), status Active, page at offset 60 of 2807."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ICM7224IQH+D",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Obsolete, page at offset 140 of 701."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MM74C925N",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Obsolete, page at offset 140 of 701."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "DM9368N",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Obsolete, page at offset 140 of 701."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ICM7218DIJI",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Obsolete, page at offset 140 of 701."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MM74C911N",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Obsolete, page at offset 140 of 701."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BU9795AGUW-E2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Not For New Designs, page at offset 0 of 15."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BU97500KV-E2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Not For New Designs, page at offset 0 of 15."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MAX6954AAX+",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Last Time Buy, page at offset 0 of 13."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MAX6960AMH+",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Discontinued at DigiKey, page at offset 0 of 35."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CD4055BMT",
+   "namespace": "Texas Instruments"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 729 (Display Drivers), status Discontinued at DigiKey, page at offset 0 of 35."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TPS65137ADSCR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "driver",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 729 (Display Drivers), status Active, page at offset 192 of 394."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BU91501KV-ME2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "driver",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 729 (Display Drivers), status Active, page at offset 192 of 394."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN3268TMX-F085",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Obsolete, page at offset 62 of 2408."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "L6388E",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Obsolete, page at offset 62 of 2408."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP81085MTTXG",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Obsolete, page at offset 62 of 2408."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP81071CMNTXG",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Obsolete, page at offset 62 of 2408."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP81080DR2G",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Obsolete, page at offset 62 of 2408."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MAX5056BASA+T",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Not For New Designs, page at offset 45 of 95."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MAX5056AASA+",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Not For New Designs, page at offset 45 of 95."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "2EDL8034F5BXUMA1",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Last Time Buy, page at offset 0 of 27."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MIC4427CM-TR",
+   "namespace": "Microchip Technology"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Discontinued at DigiKey, page at offset 37 of 363."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM5110-2SDX/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 730 (Gate Drivers), status Discontinued at DigiKey, page at offset 37 of 363."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC7004IMSE#TRPBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "driver",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 730 (Gate Drivers), status Active, page at offset 148 of 3491."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC7003EMSE#TRPBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "driver",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 730 (Gate Drivers), status Active, page at offset 148 of 3491."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN5361UMP182X",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Obsolete, page at offset 36 of 6239."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AS1383-BWLM-45",
+   "namespace": "ams OSRAM AG"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Obsolete, page at offset 36 of 6239."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN53763UC24X",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Obsolete, page at offset 36 of 6239."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN48630UC35X",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Obsolete, page at offset 36 of 6239."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN53611AUC13X",
+   "namespace": "onsemi"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Obsolete, page at offset 36 of 6239."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MP2104DJ-LF-Z",
+   "namespace": "Monolithic Power Systems Inc."
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Not For New Designs, page at offset 70 of 825."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TPS562210DDFT",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Not For New Designs, page at offset 70 of 825."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MCP1603T-180I/OS",
+   "namespace": "Microchip Technology"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Last Time Buy, page at offset 32 of 204."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "REG71055DDCTG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Discontinued at DigiKey, page at offset 225 of 1951."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TPS62202DBVTG4",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Discontinued at DigiKey, page at offset 225 of 1951."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LM7705MM/NOPB",
+   "namespace": "Texas Instruments"
+  },
+  "category": "regulator",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Active, page at offset 50 of 27840."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PAM2401SCADJ",
+   "namespace": "Diodes Incorporated"
+  },
+  "category": "regulator",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 739 (Voltage Regulators - DC DC Switching Regulators), status Active, page at offset 50 of 27840."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STLD20CP1PQR",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Obsolete, page at offset 106 of 2352."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FAN5611MPX",
+   "namespace": "Fairchild Semiconductor"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Obsolete, page at offset 106 of 2352."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCP5603MNR2G",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Obsolete, page at offset 106 of 2352."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NCL30100SNT1G",
+   "namespace": "onsemi"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Obsolete, page at offset 106 of 2352."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SSL3250AHN/C1,528",
+   "namespace": "NXP Semiconductors"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Obsolete, page at offset 106 of 2352."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BD92111F-GE2",
+   "namespace": "Rohm Semiconductor"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Not For New Designs, page at offset 93 of 172."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ILD1150XUMA1",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Not For New Designs, page at offset 93 of 172."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "HV9861ALG-G",
+   "namespace": "Microchip Technology"
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Last Time Buy, page at offset 0 of 41."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SSL5236TE/1Y",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Discontinued at DigiKey, page at offset 67 of 389."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SSL5237BTE/1Y",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "driver",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 745 (LED Drivers), status Discontinued at DigiKey, page at offset 67 of 389."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AP3036BKTR-G1",
+   "namespace": "Diodes Incorporated"
+  },
+  "category": "driver",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 745 (LED Drivers), status Active, page at offset 167 of 4018."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "KTD2026CEWE-TR",
+   "namespace": "Kinetic Technologies"
+  },
+  "category": "driver",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 745 (LED Drivers), status Active, page at offset 167 of 4018."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CY7C63823-QXC",
+   "namespace": "Cypress Semiconductor Corp"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Obsolete, page at offset 46 of 1494."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PCU9661B,118",
+   "namespace": "NXP Semiconductors"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Obsolete, page at offset 46 of 1494."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STUSB1702YQTR",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Obsolete, page at offset 46 of 1494."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "FUSB3307D6MX",
+   "namespace": "onsemi"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Obsolete, page at offset 46 of 1494."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CY7C68301B-56PVXC",
+   "namespace": "Cypress Semiconductor Corp"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Obsolete, page at offset 46 of 1494."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "DS2483R+T",
+   "namespace": "Analog Devices Inc./Maxim Integrated"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Not For New Designs, page at offset 0 of 37."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CP2102-GMR",
+   "namespace": "Silicon Labs"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Not For New Designs, page at offset 0 of 37."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SC16IS760IBS,128",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Last Time Buy, page at offset 0 of 9."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MIC2072BM-TR",
+   "namespace": "Microchip Technology"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Discontinued at DigiKey, page at offset 29 of 130."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MIC2072PCM-TR",
+   "namespace": "Microchip Technology"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 753 (Controllers), status Discontinued at DigiKey, page at offset 29 of 130."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "USB5744T/2G",
+   "namespace": "Microchip Technology"
+  },
+  "category": "interface",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 753 (Controllers), status Active, page at offset 114 of 1719."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CP2102N-A02-GQFN28R",
+   "namespace": "Silicon Labs"
+  },
+  "category": "interface",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 753 (Controllers), status Active, page at offset 114 of 1719."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "IP4855CX25/P,135",
+   "namespace": "Nexperia USA Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Obsolete, page at offset 57 of 2786."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "STDVE003ABTR",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Obsolete, page at offset 57 of 2786."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PCA9545ADGVR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Obsolete, page at offset 57 of 2786."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PCA9540BDP/Q900J",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Obsolete, page at offset 57 of 2786."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SN65LVDS302ZQER",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Obsolete, page at offset 57 of 2786."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SCANSTA111SM",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Not For New Designs, page at offset 15 of 72."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TUSB9260PVP",
+   "namespace": "Texas Instruments"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Not For New Designs, page at offset 15 of 72."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC4556EUF#PBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Last Time Buy, page at offset 0 of 59."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "KTM5030B0T",
+   "namespace": "Kinetic Technologies"
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Discontinued at DigiKey, page at offset 7 of 155."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "AD7569BNZ",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "interface",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 754 (Specialized), status Discontinued at DigiKey, page at offset 7 of 155."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "LTC4317CDHC#PBF",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "interface",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 754 (Specialized), status Active, page at offset 47 of 1356."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "PTN3460BS/F6Y",
+   "namespace": "NXP USA Inc."
+  },
+  "category": "interface",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 754 (Specialized), status Active, page at offset 47 of 1356."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPG2162T5N-E2-A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Obsolete, page at offset 43 of 1301."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "UPD5716GR-E1-A",
+   "namespace": "Renesas Electronics Corporation"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Obsolete, page at offset 43 of 1301."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SKY13278-313LF",
+   "namespace": "Skyworks Solutions Inc."
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Obsolete, page at offset 43 of 1301."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "SKY13347-360LF",
+   "namespace": "Skyworks Solutions Inc."
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Obsolete, page at offset 43 of 1301."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "HMC545A",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Obsolete, page at offset 43 of 1301."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BGSA14GN10E6327XTSA1",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Not For New Designs, page at offset 0 of 12."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "TS7246K",
+   "namespace": "TagoreTech"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Not For New Designs, page at offset 0 of 12."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BGSX22G6U10E6327XTSA1",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Last Time Buy",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Last Time Buy, page at offset 0 of 23."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BGS 12AL7-6 E6433",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Discontinued at DigiKey, page at offset 7 of 69."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "NJG1507R-TE1",
+   "namespace": "Nisshinbo Micro Devices Inc."
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Discontinued at DigiKey",
+  "why": "Drawn at random as an at-risk part. DigiKey category 865 (RF Switches), status Discontinued at DigiKey, page at offset 7 of 69."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "HMC321ALP4E",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "rf",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 865 (RF Switches), status Active, page at offset 112 of 4960."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "ADRF5162BCPZN-R7",
+   "namespace": "Analog Devices Inc."
+  },
+  "category": "rf",
+  "role": "control",
+  "expect": "Active",
+  "why": "Drawn as a healthy control. DigiKey category 865 (RF Switches), status Active, page at offset 112 of 4960."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "JN5188THN/001Z",
+   "namespace": "NXP Semiconductors"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CYW4339XKUBGT",
+   "namespace": "Infineon Technologies"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MKW22D512VHA5",
+   "namespace": "NXP Semiconductors"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BCM43907KWBGT",
+   "namespace": "Cypress Semiconductor Corp"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "MMM7210BR2",
+   "namespace": "Freescale Semiconductor - NXP"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CC2560AYFVR",
+   "namespace": "Texas Instruments"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Not For New Designs, page at offset 93 of 346."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "EFR32ZG23A020F512GM48-BR",
+   "namespace": "Silicon Labs"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Not For New Designs",
+  "why": "Drawn at random as an at-risk part. DigiKey category 879 (RF Transceiver ICs), status Not For New Designs, page at offset 93 of 346."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "CYW20732YT",
+   "namespace": "Cypress Semiconductor Corp"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BLUENRGCSP",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ },
+ {
+  "subject": {
+   "kind": "mpn",
+   "value": "BLUENRG-232N",
+   "namespace": "STMicroelectronics"
+  },
+  "category": "rf",
+  "role": "at_risk",
+  "expect": "Obsolete",
+  "why": "Drawn at random as an at-risk part, making up a short status. DigiKey category 879 (RF Transceiver ICs), status Obsolete, page at offset 212 of 1323."
+ }
+]

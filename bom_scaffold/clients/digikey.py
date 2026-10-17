@@ -179,6 +179,7 @@ class DigiKeyClient:
         parametric_filters: Mapping[int | str, Sequence[int | str]] | None = None,
         search_options: Sequence[str] = (),
         minimum_quantity_available: int | None = None,
+        status_ids: Sequence[int | str] = (),
         includes: str | None = None,
     ) -> dict[str, Any]:
         """Search by keyword, optionally narrowed by parametric filters.
@@ -196,6 +197,8 @@ class DigiKeyClient:
         publishes them, so no identifier here is invented by the caller.
         ``search_options`` takes the swagger's enum (``InStock``,
         ``NormallyStocking``, ``HasDatasheet``, ``RohsCompliant`` and so on).
+        ``status_ids`` narrows to lifecycle statuses, by the ``Id`` values the
+        response's ``FilterOptions.Status`` publishes (Obsolete, Last Time Buy...).
         """
         request: dict[str, Any] = {
             "Keywords": keywords,
@@ -215,6 +218,8 @@ class DigiKeyClient:
             filters["SearchOptions"] = list(search_options)
         if minimum_quantity_available is not None:
             filters["MinimumQuantityAvailable"] = int(minimum_quantity_available)
+        if status_ids:
+            filters["StatusFilter"] = [{"Id": str(identifier)} for identifier in status_ids]
 
         selected = [
             {
