@@ -22,7 +22,7 @@ from pathlib import Path
 import sys
 
 from bom_scaffold.alternatives.benchmark import VARIANTS, render_report, run_benchmark
-from bom_scaffold.alternatives.recording import DATA, PART_SET, FinderRecording, load_part_set
+from bom_scaffold.alternatives.recording import DATA, FinderRecording, benchmark_parts, load_part_set
 
 
 RESULTS_FOLDER = Path(__file__).resolve().parents[2] / "runs/alternatives"
@@ -32,7 +32,8 @@ NAME = "finder-benchmark"
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--recording", type=Path, default=DATA, help="the recorded set (default: tests/data/alternatives)")
-    parser.add_argument("--parts", type=Path, default=PART_SET, help="the part set (default: the recording's parts.json)")
+    parser.add_argument("--parts", type=Path, default=None,
+                        help="the part set (default: parts.json and the recorded parts of parts_drawn.json)")
     parser.add_argument("--only", action="append", default=[], metavar="MPN", help="only this part (repeatable)")
     parser.add_argument("--model", action="append", choices=list(VARIANTS), default=[],
                         help="run only this model variant (repeatable; default: all)")
@@ -48,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{results_path} exists. Give --overwrite, or another --name or --out.", file=sys.stderr)
         return 2
     parts = [
-        part for part in load_part_set(args.parts)
+        part for part in (load_part_set(args.parts) if args.parts else benchmark_parts(args.recording))
         if not args.only or part.subject["value"] in args.only
     ]
     if not parts:

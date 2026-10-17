@@ -48,7 +48,7 @@ from typing import Any
 from bom_scaffold.alternatives.finder import NEXAR_ENABLED
 from bom_scaffold.alternatives.recording import (
     DATA, PART_SET, RUNS, BudgetSpent, CallBudget, FinderRecording, PartChoice, identity_key,
-    lifecycle_for, load_part_set, record_part, saved_lifecycles,
+    lifecycle_for, load_part_set, record_part, saved_lifecycles, transient_errors,
 )
 from bom_scaffold.clients.digikey import DigiKeyClient, DigiKeyError
 from bom_scaffold.clients.model_client import ModelClientError, OpenAICompatibleClient
@@ -214,6 +214,10 @@ def main() -> int:
             )
         except BudgetSpent as exc:
             print(f"{name}: stopped, not saved: {exc}")
+            break
+        limited = transient_errors(part["calls"]["digikey"]) + transient_errors(part["calls"]["nexar"])
+        if limited:
+            print(f"{name}: stopped, not saved: the source answered {limited[0]}. Run again later to resume.")
             break
         recording.save_part(part)
         recorded += 1

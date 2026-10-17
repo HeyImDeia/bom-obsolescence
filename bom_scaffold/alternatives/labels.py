@@ -25,7 +25,9 @@ from typing import Any
 
 from ..lifecycle.pcn_documents import approved_document_url
 from .discovery import normalize_mpn, now_iso
-from .recording import _CLIENT_ERRORS, DIGIKEY_CALLS, RecordingClient, _TopUpClient
+from .recording import (
+    _CLIENT_ERRORS, DIGIKEY_CALLS, BudgetSpent, RecordingClient, _TopUpClient, transient_errors,
+)
 
 
 DROP_IN = "drop_in"
@@ -595,6 +597,8 @@ def record_label_calls(
             client.product_details(mpn)
         except _CLIENT_ERRORS:  # an error answer is recorded like any other
             pass
+    if transient_errors(added):
+        raise BudgetSpent(f"DigiKey answered {transient_errors(added)[0]}; {original} not saved.")
     if added or added_notices:
         part["calls"]["digikey"].extend(added)
         recording.save_part(part)

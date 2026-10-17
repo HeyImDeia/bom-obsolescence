@@ -12,8 +12,8 @@ from bom_scaffold.alternatives.labels import (
     DIGIKEY_TYPED, DROP_IN, FUNCTIONAL, NOTICE, RULES, SPEC_RULE, UNKNOWN, WRONG, build_labels,
     first_number, grade, label_part, notice_successors, number_range, record_label_calls,
 )
-from bom_scaffold.alternatives.recording import FinderRecording, PartChoice
-from bom_scaffold.clients.digikey import DigiKeyNoRecord
+from bom_scaffold.alternatives.recording import BudgetSpent, FinderRecording, PartChoice
+from bom_scaffold.clients.digikey import DigiKeyError, DigiKeyNoRecord
 from tests.support import FakeDigiKey
 
 
@@ -311,6 +311,12 @@ class LabelPassTest(unittest.TestCase):
         self.assertEqual({l["mpn"]: l["tier"] for l in part["labels"]},
                          {"L7805CV": DIGIKEY_TYPED, "LM7812CT": DIGIKEY_TYPED, "MC7805CTG": NOTICE})
         self.assertEqual(labels["summary"]["parts_with_a_drop_in"], 1)
+
+    def test_a_rate_limited_answer_stops_the_pass_and_saves_nothing(self):
+        digikey = FakeDigiKey(product_details=DigiKeyError("digikey_rate_limited", "slow down"))
+        with self.assertRaises(BudgetSpent):
+            record_label_calls(self.recording, CHOICE, digikey=digikey, read_notice=lambda url: NOTICE_TEXT)
+        self.assertNotIn("notices", self.recording.part(CHOICE.subject))
 
     def test_an_unreadable_notice_and_an_unknown_part_are_recorded_not_raised(self):
         digikey = FakeDigiKey(product_details={

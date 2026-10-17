@@ -166,6 +166,20 @@ def load_part_set(path: Path = PART_SET) -> list[PartChoice]:
     return [PartChoice(**part) for part in json.loads(Path(path).read_text(encoding="utf-8"))]
 
 
+DRAWN = DATA / "parts_drawn.json"
+
+
+def benchmark_parts(folder: Path = DATA) -> list[PartChoice]:
+    """The set the benchmark and the labels run on: parts.json, and every part
+    drawn into parts_drawn.json that has been recorded since."""
+    recording = FinderRecording(folder)
+    parts = load_part_set(Path(folder) / PART_SET.name)
+    drawn_path = Path(folder) / DRAWN.name
+    if drawn_path.exists():
+        parts += [choice for choice in load_part_set(drawn_path) if recording.has_part(choice.subject)]
+    return parts
+
+
 def finder_request(
     subject: PartIdentity, lifecycle: Outcome[Any], requirements: Sequence[str]
 ) -> AlternativeSearchRequest:
@@ -549,6 +563,19 @@ class FinderRecording:
 
 class BudgetSpent(RuntimeError):
     """A run reached its DigiKey call budget."""
+
+
+# Answers that say "not now" rather than anything about the part. A part holding one
+# would replay a passing quota problem as a source failure, so it is never saved.
+TRANSIENT_ERRORS = {"digikey_rate_limited", "nexar_quota_exceeded"}
+
+
+def transient_errors(calls: Sequence[Mapping[str, Any]]) -> list[str]:
+    """The quota or rate-limit errors among recorded calls."""
+    return [
+        call["error"]["code"] for call in calls
+        if (call.get("error") or {}).get("code") in TRANSIENT_ERRORS
+    ]
 
 
 class CallBudget:

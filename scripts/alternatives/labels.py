@@ -22,19 +22,21 @@ from pathlib import Path
 import sys
 
 from bom_scaffold.alternatives.labels import build_labels
-from bom_scaffold.alternatives.recording import DATA, PART_SET, FinderRecording, dumps, load_part_set
+from bom_scaffold.alternatives.recording import DATA, FinderRecording, benchmark_parts, dumps, load_part_set
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--recording", type=Path, default=DATA, help="the recorded set (default: tests/data/alternatives)")
-    parser.add_argument("--parts", type=Path, default=PART_SET, help="the part set (default: the recording's parts.json)")
+    parser.add_argument("--parts", type=Path, default=None,
+                        help="the part set (default: parts.json and the recorded parts of parts_drawn.json)")
     parser.add_argument("--check", action="store_true", help="fail if labels.json differs from a fresh build")
     args = parser.parse_args(argv)
 
     overrides_path = args.recording / "label_overrides.json"
     overrides = json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path.exists() else []
-    labels = build_labels(FinderRecording(args.recording), load_part_set(args.parts), overrides)
+    parts = load_part_set(args.parts) if args.parts else benchmark_parts(args.recording)
+    labels = build_labels(FinderRecording(args.recording), parts, overrides)
     text = dumps(labels) + "\n"
     path = args.recording / "labels.json"
     if args.check:

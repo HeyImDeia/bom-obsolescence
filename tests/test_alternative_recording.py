@@ -15,6 +15,7 @@ from bom_scaffold.alternatives.model import W4ModelError
 from bom_scaffold.alternatives.recording import (
     PART_SET,
     BudgetSpent,
+    benchmark_parts,
     CallBudget,
     SCENARIOS,
     FinderRecording,
@@ -365,6 +366,20 @@ class CallBudgetTests(RecordingTestCase):
             self.record(digikey=budget.wrap(live_digikey()))
         self.assertFalse(self.recording.has_part(CHOICE.subject))
         self.assertEqual(budget.used, 1)
+
+
+class BenchmarkPartsTests(RecordingTestCase):
+    def test_drawn_parts_join_the_set_once_recorded(self) -> None:
+        other = PartChoice(subject={"kind": "mpn", "value": "NOT-YET-1", "namespace": "TI"},
+                           category="rf", role="at_risk", expect="Obsolete", why="drawn")
+        drawn = [CHOICE, other]
+        (self.folder / "parts.json").write_text("[]", encoding="utf-8")
+        (self.folder / "parts_drawn.json").write_text(
+            json.dumps([vars(choice) for choice in drawn]), encoding="utf-8")
+        self.assertEqual(benchmark_parts(self.folder), [])
+
+        self.record()
+        self.assertEqual(benchmark_parts(self.folder), [CHOICE])
 
 
 class PartSetTests(unittest.TestCase):
