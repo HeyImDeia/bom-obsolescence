@@ -836,106 +836,100 @@
     li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
   }
 
-  /* ---------- dashboard ---------- */
-  // One bar per level or state, each with its own icon and word, so colour only reinforces.
-  const LIFECYCLE_ROWS = [
-    { tag: "obsolete", l: "Obsolete" }, { tag: "nrnd", l: "NRND or end of life" }, { tag: "conflicting", l: "Conflicting" },
-    { tag: "unknown", l: "Unknown" }, { tag: "failed", l: "Lookup failed" }, { tag: "blocked", l: "Blocked by identity" },
-    { tag: "unsupported", l: "Unsupported" }, { tag: "active", l: "Active" }
-  ];
-  const RISK_FILTER = { high: "risk", medium: "risk", unknown: "uncertain", low: "clear" };
-  const pct = (n, total) => (total ? Math.round((100 * n) / total) : 0);
-
-  function barRow(o, total) {
-    const label = st({ i: o.i, t: o.t, l: o.l });
-    const tip = o.l + ": " + o.n + " of " + total + (total === 1 ? " line" : " lines") + " (" + pct(o.n, total) + "%)";
-    const body = '<span class="bar-label">' + label + '</span><span class="bar-track"><span class="bar-fill ' + (o.fill || "") + '" style="--w:' + (total ? o.n / total : 0) + '"></span></span>' +
-      '<span class="bar-n">' + o.n + "</span>";
-    return o.href && o.n
-      ? '<li><a class="bar-row" href="' + o.href + '" data-tip="' + esc(tip) + '">' + body + "</a></li>"
-      : '<li><span class="bar-row" data-tip="' + esc(tip) + '">' + body + "</span></li>";
+  /* ---------- dashboard (ui/dashboard.js draws it) ---------- */
+  // The dashboard's model: each line's states exactly as the results table shows them.
+  function dashboardModel() {
+    const v = (o, key) => ({ key: key, l: o.l, t: o.t, i: o.i });
+    return {
+      meta: {
+        file: LIVE ? RUN_META.filename : RUN.input_source, runId: LIVE ? RUN_META.run_id : RUN.run_id, mock: !LIVE,
+        statusKey: RUN.status, statusLabel: (RUN_STATUS[RUN.status] || RUN_STATUS.partial).l,
+        date: LIVE ? new Date(RUN_META.created_at).toLocaleString() : "",
+        notices: RUN.issues.map((is) => { const row = issueLine(is); return { at: row ? row.label : is.source_location || "", message: is.message }; })
+      },
+      rows: ROWS.map((r) => ({
+        id: r.id, label: r.label, part: r.part, ref: r.ref, loc: r.loc,
+        risk: v(r.risk, r.risk.key), life: v(r.lc, r.lc.tag), identity: v(r.idv, r.idState),
+        repl: Object.assign(r.cv.plain ? { key: r.cv.tag, l: r.cv.plain, t: "neutral", i: "dash" } : v(r.cv, r.cv.tag), {
+          candidates: r.cv.tag === "found" ? (r.p.candidates.value || []).length : 0, compatible: r.cv.t === "ok" && r.cv.tag === "found"
+        })
+      }))
+    };
   }
 
-  function tile(label, value, sub, href) {
-    const inner = '<span class="tile-label">' + esc(label) + '</span><span class="tile-value">' + value + "</span>" + (sub ? '<span class="tile-sub">' + sub + "</span>" : "");
-    return href ? '<a class="tile" href="' + href + '">' + inner + "</a>" : '<div class="tile">' + inner + "</div>";
+  // Chart.js is vendored and loaded only when the dashboard first opens.
+  let chartLoad = null;
+  function loadChart() {
+    if (window.Chart) return Promise.resolve();
+    if (!chartLoad) {
+      chartLoad = new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = "vendor/chart.umd.min.js";
+        s.onload = resolve;
+        s.onerror = resolve; // the dashboard falls back to plain bars
+        document.head.appendChild(s);
+      });
+    }
+    return chartLoad;
   }
 
-  function dashboardHtml() {
-    const total = ROWS.length;
-    const count = (test) => ROWS.filter(test).length;
-    const results = (extra) => withRun("#/results", extra);
-    const byRisk = (k) => count((r) => r.risk.key === k);
-    const high = byRisk("high"), medium = byRisk("medium");
-    const idProblems = count((r) => r.idState === "ambiguous" || r.idState === "unresolved");
-    const withCands = ROWS.filter((r) => r.cv.tag === "found");
-    const nCands = withCands.reduce((n, r) => n + (r.p.candidates.value || []).length, 0);
-    const nCompatible = withCands.filter((r) => r.cv.t === "ok").length;
-    const unknown = byRisk("unknown") + byRisk("none");
-
-    const tiles = '<div class="tiles">' +
-      tile("Lines read", total, RUN.issues.length ? RUN.issues.length + (RUN.issues.length === 1 ? " notice" : " notices") : "No notices", results()) +
-      tile("At lifecycle risk", high + medium, high + " High · " + medium + " Medium", results(["filter=risk"])) +
-      tile("Unknown or not assessed", unknown, "No source states the level", results(["filter=uncertain"])) +
-      tile("Identity problems", idProblems, "Ambiguous or unresolved part numbers", results(["filter=identity"])) +
-      tile("Replacement candidates", nCands, withCands.length + (withCands.length === 1 ? " line" : " lines") + " · " + nCompatible + " with a compatible candidate", "") +
-      "</div>";
-
-    const risk = ["High", "Unknown", "none", "Medium", "Low"].map((k) => {
-      const v = RISK[k];
-      return { i: v.i, t: v.t, l: v.l, n: byRisk(v.key), fill: "fill-" + v.t, href: RISK_FILTER[v.key] ? results(["filter=" + RISK_FILTER[v.key]]) : "" };
-    });
-    const life = LIFECYCLE_ROWS.map((x) => {
-      const sample = ROWS.find((r) => r.lc.tag === x.tag);
-      const v = sample ? sample.lc : { i: "dash", t: "neutral" };
-      return { i: v.i, t: v.t, l: x.l, n: count((r) => r.lc.tag === x.tag), fill: "fill-plain" };
-    }).filter((x) => x.n);
-
-    const attention = ROWS.filter((r) => r.risk.key === "high" || r.risk.key === "medium")
-      .sort((a, b) => b.risk.rank - a.risk.rank || a.order - b.order);
-    const attentionHtml = attention.length
-      ? '<ul class="attn">' + attention.slice(0, 8).map((r) =>
-        '<li><a href="' + results(["line=" + encodeURIComponent(r.id)]) + '"><span class="attn-id"><span class="line-id">' + esc(r.label) + "</span>" +
-        '<span class="part">' + (r.part ? partHtml(r.part) : '<span class="muted">No part number</span>') + "</span></span>" +
-        '<span class="attn-st">' + st(r.risk) + st(r.lc) + "</span>" +
-        '<span class="attn-cand">' + (r.cv.plain ? '<span class="muted">' + esc(r.cv.plain) + "</span>" : st(r.cv)) + "</span>" + icon("arrow") + "</a></li>").join("") + "</ul>" +
-        (attention.length > 8 ? '<a class="link" href="' + results(["filter=risk"]) + '">All ' + attention.length + " lines at risk</a>" : "")
-      : '<p class="muted">No line has a High or Medium risk level.</p>';
-
-    const notices = RUN.issues.length
-      ? '<ul class="dash-notices">' + RUN.issues.slice(0, 4).map((is) => "<li>" + icon("warn") + "<span>" + (is.source_location ? "<strong>" + esc(is.source_location) + ":</strong> " : "") + esc(is.message) + "</span></li>").join("") + "</ul>" +
-        '<a class="link" href="' + results() + '">Read all notices with the results</a>'
-      : '<p class="dash-clear">' + icon("check") + "<span>No run notices. Every row in the file was read.</span></p>";
-
-    return tiles +
-      '<div class="dash-grid">' +
-      '<section class="panel"><h2>Risk level</h2><p class="panel-sub">Lines by the level Python set from the evidence.</p><ul class="bars">' + risk.map((o) => barRow(o, total)).join("") + "</ul></section>" +
-      '<section class="panel"><h2>Lifecycle status</h2><p class="panel-sub">What the sources say about each part.</p><ul class="bars">' + life.map((o) => barRow(o, total)).join("") + "</ul></section>" +
-      "</div>" +
-      '<section class="panel"><h2>Needs attention</h2><p class="panel-sub">High risk first, then Medium. Open a line for its evidence.</p>' + attentionHtml + "</section>" +
-      '<section class="panel"><h2>Run notices</h2>' + notices + "</section>";
+  // One HTML file that opens anywhere without the server: styles, Chart.js, the dashboard and this run's numbers inlined.
+  async function saveDashboard(say) {
+    const model = dashboardModel();
+    say("Preparing the file.");
+    let parts;
+    try {
+      parts = await Promise.all(["styles.css", "vendor/chart.umd.min.js", "dashboard.js"].map((f) => fetch(f, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(f); return r.text(); })));
+    } catch (e) {
+      say(LIVE ? "The file could not be prepared: the local server did not send " + e.message + "." : "Saving needs the local server. Start it with python -m bom_scaffold.ui_server and open the dashboard there.");
+      return;
+    }
+    const inline = (t) => t.replace(/<\/(script|style)/gi, "<\\/$1");
+    const json = JSON.stringify(model).replace(/</g, "\\u003c");
+    const sprite = document.querySelector("body > svg").outerHTML;
+    const title = "Dashboard · " + model.meta.file;
+    const saved = "Saved from run " + model.meta.runId + (model.meta.date ? " (" + model.meta.date + ")" : "") + " on " + new Date().toLocaleString() + ". Numbers are a snapshot of that run.";
+    const html = "<!doctype html>\n<html lang=\"en\" data-theme=\"" + esc(document.documentElement.dataset.theme || "light") + "\" data-mode=\"live\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+      "<title>" + esc(title) + "</title>\n<style>\n" + inline(parts[0]) + "\n</style>\n</head>\n<body>\n" + sprite +
+      '\n<main class="view"><div class="wrap results"><div class="results-head"><div><h1>Dashboard</h1><p class="meta">' + runMetaHtml().replace(/<a [^>]*>.*?<\/a>/g, "") + "</p>" +
+      '<p class="meta"><span>' + esc(saved) + '</span></p></div></div><div class="dash" id="dash-body"></div>' +
+      '<p class="foot-note">Risk levels are set by Python from the evidence for each line. Assessment support only, not engineering approval.</p></div></main>\n' +
+      "<script>\n" + inline(parts[1]) + "\n</script>\n<script>\n" + inline(parts[2]) + "\n</script>\n" +
+      "<script>\nwindow.BomDashboard.mount(document.getElementById(\"dash-body\"), " + json + ", {});\n</script>\n</body>\n</html>\n";
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "dashboard-" + String(model.meta.file).replace(/\.[^.]+$/, "").replace(/[^\w.-]+/g, "_") + "-" + model.meta.runId + ".html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    say("Saved " + a.download + ". It opens in any browser without the server.");
   }
 
+  let dash = null, dashRun = null;
   async function enterDashboard(q) {
     const got = await ensureRun(q, "dashboard", () => { $("#dash-meta").innerHTML = "<span>Loading the run.</span>"; });
     if (got.stale) return;
     $("#dash-table").href = withRun("#/results");
-    if (got.error) { $("#dash-meta").innerHTML = cantOpen(got.error); $("#dash-body").innerHTML = ""; return; }
+    if (got.error || !RUN) {
+      if (dash) { dash.destroy(); dash = null; dashRun = null; }
+      $("#dash-meta").innerHTML = got.error ? cantOpen(got.error) : runMetaHtml();
+      $("#dash-table").hidden = true;
+      $("#dash-body").innerHTML = got.error ? "" : '<div class="empty"><strong>No finished run yet.</strong><span>Run an assessment, or open one from Saved runs.</span><a class="btn btn-secondary btn-sm" href="#/upload">New assessment</a></div>';
+      return;
+    }
     $("#dash-meta").innerHTML = runMetaHtml();
-    $("#dash-table").hidden = !RUN;
-    $("#dash-body").innerHTML = RUN ? dashboardHtml()
-      : '<div class="empty"><strong>No finished run yet.</strong><span>Run an assessment, or open one from Saved runs.</span><a class="btn btn-secondary btn-sm" href="#/upload">New assessment</a></div>';
-  }
-
-  function showTip(e) {
-    const tip = $("#dash-tip");
-    const row = e.target.closest("[data-tip]");
-    if (!row) { tip.hidden = true; return; }
-    tip.textContent = row.dataset.tip;
-    tip.hidden = false;
-    const b = row.getBoundingClientRect();
-    const x = Math.min(Math.max(8, (e.clientX || b.left + b.width / 2) - tip.offsetWidth / 2), document.documentElement.clientWidth - tip.offsetWidth - 8);
-    tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(b.top - tip.offsetHeight - 8) + "px)";
+    $("#dash-table").hidden = false;
+    if (dash && dashRun === RUN) return; // same run: keep its filters
+    await loadChart();
+    if (currentView !== "dashboard") return;
+    if (dash) dash.destroy();
+    dashRun = RUN;
+    dash = window.BomDashboard.mount($("#dash-body"), dashboardModel(), {
+      linkFor: (kind, value) => kind === "line" ? withRun("#/results", ["line=" + encodeURIComponent(value)]) : withRun("#/results", value === "all" ? [] : ["filter=" + value]),
+      onSave: saveDashboard
+    });
   }
 
   /* ---------- evidence page for one line ---------- */
@@ -1276,10 +1270,6 @@
       }
     });
     $("#scrim").addEventListener("click", () => closeDrawer(true));
-    $("#dash-body").addEventListener("pointermove", showTip);
-    $("#dash-body").addEventListener("pointerleave", () => { $("#dash-tip").hidden = true; });
-    $("#dash-body").addEventListener("focusin", showTip);
-    $("#dash-body").addEventListener("focusout", () => { $("#dash-tip").hidden = true; });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && R.open) { e.preventDefault(); closeDrawer(true); } });
     window.matchMedia("(max-width: 1279px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false); else setBackgroundInert(false); });
   }
