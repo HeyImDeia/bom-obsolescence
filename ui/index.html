@@ -49,6 +49,7 @@
     <span class="tag" data-only="mock">Prototype · mock data</span>
     <span class="tag" data-only="live">Local server</span>
     <nav class="site-nav" aria-label="Main">
+      <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
       <a href="#/upload" data-nav="upload">New assessment</a>
       <a href="#/results" data-nav="results" data-only="mock">Sample results</a>
       <a href="#/runs" data-nav="runs" data-only="live">Saved runs</a>
@@ -219,6 +220,7 @@
           <p class="meta odoo-status" id="odoo-status" role="status" aria-live="polite"></p>
         </div>
         <div class="head-actions">
+          <a class="btn btn-quiet" id="dash-link" href="#/dashboard">Dashboard</a>
           <a class="btn btn-quiet" id="report-link" href="#" target="_blank" rel="noopener" hidden>Open report</a>
           <a class="btn btn-quiet" id="odoo-link" href="#" target="_blank" rel="noopener" hidden>Open in Odoo</a>
           <button type="button" class="btn btn-secondary" id="odoo-send" hidden>Send to Odoo</button>
@@ -260,6 +262,38 @@
 
       <p class="foot-note">Lines start sorted by risk level: High, Unknown, not assessed, Medium, Low. Python sets each level from the evidence listed under it in the line's details. Evidence marked <span class="ai-badge">AI</span> was found or classified by the Evidence Researcher, a language model.</p>
       <p class="foot-note">Assessment support only, not engineering approval. Missing specifications are unknown, not mismatches, and stock does not show compatibility.</p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="view-dashboard" data-view="dashboard" aria-labelledby="h-dash" hidden>
+    <div class="wrap results">
+      <div class="results-head">
+        <div>
+          <h1 id="h-dash" tabindex="-1">Dashboard</h1>
+          <p class="meta" id="dash-meta"></p>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn-secondary" id="dash-table" href="#/results">Open results table <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="dash" id="dash-body"></div>
+      <div class="dash-tip" id="dash-tip" role="tooltip" hidden></div>
+      <p class="foot-note">Risk levels are set by Python from the evidence for each line. Assessment support only, not engineering approval.</p>
+    </div>
+  </section>
+
+  <!-- EVIDENCE FOR ONE LINE -->
+  <section class="view" id="view-evidence" data-view="evidence" aria-labelledby="h-evidence" hidden>
+    <div class="wrap results evidence-page">
+      <a class="btn btn-quiet back-link" id="ev-back" href="#/results"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Back to results</a>
+      <div class="results-head">
+        <div>
+          <h1 id="h-evidence" tabindex="-1">Evidence</h1>
+          <p class="meta" id="ev-meta"></p>
+        </div>
+      </div>
+      <div id="ev-body"></div>
     </div>
   </section>
 

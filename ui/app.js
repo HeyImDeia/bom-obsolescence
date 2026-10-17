@@ -24,7 +24,8 @@
 
   /* ---------- state vocabulary: glyph + word, colour only reinforces ---------- */
   const IDENTITY = {
-    resolved: { i: "check", t: "ok", l: "Resolved", rank: 0 },
+    // Neutral, not green: a resolved part number says nothing about risk, and green beside a red risk misleads.
+    resolved: { i: "check", t: "neutral", l: "Resolved", rank: 0 },
     ambiguous: { i: "half", t: "warn", l: "Ambiguous", rank: 3 },
     unresolved: { i: "help", t: "warn", l: "Unresolved", rank: 3 },
     unsupported: { i: "dash", t: "neutral", l: "Unsupported", rank: 2 }
@@ -191,7 +192,7 @@
   }
 
   /* ---------- router ---------- */
-  const VIEWS = { "": "welcome", upload: "upload", results: "results", runs: "runs" };
+  const VIEWS = { "": "welcome", upload: "upload", results: "results", dashboard: "dashboard", evidence: "evidence", runs: "runs" };
   let currentView = null;
   let runTimer = null;
 
@@ -241,7 +242,7 @@
     });
     const view = $("#view-" + name);
     if (name !== "results" && R.open) closeDrawer(false);
-    document.title = { welcome: "BOM Obsolescence", upload: "New assessment · BOM Obsolescence", results: "Results · BOM Obsolescence", runs: "Saved runs · BOM Obsolescence" }[name];
+    document.title = { welcome: "BOM Obsolescence", upload: "New assessment · BOM Obsolescence", results: "Results · BOM Obsolescence", dashboard: "Dashboard · BOM Obsolescence", evidence: "Evidence · BOM Obsolescence", runs: "Saved runs · BOM Obsolescence" }[name];
     if (animate && !document.startViewTransition) {
       view.classList.remove("is-entering");
       void view.offsetWidth;
@@ -252,6 +253,8 @@
     if (name === "upload" && LIVE && q.get("watch")) watchRun(q.get("watch"));
     else if (name === "upload") setStep(q.get("step") || "1", !changed);
     if (name === "results") enterResults(q);
+    if (name === "dashboard") enterDashboard(q);
+    if (name === "evidence") enterEvidence(q);
     if (name === "runs") enterRuns();
     if (changed) {
       window.scrollTo(0, 0);
@@ -291,7 +294,8 @@
 
   const U = { file: null, reqs: [], notes: "", step: "1" };
 
-  function fmtSize(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+  const oneDp = (x) => x.toFixed(1).replace(/\.0$/, "");
+  function fmtSize(n) { return n < 1024 ? n + " B" : n < 1048576 ? oneDp(n / 1024) + " KB" : oneDp(n / 1048576) + " MB"; }
 
   function parseDelimited(text, delim) {
     const rows = [];
@@ -312,7 +316,7 @@
   }
 
   function sampleFile() {
-    const rows = [HEAD].concat(MOCK_RUN.parts.map((p) => p.line.raw_cells)).concat([window.MOCK_BOM_REJECTED_ROW.cells]);
+    const rows = [HEAD].concat(MOCK_RUN.parts.map((p) => p.line.raw_cells));
     const text = rows.map((r) => r.join(",")).join("\n");
     return { name: MOCK_RUN.input_source, size: text.length, ext: "csv", rows: rows, sample: true };
   }
@@ -701,28 +705,34 @@
     unsupported: { i: "dash", t: "neutral", l: "Unsupported file" }
   };
 
-  function renderMeta() {
-    $("#report-link").hidden = !(LIVE && RUN_META && RUN_META.has_report);
-    renderOdoo();
+  // The run's status, file, size, date and id, as the results and dashboard headers show them.
+  function runMetaHtml() {
+    const lines = "<span>" + ROWS.length + (ROWS.length === 1 ? " line read" : " lines read") + "</span>";
     if (LIVE) {
-      if (!RUN) { $("#results-meta").innerHTML = '<span>No finished run yet.</span><a href="#/runs">See saved runs</a>'; return; }
-      $("#report-link").href = "api/runs/" + encodeURIComponent(RUN_META.run_id) + "/report";
-      $("#results-meta").innerHTML =
-        st(RUN_STATUS[RUN.status] || RUN_STATUS.partial) +
-        "<span>Results for " + esc(RUN_META.filename) + "</span>" +
-        "<span>" + ROWS.length + (ROWS.length === 1 ? " line read" : " lines read") + "</span>" +
+      if (!RUN) return '<span>No finished run yet.</span><a href="#/runs">See saved runs</a>';
+      return st(RUN_STATUS[RUN.status] || RUN_STATUS.partial) +
+        "<span>Results for " + esc(RUN_META.filename) + "</span>" + lines +
         "<span>" + esc(new Date(RUN_META.created_at).toLocaleString()) + "</span>" +
         '<span class="mono">' + esc(RUN_META.run_id) + "</span>";
-      return;
     }
     const own = U.file && !U.file.sample ? U.file : null;
-    $("#results-meta").innerHTML =
-      '<span class="st warn">' + icon("warn") + "Partial run</span>" +
-      "<span>Sample results for " + esc(RUN.input_source) + "</span>" +
-      "<span>" + ROWS.length + " lines read, 1 not read</span>" +
+    return st(RUN_STATUS[RUN.status] || RUN_STATUS.partial) +
+      "<span>Sample results for " + esc(RUN.input_source) + "</span>" + lines +
       '<span class="mono">' + esc(RUN.run_id) + "</span>" +
       "<span>Mock data</span>" +
       (own ? '<span class="own">Your file “' + esc(own.name) + "” was accepted. These are sample results, not an analysis of it.</span>" : "");
+  }
+
+  // Link parameters naming the shown run, so a page link reopens the same one.
+  const runParam = () => (LIVE && RUN_META ? "run=" + encodeURIComponent(RUN_META.run_id) : "");
+  const withRun = (path, extra) => { const q = [runParam()].concat(extra || []).filter(Boolean).join("&"); return q ? path + "?" + q : path; };
+
+  function renderMeta() {
+    $("#report-link").hidden = !(LIVE && RUN_META && RUN_META.has_report);
+    renderOdoo();
+    $("#dash-link").href = withRun("#/dashboard");
+    if (LIVE && RUN) $("#report-link").href = "api/runs/" + encodeURIComponent(RUN_META.run_id) + "/report";
+    $("#results-meta").innerHTML = runMetaHtml();
   }
 
   // Send to Odoo: the run becomes an Odoo BOM, its findings land on the products.
@@ -766,36 +776,50 @@
     ROWS = run ? run.parts.map(derive) : [];
     R.open = null;
     R.noticesOpen = false;
+    R.filter = "all";
+    R.q = "";
+    R.sort = { key: "risk", dir: -1 };
+    $("#q").value = "";
   }
 
   let resultsToken = 0;
   let shownRun;
-  async function enterResults(q) {
+  // Loads the run a page asks for (?run=, else the newest finished one). Resolves to
+  // { ok } when the page should render, { error } when the run could not be opened,
+  // or { stale } when the visitor has already moved on.
+  async function ensureRun(q, view, loading) {
     const token = ++resultsToken;
-    if (LIVE) {
-      let id = q && q.get("run");
-      try {
-        if (!id) {
-          const done = (await api("api/runs")).runs.find((x) => x.state === "complete");
-          id = done ? done.run_id : null;
-        }
-        if (!id) loadRun(null, null);
-        else if (!RUN_META || RUN_META.run_id !== id) {
-          $("#results-meta").innerHTML = "<span>Loading the run.</span>";
-          const data = await api("api/runs/" + encodeURIComponent(id) + "/result");
-          if (token !== resultsToken) return;
-          loadRun(data.run, data.meta);
-        }
-      } catch (e) {
-        if (token !== resultsToken) return;
-        loadRun(null, null);
-        renderShown();
-        $("#results-meta").innerHTML = '<span class="st risk">' + icon("cross") + "Could not open this run</span><span>" + esc(e.message) + '</span><a href="#/runs">See saved runs</a>';
-        return;
+    if (!LIVE) return { ok: true };
+    let id = q && q.get("run");
+    try {
+      if (!id) {
+        const done = (await api("api/runs")).runs.find((x) => x.state === "complete");
+        id = done ? done.run_id : null;
       }
-      if (token !== resultsToken || currentView !== "results") return;
+      if (!id) loadRun(null, null);
+      else if (!RUN_META || RUN_META.run_id !== id) {
+        if (loading) loading();
+        const data = await api("api/runs/" + encodeURIComponent(id) + "/result");
+        if (token !== resultsToken) return { stale: true };
+        loadRun(data.run, data.meta);
+      }
+    } catch (e) {
+      if (token !== resultsToken) return { stale: true };
+      loadRun(null, null);
+      return { error: e };
     }
+    return token !== resultsToken || currentView !== view ? { stale: true } : { ok: true };
+  }
+  const cantOpen = (e) => '<span class="st risk">' + icon("cross") + "Could not open this run</span><span>" + esc(e.message) + '</span><a href="#/runs">See saved runs</a>';
+
+  async function enterResults(q) {
+    const got = await ensureRun(q, "results", () => { $("#results-meta").innerHTML = "<span>Loading the run.</span>"; });
+    if (got.stale) return;
+    if (got.error) { renderShown(); $("#results-meta").innerHTML = cantOpen(got.error); return; }
+    const filter = q && q.get("filter");
+    if (filter && FILTERS.some((f) => f.key === filter)) R.filter = filter;
     renderShown();
+    renderFilters();
     const open = q && q.get("line");
     if (open && ROWS.some((r) => r.id === open)) openDrawer(open, false);
     else closeDrawer(false);
@@ -805,6 +829,139 @@
     if (shownRun !== RUN) { shownRun = RUN; renderHead(); renderFilters(); renderNotices(); }
     renderMeta();
     renderRows(true);
+  }
+
+  function flashRecord(li) {
+    li.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+    li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+  }
+
+  /* ---------- dashboard ---------- */
+  // One bar per level or state, each with its own icon and word, so colour only reinforces.
+  const LIFECYCLE_ROWS = [
+    { tag: "obsolete", l: "Obsolete" }, { tag: "nrnd", l: "NRND or end of life" }, { tag: "conflicting", l: "Conflicting" },
+    { tag: "unknown", l: "Unknown" }, { tag: "failed", l: "Lookup failed" }, { tag: "blocked", l: "Blocked by identity" },
+    { tag: "unsupported", l: "Unsupported" }, { tag: "active", l: "Active" }
+  ];
+  const RISK_FILTER = { high: "risk", medium: "risk", unknown: "uncertain", low: "clear" };
+  const pct = (n, total) => (total ? Math.round((100 * n) / total) : 0);
+
+  function barRow(o, total) {
+    const label = st({ i: o.i, t: o.t, l: o.l });
+    const tip = o.l + ": " + o.n + " of " + total + (total === 1 ? " line" : " lines") + " (" + pct(o.n, total) + "%)";
+    const body = '<span class="bar-label">' + label + '</span><span class="bar-track"><span class="bar-fill ' + (o.fill || "") + '" style="--w:' + (total ? o.n / total : 0) + '"></span></span>' +
+      '<span class="bar-n">' + o.n + "</span>";
+    return o.href && o.n
+      ? '<li><a class="bar-row" href="' + o.href + '" data-tip="' + esc(tip) + '">' + body + "</a></li>"
+      : '<li><span class="bar-row" data-tip="' + esc(tip) + '">' + body + "</span></li>";
+  }
+
+  function tile(label, value, sub, href) {
+    const inner = '<span class="tile-label">' + esc(label) + '</span><span class="tile-value">' + value + "</span>" + (sub ? '<span class="tile-sub">' + sub + "</span>" : "");
+    return href ? '<a class="tile" href="' + href + '">' + inner + "</a>" : '<div class="tile">' + inner + "</div>";
+  }
+
+  function dashboardHtml() {
+    const total = ROWS.length;
+    const count = (test) => ROWS.filter(test).length;
+    const results = (extra) => withRun("#/results", extra);
+    const byRisk = (k) => count((r) => r.risk.key === k);
+    const high = byRisk("high"), medium = byRisk("medium");
+    const idProblems = count((r) => r.idState === "ambiguous" || r.idState === "unresolved");
+    const withCands = ROWS.filter((r) => r.cv.tag === "found");
+    const nCands = withCands.reduce((n, r) => n + (r.p.candidates.value || []).length, 0);
+    const nCompatible = withCands.filter((r) => r.cv.t === "ok").length;
+    const unknown = byRisk("unknown") + byRisk("none");
+
+    const tiles = '<div class="tiles">' +
+      tile("Lines read", total, RUN.issues.length ? RUN.issues.length + (RUN.issues.length === 1 ? " notice" : " notices") : "No notices", results()) +
+      tile("At lifecycle risk", high + medium, high + " High · " + medium + " Medium", results(["filter=risk"])) +
+      tile("Unknown or not assessed", unknown, "No source states the level", results(["filter=uncertain"])) +
+      tile("Identity problems", idProblems, "Ambiguous or unresolved part numbers", results(["filter=identity"])) +
+      tile("Replacement candidates", nCands, withCands.length + (withCands.length === 1 ? " line" : " lines") + " · " + nCompatible + " with a compatible candidate", "") +
+      "</div>";
+
+    const risk = ["High", "Unknown", "none", "Medium", "Low"].map((k) => {
+      const v = RISK[k];
+      return { i: v.i, t: v.t, l: v.l, n: byRisk(v.key), fill: "fill-" + v.t, href: RISK_FILTER[v.key] ? results(["filter=" + RISK_FILTER[v.key]]) : "" };
+    });
+    const life = LIFECYCLE_ROWS.map((x) => {
+      const sample = ROWS.find((r) => r.lc.tag === x.tag);
+      const v = sample ? sample.lc : { i: "dash", t: "neutral" };
+      return { i: v.i, t: v.t, l: x.l, n: count((r) => r.lc.tag === x.tag), fill: "fill-plain" };
+    }).filter((x) => x.n);
+
+    const attention = ROWS.filter((r) => r.risk.key === "high" || r.risk.key === "medium")
+      .sort((a, b) => b.risk.rank - a.risk.rank || a.order - b.order);
+    const attentionHtml = attention.length
+      ? '<ul class="attn">' + attention.slice(0, 8).map((r) =>
+        '<li><a href="' + results(["line=" + encodeURIComponent(r.id)]) + '"><span class="attn-id"><span class="line-id">' + esc(r.label) + "</span>" +
+        '<span class="part">' + (r.part ? partHtml(r.part) : '<span class="muted">No part number</span>') + "</span></span>" +
+        '<span class="attn-st">' + st(r.risk) + st(r.lc) + "</span>" +
+        '<span class="attn-cand">' + (r.cv.plain ? '<span class="muted">' + esc(r.cv.plain) + "</span>" : st(r.cv)) + "</span>" + icon("arrow") + "</a></li>").join("") + "</ul>" +
+        (attention.length > 8 ? '<a class="link" href="' + results(["filter=risk"]) + '">All ' + attention.length + " lines at risk</a>" : "")
+      : '<p class="muted">No line has a High or Medium risk level.</p>';
+
+    const notices = RUN.issues.length
+      ? '<ul class="dash-notices">' + RUN.issues.slice(0, 4).map((is) => "<li>" + icon("warn") + "<span>" + (is.source_location ? "<strong>" + esc(is.source_location) + ":</strong> " : "") + esc(is.message) + "</span></li>").join("") + "</ul>" +
+        '<a class="link" href="' + results() + '">Read all notices with the results</a>'
+      : '<p class="dash-clear">' + icon("check") + "<span>No run notices. Every row in the file was read.</span></p>";
+
+    return tiles +
+      '<div class="dash-grid">' +
+      '<section class="panel"><h2>Risk level</h2><p class="panel-sub">Lines by the level Python set from the evidence.</p><ul class="bars">' + risk.map((o) => barRow(o, total)).join("") + "</ul></section>" +
+      '<section class="panel"><h2>Lifecycle status</h2><p class="panel-sub">What the sources say about each part.</p><ul class="bars">' + life.map((o) => barRow(o, total)).join("") + "</ul></section>" +
+      "</div>" +
+      '<section class="panel"><h2>Needs attention</h2><p class="panel-sub">High risk first, then Medium. Open a line for its evidence.</p>' + attentionHtml + "</section>" +
+      '<section class="panel"><h2>Run notices</h2>' + notices + "</section>";
+  }
+
+  async function enterDashboard(q) {
+    const got = await ensureRun(q, "dashboard", () => { $("#dash-meta").innerHTML = "<span>Loading the run.</span>"; });
+    if (got.stale) return;
+    $("#dash-table").href = withRun("#/results");
+    if (got.error) { $("#dash-meta").innerHTML = cantOpen(got.error); $("#dash-body").innerHTML = ""; return; }
+    $("#dash-meta").innerHTML = runMetaHtml();
+    $("#dash-table").hidden = !RUN;
+    $("#dash-body").innerHTML = RUN ? dashboardHtml()
+      : '<div class="empty"><strong>No finished run yet.</strong><span>Run an assessment, or open one from Saved runs.</span><a class="btn btn-secondary btn-sm" href="#/upload">New assessment</a></div>';
+  }
+
+  function showTip(e) {
+    const tip = $("#dash-tip");
+    const row = e.target.closest("[data-tip]");
+    if (!row) { tip.hidden = true; return; }
+    tip.textContent = row.dataset.tip;
+    tip.hidden = false;
+    const b = row.getBoundingClientRect();
+    const x = Math.min(Math.max(8, (e.clientX || b.left + b.width / 2) - tip.offsetWidth / 2), document.documentElement.clientWidth - tip.offsetWidth - 8);
+    tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(b.top - tip.offsetHeight - 8) + "px)";
+  }
+
+  /* ---------- evidence page for one line ---------- */
+  async function enterEvidence(q) {
+    const got = await ensureRun(q, "evidence", () => { $("#ev-meta").innerHTML = "<span>Loading the run.</span>"; });
+    if (got.stale) return;
+    const id = q.get("line");
+    const r = ROWS.find((x) => x.id === id);
+    $("#ev-back").href = withRun("#/results", r ? ["line=" + encodeURIComponent(r.id)] : []);
+    if (got.error || !r) {
+      $("#h-evidence").textContent = "Evidence";
+      $("#ev-meta").innerHTML = got.error ? cantOpen(got.error) : "<span>This line is not in the run.</span>";
+      $("#ev-body").innerHTML = "";
+      return;
+    }
+    const lc = r.p.lifecycle.value;
+    const list = evidenceList(r);
+    $("#h-evidence").innerHTML = "Evidence for " + '<span class="line-id">' + esc(r.label) + "</span> " + (r.part ? '<span class="part">' + esc(r.part) + "</span>" : '<span class="muted">No part number</span>');
+    $("#ev-meta").innerHTML = st(r.risk) + st(r.lc) + "<span>" + [r.ref, r.loc].filter(Boolean).map(esc).join(" · ") + "</span>" +
+      "<span>" + list.evid.length + (list.evid.length === 1 ? " record" : " records") + "</span>";
+    $("#ev-body").innerHTML =
+      (lc ? '<section class="panel"><h2>Why this risk level</h2><p><strong>' + esc(lc.risk_summary) + "</strong></p><p>" + esc(lc.explanation) + "</p></section>" : "") +
+      '<section class="panel"><h2>Evidence records</h2>' + list.html + "</section>" +
+      '<p class="foot-note">Evidence marked <span class="ai-badge">AI</span> was found or classified by the Evidence Researcher, a language model. Assessment support only, not engineering approval.</p>';
+    const target = q.get("ev") && document.getElementById("ev-" + q.get("ev"));
+    if (target) window.setTimeout(() => flashRecord(target), 60);
   }
 
   /* ---------- saved runs (live mode) ---------- */
@@ -826,7 +983,8 @@
     list.innerHTML = runs.length ? runs.map((x) => {
       const id = encodeURIComponent(x.run_id);
       const go = x.state === "complete"
-        ? '<a class="btn btn-secondary btn-sm" href="#/results?run=' + id + '">Open results</a>' +
+        ? '<a class="btn btn-secondary btn-sm" href="#/dashboard?run=' + id + '">Dashboard</a>' +
+          '<a class="btn btn-quiet btn-sm" href="#/results?run=' + id + '">Results</a>' +
           (x.has_report ? '<a class="btn btn-quiet btn-sm" href="api/runs/' + id + '/report" target="_blank" rel="noopener">Report</a>' : "")
         : x.state === "running" || x.state === "queued" ? '<a class="btn btn-secondary btn-sm" href="#/upload?watch=' + id + '">Show progress</a>' : "";
       const facts = [esc(new Date(x.created_at).toLocaleString()),
@@ -900,6 +1058,26 @@
       (a.limitations.length ? '<p class="subhead">Limits</p><ul class="plain">' + a.limitations.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ul>" : "") + "</div>";
   }
 
+  const EVIDENCE_SHORT = 2;
+  const evidenceHref = (lineId, evId) => withRun("#/evidence", ["line=" + encodeURIComponent(lineId)].concat(evId ? "ev=" + encodeURIComponent(evId) : []));
+
+  // Every evidence record of a line, in full: sources, dates and limits.
+  function evidenceList(r) {
+    const p = r.p, lc = p.lifecycle.value, c = p.candidates;
+    const byId = {};
+    const evid = p.evidence.concat(p.lifecycle.evidence || [], c.evidence || []).filter((e) => (byId[e.evidence_id] ? false : (byId[e.evidence_id] = e)));
+    const ai = lc ? aiIds(lc) : [];
+    const setLevel = lc ? lc.evidence_ids : [];
+    return { evid: evid, html: evid.length
+      ? '<ol class="evid">' + evid.map((e) =>
+        '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" + (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") +
+        (setLevel.indexOf(e.evidence_id) >= 0 ? '<span class="set-level">Set the risk level</span>' : "") + '<span class="claim">' + esc(e.claim) + "</span>" +
+        '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · retrieved " + esc(e.retrieved_at) + (fmtDate(e.published_on) ? " · published " + esc(e.published_on) : "") + (fmtDate(e.effective_on) ? " · effective " + esc(e.effective_on) : "") + "</span>" +
+        '<span class="src">' + sourceHtml(e.source_locator) + "</span>" +
+        e.limitations.map((l) => '<span class="lim">Limit: ' + esc(l) + "</span>").join("") + "</li>").join("") + "</ol>"
+      : '<p class="muted">No evidence was gathered for this line.</p>' };
+  }
+
   function drawerHtml(r, idx, total) {
     const p = r.p;
     const idv = p.identity.value;
@@ -944,12 +1122,14 @@
       repl = '<p class="muted">' + (r.cv.plain ? "No replacement needed while the lifecycle is active." : "Not attempted: " + (p.lifecycle.issues[0] ? esc(p.lifecycle.issues[0].message) : "an earlier step did not complete.")) + "</p>";
     }
 
+    // The drawer keeps evidence short: the first records, one line each, and a link to the full page.
+    const shown = evid.slice(0, EVIDENCE_SHORT);
     const evidence = evid.length
-      ? '<ol class="evid">' + evid.map((e) =>
+      ? '<ul class="evid evid-short">' + shown.map((e) =>
         '<li id="ev-' + esc(e.evidence_id) + '"><span class="eid">' + esc(e.evidence_id) + "</span>" + (ai.indexOf(e.evidence_id) >= 0 ? AI_BADGE : "") + '<span class="claim">' + esc(e.claim) + "</span>" +
-        '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · retrieved " + esc(e.retrieved_at) + (fmtDate(e.published_on) ? " · published " + esc(e.published_on) : "") + (fmtDate(e.effective_on) ? " · effective " + esc(e.effective_on) : "") + "</span>" +
-        '<span class="src">' + sourceHtml(e.source_locator) + "</span>" +
-        e.limitations.map((l) => '<span class="lim">Limit: ' + esc(l) + "</span>").join("") + "</li>").join("") + "</ol>"
+        '<span class="src">' + esc(e.publisher || "Unknown publisher") + " · " + esc(e.published_on || e.retrieved_at) + "</span></li>").join("") + "</ul>" +
+        '<a class="btn btn-secondary btn-sm ev-more" href="' + evidenceHref(r.id) + '">' +
+        (evid.length > shown.length ? "See all " + evid.length + " evidence records" : "Open the evidence page") + icon("arrow") + "</a>"
       : '<p class="muted">No evidence was gathered for this line.</p>';
 
     const issues = r.issues.length
@@ -1091,10 +1271,15 @@
       if (ref) {
         e.preventDefault();
         const li = document.getElementById("ev-" + ref.dataset.ev);
-        if (li) { li.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" }); li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); }
+        if (li) flashRecord(li);
+        else if (R.open) location.hash = evidenceHref(R.open, ref.dataset.ev);
       }
     });
     $("#scrim").addEventListener("click", () => closeDrawer(true));
+    $("#dash-body").addEventListener("pointermove", showTip);
+    $("#dash-body").addEventListener("pointerleave", () => { $("#dash-tip").hidden = true; });
+    $("#dash-body").addEventListener("focusin", showTip);
+    $("#dash-body").addEventListener("focusout", () => { $("#dash-tip").hidden = true; });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && R.open) { e.preventDefault(); closeDrawer(true); } });
     window.matchMedia("(max-width: 1279px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false); else setBackgroundInert(false); });
   }

@@ -138,14 +138,21 @@
 
   /* L05 */
   var e05 = ev("E-L05-1", "ET-X3225-25M", "End-of-life notice: the part is discontinued and no longer manufactured.", "example.invalid/mock-vendor/eol/ET-X3225-25M", "Mock Vendor end-of-life notice", "2025-12-01", "2026-03-31", []);
+  var s05 = ev("E-L05-2", "ET-X3225-25MB", "Datasheet: 25 MHz crystal, 3225 package, operating -40 to 85 °C.", "example.invalid/mock-vendor/ET-X3225-25MB/datasheet", "Mock Vendor datasheet", "2026-01-14", null, []);
+  var c05 = cand("C-L05-1", "ET-X3225-25M", "ET-X3225-25MB", "The manufacturer's named successor. Same frequency and package per the datasheet.", [s05]);
   var p5 = {
     line: line(5, 6, ["Q1", "1", "ET-X3225-25M", "CRYSTAL 25 MHz 3225", "3225"]),
     identity: identity("L05", "resolved", "ET-X3225-25M", ["ET-X3225-25M"], [], "One part number in the file, matching one catalogue entry."),
     lifecycle: lifecycle("ET-X3225-25M", "known", "Obsolete", "High", "High: the manufacturer has discontinued it. Any remaining stock is not a supported source.", "The manufacturer end-of-life notice is dated and effective 2026-03-31.", ["E-L05-1"], [e05], null,
       { ids: ["E-L05-1"], pcn: [{ evidence_id: "E-L05-1", category: "end_of_life", quote: "The part is discontinued and no longer manufactured." }] }),
     context: CONTEXT,
-    candidates: out("failed", null, [issue("operational", "source_timeout", "The replacement search stopped when the distributor source timed out. This is a failed search, not an empty result.", "L05")]),
-    assessments: {}, evidence: [e05]
+    candidates: out("complete", [c05], [], [s05]),
+    assessments: {
+      "C-L05-1": assess("C-L05-1", "compatible", "available", ["Package matches: 3225", "Temperature range covers -40 to 85 °C"], [], [],
+        "The successor matches the package and temperature range. Load capacitance is not stated, so check it against the board before use. " + notApproval,
+        ["Load capacitance"], [], activeLc("ET-X3225-25MB"))
+    },
+    evidence: [e05, s05]
   };
 
   /* L06 */
@@ -196,17 +203,22 @@
     context: CONTEXT, candidates: out("not_attempted"), assessments: {}, evidence: [e10]
   };
 
-  var rejected = issue("input", "row_cell_count", "Row 12 has 3 cells but the header defines 5. The row was not read.", "sample-bom.csv", "row 12");
-  var searchFailed = p5.candidates.issues[0];
+  /* L11 */
+  var e11 = ev("E-L11-1", "EP-C0402-100N", "Listed as in production.", "example.invalid/mock-vendor/EP-C0402-100N", "Mock Vendor product page", null, null, []);
+  var p11 = {
+    line: line(11, 12, ["C30", "2", "EP-C0402-100N", "CAP 10 nF 50 V X7R 0402", "0402"]),
+    identity: identity("L11", "resolved", "EP-C0402-100N", ["EP-C0402-100N"], [], "One part number in the file, matching one catalogue entry."),
+    lifecycle: lifecycle("EP-C0402-100N", "known", "Active", "Low", "No lifecycle risk found.", "The manufacturer product page lists the part as in production.", ["E-L11-1"], [e11]),
+    context: CONTEXT, candidates: out("not_attempted"), assessments: {}, evidence: [e11]
+  };
 
   window.MOCK_BOM_HEADERS = HEAD;
-  window.MOCK_BOM_REJECTED_ROW = { row: 12, cells: ["C30", "2", "EP-C0402-100N"] };
   window.MOCK_RUN = {
     run_id: "run-mock-0001",
     input_source: "sample-bom.csv",
-    ingestion: out("partial", null, [rejected]),
-    parts: [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10],
-    status: "partial",
-    issues: [rejected, searchFailed]
+    ingestion: out("complete", null, []),
+    parts: [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11],
+    status: "complete",
+    issues: []
   };
 })();
