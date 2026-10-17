@@ -1,4 +1,6 @@
-/* Run dashboard: tiles, Chart.js bar charts and dropdown filters for one run.
+/* Run dashboard: KPI cards (a risk category bar and two progress circles), Chart.js bar
+   charts, dropdown filters and a searchable lines table for one run. The card layout follows
+   the Tremor "Support Dashboard" template as a visual reference; no Tremor code is used.
    Pure: app.js (and the saved HTML file) hand it a model and callbacks; it never calls the
    server or reads the address bar. See .claude/skills/interactive-dashboard-builder/SKILL.md. */
 (function () {
@@ -27,7 +29,9 @@
       order: ["found", "none", "failed", "notattempted", "notneeded"],
       words: { found: "Candidates found", none: "None found", failed: "Search failed", notattempted: "Not attempted", notneeded: "Not needed" } }
   ];
-  const CHARTED = ["risk", "life", "repl"];
+  // The risk level is drawn by the category bar card, so the bar charts cover the other two.
+  const CHARTED = ["life", "repl"];
+  const RING_R = 42, RING_C = 2 * Math.PI * RING_R;
   // Status tokens belong to risk level only; the other charts are magnitudes in one hue.
   const RISK_TOKEN = { high: "--risk", unknown: "--warn", none: "--neutral", medium: "--medium", low: "--ok" };
   const ROW_PX = 34;
@@ -61,13 +65,21 @@
     }
   };
 
+  function ring(name) {
+    return '<div class="ring" role="img" data-ring="' + name + '"><svg viewBox="0 0 100 100" aria-hidden="true">' +
+      '<circle class="ring-track" cx="50" cy="50" r="' + RING_R + '"/>' +
+      '<circle class="ring-arc" cx="50" cy="50" r="' + RING_R + '" stroke-dasharray="' + RING_C.toFixed(2) + '" style="stroke-dashoffset:' + RING_C.toFixed(2) + '"/></svg>' +
+      '<span class="ring-val"></span></div>';
+  }
+
   function mount(host, model, opts) {
     opts = opts || {};
     const linkFor = opts.linkFor || (() => null);
     const all = model.rows;
     const filters = { risk: "", life: "", identity: "", repl: "" };
     const charts = {};
-    const table = { key: "risk", dir: -1, page: 0 };
+    const table = { key: "risk", dir: -1, page: 0, q: "" };
+    const riskDim = DIMENSIONS[0];
     // Categories each dimension offers: those present in the run (risk keeps all).
     const offered = {};
     DIMENSIONS.forEach((d) => { offered[d.key] = d.order.filter((k) => d.keepZeros || all.some((r) => r[d.key].key === k)).map((k) => category(all, d, k)); });
@@ -81,17 +93,32 @@
       (opts.onSave ? '<button type="button" class="btn btn-secondary btn-sm dash-save" data-save>Save as HTML</button>' : "") +
       "</div>" +
       '<p class="dash-save-status" role="status" aria-live="polite"></p>' +
-      '<div class="tiles"></div>' +
+      '<dl class="kpis">' +
+        '<div class="kpi"><dt>Lines by risk level</dt><dd class="kpi-big"><span data-k="total"></span><span class="kpi-of" data-k="of"></span></dd>' +
+          '<div class="cbar" role="img" data-k="cbar">' + offered.risk.map((c) => '<button type="button" class="cbar-seg fill-' + c.t + '" data-pick="risk:' + c.key + '" aria-label="' + esc(c.l) + '"></button>').join("") + "</div>" +
+          '<ul class="kpi-legend">' + offered.risk.map((c) => '<li><button type="button" class="kpi-key" data-pick="risk:' + c.key + '" aria-pressed="false"><span class="kpi-pct" data-pct="' + c.key + '"></span>' +
+            '<span class="kpi-word"><span class="sw fill-' + c.t + '" aria-hidden="true"></span>' + esc(c.l) + ' <span class="muted" data-n="' + c.key + '"></span></span></button></li>').join("") + "</ul></div>" +
+        '<div class="kpi"><dt>Part identity</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
+          '<button type="button" class="kpi-stat" data-pick="identity:resolved" aria-pressed="false"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>Resolved</span><span class="kpi-num" data-k="idOk"></span></button>' +
+          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-track" aria-hidden="true"></span>Not resolved</span><span class="kpi-num" data-k="idBad"></span><span class="kpi-sub" data-k="idWhy"></span></div>' +
+          "</dd>" + ring("id") + "</div></div>" +
+        '<div class="kpi"><dt>Replacement coverage</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
+          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>At risk, candidates found</span><span class="kpi-num" data-k="covOk"></span></div>' +
+          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-track" aria-hidden="true"></span>At risk, none yet</span><span class="kpi-num" data-k="covBad"></span></div>' +
+          "</dd>" + ring("cov") + '</div><p class="kpi-sub" data-k="covNote"></p></div>' +
+      "</dl>" +
       '<div class="dash-grid">' + CHARTED.map((k) => {
         const d = DIMENSIONS.find((x) => x.key === k);
         return '<section class="panel chart-panel" data-chart="' + k + '"><h2>' + esc(d.title) + '</h2><p class="panel-sub">' + esc(d.sub) + "</p>" +
           '<div class="chart-box"><canvas role="img"></canvas></div><table class="sr-only"><caption>' + esc(d.title) + '</caption><thead><tr><th scope="col">Category</th><th scope="col">Lines</th></tr></thead><tbody></tbody></table></section>';
       }).join("") + "</div>" +
       '<section class="panel"><h2>Needs attention</h2><p class="panel-sub">High risk first, then Medium, within the filters above.</p><div data-attn></div></section>' +
-      '<section class="panel"><h2>Lines</h2><p class="panel-sub">Every line within the filters. Select a column to sort.</p><div class="dash-table-wrap"><table class="dash-table"><thead><tr></tr></thead><tbody></tbody></table></div>' +
+      '<section class="panel"><div class="table-head"><div><h2>Lines</h2><p class="panel-sub">Every line within the filters. Select a column to sort' + (linkFor("line", "") ? ", or a line to open its evidence" : "") + ".</p></div>" +
+        '<div class="search dash-search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="dash-q" placeholder="Search lines or part numbers" aria-label="Search lines or part numbers" autocomplete="off"></div></div><div class="dash-table-wrap"><table class="dash-table"><thead><tr></tr></thead><tbody></tbody></table></div>' +
       '<div class="dash-pager"><p class="dash-page-n"></p><button type="button" class="btn btn-quiet btn-sm" data-page="-1">Previous</button><button type="button" class="btn btn-quiet btn-sm" data-page="1">Next</button></div></section>' +
       '<section class="panel"><h2>Run notices</h2><div data-notices></div></section>' +
-      (model.meta.date ? '<p class="dash-asof">Data as of ' + esc(model.meta.date) + " · run " + esc(model.meta.runId) + "</p>" : "");
+      (model.meta.date ? '<p class="dash-asof">Data as of ' + esc(model.meta.date) + " · run " + esc(model.meta.runId) + "</p>" : "") +
+      '<div class="dash-tip" role="tooltip" hidden></div>';
 
     const $ = (sel) => host.querySelector(sel);
     const shown = () => all.filter((r) => Object.keys(filters).every((k) => !filters[k] || r[k].key === filters[k]));
@@ -103,24 +130,52 @@
       return offered[dim.key].map((c) => Object.assign({ n: n[c.key] }, c));
     }
 
-    function tile(label, value, sub, href) {
-      const inner = '<span class="tile-label">' + esc(label) + '</span><span class="tile-value">' + value + "</span>" + (sub ? '<span class="tile-sub">' + sub + "</span>" : "");
-      return href ? '<a class="tile" href="' + esc(href) + '">' + inner + "</a>" : '<div class="tile">' + inner + "</div>";
+    const set = (k, text) => { host.querySelector('[data-k="' + k + '"]').textContent = text; };
+    const share = (n, total) => pct(n, total) + "%";
+
+    // A progress circle: a track and an arc whose length is the share, the share written inside.
+    function setRing(name, n, total, tip) {
+      const el = host.querySelector('[data-ring="' + name + '"]');
+      const none = !total;
+      el.querySelector(".ring-arc").style.strokeDashoffset = String(RING_C * (1 - (none ? 0 : n / total)));
+      el.querySelector(".ring-val").textContent = none ? "–" : share(n, total);
+      el.setAttribute("aria-label", tip);
+      el.dataset.tip = tip;
     }
 
-    function renderTiles(rows) {
+    function renderKpis(rows) {
+      const total = rows.length;
+      set("total", total);
+      set("of", total === all.length ? lines(total).replace(/^\d+ /, "") : "of " + lines(all.length));
+      // Category bar: one segment per risk level, widths by count, 2px gaps between them.
+      const risk = counts(rows, riskDim);
+      risk.forEach((c) => {
+        const seg = host.querySelector('.cbar-seg[data-pick="risk:' + c.key + '"]');
+        seg.style.flexGrow = String(c.n);
+        seg.hidden = !c.n;
+        seg.dataset.tip = c.l + ": " + c.n + " of " + lines(total) + " (" + share(c.n, total) + ")";
+        seg.classList.toggle("is-dim", !!filters.risk && filters.risk !== c.key);
+        host.querySelector('[data-pct="' + c.key + '"]').textContent = share(c.n, total);
+        host.querySelector('[data-n="' + c.key + '"]').textContent = "· " + c.n;
+        host.querySelector('.kpi-key[data-pick="risk:' + c.key + '"]').setAttribute("aria-pressed", String(filters.risk === c.key));
+      });
+      host.querySelector('[data-k="cbar"]').setAttribute("aria-label", "Lines by risk level: " + risk.map((c) => c.l + " " + c.n).join(", ") + ".");
+      // Identity ring: share of lines that name one part number.
       const by = (k, v) => rows.filter((r) => r[k].key === v).length;
-      const high = by("risk", "high"), medium = by("risk", "medium");
-      const found = rows.filter((r) => r.repl.key === "found");
-      const nCands = found.reduce((n, r) => n + r.repl.candidates, 0);
-      const nCompatible = found.filter((r) => r.repl.compatible).length;
-      const filtered = rows.length !== all.length;
-      $(".tiles").innerHTML =
-        tile("Lines", rows.length, filtered ? "of " + all.length + " in the run" : (model.meta.notices.length ? model.meta.notices.length + (model.meta.notices.length === 1 ? " notice" : " notices") : "No notices"), linkFor("filter", "all")) +
-        tile("At lifecycle risk", high + medium, high + " High · " + medium + " Medium", linkFor("filter", "risk")) +
-        tile("Unknown or not assessed", by("risk", "unknown") + by("risk", "none"), "No source states the level", linkFor("filter", "uncertain")) +
-        tile("Identity problems", by("identity", "ambiguous") + by("identity", "unresolved"), "Ambiguous or unresolved part numbers", linkFor("filter", "identity")) +
-        tile("Replacement candidates", nCands, lines(found.length) + " · " + nCompatible + " with a compatible candidate", null);
+      const ok = by("identity", "resolved"), amb = by("identity", "ambiguous"), unres = by("identity", "unresolved"), unsup = by("identity", "unsupported");
+      set("idOk", share(ok, total) + " · " + ok);
+      set("idBad", share(total - ok, total) + " · " + (total - ok));
+      set("idWhy", [amb ? amb + " ambiguous" : "", unres ? unres + " unresolved" : "", unsup ? unsup + " unsupported" : ""].filter(Boolean).join(" · "));
+      host.querySelector('[data-pick="identity:resolved"]').setAttribute("aria-pressed", String(filters.identity === "resolved"));
+      setRing("id", ok, total, "Resolved: " + ok + " of " + lines(total) + " (" + share(ok, total) + ")");
+      // Coverage ring: of the lines at High or Medium risk, how many have candidates.
+      const atRisk = rows.filter((r) => r.risk.key === "high" || r.risk.key === "medium");
+      const covered = atRisk.filter((r) => r.repl.key === "found").length;
+      const compatible = atRisk.filter((r) => r.repl.compatible).length;
+      set("covOk", covered);
+      set("covBad", atRisk.length - covered);
+      set("covNote", atRisk.length ? compatible + " of " + lines(atRisk.length) + " at risk " + (compatible === 1 ? "has" : "have") + " a compatible candidate." : "No line here is at High or Medium risk.");
+      setRing("cov", covered, atRisk.length, atRisk.length ? "Candidates found for " + covered + " of " + lines(atRisk.length) + " at risk (" + share(covered, atRisk.length) + ")" : "No line at High or Medium risk");
     }
 
     function fallbackBars(data, total, dim) {
@@ -129,6 +184,7 @@
     }
 
     function renderChart(key, rows) {
+      if (CHARTED.indexOf(key) < 0) return;
       const dim = DIMENSIONS.find((d) => d.key === key);
       const panel = $('[data-chart="' + key + '"]');
       const data = counts(rows, dim);
@@ -212,6 +268,8 @@
         return '<th scope="col" aria-sort="' + (on ? (table.dir === 1 ? "ascending" : "descending") : "none") + '"><button type="button" class="th-btn" data-sort="' + c.key + '">' + esc(c.label) + icon(on ? (table.dir === 1 ? "up" : "down") : "sort") + "</button></th>";
       }).join("");
       const order = new Map(all.map((r, i) => [r.id, i]));
+      const q = table.q.trim().toLowerCase();
+      if (q) rows = rows.filter((r) => (r.label + " " + r.id + " " + (r.part || "") + " " + (r.ref || "")).toLowerCase().indexOf(q) >= 0);
       const sorted = rows.slice().sort((a, b) => {
         let d;
         if (table.key === "line") d = order.get(a.id) - order.get(b.id);
@@ -225,10 +283,10 @@
       host.querySelector(".dash-table tbody").innerHTML = slice.length ? slice.map((r) => {
         const href = linkFor("line", r.id);
         const id = '<span class="line-id">' + esc(r.label) + "</span>";
-        return "<tr><td>" + (href ? '<a href="' + esc(href) + '">' + id + "</a>" : id) + "</td>" +
+        return "<tr" + (href ? ' class="is-link"' : "") + "><td>" + (href ? '<a href="' + esc(href) + '">' + id + "</a>" : id) + "</td>" +
           '<td><span class="part">' + (r.part ? esc(r.part) : '<span class="muted">No part number</span>') + "</span></td>" +
           "<td>" + st(r.risk) + "</td><td>" + st(r.life) + "</td><td>" + st(r.identity) + "</td><td>" + st(r.repl) + "</td></tr>";
-      }).join("") : '<tr><td colspan="6" class="muted">No line matches these filters.</td></tr>';
+      }).join("") : '<tr><td colspan="6" class="muted">' + (q ? "No line matches “" + esc(table.q.trim()) + "”." : "No line matches these filters.") + "</td></tr>";
       host.querySelector(".dash-page-n").textContent = sorted.length ? "Showing " + (from + 1) + "–" + (from + slice.length) + " of " + sorted.length : "";
       host.querySelector(".dash-pager").hidden = pages === 1;
       host.querySelector('[data-page="-1"]').disabled = table.page === 0;
@@ -248,7 +306,7 @@
       const any = Object.keys(filters).some((k) => filters[k]);
       $("[data-clear]").hidden = !any;
       $(".dash-count").textContent = "Showing " + rows.length + " of " + lines(all.length) + ".";
-      renderTiles(rows);
+      renderKpis(rows);
       CHARTED.forEach((k) => renderChart(k, rows));
       renderAttention(rows);
       renderTable(rows);
@@ -258,7 +316,37 @@
       const sel = e.target.closest("select[data-dim]");
       if (sel) { filters[sel.dataset.dim] = sel.value; table.page = 0; render(); }
     });
+    function pick(dim, key) {
+      filters[dim] = filters[dim] === key ? "" : key;
+      host.querySelector('select[data-dim="' + dim + '"]').value = filters[dim];
+      table.page = 0;
+      render();
+    }
+    host.addEventListener("input", (e) => {
+      if (e.target.id === "dash-q") { table.q = e.target.value; table.page = 0; renderTable(shown()); }
+    });
+    const tip = host.querySelector(".dash-tip");
+    function showTip(e) {
+      const el = e.target.closest && e.target.closest("[data-tip]");
+      if (!el || el.hidden) { tip.hidden = true; return; }
+      tip.textContent = el.dataset.tip;
+      tip.hidden = false;
+      const b = el.getBoundingClientRect();
+      const cx = e.clientX != null && e.type !== "focusin" ? e.clientX : b.left + b.width / 2;
+      const x = Math.min(Math.max(8, cx - tip.offsetWidth / 2), document.documentElement.clientWidth - tip.offsetWidth - 8);
+      tip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(Math.max(8, b.top - tip.offsetHeight - 8)) + "px)";
+    }
+    host.addEventListener("pointermove", showTip);
+    host.addEventListener("pointerleave", () => { tip.hidden = true; });
+    host.addEventListener("focusin", showTip);
+    host.addEventListener("focusout", () => { tip.hidden = true; });
+    window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+
     host.addEventListener("click", (e) => {
+      const p = e.target.closest("[data-pick]");
+      if (p) { const [dim, key] = p.dataset.pick.split(":"); pick(dim, key); return; }
+      const row = e.target.closest(".dash-table tr.is-link");
+      if (row && !e.target.closest("a")) { row.querySelector("a").click(); return; }
       if (e.target.closest("[data-clear]")) {
         Object.keys(filters).forEach((k) => { filters[k] = ""; });
         table.page = 0;
