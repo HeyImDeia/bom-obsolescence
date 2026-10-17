@@ -13,7 +13,7 @@
   let RUN = MOCK_RUN;        // the run on the results page
   let RUN_META = null;       // live mode: the server's record of that run
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const overlayMode = () => window.matchMedia("(max-width: 1099px)").matches;
+  const overlayMode = () => window.matchMedia("(max-width: 1279px)").matches;
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -1082,7 +1082,7 @@
     });
     $("#scrim").addEventListener("click", () => closeDrawer(true));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && R.open) { e.preventDefault(); closeDrawer(true); } });
-    window.matchMedia("(max-width: 1099px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false); else setBackgroundInert(false); });
+    window.matchMedia("(max-width: 1279px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false); else setBackgroundInert(false); });
   }
 
   /* ---------- init ---------- */

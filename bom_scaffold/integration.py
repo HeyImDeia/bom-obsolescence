@@ -202,7 +202,7 @@ Progress = Callable[[str, int, int], None]
 def coordinate_bom(
     source_locator: str, context: AssessmentContext,
     *, alternative_finder: AlternativeFinder | None = None,
-    vendor_sources: VendorSources | None = None,
+    vendor_sources: "VendorSources | None" = None,
     progress: Progress | None = None,
     full_lines: bool = False,
 ) -> RunResult:
