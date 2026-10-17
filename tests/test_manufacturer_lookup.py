@@ -3,7 +3,8 @@ import copy
 import unittest
 
 from bom_scaffold.bom.ingestion import (
-    apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity,
+    apply_identity_mismatches, confirm_manufacturer, ingest_bom, lookup_answered, lookup_subject,
+    lookup_subjects, prepare_identity, settled_by_lookup,
 )
 from tests.support import CORPUS, accepted, evidence_record, issue_codes, make_line
 
@@ -115,6 +116,105 @@ class ConfirmManufacturerTests(unittest.TestCase):
         failed = confirm_manufacturer({"status": "complete"}, lookup())
         self.assertEqual((failed["status"], failed["value"], issue_codes(failed)),
                          ("failed", None, ["malformed_identity_outcome"]))
+
+
+class BracketNoteFallbackTests(unittest.TestCase):
+    """Rule 9A keeps a trailing bracket note in the candidate, so the lookup gets a fallback.
+
+    The candidate stays `BAT54C(SOT23-3)`; the second subject is `BAT54C`, asked only
+    when the first leaves the line unconfirmed. A record for the base never counts
+    against the exact subject, so a part whose real code keeps the brackets cannot be
+    confirmed by its base.
+    """
+
+    def test_a_trailing_note_gives_a_second_subject_without_it(self):
+        identity = ambiguous_line("BAT54C(SOT23-3)")
+        self.assertEqual(lookup_subjects(identity), [
+            {"kind": "mpn", "value": "BAT54C(SOT23-3)", "namespace": None},
+            {"kind": "mpn", "value": "BAT54C", "namespace": None},
+        ])
+
+    def test_a_candidate_without_a_note_gives_one_subject(self):
+        self.assertEqual(lookup_subjects(ambiguous_line()), [
+            {"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}])
+
+    def test_resolved_and_ineligible_lines_give_at_most_one_subject(self):
+        resolved = prepare_identity(make_line(
+            ["Part Number", "Manufacturer"], ["LM358DR", "Texas Instruments"],
+            [accepted("part_identifier"), accepted("manufacturer")]), [])
+        # A resolved line gives its selected identity and no fallback.
+        self.assertEqual(lookup_subjects(resolved),
+                         [{"kind": "mpn", "value": "LM358DR", "namespace": "Texas Instruments"}])
+        for outcome in (ambiguous_line("22R"), {"status": "failed"}, "not an outcome"):
+            with self.subTest(outcome=str(outcome)[:40]):
+                self.assertEqual(lookup_subjects(outcome), [])
+
+    def test_the_fallback_subject_resolves_the_line_to_the_bare_code(self):
+        identity = ambiguous_line("BAT54C(SOT23-3)")
+        record = evidence_record("ev-1", "mpn", "bat54c", "Nexperia")
+        unconfirmed = confirm_manufacturer(identity, lookup(record))
+        self.assertEqual(unconfirmed["value"]["state"], "ambiguous")
+        self.assertFalse(settled_by_lookup(unconfirmed))
+        confirmed = confirm_manufacturer(
+            identity, lookup(record), subject={"kind": "mpn", "value": "BAT54C", "namespace": None})
+        value = confirmed["value"]
+        self.assertEqual((value["state"], value["selected"]),
+                         ("resolved", {"kind": "mpn", "value": "BAT54C", "namespace": "Nexperia"}))
+        self.assertTrue(settled_by_lookup(confirmed))
+        self.assertEqual(lookup_subject(confirmed), value["selected"])
+        self.assertIn('asked for "BAT54C", the candidate "BAT54C(SOT23-3)"', value["explanation"])
+
+    def test_a_record_for_the_base_never_confirms_the_exact_subject(self):
+        identity = ambiguous_line("BAT54C(SOT23-3)")
+        confirmed = confirm_manufacturer(identity, lookup(evidence_record("ev-1", "mpn", "BAT54C", "Nexperia")))
+        self.assertEqual(confirmed["value"]["state"], "ambiguous")
+        self.assertIn("1 record(s) about other part numbers were ignored", confirmed["value"]["explanation"])
+        self.assertFalse(settled_by_lookup(confirmed))
+
+    def test_a_conflict_is_settled_and_gets_no_fallback(self):
+        identity = ambiguous_line("BAT54C(SOT23-3)")
+        confirmed = confirm_manufacturer(identity, lookup(
+            evidence_record("ev-1", "mpn", "BAT54C(SOT23-3)", "Nexperia"),
+            evidence_record("ev-2", "mpn", "BAT54C(SOT23-3)", "onsemi")))
+        self.assertEqual(confirmed["value"]["state"], "ambiguous")
+        self.assertIn("manufacturer_conflict", issue_codes(confirmed))
+        self.assertTrue(settled_by_lookup(confirmed))   # candidates > 1: no second part number settles it
+
+    def test_a_subject_the_line_does_not_offer_is_ignored(self):
+        # The public confirm may be handed a subject only from lookup_subjects, so a
+        # caller cannot resolve the line to a part number it never gave.
+        identity = ambiguous_line("BAT54C(SOT23-3)")
+        record = evidence_record("ev-1", "mpn", "SOMETHING-ELSE", "Nexperia")
+        confirmed = confirm_manufacturer(
+            identity, lookup(record), subject={"kind": "mpn", "value": "SOMETHING-ELSE", "namespace": None})
+        self.assertEqual(confirmed, identity)
+        resolved = prepare_identity(make_line(
+            ["Part Number", "Manufacturer"], ["LM358DR", "Texas Instruments"],
+            [accepted("part_identifier"), accepted("manufacturer")]), [])
+        self.assertEqual(confirm_manufacturer(resolved, lookup(evidence_record(
+            "ev-2", "mpn", "LM358DR", "STMicroelectronics"))), resolved)
+
+
+class LookupAnsweredTests(unittest.TestCase):
+    """A lookup that reached DigiKey is worth the next subject; one that never did is not."""
+
+    def test_an_answer_the_search_did_not_fail_counts(self):
+        self.assertTrue(lookup_answered(lookup()))
+        self.assertTrue(lookup_answered({
+            "status": "failed", "value": None, "evidence": [],
+            "issues": [{"kind": "operational", "code": "digikey_no_record", "message": "No record."}],
+        }))
+
+    def test_a_search_that_never_ran_does_not(self):
+        for code in ("digikey_rate_limited", "digikey_unavailable", "digikey_authentication_failed"):
+            with self.subTest(code=code):
+                self.assertFalse(lookup_answered({
+                    "status": "failed", "value": None, "evidence": [],
+                    "issues": [{"kind": "operational", "code": code, "message": "Failed."}],
+                }))
+        for other in (None, "not an outcome", {"status": "complete"}):
+            with self.subTest(other=str(other)[:30]):
+                self.assertFalse(lookup_answered(other))
 
 
 if __name__ == "__main__":

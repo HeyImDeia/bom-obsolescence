@@ -17,7 +17,9 @@ file path ──▶ ingest_bom ──────────▶ Outcome[list[Bo
                                           │    any other state: None (kept with its reason, no lookup)
                                           ▼
               Student 3: lookup_lifecycle(subject) ──▶ confirm_manufacturer (MPN-alone lookups only)
-                                                        ──▶ new Outcome[IdentityResult]: resolved or still ambiguous
+                                          │              ──▶ new Outcome[IdentityResult]: resolved or still ambiguous
+                                          └─ not settled, and lookup_subjects offers a second subject
+                                             (the MPN without bracketed notes) ──▶ asked again, once
 
 Student 3 mismatches ──▶ apply_identity_mismatches ──▶ new Outcome[IdentityResult]
 BomLine ──▶ declared_fields ──▶ {field: raw text} ──▶ Students 1 and 5 (AssessmentContext)
@@ -156,13 +158,19 @@ Candidate mismatches go to Student 4, not here.
 | `ambiguous`, every reason in the lookup-settles set (`manufacturer_not_observed`, `identifier_from_description`, `identifier_from_url`, `identifier_from_other_column`, `identifier_from_distributor_number`) | the MPN alone: `{"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}` |
 | anything else (other doubts, unresolved, unsupported, failed) | `None`: no lookup |
 
-On the corpus this gives 168 + 1,223 lookups (1,223 lines by MPN alone, 513 distinct part numbers).
+On the corpus this gives 168 + 1,154 lookups (1,154 lines by MPN alone, 490 distinct part numbers).
 
-### `confirm_manufacturer(identity, lookup)` — after an MPN-alone lookup
+### `lookup_subjects(identity)` and `settled_by_lookup(identity)` — when one lookup is not enough
 
-**Input:** the line's `Outcome[IdentityResult]`, and Student 3's `lookup_lifecycle` result (`Outcome[list[Evidence]]`). **Student 3 must put the manufacturer the distributor reports in each record's `subject.namespace`.**
+**Input:** the same `Outcome[IdentityResult]`. **Output:** an ordered list of `PartIdentity` (one, or two for a candidate with a trailing bracket note) and a bool.
 
-**Output:** a **new** outcome; the one passed in is unchanged. Only records whose `subject.value` is exactly the same MPN (after upper case / spaces) count; `LM358DRG4` does not confirm `LM358DR`.
+Rule 9A keeps a trailing bracket note in the candidate (`BAT54C(SOT23-3)`), so the exact lookup misses a part whose real ordering code is the base (`BAT54C`). Ask the first subject; when `settled_by_lookup` comes back false (still ambiguous, and still an MPN-alone subject), ask the second. The second is the same MPN without its bracketed notes and never a different part number, so pass it to `confirm_manufacturer` as `subject=` and a record for anything but exactly that value is ignored. A resolved line, or one whose lookup left a `manufacturer_conflict`, has one subject and is settled. `lookup_answered(lookup)` is the other half of the rule: a "no record" answer did reach the source, so the second subject is worth asking, while a rate limit or an outage means the search never ran and is not retried.
+
+### `confirm_manufacturer(identity, lookup, line=None, *, subject=None)` — after an MPN-alone lookup
+
+**Input:** the line's `Outcome[IdentityResult]`, Student 3's lookup result (`Outcome[list[Evidence]]`), and (optional) the `subject` that was looked up — one of `lookup_subjects`, defaulting to `lookup_subject`. **Student 3 must put the manufacturer the distributor reports in each record's `subject.namespace`.**
+
+**Output:** a **new** outcome; the one passed in is unchanged. Only records whose `subject.value` is exactly the subject looked up (after upper case / spaces) count; `LM358DRG4` does not confirm `LM358DR`, and a record for the base never confirms the bracketed candidate unless the base was the subject asked for.
 
 | Lookup result | New identity |
 |---|---|
@@ -170,7 +178,7 @@ On the corpus this gives 168 + 1,223 lookups (1,223 lines by MPN alone, 513 dist
 | Several manufacturers, exactly one matching a hint | `resolved` with that manufacturer; issue `manufacturer_from_lookup`, naming the hint. A hint is a manufacturer named in the line's manufacturer, description or value cell (when the `BomLine` is passed as the third argument), or the one an MPN prefix rule gives |
 | Several manufacturers, otherwise | still `ambiguous`, one candidate per manufacturer; issue `manufacturer_conflict` |
 | No usable record, or the lookup `failed` / `unsupported` / `not_attempted` | still `ambiguous`; issue `manufacturer_not_confirmed` |
-| Line not eligible (already resolved, or other doubts) | returned unchanged |
+| Line not eligible (already resolved, or other doubts), or a `subject` the line does not offer | returned unchanged |
 
 ```python
 subject = lookup_subject(identity)                        # {"kind": "mpn", "value": "GRM155R61H104KE19D", "namespace": None}
@@ -182,7 +190,7 @@ identity = confirm_manufacturer(identity, lookup)         # resolved, selected n
 
 | Student | Uses |
 |---|---|
-| 1 — integration | Calls `ingest_bom`, then `prepare_identity` per line; asks `lookup_subject` what to send to Student 3; after an MPN-alone lookup calls `confirm_manufacturer`; passes Student 3's mismatches to `apply_identity_mismatches`; stores the outcomes in `RunResult` / `PartResult`. |
+| 1 — integration | Calls `ingest_bom`, then `prepare_identity` per line; asks `lookup_subject` what to send to Student 3; after an MPN-alone lookup calls `confirm_manufacturer`, and asks `lookup_subjects` for the bracket-note fallback while `settled_by_lookup` is false; passes Student 3's mismatches to `apply_identity_mismatches`; stores the outcomes in `RunResult` / `PartResult`. |
 | 3 — lifecycle | Looks up every `lookup_subject` result, including MPN-alone subjects (namespace `None`), and puts the reported manufacturer in `Evidence.subject.namespace`; reports `identity_mismatches` back. **Needs Student 3's agreement:** their contract currently says the subject is always resolved. |
 | 4 — replacements | The same `selected` as `AlternativeSearchRequest.original`. |
 | 5 — checks/report | `selected` as `candidate.original`; `declared_fields(line)` for the original's package/value; `line_id` and `source_location` to link the report back to the BOM row. |

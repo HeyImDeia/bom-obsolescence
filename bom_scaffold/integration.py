@@ -16,7 +16,7 @@ from .contracts import (
 )
 from .bom.ingestion import (
     apply_identity_mismatches, confirm_manufacturer, declared_fields, ingest_bom,
-    lookup_subject, prepare_identity,
+    lookup_answered, lookup_subject, lookup_subjects, prepare_identity, settled_by_lookup,
 )
 from .lifecycle import (
     assess_lifecycle, digikey_client, lookup_lifecycle, lookup_manufacturers,
@@ -251,7 +251,7 @@ def coordinate_bom(
             identity = _resolve_from_vendor_url(identity, line, vendor, guard)
         subject = lookup_subject(identity)
         if subject is not None and subject["namespace"] is None:
-            identity = _confirmed_manufacturer(identity, subject, line, guard)
+            identity = _manufacturer_from_lookup(identity, line, guard)
             subject = lookup_subject(identity)
         if (
             subject is None
@@ -664,15 +664,50 @@ def _sentence(service: str) -> str:
 def _confirmed_manufacturer(
     identity: Outcome[IdentityResult], subject: PartIdentity, line: BomLine,
     guard: ServiceGuard,
-) -> Outcome[IdentityResult]:
-    """W2's manufacturer confirmation, or the unresolved line when DigiKey is down."""
+) -> tuple[Outcome[IdentityResult], Outcome[list[Evidence]] | None]:
+    """W2's manufacturer confirmation, or the unresolved line when DigiKey is down.
+
+    Returns the new identity and the lookup that produced it (None when the guard
+    stopped the call before it was made).
+    """
     if guard.down(DIGIKEY):
         skipped: Outcome[IdentityResult] = deepcopy(identity)
         skipped["issues"].append(guard.skipped(DIGIKEY, line))
-        return skipped
+        return skipped, None
     found = lookup_manufacturers(subject)
     guard.record(found, lookup=True)
-    return confirm_manufacturer(identity, found)
+    return confirm_manufacturer(identity, found, subject=subject), found
+
+
+def _manufacturer_from_lookup(
+    identity: Outcome[IdentityResult], line: BomLine, guard: ServiceGuard,
+) -> Outcome[IdentityResult]:
+    """Confirm the manufacturer from DigiKey, asking each lookup subject in turn.
+
+    The first subject is the candidate's own part number. When that leaves the line
+    unconfirmed, the next is the same part number with its bracketed notes removed
+    (``lookup_subjects``): rule 9A keeps a trailing note in the candidate, so the
+    exact search can miss a part whose real ordering code is the base. Each attempt
+    starts from the line's own identity, so none of an unconfirmed attempt's wording
+    carries into the one that settles it, and the last attempt is returned when none
+    does, so a failed lookup leaves the line exactly as it was.
+
+    A lookup that never reached DigiKey (a rate limit, an outage, a guard that has
+    already stopped the service) is not followed by a second call: it would only
+    fail again and count against the guard twice.
+    """
+    last: Outcome[IdentityResult] | None = None
+    answered = True
+    for subject in lookup_subjects(identity):
+        if subject["namespace"] is not None:
+            return identity
+        if last is not None and not answered:
+            break
+        last, lookup = _confirmed_manufacturer(identity, subject, line, guard)
+        answered = lookup_answered(lookup)
+        if settled_by_lookup(last):
+            break
+    return last if last is not None else identity
 
 
 # --------------------------------------------------------------------------

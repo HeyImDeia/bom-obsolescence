@@ -1243,6 +1243,51 @@ def _lookup_identity(selected: object) -> PartIdentity | None:
     }
 
 
+def lookup_subjects(identity: Outcome[IdentityResult]) -> list[PartIdentity]:
+    """The subjects to look up for this line, in order (at most two).
+
+    The first is what ``lookup_subject_for`` gives. The second is the same part
+    number with its bracketed notes removed, and only when that differs: rule 9A
+    keeps a trailing bracket note in the candidate (``BAT54C(SOT23-3)``), so the
+    exact lookup misses the part whose real ordering code is the base
+    (``BAT54C``). A caller asks the first, and asks the second only when the first
+    leaves the line unconfirmed (``settled_by_lookup``).
+
+    The second subject is never a different part number: ``confirm_with_lookup``
+    counts a lookup record only when its subject is the value actually asked for,
+    so what resolves is always a value DigiKey itself lists, never a variant this
+    code guessed. Measured live 2026-10-16: 7 of the corpus's 22 bracket-note lines
+    resolve this way, including the two JST connectors whose DigiKey code drops the
+    note (``S3B-PH-SM4-TB(LF)(SN)`` -> ``S3B-PH-SM4-TB``; DigiKey's record for the
+    base lists the bracketed code among the product's other names, so they are the
+    same product). A resolved line has one subject and no fallback.
+    """
+    subject = lookup_subject_for(identity)
+    if subject is None:
+        return []
+    if subject["namespace"] is not None:
+        return [subject]
+    base = norm_mpn(without_brackets(subject["value"]))
+    if not base or base == subject["value"]:
+        return [subject]
+    return [subject, {"kind": "mpn", "value": base, "namespace": None}]
+
+
+def settled_by_lookup(identity: Outcome[IdentityResult]) -> bool:
+    """Whether a lookup has done all it can for this line.
+
+    True when the line resolved, and true when no ``lookup_subject_for`` remains:
+    a manufacturer conflict, for instance, is not settled by another part number.
+    False keeps ``lookup_subjects`` meaningful: another subject may still settle it.
+    """
+    if not _is_outcome(identity) or identity["status"] not in ("complete", "partial"):
+        return True
+    value = identity["value"]
+    if not isinstance(value, dict):
+        return True
+    return value.get("state") == "resolved" or lookup_subject_for(identity) is None
+
+
 def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:
     """Evidence records from Student 3's lookup Outcome, or a reason they can't be used."""
     if not _is_outcome(lookup):
@@ -1257,6 +1302,26 @@ def _lookup_records(lookup: object) -> tuple[list[dict], str | None]:
             seen.add(record["evidence_id"])
             records.append(record)
     return records, None
+
+
+# DigiKey answers "no such product" with a service error carrying this code: the
+# search ran and found nothing. Any other failure means it never ran.
+NO_RECORD_CODES = frozenset({"digikey_no_record"})
+
+
+def lookup_answered(lookup: object) -> bool:
+    """Whether a manufacturer lookup reached the source and was answered at all.
+
+    A "no record" answer counts: the search ran, so asking another subject is worth
+    one more call. A rate limit, an outage or an authentication failure does not, so
+    those are not retried (the guard already counts them).
+    """
+    if not _is_outcome(lookup):
+        return False
+    if lookup["status"] != "failed":
+        return True
+    return any(isinstance(issue, dict) and issue.get("code") in NO_RECORD_CODES
+               for issue in lookup["issues"])
 
 
 def _manufacturer_hints(mpn: str, line: BomLine | None) -> dict[str, str]:
@@ -1274,10 +1339,16 @@ def _manufacturer_hints(mpn: str, line: BomLine | None) -> dict[str, str]:
 
 
 def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]],
-                        line: BomLine | None = None) -> Outcome[IdentityResult]:
+                        line: BomLine | None = None,
+                        *, subject: PartIdentity | None = None) -> Outcome[IdentityResult]:
     """Return a new identity outcome using the manufacturer named in Student 3's lookup.
 
-    Only lines that lookup_subject_for() gives with namespace None are changed.
+    Only lines that lookup_subject_for() gives with namespace None are changed, and
+    only for the subject that was actually looked up: ``subject`` defaults to
+    ``lookup_subject_for(identity)`` and is passed explicitly for the bracket-note
+    fallback of ``lookup_subjects``, so the record keys on the value that was asked
+    for and the line resolves to that value.
+
     Records count only when their subject is the exact same MPN (after norm_mpn)
     and names a manufacturer in subject.namespace. One manufacturer resolves the
     line. Several are a tie, broken when exactly one of them matches a hint (a
@@ -1290,9 +1361,19 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
             "The identity outcome given for manufacturer confirmation is not an Outcome.",
             "confirm_manufacturer:line (unknown)")]}
     result = copy.deepcopy(identity)
-    subject = lookup_subject_for(identity)
-    if subject is None or subject["namespace"] is not None:
+    candidate_subject = lookup_subject_for(identity)
+    if candidate_subject is None or candidate_subject["namespace"] is not None:
         return result   # resolved already, or not eligible for an MPN-only lookup
+    if subject is None:
+        subject = candidate_subject
+    # Only a subject this line actually offers may be confirmed: its own part number,
+    # or the same one without bracketed notes. Anything else would resolve the line to
+    # a part number it never gave.
+    permitted = {other["value"] for other in lookup_subjects(identity)}
+    if (not isinstance(subject, dict) or subject.get("kind") != "mpn"
+            or not isinstance(subject.get("value"), str) or subject["value"] not in permitted
+            or subject.get("namespace") is not None):
+        return result
 
     value = result["value"]
     assert value is not None   # lookup_subject_for gives a subject only for an identity value
@@ -1303,6 +1384,10 @@ def confirm_with_lookup(identity: Outcome[IdentityResult], lookup: Outcome[list[
 
     def note(text: str) -> None:
         value["explanation"] = f"{value.get('explanation', '')}\n{text}".lstrip("\n")
+
+    if candidate_subject["value"] != mpn:
+        note(f'The lookup asked for "{mpn}", the candidate "{candidate_subject["value"]}" '
+             "with its bracketed notes removed.")
 
     records, problem = _lookup_records(lookup)
     if problem:

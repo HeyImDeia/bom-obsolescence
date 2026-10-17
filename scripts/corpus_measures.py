@@ -42,8 +42,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from bom_scaffold.bom.ingestion import (  # noqa: E402
-    confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity,
+    confirm_manufacturer, ingest_bom, lookup_answered, lookup_subject, lookup_subjects,
+    prepare_identity, settled_by_lookup,
 )
+from bom_scaffold.bom.identity_rules import NO_RECORD_CODES  # noqa: E402
 from bom_scaffold.contracts import Evidence, IdentityResult, Outcome, PartIdentity  # noqa: E402
 
 CORPUS_DIR = Path(__file__).resolve().parents[1] / "tests" / "data" / "public_boms"
@@ -178,10 +180,10 @@ def corpus_shapes(folder: Path = CORPUS_DIR) -> dict[str, str]:
 # (an Outcome of Evidence records). The fixture tests pass a recorded DigiKey
 # response and the live script passes lookup_manufacturers; the counting here is
 # the same for both, so a live run and a fixture run are comparable.
-
+#
 # DigiKey answers "no such product" with a 404, which the client raises as a
-# service error: for this measure that is a no-record, not a failure.
-NO_RECORD_CODES = {"digikey_no_record"}
+# service error: for this measure NO_RECORD_CODES (identity_rules) is a no-record,
+# not a failure, and a lookup that did reach DigiKey is worth the next subject.
 
 
 @dataclass
@@ -254,33 +256,49 @@ def measure_lookup_confirmed(
     """Measure 4: how many lines one lookup per distinct part number confirms.
 
     Eligible lines are the ones ``lookup_subject`` gives a part number for with no
-    namespace, and identical part numbers are asked once.
+    namespace. Each line is asked the subjects ``lookup_subjects`` gives, in order:
+    its own part number, and -- only when that leaves it unconfirmed -- the same part
+    number with its bracketed notes removed. Identical part numbers are asked once,
+    and every value asked (fallbacks included) is counted once in ``queries``.
     """
     eligible = eligible_lookup_subjects(folder)
 
     answers: dict[str, Outcome[list[Evidence]]] = {}
-    for _name, _identity, subject in eligible:
+
+    def ask(subject: PartIdentity) -> Outcome[list[Evidence]]:
         if subject["value"] not in answers:
             answers[subject["value"]] = lookup(subject)
+        return answers[subject["value"]]
 
-    measures = LookupMeasures(eligible_lines=len(eligible), unique_mpns=len(answers),
-                              shapes=corpus_shapes(folder))
+    measures = LookupMeasures(eligible_lines=len(eligible), shapes=corpus_shapes(folder))
     verdicts = Counter()
     error_codes: Counter = Counter()
-    for name, identity, subject in eligible:
-        answer = answers[subject["value"]]
-        confirmed = confirm_manufacturer(identity, answer)
-        verdict = _verdict(answer, confirmed)
+    for name, identity, _subject in eligible:
+        attempts: list[tuple[PartIdentity, Outcome[list[Evidence]], Outcome[IdentityResult]]] = []
+        for subject in lookup_subjects(identity):
+            # A lookup that never reached the service is not retried with a second
+            # subject: the run does not, and it would count against the guard twice.
+            if attempts and not lookup_answered(attempts[-1][1]):
+                break
+            answer = ask(subject)
+            confirmed = confirm_manufacturer(identity, answer, subject=subject)
+            attempts.append((subject, answer, confirmed))
+            if settled_by_lookup(confirmed):
+                break
+        for subject, answer, confirmed in attempts:
+            verdict = _verdict(answer, confirmed)
+            measures.queries[subject["value"]] = verdict
+            selected = confirmed["value"]["selected"] if confirmed["value"] else None
+            if verdict == "confirmed" and selected and selected.get("namespace"):
+                measures.manufacturers[subject["value"]] = selected["namespace"]
+            if verdict == "error":
+                error_codes.update(i["code"] for i in answer["issues"]
+                                   if isinstance(i, dict) and i["kind"] == "operational")
+        verdict = _verdict(attempts[-1][1], attempts[-1][2])
         verdicts[verdict] += 1
         measures.files.setdefault(name, Counter())[verdict] += 1
-        measures.queries[subject["value"]] = verdict
-        selected = confirmed["value"]["selected"] if confirmed["value"] else None
-        if verdict == "confirmed" and selected and selected.get("namespace"):
-            measures.manufacturers[subject["value"]] = selected["namespace"]
-        if verdict == "error":
-            error_codes.update(i["code"] for i in answer["issues"]
-                               if isinstance(i, dict) and i["kind"] == "operational")
 
+    measures.unique_mpns = len(answers)
     measures.confirmed_lines = verdicts["confirmed"]
     measures.no_record_lines = verdicts["no_record"]
     measures.conflict_lines = verdicts["conflict"]

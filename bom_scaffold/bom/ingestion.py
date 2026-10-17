@@ -7,7 +7,11 @@ docs/bom-ingestion-io-contract.md; rules and limits in docs/bom-ingestion-notes.
 from .reading import declared_fields as _declared_fields
 from .reading import read_bom_file
 from ..contracts import BomLine, Evidence, IdentityResult, Outcome, PartIdentity
-from .identity_rules import apply_mismatches, confirm_with_lookup, identify_line, lookup_subject_for
+from .identity_rules import (
+    apply_mismatches, confirm_with_lookup, identify_line, lookup_subject_for,
+    lookup_subjects as _lookup_subjects, settled_by_lookup as _settled_by_lookup,
+    lookup_answered as _lookup_answered,
+)
 
 
 def ingest_bom(source_locator: str) -> Outcome[list[BomLine]]:
@@ -60,13 +64,47 @@ def lookup_subject(identity: Outcome[IdentityResult]) -> PartIdentity | None:
     return lookup_subject_for(identity)
 
 
+def lookup_subjects(identity: Outcome[IdentityResult]) -> list[PartIdentity]:
+    """The lookup subjects to try for this line, in order: the MPN, then it without
+    bracketed notes.
+
+    The second subject exists because rule 9A keeps a trailing bracket note in the
+    candidate (`BAT54C(SOT23-3)`), and the real ordering code may be the base
+    (`BAT54C`). Ask the first, then ask the second only while `settled_by_lookup`
+    is false (see `bom_scaffold.bom.identity_rules.lookup_subjects`).
+    """
+    return _lookup_subjects(identity)
+
+
+def settled_by_lookup(identity: Outcome[IdentityResult]) -> bool:
+    """Whether a lookup has done all it can for this line: it resolved, or no
+    `lookup_subject` remains (a manufacturer conflict is not settled by a second
+    part number)."""
+    return _settled_by_lookup(identity)
+
+
+def lookup_answered(lookup: object) -> bool:
+    """Whether a manufacturer lookup reached the source and was answered at all.
+
+    A "no record" answer counts, so `lookup_subjects` may ask the next subject. A
+    rate limit, an outage or an authentication failure does not: the search never
+    ran, and the service guard has counted it.
+    """
+    return _lookup_answered(lookup)
+
+
 def confirm_manufacturer(identity: Outcome[IdentityResult], lookup: Outcome[list[Evidence]],
-                         line: BomLine | None = None) -> Outcome[IdentityResult]:
+                         line: BomLine | None = None,
+                         *, subject: PartIdentity | None = None) -> Outcome[IdentityResult]:
     """Use the manufacturer named in Student 3's lookup evidence for an MPN-only lookup.
 
     Returns a new outcome. Exactly one manufacturer for the exact same MPN resolves
     the line. Several resolve it only when exactly one matches a manufacturer named
     in the line's cells (pass the BomLine) or hinted by an MPN prefix rule; otherwise
     they keep it ambiguous. None (or a failed lookup) leaves it ambiguous.
+
+    ``subject`` is the lookup subject the evidence is about; it defaults to
+    `lookup_subject` and is passed explicitly for the bracket-note fallback of
+    `lookup_subjects`, so the records key on the value that was actually asked for.
     """
-    return confirm_with_lookup(identity, lookup, line)
+    return confirm_with_lookup(identity, lookup, line, subject=subject)

@@ -600,3 +600,129 @@ two patterns and the classify branch), `tests/test_prepare_identity.py` (7 new t
 measure-2 floor), `tests/data/public_boms/README.md`, `docs/bom-ingestion-notes.md`,
 this section.
 
+## Follow-up, 2026-10-16: lookup by part number alone, without the bracket note
+
+Rule 9A keeps a trailing bracket note in the candidate (`BAT54C(SOT23-3)`,
+`CH340T(SSOP20W)`, `MISB-SWMM-5B-LF(USB_MICRO)`), because the same brackets are part
+of a real ordering code elsewhere (`S3B-PH-SM4-TB(LF)(SN)`, `FH12-5S-1SH(55)`). The
+exact lookup then misses the part whose real code is the base: the candidate goes out
+as `BAT54C(SOT23-3)`, DigiKey answers with `BAT54C`, and the exact-match rule rejects
+it. 22 corpus lines are in that shape, all `no_record` today.
+
+`lookup_subjects(identity)` now returns two subjects for such a line: the MPN, and the
+same MPN with its bracketed notes removed. The run asks the first, and asks the second
+only when the first leaves the line unconfirmed (`settled_by_lookup`), so a part that
+does confirm by its exact value is never asked twice and is never resolved to its base.
+`confirm_manufacturer` takes the subject that was asked (`subject=`) and counts a
+record only when its `subject.value` is exactly that value, so the fallback can only
+add a confirmation DigiKey itself reports for the base. A lookup that left a
+`manufacturer_conflict` is settled and gets no fallback: a second part number does not
+settle a disagreement about the first. A search that never reached DigiKey (a rate
+limit, an outage, an authentication failure) is not retried either — it would only fail
+again and count twice against the service guard — while a "no record" answer is, because
+that search did run.
+
+**Live run, 2026-10-16** (`docs/measurements/2026-10-16-lookup-confirmed-production-bracket-fallback.txt`):
+191 searches (169 values plus all 22 fallbacks), **142 of 230 eligible lines confirmed**
+(61.7%), against 135 of 230 (58.7%) before. Seven of the 22 resolve — five carry a
+package note (`TPS2376D(SO-8)`, `W25Q16BVSSIG(SO-8)`, `ESDS314DBVR(SOT-23-5)`,
+`LAN8710A-EZC(QFN32)`, `SN74LVC1G04DBVR(SOT23-5)`) and two are JST connectors
+(`S3B-PH-SM4-TB(LF)(SN)`, `BM04B-SRSS-TB(LF)(SN)`), both to JST, both `Active`). Two more
+turn into `manufacturer_conflict` (now 4), which is the fallback exposing a real
+ambiguity rather than hiding it. The other 13 stay `no_record`: the base they would need
+is not a DigiKey part number either (`CH340T`, `BAT54C`, `SY8089AAAC`, the ML20/ML40
+headers).
+
+The two JST lines are the interesting ones, and they falsified the claim this section
+first made. The earlier argument was that a part whose orderable code keeps the brackets
+"cannot be resolved by its base, because DigiKey never answers with the base for it".
+DigiKey does: `product_details("S3B-PH-SM4-TB")` answers with `ManufacturerProductNumber
+= "S3B-PH-SM4-TB"`, manufacturer JST, `Active`, and its `OtherNames` list contains
+`S3B-PH-SM4-TB(LF)(SN)` — the BOM's code — alongside `455-1750-1-ND` and the rest. So the
+base is the same product under DigiKey's own shortened code, and the BOM's exact code
+404s: `product_details("S3B-PH-SM4-TB(LF)(SN)")` is `digikey_no_record`. The guarantee is
+weaker than "cannot resolve to the wrong part" and should be stated as such: **the only
+thing that resolves is a value DigiKey lists as a product's own part number, and for the
+JST lines DigiKey's record names the BOM's code among that product's other names.** The
+residual risk is a bracketed BOM code that denotes a *different* orderable part from its
+base where the base is also a real DigiKey part number; nothing in this corpus shows one,
+and it is the same class of risk the near-match probe measures for item 1.
+
+This is a lookup-measure change, not an offline one. It spends at most one extra search
+per bracket-note line - the live script's 169 unique part numbers become at most 191 -
+and it cannot lower a measure: `lookup_subject` (measure 2) is unchanged, and the
+offline resolutions (measure 3, 696) are untouched. The live run above confirms 7 of
+the 22, taking measure 4 from 135 to 142 of 230.
+
+Files changed: `bom_scaffold/bom/identity_rules.py` (`lookup_subjects`,
+`settled_by_lookup`, `confirm_with_lookup`'s `subject`), `bom_scaffold/bom/ingestion.py`
+(the W2 wrappers), `bom_scaffold/integration.py` (`_manufacturer_from_lookup`), and
+`scripts/corpus_measures.py` and `scripts/corpus_lookup_measure.py` (the measure and
+its live script mirror the retry). Tests: `tests/test_manufacturer_lookup.py` (6),
+`tests/test_lookup_confirmed_identity.py` (2), `tests/test_integration.py` (1).
+
+## Follow-up, 2026-10-16: what a near match would cost, before loosening anything
+
+The larger prize is loosening the lookup's exact match: `_lookup_manufacturers_digikey`
+keeps only a product whose `ManufacturerProductNumber` is exactly the requested value,
+so `PMEG6020ER-115` stays unresolved against DigiKey's `PMEG6020ER`. That is a
+correctness decision, because the exact match is the one thing stopping a line
+resolving to the wrong part, so `scripts/corpus_near_match_probe.py` gathers the data
+first: one keyword search per eligible part number, printing the products returned,
+the delta from the requested value, and DigiKey's own alias fields. It shapes nothing
+and resolves nothing; `tests/test_corpus_near_match_probe.py` covers it offline.
+
+The data says there is no evidence-based near match to lean on. `OtherNames` is a
+search index over related packagings, not a same-part list: the recorded
+`keyword_search.json` has the `CC2400RTC` product carrying `-CC2400-RTB1`, which is the
+exact match for a different product in the same response, so treating an `OtherNames`
+hit as proof would resolve `CC2400-RTB1` to `CC2400RTC`. `BaseProductNumber` is a
+grouping (`CC2400`), not an orderable code. What is left is a string rule over the MPN
+delta, which is exactly where a wrong part comes from.
+
+The yield is also small. Of the vesc near-misses, only `PMEG6020ER-115` → `PMEG6020ER`
+can be derived by dropping a trailing token; the others (`GRM1885C2A150JA01`,
+`GRM39X472J50D`, `C1608X5R1C225M`, `CGA9P3X7S2A156M`, `06035C104JAT2A`,
+`ABM3B-8.0-10-1UT`) need DigiKey's value guessed, and `06035C104JAT2A` against
+`06035C104KAT2A` is a tolerance difference, not packaging. So the narrow rule is worth
+about one corpus line, and it is only safe as a fallback subject — offer the stripped
+base, ask again, and require DigiKey to answer with exactly it — never as acceptance of
+whatever the search returned.
+
+Files added: `scripts/corpus_near_match_probe.py`,
+`tests/test_corpus_near_match_probe.py` (12 tests).
+
+## Follow-up, 2026-10-16: Digi-Key numbers, and how many lines they would actually recover
+
+`scripts/corpus_distributor_probe.py` measures the other deterministic win:
+`DigiKeyClient.product_details()` accepts a Digi-Key part number as readily as an MPN and
+answers with `ManufacturerProductNumber` and `Manufacturer`, so the catalogue
+cross-reference `distributor_numbers.py` says is not built is one call on the client
+every resolved line already uses. It shapes nothing and resolves nothing; the dry run
+lists the numbers, `--live` asks about them, and
+`tests/test_corpus_distributor_probe.py` covers it offline.
+
+The handoff's size was wrong by a factor of thirty, and the useful part is smaller than
+that. **234 corpus lines carry a Digi-Key number**, not 7, over 185 distinct numbers —
+but only **8 of those lines are `distributor_only`**, with no part number of their own,
+which is the only bucket where a number can add an identity. All 8 are in
+`chipwhisperer-openadc-bom.xlsx`, over 8 distinct numbers (13 lines carry them). The
+other 226 lines already have an MPN, so resolving their number adds nothing to measure 3
+or measure 4; `--all` spends 185 calls to confirm that.
+
+Two of the eight are not `-ND` at all — the Digi-Key column holds `C1608X5R0J106K`, a TDK
+MPN — so the probe covers "a Digi-Key column can hold an MPN" as well as the `-ND` shape.
+Budget: 8 product-details calls to measure, and the same 8 calls in a real run to
+recover them.
+
+**Run live 2026-10-16: 7 of the 8 recover, and 7 `distributor_only` lines would resolve
+(11 lines carry those numbers).** Three of the seven come back with something to act on
+rather than just a resolution: `445-4924-1-ND` → `C1005X7R1E102K050BA` (TDK, *Not For New
+Designs*), `587-1099-1-ND` → `LMK107SD183JA-T` (Taiyo Yuden, *NRND*), and
+`RHM1.00KCDCT-ND` → `MCR01MRTF1001` (Rohm, *Discontinued at DigiKey*). The one miss is
+`C1608X5R0J106K`, a Digi-Key column holding an abbreviated TDK code — the near-match
+problem, not a distributor-number problem.
+
+Files added: `scripts/corpus_distributor_probe.py`,
+`tests/test_corpus_distributor_probe.py` (7 tests).
+

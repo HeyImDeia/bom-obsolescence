@@ -1,0 +1,228 @@
+# Live DigiKey lookup measurement, production (api.digikey.com), 2026-10-16.
+# Output of:  python scripts/corpus_lookup_measure.py --live
+# It is the record behind docs/ingestion-branch-comparison.md, section
+# "Follow-up, 2026-10-16: lookup by part number alone, without the bracket note":
+# 230 eligible lines, 191 searches (169 part numbers, 22 bracket-note fallbacks),
+# 142 confirmed, 84 no_record, 4 conflict, 0 error.
+# Read it next to 2026-10-16-lookup-confirmed-production.txt, which is the same
+# run before the bracket-note fallback existed: 135 of 230 confirmed, 169 searches.
+# This is a measurement, not a fixture and not a test expectation; no test reads it.
+# One alteration when it was added to the repository: the Windows console mangled
+# the umlaut in "Würth Elektronik" in the captured bytes, and it is written
+# correctly here. Nothing else is changed.
+date: 2026-10-16T13:14:15+00:00
+corpus: D:\GitHub\bom-obsolescence\tests\data\public_boms
+environment: production (api.digikey.com)
+eligible BOM Lines: 230; unique part numbers: 169
+cache: one DigiKey client and its OAuth token are reused for the run; product searches are not cached, so each unique part number is one request (plus a bracket-note fallback for a line the first search does not confirm)
+
+Measure 4: lookup-confirmed identity: 142 of 230 eligible BOM Lines resolved
+  unique part numbers asked: 191
+  confirmed 142, no_record 84, conflict 4, error 0, other 0
+  chipwhisperer-openadc-bom.xlsx: confirmed 1, no_record 11
+  hackrf-jellybean-bom.ods: confirmed 74
+  libresolar-mppt-2420-hc-bom.csv: confirmed 1, no_record 1
+  mch2022-badge-bom.csv: no_record 6
+  odrive-v3.4-24v-bom.csv: confirmed 21, no_record 1
+  olimex-a20-lime2-rev-m-bom.ods: confirmed 2, conflict 1, no_record 31
+  olimex-esp32-poe-rev-l-bom.ods: confirmed 4, conflict 2, no_record 18
+  open-book-c1-bom.csv: confirmed 13, no_record 2
+  pocketbeagle-bom.csv: confirmed 2, no_record 1
+  vesc-bldc-4.12-bom.ods: confirmed 24, conflict 1, no_record 13
+  part number and manufacturer columns: confirmed 15, no_record 20
+  part-number column, no manufacturer: confirmed 6, conflict 3, no_record 49
+  no part-number column, candidates recovered: confirmed 121, conflict 1, no_record 15
+  confirmed  434351045816  (Würth Elektronik)
+  confirmed  AD8418WBRZ  (Analog Devices)
+  confirmed  B3B-PH-K  (JST)
+  confirmed  BLM21PG221SN1D  (Murata)
+  confirmed  BM04B-SRSS-TB  (JST)
+  confirmed  CL21B105KAFNNNE  (Samsung Electro-Mechanics)
+  confirmed  CL31B106KQHNFNE  (Samsung Electro-Mechanics)
+  confirmed  DMG3415U-7  (Diodes)
+  confirmed  DRV8302DCA  (Texas Instruments)
+  confirmed  ERJ-3EKF1202V  (Panasonic)
+  confirmed  ERJ-3EKF1603V  (Panasonic)
+  confirmed  ERJ-3EKF1803V  (Panasonic)
+  confirmed  ERJ-3EKF3603V  (Panasonic)
+  confirmed  ERJ-3EKF3902V  (Panasonic)
+  confirmed  ERJ-3EKF5603V  (Panasonic)
+  confirmed  ERJ-3GEY0R00V  (Panasonic)
+  confirmed  ERJ-3GEYJ101V  (Panasonic)
+  confirmed  ERJ-3GEYJ103V  (Panasonic)
+  confirmed  ERJ-3GEYJ153V  (Panasonic)
+  confirmed  ERJ-3GEYJ182V  (Panasonic)
+  confirmed  ERJ-3GEYJ333V  (Panasonic)
+  confirmed  ERJ-3GEYJ471V  (Panasonic)
+  confirmed  ESDS314DBVR  (Texas Instruments)
+  confirmed  GD25Q16CTIGR  (Gigadevice Singapore PTE)
+  confirmed  GRM1885C1H100JA01D  (Murata)
+  confirmed  GRM1885C1H101JA01D  (Murata)
+  confirmed  GRM1885C1H220JA01D  (Murata)
+  confirmed  GRM1885C1H222JA01D  (Murata)
+  confirmed  GRM1885C1H271JA01D  (Murata)
+  confirmed  GRM1885C1H470JA01D  (Murata)
+  confirmed  GRM1885C2A820JA01D  (Murata)
+  confirmed  GRM188R61C225KE15D  (Murata)
+  confirmed  GRM188R71C104KA01D  (Murata)
+  confirmed  GRM188R71H104KA93D  (Murata)
+  confirmed  GRM188R71H223KA01D  (Murata)
+  confirmed  GRM219R6YA475KA73D  (Murata)
+  confirmed  GRM21BR61A106KE19L  (Murata)
+  confirmed  IRFS7530TRL7PP  (Infineon)
+  confirmed  JS102011SAQN  (C&K)
+  confirmed  LAN8710A-EZC  (Microchip)
+  confirmed  LP3985IM5-3.0  (Texas Instruments)
+  confirmed  LTST-C191KGKT  (Lite-On)
+  confirmed  LTST-C191KRKT  (Lite-On)
+  confirmed  MBR140SFT1G  (onsemi)
+  confirmed  MEM2075-00-140-01-A  (GCT)
+  confirmed  NCP15XH103F03RC  (Murata)
+  confirmed  NCP18XH103F03RB  (Murata)
+  confirmed  RC0603FR-0710KL  (Yageo)
+  confirmed  RC0603FR-07120RL  (Yageo)
+  confirmed  RC0603FR-0718KL  (Yageo)
+  confirmed  RC0603FR-071KL  (Yageo)
+  confirmed  RC0603FR-07220KL  (Yageo)
+  confirmed  RC0603FR-0722RL  (Yageo)
+  confirmed  RC0603FR-072R2L  (Yageo)
+  confirmed  RC0603FR-073K3L  (Yageo)
+  confirmed  RC0603FR-0747KL  (Yageo)
+  confirmed  RC0805JR-071KL  (Yageo)
+  confirmed  RCLAMP0524P  (GOODWORK)
+  confirmed  RK73H1JTTD1000F  (KOA Speer)
+  confirmed  RK73H1JTTD1002F  (KOA Speer)
+  confirmed  RK73H1JTTD1004F  (KOA Speer)
+  confirmed  RK73H1JTTD1502F  (KOA Speer)
+  confirmed  RK73H1JTTD1802F  (KOA Speer)
+  confirmed  RK73H1JTTD2201F  (KOA Speer)
+  confirmed  RK73H1JTTD2203F  (KOA Speer)
+  confirmed  RK73H1JTTD22R0F  (KOA Speer)
+  confirmed  RK73H1JTTD3301F  (KOA Speer)
+  confirmed  RK73H1JTTD4R70F  (KOA Speer)
+  confirmed  RMCF1206JT10K0  (Stackpole)
+  confirmed  S3B-PH-SM4-TB  (JST)
+  confirmed  SC0918  (Raspberry Pi)
+  confirmed  SDR0805-220ML  (Bourns)
+  confirmed  SN65HVD232DR  (Texas Instruments)
+  confirmed  SN74LVC1G04DBVR  (Texas Instruments)
+  confirmed  SN74LVC1G07DCKR  (Texas Instruments)
+  confirmed  STM32F405RGT6  (STMicroelectronics)
+  confirmed  TC2117-3.3VDBTR  (Microchip)
+  confirmed  TL1107AF180WQ  (E-Switch)
+  confirmed  TMK107B7224KA-T  (Taiyo Yuden)
+  confirmed  TPS2376D  (Texas Instruments)
+  confirmed  TPSB107K006R0400  (AVX)
+  confirmed  UMK316BBJ106ML-T  (Taiyo Yuden)
+  confirmed  UX60R-MB-5ST  (Hirose Electric)
+  confirmed  W25Q16BVSSIG  (Winbond)
+  confirmed  WSLP27261L000FEA  (Vishay)
+  conflict   BAT54C
+  conflict   BC817-40
+  conflict   SMAJ5.0A
+  conflict   SMBJ16A
+  no_record  06035C104JAT2A
+  no_record  1N4148/SOD80C
+  no_record  1N5819S4
+  no_record  1N5819S4(SOD-123)
+  no_record  1N5822/SS34/SMA
+  no_record  24LCXX
+  no_record  ABM3B-8.0-10-1UT
+  no_record  AD8331
+  no_record  AD9215BRUZ
+  no_record  AP1231-33
+  no_record  AXP209
+  no_record  BAT54C(SOT23-3)
+  no_record  BC817-40(SOT23)
+  no_record  BL4054B-42TPRN
+  no_record  BL4054B-42TPRN(SOT23-5)
+  no_record  BM04B-SRSS-TB(LF)(SN)
+  no_record  C1608X5R1C225M
+  no_record  CGA9P3X7S2A156M
+  no_record  CH340T
+  no_record  CH340T(SSOP20W)
+  no_record  CON2DW02R
+  no_record  CON2HN1X2
+  no_record  CON3HN1X3
+  no_record  CPOL-EUE2.5-6.3
+  no_record  D-MLL-41
+  no_record  DW02S
+  no_record  EEEFP1E471AP
+  no_record  ESDS314DBVR(SOT-23-5)
+  no_record  ESP-PSRAM64H
+  no_record  ESP32-WROVER
+  no_record  ESP32-WROVER-E
+  no_record  FSMD035
+  no_record  GDEW042T2
+  no_record  GRM1885C2A150JA01
+  no_record  GRM18F51H223ZA01D
+  no_record  GRM18R71H682KA01J
+  no_record  GRM39C121J50
+  no_record  GRM39X222J50D
+  no_record  GRM39X472J50D
+  no_record  HC49/STEST
+  no_record  HDMI-MC34931HDMI-SWM-19-OLD
+  no_record  ICE40UP5K-SG48ITR
+  no_record  IF25MA
+  no_record  INDUCTOR0603
+  no_record  IT1185AU2
+  no_record  JUMPER-3PTH
+  no_record  KSZ9031RNX
+  no_record  LAN8710A-EZC(QFN32)
+  no_record  LBQ39GN1P1351
+  no_record  LM1117
+  no_record  LMUN2211LT1G
+  no_record  LMUN2211LT1G(SOT-23)
+  no_record  LTC3200ES6
+  no_record  MC-306CM7V-T1A
+  no_record  MISB-SWMM-5B-LF
+  no_record  MISB-SWMM-5B-LF(USB_MICRO)
+  no_record  ML20GPH127SMT-02X10
+  no_record  ML20GPH127SMT-02X10(PA-V16X-2X10-LF)
+  no_record  ML40-GPH127SMT-02X20
+  no_record  ML40-GPH127SMT-02X20(PA-V16X-2X20-LF)
+  no_record  N-MOS+DIODBSS138
+  no_record  N-MOS+DIODBSS138(SOT23-3)
+  no_record  NA/R0402
+  no_record  OSO-BOOK-C2-01
+  no_record  P-B-V-10-LF
+  no_record  P-MOS+DIODIRLML6402
+  no_record  PINHD-1X2/90
+  no_record  PINHD-2X3
+  no_record  PMEG6020ER-115
+  no_record  Q12MHZ/20PF/10PPM/4P/3.2X2.5MM
+  no_record  RCLAMP0524PTEST
+  no_record  RESETMCP130T-300-I/TT
+  no_record  RJP-003TC1
+  no_record  RJP-003TC1(LPJ4112CNL)
+  no_record  RR08P274D
+  no_record  RR08Q33D
+  no_record  RR08Q36D
+  no_record  S3B-PH-SM4-TB(LF)(SN)
+  no_record  SCHOTKKY7.62SS-1N5819
+  no_record  SCHOTKKY7.62SS-1N5819(S4SOD-123)
+  no_record  SCHOTKKY7.62SS2
+  no_record  SJ2W5
+  no_record  SMAJ58A/SMA
+  no_record  SN74LVC1G04DBVR(SOT23-5)
+  no_record  STM32
+  no_record  STM32F4
+  no_record  SY6280
+  no_record  SY7208
+  no_record  SY8008
+  no_record  SY8089AAAC
+  no_record  SY8089AAAC(SOT23-5)
+  no_record  TC1-1T
+  no_record  TFC-9P-1.7H
+  no_record  TFC-9P-1.7H(ATFFS150A01BR016)
+  no_record  TPS2376D(SO-8)
+  no_record  TSW34-W16PR-220-LF/SIDE
+  no_record  TX4138
+  no_record  TX4138(ESOIC-8)
+  no_record  USB-SUWH-4A-LF
+  no_record  VDA2710NTA
+  no_record  W25Q16BVSSIG(SO-8)
+  no_record  WPM2015-3/TR
+
+requests made: 191 for 191 unique part numbers
+The offline measures and the guard constants in tests/test_public_corpus.py are unchanged by this run.

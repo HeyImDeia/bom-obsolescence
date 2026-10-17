@@ -19,7 +19,9 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from bom_scaffold.bom.ingestion import confirm_manufacturer, ingest_bom, lookup_subject, prepare_identity
+from bom_scaffold.bom.ingestion import (
+    confirm_manufacturer, ingest_bom, lookup_subject, lookup_subjects, prepare_identity,
+)
 from bom_scaffold.clients.digikey import DigiKeyClient
 from bom_scaffold.lifecycle.service import _lookup_manufacturers_digikey
 from scripts.corpus_measures import eligible_lookup_subjects, measure_lookup_confirmed
@@ -198,6 +200,22 @@ class LookupConfirmedIdentityTests(unittest.TestCase):
         confirmed = confirm_manufacturer(prepare_identity(part_line("LM358DR"), []), lookup)
         self.assertStillAmbiguous(confirmed, "manufacturer_not_confirmed")
 
+    def test_a_bracket_note_is_looked_up_again_without_it(self):
+        # The exact search for 'LM358DR(SO-8)' is answered by nothing; the fallback
+        # subject 'LM358DR' is answered by the recorded two-manufacturer fixture, and
+        # the prefix rule picks Texas Instruments. The line resolves to the bare code.
+        identity = prepare_identity(part_line("LM358DR(SO-8)"), [])
+        self.assertEqual([subject["value"] for subject in lookup_subjects(identity)],
+                         ["LM358DR(SO-8)", "LM358DR"])
+        lookup = search("LM358DR", fixture("keyword_search_two_manufacturers.json"))
+        confirmed = confirm_manufacturer(
+            identity, lookup, subject={"kind": "mpn", "value": "LM358DR", "namespace": None})
+        value = confirmed["value"]
+        self.assertEqual(value["state"], "resolved")
+        self.assertEqual(value["selected"],
+                         {"kind": "mpn", "value": "LM358DR", "namespace": "Texas Instruments"})
+        self.assertIn('asked for "LM358DR", the candidate "LM358DR(SO-8)"', value["explanation"])
+
     def test_a_service_failure_is_reported_and_not_guessed(self):
         cases = [
             (HTTPError("https://api.digikey.com/x", 429, "limited", None, None), "digikey_rate_limited"),
@@ -245,6 +263,40 @@ class LookupMeasureTests(unittest.TestCase):
                          {"CC2400-RTB1": "confirmed", "W4-NO-SUCH-PART-0000": "no_record",
                           "1N5819": "conflict", "ERROR-1234": "error"})
         self.assertEqual(measures.manufacturers, {"CC2400-RTB1": "Texas Instruments"})
+
+    def test_the_measure_asks_the_part_number_without_bracketed_notes_when_needed(self):
+        def lookup(subject):
+            if subject["value"] == "LM358DR(SO-8)":
+                return search(subject["value"],
+                              {"ExactMatches": [], "Products": [], "ProductsCount": 0})
+            return search(subject["value"], fixture("keyword_search_two_manufacturers.json"))
+
+        with tempfile.TemporaryDirectory() as directory:
+            self.corpus(directory, {"a.csv": "LM358DR(SO-8)"})
+            measures = measure_lookup_confirmed(lookup, Path(directory))
+
+        self.assertEqual(measures.eligible_lines, 1)
+        self.assertEqual(measures.unique_mpns, 2)
+        self.assertEqual(measures.confirmed_lines, 1)
+        self.assertEqual(measures.queries,
+                         {"LM358DR(SO-8)": "no_record", "LM358DR": "confirmed"})
+        self.assertEqual(measures.manufacturers, {"LM358DR": "Texas Instruments"})
+
+    def test_the_measure_does_not_ask_a_second_subject_after_a_service_failure(self):
+        asked = []
+
+        def lookup(subject):
+            asked.append(subject["value"])
+            return search(subject["value"],
+                          HTTPError("https://api.digikey.com/x", 500, "boom", None, None))
+
+        with tempfile.TemporaryDirectory() as directory:
+            self.corpus(directory, {"a.csv": "LM358DR(SO-8)"})
+            measures = measure_lookup_confirmed(lookup, Path(directory))
+
+        self.assertEqual(asked, ["LM358DR(SO-8)"])
+        self.assertEqual(measures.verdicts, {"confirmed": 0, "no_record": 0, "conflict": 0,
+                                             "error": 1, "other": 0})
 
     def test_identical_part_numbers_are_asked_once(self):
         asked = []

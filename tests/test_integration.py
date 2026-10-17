@@ -445,6 +445,64 @@ class CoordinateBomTests(unittest.TestCase):
         )
         self.assertEqual(run["parts"][0]["lifecycle"]["status"], "not_attempted")
 
+    def test_a_bracket_note_falls_back_to_the_bare_part_number(self):
+        # The candidate keeps its bracket note (rule 9A), so the exact search matches
+        # nothing; the line is asked again without the note, and the bare code resolves.
+        class BracketDigiKey(_FakeDigiKey):
+            def keyword_search(self, keywords):
+                self.keyword_calls.append(keywords)
+                hits = [] if keywords == "CH340T(SSOP20W)" else [{
+                    "ManufacturerProductNumber": "CH340T",
+                    "Manufacturer": {"Id": 1234, "Name": "WCH"},
+                    "ProductUrl": "https://example.test/CH340T",
+                }]
+                return {"ExactMatches": hits, "Products": list(hits)}
+
+        fake_digikey = BracketDigiKey()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "bracket-note.csv"
+            path.write_text("Part Number,Qty\nCH340T(SSOP20W),1\n", encoding="utf-8")
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        identity = run["parts"][0]["identity"]
+        self.assertEqual(fake_digikey.keyword_calls, ["CH340T(SSOP20W)", "CH340T"])
+        # The lifecycle lookup runs on the value the line resolved to, not the candidate.
+        self.assertEqual(fake_digikey.product_calls, ["CH340T"])
+        self.assertEqual(identity["value"]["state"], "resolved")
+        self.assertEqual(identity["value"]["selected"],
+                         {"kind": "mpn", "value": "CH340T", "namespace": "WCH"})
+        self.assertIn('asked for "CH340T", the candidate "CH340T(SSOP20W)"',
+                      identity["value"]["explanation"])
+
+    def test_a_failed_search_is_not_retried_for_a_bracket_note(self):
+        # A rate limit means the search never ran, so a second subject would only
+        # fail again and count twice against the service guard.
+        class FailingSearchDigiKey(_FakeDigiKey):
+            def keyword_search(self, keywords):
+                self.keyword_calls.append(keywords)
+                raise DigiKeyError("digikey_rate_limited", "The test quota is exhausted.")
+
+        fake_digikey = FailingSearchDigiKey()
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "bracket-note.csv"
+            path.write_text("Part Number,Qty\nCH340T(SSOP20W),1\n", encoding="utf-8")
+            with mock.patch(
+                "bom_scaffold.lifecycle.service._default_digikey_client",
+                return_value=fake_digikey,
+            ):
+                run = coordinate_bom(str(path), {
+                    "scope": "replacement", "requirements": [], "source_notes": "",
+                })
+
+        self.assertEqual(fake_digikey.keyword_calls, ["CH340T(SSOP20W)"])
+        self.assertEqual(run["parts"][0]["identity"]["value"]["state"], "ambiguous")
+
     def test_rejected_and_unresolved_rows_are_reported_without_lookup(self):
         fake_digikey = _FakeDigiKey()
         with TemporaryDirectory() as folder:

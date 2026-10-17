@@ -8,6 +8,9 @@ Workstream 3 of the corpus identity handoff. The three offline measures in
 so this script measures that separately and on purpose:
 
 * eligible lines are the ones ``lookup_subject`` gives a part number for alone;
+* a line whose candidate keeps a trailing bracket note is asked the same part
+  number without the note when the first search does not confirm it
+  (``lookup_subjects``), so one line can spend two searches;
 * identical part numbers are asked once, through the same path the run uses
   (``lifecycle.service.lookup_manufacturers``), so one client and its OAuth token
   are reused for the whole run. The client keeps no response cache: a part number
@@ -64,7 +67,8 @@ def main() -> int:
     print(f"environment: {environment_name()}")
     print(f"eligible BOM Lines: {len(eligible)}; unique part numbers: {len(unique)}")
     print("cache: one DigiKey client and its OAuth token are reused for the run; "
-          "product searches are not cached, so each unique part number is one request")
+          "product searches are not cached, so each unique part number is one request "
+          "(plus a bracket-note fallback for a line the first search does not confirm)")
 
     if not arguments.live:
         for part in unique:
