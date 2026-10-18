@@ -80,7 +80,7 @@
       </div>
       <figure class="hero-demo">
         <div class="demo" id="demo" aria-hidden="true"></div>
-        <figcaption>Example output, mock data. In the results table, each row opens its evidence beside it.</figcaption>
+        <figcaption>Example output, mock data. In the results table, each row opens a popup with its evidence.</figcaption>
       </figure>
     </div>
     <div class="wrap">
@@ -255,11 +255,12 @@
             <button class="btn btn-secondary btn-sm" type="button" id="clear-filters">Clear filters</button>
           </div>
         </div>
-        <aside class="drawer" id="drawer" aria-labelledby="drawer-title" inert>
-          <div class="drawer-inner" id="drawer-inner"></div>
-        </aside>
       </div>
       <div class="scrim" id="scrim" hidden></div>
+      <div class="pop line-pop" id="line-pop" hidden>
+        <div class="pop-scrim" data-close></div>
+        <section class="pop-card line" role="dialog" aria-modal="true" aria-labelledby="drawer-title" id="drawer-inner"></section>
+      </div>
       <div class="pop" id="cmp-pop" hidden>
         <div class="pop-scrim" data-cmp-close></div>
         <section class="pop-card cand" role="dialog" aria-modal="true" aria-labelledby="cmp-title" id="cmp-card"></section>

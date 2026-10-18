@@ -13,7 +13,6 @@
   let RUN = MOCK_RUN;        // the run on the results page
   let RUN_META = null;       // live mode: the server's record of that run
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const overlayMode = () => window.matchMedia("(max-width: 1279px)").matches;
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -126,6 +125,117 @@
     let all = [].concat(p.identity.issues, p.lifecycle.issues, p.candidates.issues);
     Object.keys(p.assessments).forEach((k) => { all = all.concat(p.assessments[k].issues); });
     return all;
+  }
+
+  // Issues are grouped by kind, not severity: there is no severity field, so kind decides.
+  const ISSUE_GROUPS = [
+    { label: "Needs your action", icn: "warn", cls: "iss-act", tone: "warn", kinds: ["input", "unsupported"] },
+    { label: "Worth checking", icn: "help", cls: "iss-chk", tone: "neutral", kinds: ["uncertainty"] },
+    { label: "For your information", icn: "dash", cls: "iss-note", tone: "note", kinds: ["operational"] }
+  ];
+  const inKinds = (i, kinds) => kinds.indexOf(i.kind) >= 0;
+  // A long message loses its reader: "The identity of this line is proposed, not
+  // confirmed: <receipt with URLs and evidence ids>". The clause before the first
+  // colon or semicolon (outside quotes, ignoring URLs) is the finding itself. A
+  // short quoted payload from the rest ("04M020040HN") rides along when it says
+  // which part or cell the finding names. Short messages return null: they show
+  // whole. Nothing is rewritten — the full sentence always stays in the fold.
+  const ISS_SHORT = 90;
+  function issBare(message) {
+    return message.replace(/\(\s*https?:\/\/\S+\s*\)/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function issParts(message) {
+    if (issBare(message).length <= ISS_SHORT) return null;
+    // URLs are masked before scanning so the colons inside them are not cut points.
+    const masked = message.replace(/https?:\/\/\S+/g, (m) => "u".repeat(m.length));
+    let quote = false, cut = -1;
+    for (let k = 0; k < masked.length; k++) {
+      const ch = masked[k];
+      if (ch === '"') quote = !quote;
+      else if (!quote && cut < 0) {
+        // The earliest of a colon, a semicolon, or a sentence end is the short read —
+        // and a dot between digits ("1.8V") is a value, not a sentence.
+        if (ch === ":" || ch === ";") cut = k;
+        else if (ch === "." && masked[k + 1] === " " && !(/\d/.test(masked[k - 1]) && /\d/.test(masked[k + 2]))) cut = k;
+      }
+    }
+    if (cut < 0) return null;
+    const rest = message.slice(cut + 1);
+    const q = /"((?:[^"\\]|\\.)*)"/.exec(rest);
+    return { lead: issBare(message.slice(0, cut)), ride: q && q[1] && q[1].length <= 28 ? q[1] : "" };
+  }
+  // The short read alone, for surfaces (notices) that keep the receipt in a fold but
+  // do not need the quoted ride-along.
+  function leadOf(message) {
+    const parts = issParts(message);
+    return parts ? parts.lead : null;
+  }
+
+  /* ---------- pills: facts and findings, not sentences ---------- */
+  // One anatomy for every short fact or finding: label · ride-along · ×N, then an
+  // affordance — a "+" fold that holds the full text back, or a trailing arrow on a
+  // button that opens something. Tones: warn (amber), neutral (slate border), note and
+  // plain (the grey default). label and mark arrive as HTML the caller escaped; q
+  // (quoted payload), receipt and title are escaped here.
+  function pillHtml(o) {
+    const tone = o.tone === "warn" || o.tone === "neutral" ? " pill-" + o.tone : "";
+    const attrs = (o.attrs || "") + (o.title ? ' title="' + esc(o.title) + '"' : "");
+    const body = (o.label || "") +
+      (o.mark ? " " + o.mark : "") +
+      (o.q != null && o.q !== "" ? ' <span class="q">&middot; &quot;' + esc(o.q) + '&quot;</span>' : "") +
+      (o.count > 1 ? ' <span class="n">&times;' + o.count + "</span>" : "");
+    if (o.kind === "nav") return '<button type="button" class="pill is-nav' + tone + '"' + attrs + ">" + body + icon("arrow") + "</button>";
+    if (o.receipt != null) return '<details class="pill' + tone + '"' + attrs + '><summary>' + body + '</summary><p>' + esc(o.receipt) + "</p></details>";
+    return '<span class="pill' + tone + '"' + attrs + ">" + body + "</span>";
+  }
+  // A fact pill's words: the muted field word, then the value.
+  const factLabel = (field, valueHtml) => '<span class="k">' + esc(field) + "</span> " + valueHtml;
+  const PILL_URL = /https?:\/\//i;
+  // A copyable fact stays a pill; one that runs long or carries a web address folds to
+  // the value verbatim: the pill names the field, the receipt keeps the value honest.
+  function factPill(field, value) {
+    const s = String(value == null ? "" : value).trim();
+    if (!s) return pillHtml({ label: factLabel(field, '<span class="v muted">(empty)</span>') });
+    if (!PILL_URL.test(s) && s.length <= 60) return pillHtml({ label: factLabel(field, '<span class="v mono">' + esc(s) + "</span>") });
+    const addr = PILL_URL.test(s);
+    const surface = addr ? "web address" : esc(s.slice(0, 48).replace(/\s+\S*$/, "")) + "…";
+    return pillHtml({
+      label: factLabel(field, '<span class="v muted">' + surface + "</span>"),
+      receipt: s
+    });
+  }
+  // One pill per distinct finding. The pill reads the lead in a few words and, when it
+  // holds back the receipt, opens in place with the message verbatim. The code goes in
+  // the hover title; identical messages collapse to one pill carrying how often they
+  // were seen. Labels, groups and tones stay as they were — only the plumbing unifies.
+  function issChip(s, tone) {
+    const parts = issParts(s.message);
+    const o = { label: esc(parts ? parts.lead : s.message), count: s.n, title: s.code || undefined, tone: tone };
+    if (!parts) return pillHtml(o);
+    o.q = parts.ride;
+    o.receipt = s.message;
+    return pillHtml(o);
+  }
+  function issuesHtml(issues) {
+    if (!issues.length) return '<div class="d-sec"><p class="iss-verdict">' + st({ i: "check", t: "ok", l: "Nothing flagged for this line" }) + "</p></div>";
+    const groups = ISSUE_GROUPS.map((g) => {
+      const items = issues.filter((i) => inKinds(i, g.kinds));
+      if (!items.length) return "";
+      const seen = [];
+      items.forEach((i) => {
+        const same = seen.find((s) => s.message === i.message);
+        if (same) { same.n += 1; return; }
+        seen.push({ message: i.message, code: i.code, n: 1 });
+      });
+      return '<div class="iss-group ' + g.cls + '"><h4>' + icon(g.icn) + esc(g.label) + ' <span class="n">' + items.length + "</span></h4>" +
+        '<div class="pills">' + seen.map((s) => issChip(s, g.tone)).join("") + "</div></div>";
+    }).join("");
+    const tally = ISSUE_GROUPS.map((g) => {
+      const n = issues.filter((i) => inKinds(i, g.kinds)).length;
+      if (!n) return "";
+      return g.label === "For your information" ? n + (n === 1 ? " note" : " notes") : (g.label === "Needs your action" ? n + " to fix" : n + " worth checking");
+    }).filter(Boolean).join(" · ");
+    return '<div class="d-sec"><p class="iss-verdict">' + st({ i: "warn", t: "warn", l: tally }) + "</p>" + groups + "</div>";
   }
 
   // The line's own cells by accepted column role, like declared_fields in bom/reading.py.
@@ -633,7 +743,7 @@
   }
 
   /* ---------- results ---------- */
-  const R = { noticesOpen: false, filter: "all", q: "", sort: { key: "risk", dir: -1 }, open: null, lastFocus: null, cmp: null, cmpFocus: null };
+  const R = { noticesOpen: false, filter: "all", q: "", sort: { key: "risk", dir: -1 }, open: null, lastFocus: null, cmp: null, cmpBtn: null, cmpFocus: null, cands: null };
 
   function visibleRows() {
     const f = FILTERS.find((x) => x.key === R.filter);
@@ -667,7 +777,7 @@
   }
 
   function rowHtml(r, i, animate) {
-    return '<tr tabindex="0" data-id="' + esc(r.id) + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="drawer" class="risk-' + r.risk.key + (animate ? " row-in" : "") + '" style="--i:' + i + '">' +
+    return '<tr tabindex="0" data-id="' + esc(r.id) + '"' + (R.open === r.id ? ' aria-current="true"' : "") + ' aria-controls="line-pop" class="risk-' + r.risk.key + (animate ? " row-in" : "") + '" style="--i:' + i + '">' +
       '<td class="c-line"><span class="line-id">' + esc(r.label) + '</span><span class="desc">' + where(r) + "</span></td>" +
       '<td class="c-part"><span class="part">' + (r.part ? partHtml(r.part) : r.unread ? partHtml(r.unread.value) : '<span class="muted">No part number</span>') + "</span>" +
         (!r.part && r.unread ? '<span class="sub unread" title="Column “' + esc(r.unread.header) + '” was not recognised as a part number column">' + icon("help") + "Not read as a part number</span>" : "") +
@@ -675,7 +785,7 @@
       '<td class="c-risk" data-label="Risk">' + st(r.risk) + "</td>" +
       '<td class="c-id" data-label="Part number">' + idHtml(r.idv) + "</td>" +
       '<td class="c-lc" data-label="Lifecycle">' + st(r.lc) + (r.lc.sub ? '<span class="sub">' + esc(r.lc.sub) + "</span>" : "") + "</td>" +
-      '<td class="c-cand" data-label="Replacements">' + (r.cv.plain ? '<span class="muted">' + esc(r.cv.plain) + "</span>" : st(r.cv) + (r.cv.sub ? '<span class="sub">' + esc(r.cv.sub) + "</span>" : "")) + "</td>" +
+      '<td class="c-cand" data-label="Replacements">' + candCellHtml(r) + "</td>" +
       '<td class="c-issues num" data-label="Issues">' + (r.issues.length ? "<strong>" + r.issues.length + "</strong>" : '<span class="muted">None</span>') + "</td>" +
       '<td class="c-go" aria-hidden="true">' + icon("arrow") + "</td></tr>";
   }
@@ -711,7 +821,13 @@
     $("#notices").innerHTML = head + (open ? issues.map((is) => {
       const row = issueLine(is);
       const at = row ? row.label : is.source_location;
-      return "<li>" + icon("warn") + "<span>" + (at ? "<strong>" + esc(at) + ":</strong> " : "") + esc(is.message) + "</span>" +
+      // The finding leads and the full sentence opens in place, like the issue pills;
+      // a notice that can jump to a line keeps its Show button as it was.
+      const lead = leadOf(is.message);
+      const pill = lead
+        ? pillHtml({ label: esc(lead), receipt: is.message })
+        : pillHtml({ label: esc(is.message) });
+      return "<li>" + icon("warn") + "<span>" + (at ? "<strong>" + esc(at) + ":</strong> " : "") + pill + "</span>" +
         (row ? '<button type="button" class="btn btn-secondary" data-open="' + esc(row.id) + '">Show ' + esc(row.label) + "</button>" : "") + "</li>";
     }).join("") : "");
   }
@@ -792,6 +908,7 @@
     RUN_META = meta;
     $("#odoo-status").textContent = "";
     ROWS = run ? run.parts.map(derive) : [];
+    buildCands();
     R.open = null;
     R.noticesOpen = false;
     R.filter = "all";
@@ -1009,7 +1126,7 @@
     }).join("") : '<li class="muted">No runs yet. Start a new assessment to make one.</li>';
   }
 
-  /* ---------- drawer ---------- */
+  /* ---------- line popup ---------- */
   function evidenceRefs(ids) {
     return ids.map((id) => '<a class="eref" href="#ev-' + esc(id) + '" data-ev="' + esc(id) + '">' + esc(id) + "</a>").join(" ");
   }
@@ -1323,23 +1440,56 @@
   }
 
   // The candidate's header is a real disclosure button; opening it shows the comparison.
-  // That changed: the comparison now opens in a centred dialog over the page, because the
-  // drawer body was too narrow for a three-column table to read well. The drawer keeps one
-  // compact row per candidate and `candidatePopupHtml` renders the dialog it opens.
-  function candidateHtml(p, cd) {
+  // The comparison opens as a centred dialog over the page (a row was too narrow for a
+  // three-column table), so the row itself has become one pill per candidate, here and
+  // in the table's Replacements cell. `candidatePopupHtml` renders the dialog it opens.
+  // The verdict rides with the same st chip the row button used, muted "Not assessed"
+  // included; the click travels through the delegated [data-cand] handlers.
+  function candPill(p, cd) {
     const o = p.assessments[cd.candidate_id];
     const a = o && o.value;
-    // A heading wrapped around the button keeps the candidates in the drawer's heading outline,
-    // so heading navigation still reaches them; the button stays the thing that is operated.
-    const verdict = a ? st(TECH[a.technical_status]) : '<span class="muted">Not assessed</span>';
-    return '<div class="cand"><h4 class="cand-h"><button type="button" class="cand-head" data-cand="' + esc(cd.candidate_id) + '" aria-haspopup="dialog">' +
-      icon("arrow") + '<span class="part">' + esc(cd.proposed.value) + "</span>" + verdict +
-      '<span class="reason">' + esc(cd.reason) + "</span></button></h4></div>";
+    return pillHtml({
+      kind: "nav",
+      attrs: ' data-cand="' + esc(cd.candidate_id) + '" aria-haspopup="dialog"',
+      label: '<span class="part">' + esc(cd.proposed.value) + "</span>",
+      mark: a ? st(TECH[a.technical_status]) : '<span class="muted">Not assessed</span>'
+    });
+  }
+  // The Replacements cell: the first two candidates as pills, then one counted pill that
+  // opens the next candidate's comparison. Rows without candidates keep the verdict chip.
+  const CAND_PILL_CAP = 2;
+  function candCellHtml(r) {
+    const c = r.p.candidates;
+    const list = r.cv.tag === "found" ? (c.value || []) : [];
+    if (!list.length) {
+      return r.cv.plain
+        ? '<span class="muted">' + esc(r.cv.plain) + "</span>"
+        : st(r.cv) + (r.cv.sub ? '<span class="sub">' + esc(r.cv.sub) + "</span>" : "");
+    }
+    const pills = list.slice(0, CAND_PILL_CAP).map((cd) => candPill(r.p, cd));
+    if (list.length > CAND_PILL_CAP) {
+      pills.push(pillHtml({
+        kind: "nav",
+        attrs: ' data-cand="' + esc(list[CAND_PILL_CAP].candidate_id) + '" aria-haspopup="dialog"',
+        label: '<span class="n">&times;' + (list.length - CAND_PILL_CAP) + "</span> more"
+      }));
+    }
+    // A partial search stays visible; the per-candidate pills carry the rest of the tally.
+    return '<div class="pills">' + pills.join("") + "</div>" + (c.status === "partial" ? '<span class="sub">search partial</span>' : "");
+  }
+
+  // Candidate id → its part, detail, row and row label, built once per loaded run, so a
+  // comparison opens from the table (before any line popup) as well as from the popup.
+  function buildCands() {
+    R.cands = {};
+    ROWS.forEach((r) => (r.p.candidates.value || []).forEach((cd) => {
+      R.cands[cd.candidate_id] = { p: r.p, cd: cd, label: r.label, rowId: r.id };
+    }));
   }
 
   // The dialog body for one candidate, rebuilt from the run's own values on every open, so a
   // rerun answers in place. The head repeats the verdict so it survives scrolling away in the
-  // long table; the last note is the same line the drawer closes on.
+  // long table; the last note is the same line the popup closes on.
   function candidatePopupHtml(p, cd, label) {
     const o = p.assessments[cd.candidate_id];
     const a = o && o.value;
@@ -1364,7 +1514,8 @@
       "</div>";
   }
 
-  const EVIDENCE_SHORT = 2;
+  // Six short records fill the popup's side column without burying the link to the full page.
+  const EVIDENCE_SHORT = 6;
   const evidenceHref = (lineId, evId) => withRun("#/evidence", ["line=" + encodeURIComponent(lineId)].concat(evId ? "ev=" + encodeURIComponent(evId) : []));
 
   // Every evidence record of a line, in full: the record, where it came from and its limits.
@@ -1389,15 +1540,28 @@
     const idv = p.identity.value;
     const lc = p.lifecycle.value;
     const head = p.line.headers || (p.line.column_roles ? [] : HEAD);
-    const kv = p.line.raw_cells.map((c, i) => "<dt>" + esc(head[i] || "Column " + (i + 1)).replace(/([\/_])/g, "$1<wbr>") + "</dt><dd>" + (c === "" || c == null ? '<span class="muted">(empty)</span>' : '<span class="mono">' + esc(c) + "</span>") + "</dd>").join("");
+    // The original row as one fact pill per cell: the muted header word, the value as read.
+    const raw = p.line.raw_cells.map((c, i) => factPill(head[i] || "Column " + (i + 1), c)).join("");
 
+    // The state stays the st vocabulary and the explanation stays prose; the facts around
+    // it become pills. Selected, candidates and approved alternates are facts of the run.
     let identity = "<p>" + idHtml(r.idv) + "</p>";
     if (idv) {
       identity += "<p>" + esc(readIdentity(idv.explanation)) + "</p>";
-      if (idv.selected) identity += '<dl class="kv" style="margin-top:10px"><dt>Selected</dt><dd class="mono">' + esc(idv.selected.value) + "</dd></dl>";
-      if (idv.candidates.length) identity += '<dl class="kv" style="margin-top:10px"><dt>Candidates</dt><dd>' + idv.candidates.map((c) => '<span class="mono">' + esc(c.value) + "</span>").join("<br>") + "</dd></dl>";
+      const facts = [];
+      if (idv.selected) facts.push(factPill("Selected", idv.selected.value));
+      idv.candidates.forEach((c) => facts.push(factPill("Candidate", c.value)));
       // Approved alternates are listed by the BOM and never assessed, so no verdict is shown.
-      if (idv.approved_alternates && idv.approved_alternates.length) identity += '<dl class="kv" style="margin-top:10px"><dt>Approved alternates in BOM</dt><dd>' + idv.approved_alternates.map((a) => '<span class="mono">' + esc(a.value) + "</span>" + (a.namespace ? " (" + esc(a.namespace) + ")" : "")).join("<br>") + '<br><span class="muted">Listed by the BOM, not assessed</span></dd></dl>';
+      (idv.approved_alternates || []).forEach((a) => facts.push(factPill("Approved alternate", a.value + (a.namespace ? " (" + a.namespace + ")" : ""))));
+      if (facts.length) identity += '<div class="pills pills-grid">' + facts.join("") + "</div>";
+      if (idv.approved_alternates && idv.approved_alternates.length) identity += '<p class="muted">Listed by the BOM, not assessed</p>';
+      // A part-number-shaped column the mapper did not accept: said plainly, folding to the
+      // header and the raw value, rather than printed as if it were the identity.
+      if (r.unread) identity += pillHtml({
+        tone: "warn",
+        label: esc(r.unread.header) + " read but unused",
+        receipt: r.unread.header + " = " + r.unread.value
+      });
     }
 
     const c = p.candidates;
@@ -1411,30 +1575,26 @@
       lifecycle += "<p><strong>" + esc(lc.risk_summary) + "</strong></p>" +
         '<p class="subhead">Why this level</p><p>' + esc(lc.explanation) + "</p>" +
         '<p class="subhead">Evidence that set it</p>' + whyHtml(lc, byId);
-    } else {
-      lifecycle += p.lifecycle.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("");
     }
+    // Lifecycle and candidate problems are not repeated here: issuesHtml puts them in one
+    // grouped block at the top, which is the single place issues appear.
 
     let repl;
     if (c.status !== "failed" && (c.value || []).length) {
-      // R.cands is what the comparison dialog opens from: candidate id to its part, detail and
-      // row label at the moment this drawer was rendered, so the popup never guesses a row.
-      R.cands = {};
+      // R.cands is built once per loaded run (buildCands), so the comparison dialog opens
+      // from the table as well as from this popup.
       repl = (c.status === "partial"
-        ? "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">The search partially completed; the candidates found are shown below.</div>'
-        : "") + '<p class="muted">Open a candidate and it opens beside your part.</p>' + c.value.map((cd) => {
-          R.cands[cd.candidate_id] = { p: p, cd: cd, label: r.label };
-          return candidateHtml(p, cd);
-        }).join("");
+        ? "<p>" + st(r.cv) + "</p>" + '<div class="callout">The search partially completed; the candidates found are shown below.</div>'
+        : "") + '<p class="muted">Open a candidate and it opens beside your part.</p>' + '<div class="pills">' + c.value.map((cd) => candPill(p, cd)).join("") + "</div>";
     } else if (c.status === "failed") {
-      repl = "<p>" + st(r.cv) + "</p>" + c.issues.map((i) => "<p>" + esc(i.message) + "</p>").join("") + '<div class="callout">Try again later. No candidates were assessed for this line.</div>';
+      repl = "<p>" + st(r.cv) + '</p><div class="callout">Try again later. No candidates were assessed for this line.</div>';
     } else if (c.status === "complete" && !(c.value || []).length) {
       repl = "<p>" + st(r.cv) + '</p><p>The search finished and found no candidates for the requirements given.</p><div class="callout">A finished search with no results is different from a failed one.</div>';
     } else {
       repl = '<p class="muted">' + (r.cv.plain ? "No replacement needed while the lifecycle is active." : "Not attempted: " + (p.lifecycle.issues[0] ? esc(p.lifecycle.issues[0].message) : "an earlier step did not complete.")) + "</p>";
     }
 
-    // The drawer keeps evidence short: the first records, one line each, and a link to the full page.
+    // The popup keeps evidence short: the first records, one line each, and a link to the full page.
     const shown = evid.slice(0, EVIDENCE_SHORT);
     const evidence = evid.length
       ? '<ul class="evid evid-short">' + shown.map((e) =>
@@ -1444,32 +1604,32 @@
         (evid.length > shown.length ? "See all " + evid.length + " evidence records" : "Open the evidence page") + icon("arrow") + "</a>"
       : '<p class="muted">No evidence was gathered for this line.</p>';
 
-    const issues = r.issues.length
-      ? '<div class="d-sec"><h3>Issues (' + r.issues.length + ')</h3><ul class="checks">' + r.issues.map((i) => '<li class="unk">' + icon("warn") + "<span>" + esc(i.message) + ' <span class="muted">(' + esc(i.kind) + ")</span></span></li>").join("") + "</ul></div>"
-      : "";
+    const issues = issuesHtml(r.issues);
 
     return '<div class="d-head"><h2 id="drawer-title" tabindex="-1"><span class="line-id">' + esc(r.label) + "</span> " + (r.part ? '<span class="part">' + esc(r.part) + "</span>" : '<span class="muted">No part number</span>') + "</h2>" +
       '<div class="d-tools"><button type="button" class="icon-btn" data-nav-row="-1" aria-label="Previous line"' + (idx <= 0 ? " disabled" : "") + ">" + icon("up") + '</button><button type="button" class="icon-btn" data-nav-row="1" aria-label="Next line"' + (idx >= total - 1 ? " disabled" : "") + ">" + icon("down") + '</button><button type="button" class="icon-btn" data-close aria-label="Close evidence">' + icon("close") + "</button></div>" +
       '<p class="d-sub">' + [r.ref, r.loc && r.loc.indexOf(p.line.source_file) >= 0 ? "" : p.line.source_file, r.loc].filter(Boolean).map(esc).join(" · ") + "</p></div>" +
-      '<div class="d-body">' +
-      '<div class="d-sec"><h3>Original row</h3><dl class="kv">' + kv + "</dl></div>" +
-      '<div class="d-sec"><h3>Part number</h3>' + identity + "</div>" +
-      '<div class="d-sec"><h3>Lifecycle</h3>' + lifecycle + "</div>" +
-      '<div class="d-sec"><h3>Replacement candidates</h3>' + repl + "</div>" +
-      '<div class="d-sec"><h3>Evidence</h3>' + evidence + "</div>" + issues +
-      '<div class="d-sec"><p class="muted">Assessment support, not engineering approval.</p></div></div>';
+      issues +
+      '<div class="pop-cols">' +
+        '<div class="pop-main">' +
+          '<div class="d-sec"><h3>Original row</h3><div class="pills pills-grid">' + raw + "</div></div>" +
+          '<div class="d-sec"><h3>Part number</h3>' + identity + "</div>" +
+          '<div class="d-sec"><h3>Lifecycle</h3>' + lifecycle + "</div>" +
+          '<div class="d-sec"><h3>Replacement candidates</h3>' + repl + "</div>" +
+          '<div class="d-sec"><p class="muted">Assessment support, not engineering approval.</p></div>' +
+        "</div>" +
+        '<aside class="pop-side"><div class="d-sec"><h3>Evidence</h3>' + evidence + "</div></aside>" +
+      "</div>";
   }
 
   function setBackgroundInert(on) {
     $$(".site, .skip, .results-head, .notices, .toolbar, .count, .table-wrap, .foot-note").forEach((el) => { el.inert = on; });
-    const d = $("#drawer");
-    if (on) { d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); } else { d.removeAttribute("role"); d.removeAttribute("aria-modal"); }
   }
 
-  function openDrawer(id, focus, keepCmp) {
-    // A rerender (search typing, breakpoint flip) must not leave the dialog pointing at
-    // replaced content; when the caller wants it kept (breakpoint flip) it passes keepCmp.
-    if (R.cmp && !keepCmp) closeCmp(false);
+  function openDrawer(id, focus) {
+    // A rerender (search typing, sort click) must not leave the dialog pointing at replaced
+    // content; openDrawer refills it and closes an open comparison first.
+    if (R.cmp) closeCmp(false);
     const rows = visibleRows();
     let idx = rows.findIndex((r) => r.id === id);
     let row = rows[idx];
@@ -1481,25 +1641,24 @@
     const inner = $("#drawer-inner");
     inner.innerHTML = drawerHtml(row, idx, rows.length);
     inner.scrollTop = 0;
-    $("#drawer").inert = false;
-    $("#grid").classList.add("is-open");
+    $("#line-pop").hidden = false;
+    $("#scrim").hidden = false;
+    setBackgroundInert(true);
     $$("#tbody tr").forEach((tr) => { if (tr.dataset.id === id) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current"); });
     const sel = $(rowSel(id));
     if (sel) sel.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
-    if (!overlayMode() && !wasOpen) {
-      const top = $("#grid").getBoundingClientRect().top + window.scrollY - 56 - 12;
-      if (window.scrollY < top) window.scrollTo({ top: top, behavior: reduceMotion() ? "auto" : "smooth" });
-    }
-    if (overlayMode()) { $("#scrim").hidden = false; setBackgroundInert(true); }
     if (focus !== false) window.setTimeout(() => $("#drawer-title").focus({ preventScroll: true }), 30);
   }
 
   function closeDrawer(restore) {
+    if (R.cmp) closeCmp(false);
     const was = R.open;
     R.open = null;
-    $("#grid").classList.remove("is-open");
-    $("#drawer").inert = true;
+    $("#line-pop").hidden = true;
     $("#scrim").hidden = true;
+    // Emptying the card removes its record ids, so a closed popup's "ev-" anchors can
+    // no longer outrank the evidence page's own ones in the deep link.
+    $("#drawer-inner").innerHTML = "";
     setBackgroundInert(false);
     $$("#tbody tr").forEach((tr) => tr.removeAttribute("aria-current"));
     if (was && restore !== false) {
@@ -1516,18 +1675,19 @@
   }
 
   /* ---------- candidate comparison dialog ---------- */
-  function openCmp(cid) {
+  function openCmp(cid, srcBtn) {
     const entry = R.cands && R.cands[cid];
     if (!entry) return;
     R.cmp = cid;
+    R.cmpBtn = srcBtn || null;
     R.cmpFocus = document.activeElement;
     const card = $("#cmp-card");
     card.innerHTML = candidatePopupHtml(entry.p, entry.cd, entry.label);
     card.scrollTop = 0;
     $("#cmp-pop").hidden = false;
-    $("#drawer").inert = true;
+    $("#line-pop").inert = true;
     setBackgroundInert(true);
-    // Same beat as the drawer: focus after the fade has started, so the heading is the
+    // Same beat as the line popup: focus after the fade has started, so the heading is the
     // first thing a screen reader reaches and focus never lands mid-transition.
     window.setTimeout(() => $("#cmp-title").focus({ preventScroll: true }), 30);
   }
@@ -1537,16 +1697,20 @@
     const was = R.cmp;
     R.cmp = null;
     $("#cmp-pop").hidden = true;
-    // The drawer goes live again for its own use, and the background only when the drawer
-    // is still the dialog on top; in sidebar mode no part of the page needs inerting.
-    $("#drawer").inert = false;
-    setBackgroundInert(overlayMode());
-    if (!overlayMode()) $("#scrim").hidden = true;
-    if (restore !== false) {
-      const btn = $('[data-cand="' + (window.CSS && CSS.escape ? CSS.escape(was) : was) + '"]');
-      const back = R.cmpFocus || $("#drawer-title");
-      (btn || back || document.body).focus({ preventScroll: true });
+    // The line popup goes live again for its own use; it is the dialog on top now, so the
+    // background stays inert and the scrim stays as long as a popup is open.
+    $("#line-pop").inert = false;
+    $("#scrim").hidden = R.open === null;
+    if (restore === false) return;
+    // Back to the control that opened the dialog. Opened from a table pill, the same
+    // candidate's pill inside the line popup beneath takes focus (the row itself is inert
+    // while a popup is open); one more close from there returns to the row.
+    let back = R.cmpBtn && document.contains(R.cmpBtn) ? R.cmpBtn : null;
+    if (!back) {
+      const id = window.CSS && CSS.escape ? CSS.escape(was) : was;
+      back = $("#drawer-inner").querySelector('[data-cand="' + id + '"]') || $("#drawer-title");
     }
+    (back || document.body).focus({ preventScroll: true });
   }
 
   /* ---------- events ---------- */
@@ -1599,8 +1763,25 @@
     $("#sort-select").addEventListener("change", (e) => { R.sort = { key: e.target.value, dir: e.target.value === "line" || e.target.value === "part" ? 1 : -1 }; renderHead(); renderRows(false); });
 
     const tbody = $("#tbody");
-    tbody.addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) openDrawer(tr.dataset.id, true); });
+    tbody.addEventListener("click", (e) => {
+      // A candidate pill in the row opens its comparison directly, not the line popup. The
+      // dialog stacks on a line popup, so from the table the line opens silently first;
+      // closing the dialog then hands focus back through the popup, never through the row.
+      const pill = e.target.closest("[data-cand]");
+      if (pill) {
+        const entry = R.cands && R.cands[pill.dataset.cand];
+        if (entry) {
+          if (!R.open) openDrawer(entry.rowId, false);
+          openCmp(pill.dataset.cand);
+          return;
+        }
+      }
+      const tr = e.target.closest("tr");
+      if (tr) openDrawer(tr.dataset.id, true);
+    });
     tbody.addEventListener("keydown", (e) => {
+      // Enter on a row opens the line; on a candidate pill the button's own click does.
+      if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-cand]")) return;
       const tr = e.target.closest("tr");
       if (!tr) return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(tr.dataset.id, true); }
@@ -1612,12 +1793,12 @@
       if (t) { R.noticesOpen = !R.noticesOpen; renderNotices(); $("[data-notices]").focus(); return; }
       const b = e.target.closest("[data-open]"); if (b) { R.filter = "all"; R.q = ""; $("#q").value = ""; renderFilters(); renderRows(false); openDrawer(b.dataset.open, true); } });
 
-    $("#drawer").addEventListener("click", (e) => {
+    $("#line-pop").addEventListener("click", (e) => {
       if (e.target.closest("[data-close]")) { closeDrawer(true); return; }
       const nav = e.target.closest("[data-nav-row]");
       if (nav) { stepRow(Number(nav.dataset.navRow)); return; }
       const cand = e.target.closest("[data-cand]");
-      if (cand) { openCmp(cand.dataset.cand); return; }
+      if (cand) { openCmp(cand.dataset.cand, cand); return; }
       const ref = e.target.closest("[data-ev]");
       if (ref) {
         e.preventDefault();
@@ -1632,11 +1813,10 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      // The dialog sits on top of the drawer, so it gets Escape first.
+      // The comparison sits on top of the line popup, so it gets Escape first.
       if (R.cmp) { e.preventDefault(); closeCmp(true); return; }
       if (R.open) { e.preventDefault(); closeDrawer(true); }
     });
-    window.matchMedia("(max-width: 1279px)").addEventListener("change", () => { if (currentView !== "results") return; if (R.open) openDrawer(R.open, false, R.cmp != null); else setBackgroundInert(false); if (R.cmp) { $("#drawer").inert = true; setBackgroundInert(true); } });
   }
 
   /* ---------- init ---------- */
@@ -1664,6 +1844,7 @@
 
   renderDemo();
   renderReqs();
+  buildCands();
   bind();
   detectServer().then(() => { applyMode(); onRoute(); });
 })();

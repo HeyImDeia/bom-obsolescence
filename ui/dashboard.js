@@ -9,6 +9,21 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = (n) => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   const st = (v) => '<span class="st ' + v.t + '">' + icon(v.i) + esc(v.l) + "</span>";
+  // Same pill anatomy as ui/app.js (this file is standalone, so the builder lives here too):
+  // label · ride-along · ×N · affordance, warn/neutral tones, "+" folds and nav buttons.
+  // The CSS is not duplicated: styles.css holds the pill rules, and saveDashboard embeds
+  // styles.css whole, so the live view and the exported file share one stylesheet.
+  function pillHtml(o) {
+    const tone = o.tone === "warn" || o.tone === "neutral" ? " pill-" + o.tone : "";
+    const attrs = (o.attrs || "") + (o.title ? ' title="' + esc(o.title) + '"' : "");
+    const body = (o.label || "") +
+      (o.mark ? " " + o.mark : "") +
+      (o.q != null && o.q !== "" ? ' <span class="q">&middot; &quot;' + esc(o.q) + '&quot;</span>' : "") +
+      (o.count > 1 ? ' <span class="n">&times;' + o.count + "</span>" : "");
+    if (o.kind === "nav") return '<button type="button" class="pill is-nav' + tone + '"' + attrs + ">" + body + icon("arrow") + "</button>";
+    if (o.receipt != null) return '<details class="pill' + tone + '"' + attrs + '><summary>' + body + '</summary><p>' + esc(o.receipt) + "</p></details>";
+    return '<span class="pill' + tone + '"' + attrs + ">" + body + "</span>";
+  }
   // A state marked quiet (see app.js IDENTITY) is the default, not a badge, so it shows its word only.
   const idSt = (v) => (v && v.q ? '<span class="muted">' + esc(v.l) + "</span>" : st(v));
   const pct = (n, total) => (total ? Math.round((100 * n) / total) : 0);
@@ -98,15 +113,16 @@
       '<dl class="kpis">' +
         '<div class="kpi"><dt>Lines by risk level</dt><dd class="kpi-big"><span data-k="total"></span><span class="kpi-of" data-k="of"></span></dd>' +
           '<div class="cbar" role="img" data-k="cbar">' + offered.risk.map((c) => '<button type="button" class="cbar-seg fill-' + c.t + '" data-pick="risk:' + c.key + '" aria-label="' + esc(c.l) + '"></button>').join("") + "</div>" +
-          '<ul class="kpi-legend">' + offered.risk.map((c) => '<li><button type="button" class="kpi-key" data-pick="risk:' + c.key + '" aria-pressed="false"><span class="kpi-pct" data-pct="' + c.key + '"></span>' +
-            '<span class="kpi-word"><span class="sw fill-' + c.t + '" aria-hidden="true"></span>' + esc(c.l) + ' <span class="muted" data-n="' + c.key + '"></span></span></button></li>').join("") + "</ul></div>" +
-        '<div class="kpi"><dt>Part number</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
-          '<button type="button" class="kpi-stat" data-pick="identity:resolved" aria-pressed="false"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>Identified</span><span class="kpi-num" data-k="idOk"></span></button>' +
-          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-track" aria-hidden="true"></span>Not identified</span><span class="kpi-num" data-k="idBad"></span><span class="kpi-sub" data-k="idWhy"></span></div>' +
-          "</dd>" + ring("id") + "</div></div>" +
-        '<div class="kpi"><dt>Replacement coverage</dt><div class="kpi-ring-row"><dd class="kpi-stats">' +
-          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-plain" aria-hidden="true"></span>At risk, candidates found</span><span class="kpi-num" data-k="covOk"></span></div>' +
-          '<div class="kpi-stat"><span class="kpi-word"><span class="sw fill-track" aria-hidden="true"></span>At risk, none yet</span><span class="kpi-num" data-k="covBad"></span></div>' +
+          '<ul class="kpi-legend pills">' + offered.risk.map((c) => '<li><button type="button" class="pill is-led" data-pick="risk:' + c.key + '" aria-pressed="false">' +
+            '<span class="sw fill-' + c.t + '" aria-hidden="true"></span><span class="kpi-pct" data-pct="' + c.key + '"></span>' + esc(c.l) + ' <span class="muted" data-n="' + c.key + '"></span></button></li>').join("") + "</ul></div>" +
+        '<div class="kpi"><dt>Part number</dt><div class="kpi-ring-row"><dd class="kpi-stats pills">' +
+          '<button type="button" class="pill is-led" data-pick="identity:resolved" aria-pressed="false"><span class="sw fill-plain" aria-hidden="true"></span>Identified <span class="kpi-num" data-k="idOk"></span></button>' +
+          '<div class="pill"><span class="sw fill-track" aria-hidden="true"></span>Not identified <span class="kpi-num" data-k="idBad"></span></div>' +
+          "</dd>" + ring("id") + "</div>" +
+          '<p class="kpi-sub" data-k="idWhy"></p></div>' +
+        '<div class="kpi"><dt>Replacement coverage</dt><div class="kpi-ring-row"><dd class="kpi-stats pills">' +
+          '<div class="pill"><span class="sw fill-plain" aria-hidden="true"></span>At risk, candidates found<span class="kpi-num" data-k="covOk"></span></div>' +
+          '<div class="pill"><span class="sw fill-track" aria-hidden="true"></span>At risk, none yet<span class="kpi-num" data-k="covBad"></span></div>' +
           "</dd>" + ring("cov") + '</div><p class="kpi-sub" data-k="covNote"></p></div>' +
       "</dl>" +
       '<div class="dash-grid">' + CHARTED.map((k) => {
@@ -133,6 +149,7 @@
     }
 
     const set = (k, text) => { host.querySelector('[data-k="' + k + '"]').textContent = text; };
+    const setHtml = (k, html) => { host.querySelector('[data-k="' + k + '"]').innerHTML = html; };
     const share = (n, total) => pct(n, total) + "%";
 
     // A progress circle: a track and an arc whose length is the share, the share written inside.
@@ -159,7 +176,7 @@
         seg.classList.toggle("is-dim", !!filters.risk && filters.risk !== c.key);
         host.querySelector('[data-pct="' + c.key + '"]').textContent = share(c.n, total);
         host.querySelector('[data-n="' + c.key + '"]').textContent = "· " + c.n;
-        host.querySelector('.kpi-key[data-pick="risk:' + c.key + '"]').setAttribute("aria-pressed", String(filters.risk === c.key));
+        host.querySelector('[data-pick="risk:' + c.key + '"]').setAttribute("aria-pressed", String(filters.risk === c.key));
       });
       host.querySelector('[data-k="cbar"]').setAttribute("aria-label", "Lines by risk level: " + risk.map((c) => c.l + " " + c.n).join(", ") + ".");
       // Part number ring: share of lines that name one part number.
@@ -167,7 +184,9 @@
       const ok = by("identity", "resolved"), amb = by("identity", "ambiguous"), unres = by("identity", "unresolved"), unsup = by("identity", "unsupported");
       set("idOk", share(ok, total) + " · " + ok);
       set("idBad", share(total - ok, total) + " · " + (total - ok));
-      set("idWhy", [amb ? amb + " ambiguous" : "", unres ? unres + " not identified" : "", unsup ? unsup + " unsupported" : ""].filter(Boolean).join(" · "));
+      // The reasons the ring is not full, one counted pill each.
+      setHtml("idWhy", [amb, unres, unsup].map((n, i) => [n, ["ambiguous", "not identified", "unsupported"][i]])
+        .filter((x) => x[0]).map((x) => pillHtml({ label: esc(String(x[0])) + " " + x[1] })).join(""));
       host.querySelector('[data-pick="identity:resolved"]').setAttribute("aria-pressed", String(filters.identity === "resolved"));
       setRing("id", ok, total, "Identified: " + ok + " of " + lines(total) + " (" + share(ok, total) + ")");
       // Coverage ring: of the lines at High or Medium risk, how many have candidates.
@@ -176,7 +195,8 @@
       const compatible = atRisk.filter((r) => r.repl.compatible).length;
       set("covOk", covered);
       set("covBad", atRisk.length - covered);
-      set("covNote", atRisk.length ? compatible + " of " + lines(atRisk.length) + " at risk " + (compatible === 1 ? "has" : "have") + " a compatible candidate." : "No line here is at High or Medium risk.");
+      if (atRisk.length) setHtml("covNote", pillHtml({ label: esc(String(compatible)) + " of " + esc(lines(atRisk.length)) + " at risk have a compatible candidate" }));
+      else set("covNote", "No line here is at High or Medium risk.");
       setRing("cov", covered, atRisk.length, atRisk.length ? "Candidates found for " + covered + " of " + lines(atRisk.length) + " at risk (" + share(covered, atRisk.length) + ")" : "No line at High or Medium risk");
     }
 

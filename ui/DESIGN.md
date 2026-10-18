@@ -149,11 +149,11 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "10px 12px"
-  evidence-drawer:
+  evidence-popup:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
-    width: "440px"
+    width: "920px"
 ---
 
 # Design System: BOM Obsolescence
@@ -162,11 +162,11 @@ components:
 
 **Creative North Star: "The Parametric Table"**
 
-A BOM is a table you interrogate, not a dashboard you admire. The system borrows the grammar of a distributor's parametric search: a white ground, hairline register rules, a sticky column header, a filter strip that carries counts, and a right-hand evidence drawer that opens beside the row so the reader keeps their place. It is cool and exact. Ink is a blue-black, the single action colour is a plain product blue, and nothing is warm, soft or decorative.
+A BOM is a table you interrogate, not a dashboard you admire. The system borrows the grammar of a distributor's parametric search: a white ground, hairline register rules, a sticky column header, a filter strip that carries counts, and a centred evidence popup that opens over the page as a scrim-and-card dialog while the row stays in place behind it. It is cool and exact. Ink is a blue-black, the single action colour is a plain product blue, and nothing is warm, soft or decorative.
 
 The density is compact and confident: 13px table text, 11px vertical cell padding, hairline row rules, mono part numbers. Findings are stated, not staged. Every status is a glyph plus a word (filled check, half circle, triangle, question mark, cross, dash); colour only reinforces what the text and shape already say. Unknown, conflicting and failed appear with the same visual weight as good news, because for this tool they are results, not errors.
 
-The pages around the table (welcome, three-step upload, running stages) reuse the same rules and the same 6 to 8px corners, so the whole product reads as one instrument. Recognisable with the content removed: the header row, the filter counts, the drawer seam.
+The pages around the table (welcome, three-step upload, running stages) reuse the same rules and the same 6 to 8px corners, so the whole product reads as one instrument. Recognisable with the content removed: the header row, the filter counts, the scrim-backed popup card over the table.
 
 **Key Characteristics:**
 - White ground, hairline rules (#e3e8ee), one action blue, and nothing else saturated outside the four state colours.
@@ -186,7 +186,7 @@ A cool, near-monochrome palette: white and blue-grey neutrals, one action blue, 
 - **Action Tint Faint** (#f2f7fd): drop-zone hover, checked radio row, evidence-reference chips.
 
 ### Neutral
-- **Ground** (#ffffff): page, table body, drawer, inputs, cards.
+- **Ground** (#ffffff): page, table body, popup cards, inputs.
 - **Panel Grey** (#f5f7fa): table header cells and callouts.
 - **Hover Wash** (#f3f6f9): row hover, ghost and secondary button hover, current nav item.
 - **Register Rule** (#e3e8ee): every hairline between rows, sections and containers.
@@ -218,9 +218,9 @@ A cool, near-monochrome palette: white and blue-grey neutrals, one action blue, 
 ### Hierarchy
 - **Display** (700, 2.75rem, 1.08, -0.025em): the welcome headline only; 2rem under 760px. Balanced wrapping, capped at 16ch.
 - **Headline** (700, 1.75rem, 1.15, -0.02em): page titles ("New assessment", "Assessment results").
-- **Title** (700, 1.375rem, 1.25, -0.015em): upload step headings. The evidence drawer heading is a smaller 1.125rem, 700, 1.3.
+- **Title** (700, 1.375rem, 1.25, -0.015em): upload step headings. The evidence popup heading is a smaller 1.125rem, 700, 1.3.
 - **Body** (400, 0.875rem, 1.5): default text; lede paragraphs step up to 1.125rem at 1.55 and are capped at 46ch; help text caps at 60ch.
-- **Table** (400, 0.8125rem, 1.4): results cells, filters, drawer content. The welcome demo table drops to 0.75rem.
+- **Table** (400, 0.8125rem, 1.4): results cells, filters, popup content. The welcome demo table drops to 0.75rem.
 - **Label** (600, 0.75rem, no tracking, sentence case): column headers, tags, sub-lines (sub-lines are 400).
 - **Identifier** (JetBrains Mono, 0.8125rem, letter-spacing -0.01em): part numbers at 400; line IDs at 700; inline `.mono` runs at 0.92em; evidence IDs at 0.75rem.
 
@@ -235,25 +235,25 @@ A single 1240px container with 24px side padding (16px under 760px). The sticky 
 
 - **Welcome:** two columns at roughly 43/57 (`0.86fr` / `1.14fr`) with a 64px gap, copy left, a live example table right, then a three-column rule strip of "what this will not claim" separated by hairlines. Collapses to one column under 1100px.
 - **Upload:** a 640px form column and a 280px guidance column separated by a left hairline, 72px gap. The three-step stepper sits in the header row of the page. The guidance column stacks below under 1100px.
-- **Results:** page header, run notices, then a toolbar (280px search, filter buttons with counts), a count line, and the table. The drawer is a second grid column: 0 closed, 440px open with a 16px seam gap, sticky beneath the header. Under 1100px the drawer becomes a right-anchored overlay (max 440px, full width on small phones) with a dark scrim, and the rest of the page is made inert.
+- **Results:** page header, run notices, then a toolbar (280px search, filter buttons with counts), a count line, and a full-width table. Selecting a row opens a centred popup dialog over the page: a 920px card (max-height 86vh, full width on small screens) over the dark scrim, the rest of the page made inert, with the table still visible behind it. Inside, the detail is two columns — the issue verdict and groups at the top, then sections on the left and the short evidence list on a 300px right column that stacks below under 900px. There is no breakpoint for this: the popup is an overlay at every width.
 - **Small screens (under 760px):** the table header is removed and each row becomes a two-column card with labelled values; a sort select replaces the header sorting; filters scroll horizontally; touch targets rise to 44px.
 - **Rhythm:** a 4px base with 8, 12, 16, 24, 32, 40, 64 and 72px as the used steps. Rows are dense (11px cell padding, 13px text); page sections breathe with 24 to 40px.
 
 ## Elevation & Depth
 
-Flat by default. Depth is carried by hairline borders (Register Rule), the Panel Grey header band and tonal selection (Action Tint), not by shadow. Only two shadows exist: a single-pixel ambient shadow under the welcome example table, and a soft left-cast shadow on the evidence drawer when it becomes an overlay below 1100px.
+Flat by default. Depth is carried by hairline borders (Register Rule), the Panel Grey header band and tonal selection (Action Tint), not by shadow. Within a popup, the scrim carries the separation. Only one shadow exists: a single-pixel ambient shadow under the welcome example table.
 
 ### Shadow Vocabulary
 - **Example lift** (`box-shadow: 0 1px 2px rgba(20, 32, 43, 0.08)`): the welcome example table only.
-- **Overlay drawer** (`box-shadow: -16px 0 40px rgba(20, 32, 43, 0.16)`): the drawer when it overlays the page; the scrim is `rgba(20, 32, 43, 0.32)`.
+- **Popup scrim** (`rgba(20, 32, 43, 0.32)`): the fill behind the centred popups; the cards themselves carry a 1px strong-rule border, never a shadow.
 - **Focus glow** (`box-shadow: 0 0 0 3px rgba(11, 107, 203, 0.22)`): text inputs, textareas and selects on keyboard focus, together with an Action Blue border.
 
 ### Named Rules
-**The Seam Not Shadow Rule.** The inline drawer is separated from the table by a 16px gap and a 1px border, not by a shadow. A shadow appears only when the drawer covers content.
+**The Scrim Not Shadow Rule.** A popup is separated from the page by the dark scrim and a 1px border, not by a shadow; the cards cast no shadow of their own.
 
 ## Shapes
 
-Small, precise corners. Controls (buttons, inputs, filters, notices, evidence chips) use 6px (`--radius`); containers (table wrap, drawer, cards, radio groups, stage lists) use 8px; the file drop zone uses a 10px dashed border; tags use 4px; focus outlines use 3px. Circles (50%) are reserved for stepper dots and the spinner. Borders are always 1px hairlines, except the drop zone (1.5px dashed) and the stepper dot (1.5px). Icons are 16px, drawn as 1.6px round-cap outlines with a filled half for the ambiguous state.
+Small, precise corners. Controls (buttons, input, filters, notices) use 6px (`--radius`); containers (table wrap, popup cards, radio groups, stage lists) use 8px; the file drop zone uses a 10px dashed border; tags use 4px; focus outlines use 3px. Circles (50%) are reserved for stepper dots and the spinner. Pills are the one full-radius shape (999px), used for facts and findings, not controls. Borders are always 1px hairlines, except the drop zone (1.5px dashed) and the stepper dot (1.5px). Icons are 16px, drawn as 1.6px round-cap outlines with a filled half for the ambiguous state.
 
 ## Components
 
@@ -267,7 +267,14 @@ Small, precise corners. Controls (buttons, inputs, filters, notices, evidence ch
 
 ### Filters and Chips
 - **Filter:** a 32px, 6px-corner button with a label and a muted count; pressed state (`aria-pressed`) uses Action Tint, an Action Blue border, dark blue text and 600 weight.
-- **Chip:** the suggested-requirement button in the wizard, 30px tall with a full pill radius and a small blue plus glyph. This is the one pill in the system and it is neutral (white, strong rule border), not a status.
+- **Chip:** the suggested-requirement button in the wizard, 30px tall with a full pill radius and a small blue plus glyph. Neutral: white, strong rule border — a control, not a status. Findings and facts use the Pills component instead.
+
+### Pills
+The one container for short facts and findings: `icon? · label words · ride-along? · ×N?`, then an affordance. A pill is run at the full radius (999px), panel grey with a hairline border, small (13px) text, and wraps at `overflow-wrap: anywhere`; a group of them lives in a `.pills` flex row (or a two-column `.pills-grid` for key-value facts).
+- **Fold:** when a pill holds text back ("The identity of this line is proposed, not confirmed: …"), it is a `<details>`; the surface shows the lead words, "+" opens the receipt verbatim, "–" closes, and the open fold takes the full row.
+- **Navigate:** a pill that opens something is a real `<button>` (ground fill, strong-rule border — the control look) with a trailing 12px arrow that turns Action Blue and nudges 2px on hover; candidate pills carry `data-cand` and `aria-haspopup="dialog"`, notice pills keep their existing Show buttons beside them.
+- **Tones:** warn (Warn Tint fill, Warn Rule border), neutral (Slate Neutral border), note and plain (the grey default). Colour still reinforces, never carries: status words keep using the `.st` chips, and a candidate pill's verdict rides inside it as the same chip the old row showed, muted "Not assessed" included.
+- **Facts:** a pill reads as muted field word + value ("Reference R5", "Part number XS-1042A"); the good state stays the word only, no glyph. A value that runs long or carries a web address folds instead of printing, the receipt verbatim.
 
 ### Inputs / Fields
 - **Style:** 40px, 1px strong-rule border, 6px corners, white fill; the search field carries a leading 16px search glyph.
@@ -279,16 +286,16 @@ Small, precise corners. Controls (buttons, inputs, filters, notices, evidence ch
 A 56px sticky white header with a hairline bottom border: a 22px outlined table mark in Action Blue, the bold product name, a bordered "Prototype · mock data" tag, and right-aligned text links. Links are muted, 500 weight, 6px corners; hover and the current page (`aria-current`) use Hover Wash and ink, with the current page at 600. The tag hides under 760px, as does the results link. The three-step stepper (numbered 22px dots joined by 1px connectors) fills Action Blue for the current step, shows a blue check on a tint for completed steps, and lets completed steps be clicked to go back.
 
 ### Parametric Results Table (signature)
-The defining component. A white table inside an 8px bordered wrap; header cells in Panel Grey, 12px 600 muted labels with sort buttons and a chevron glyph, `aria-sort` on the active column, sticky under the site header. Columns: Line (mono bold ID with a muted reference and location beneath), Part as read (mono, non-breaking tokens), Part number, Lifecycle, Replacements, Issues (right-aligned), and a trailing arrow. Rows are 11px padded with hairline dividers, whole-row clickable and keyboard focusable, hover Hover Wash, selected Action Tint with the arrow turning blue and nudging 2px. Rows enter with a 360ms staggered rise (30ms per row). An empty result shows a bold "No lines match." message with a Clear filters button.
+The defining component. A white table inside an 8px bordered wrap; header cells in Panel Grey, 12px 600 muted labels with sort buttons and a chevron glyph, `aria-sort` on the active column, sticky under the site header. Columns: Line (mono bold ID with a muted reference and location beneath), Part as read (mono, non-breaking tokens), Part number, Lifecycle, Replacements, Issues (right-aligned), and a trailing arrow. In the Replacements column the candidates are nav pills (the first two, then one counted "×N more" pill that opens the next candidate's comparison directly, without opening the line popup); rows without candidates keep the verdict chip and its sub-line. Rows are 11px padded with hairline dividers, whole-row clickable and keyboard focusable, hover Hover Wash, selected Action Tint with the arrow turning blue and nudging 2px. Rows enter with a 360ms staggered rise (30ms per row). An empty result shows a bold "No lines match." message with a Clear filters button.
 
 ### Status Cell (signature)
 An inline icon plus label at 600 weight, coloured by state class (ok, warn, risk, neutral), with an optional 12px muted sub-line beneath explaining why. Glyph vocabulary: filled-outline check (good), half-filled circle (ambiguous), triangle with bar (caution / not recommended), triangle with equals (conflicting), question circle (unknown / undetermined / unresolved), cross circle (failed / incompatible / obsolete / unavailable), dash circle (unsupported / not checked / blocked / not attempted), dot (no problem to report: normally not drawn, because a state that reports nothing renders as its muted word alone, so the rows that do report something keep the weight). "Not recommended for new designs" is abbreviated to NRND with the full label as the sub-line.
 
-### Evidence Drawer (signature)
-A 440px bordered panel that opens beside the table, sticky beneath the header and full height. The header (title, sub-line, close and step tools) sticks inside it; the body is divided into sections by hairlines with 700 13px headings. Contents: key-value pairs (96px label column), check lists with per-state glyphs, candidate rows that open a centred comparison dialog with both sides beside each other, callouts on Panel Grey, and evidence items with a mono ID, a 500-weight claim, a muted source, and a labelled amber limit block. Evidence references in text are small mono links on Action Tint Faint that scroll to the item and flash it in Action Tint for 1.4 seconds. It opens with a 240 to 320ms fade and 16px slide and takes focus on its heading.
+### Evidence Popup (signature)
+A centred 920px dialog that opens over the page as a scrim-and-card layer at every width; the rest of the page is made inert. The header (title, sub-line, close and step tools) sticks inside the scrolling card; the body is two columns — the issue verdict and its groups, then the sections divided by hairlines with 700 13px headings on the left, and the short evidence list on a 300px right column that stacks below under 900px, closing with the link to the full evidence page. Contents: a verdict line ("2 to fix · 1 worth checking · 1 note") with the issues grouped by kind into bordered cards with a left accent rule, each finding as a pill (see Pills), the original row and identity facts as a two-column pills grid ("Reference R5", "Part number XS-1042A"), one nav pill per replacement candidate that opens a second centred comparison dialog (760px, stacked on top) with both sides beside each other, callouts on Panel Grey, and evidence items with a mono ID, a 500-weight claim, a muted source, and a labelled amber limit block. Evidence references in text are small mono links on Action Tint Faint that scroll to the item and flash it in Action Tint for 1.4 seconds. It opens with a 160ms rise, the same animation as the comparison card, and takes focus on its heading.
 
 ### Notices and Callouts
-Amber-tinted rows (Warn Tint, Warn Rule border, 6px corners) with a leading triangle glyph and optional small action button, used for run-level warnings above the table. The first notice summarises; further notices reveal beneath it. Callouts inside the drawer use Panel Grey with no border.
+Amber-tinted rows (Warn Tint, Warn Rule border, 6px corners) with a leading triangle glyph and optional small action button, used for run-level warnings above the table. The first notice summarises; further notices reveal beneath it, each message as a fold pill whose surface is the lead words and whose receipt is the sentence verbatim, with the Show link kept as a small secondary button. Callouts inside the popups use Panel Grey with no border.
 
 ### Upload Surfaces
 The drop zone is a 1.5px dashed border with a 32px Action Blue upload glyph that lifts 3px on hover and turns the border blue. The loaded-file card shows a preview table in mono at 12px with unreadable rows highlighted in Warn Tint, and an amber caption. Running stages are a bordered ordered list with a spinner (2px border, blue top) that becomes a green check; a 4px progress bar fills in Action Blue. Where WebGL is available, the running step shows the factory scene instead: an isometric, toon-shaded parts factory (orthographic camera, 2 to 3 flat tones, dark outlines, neutral objects, Action Blue as the one accent, amber only on at-risk parts), with the stage name, one status line and the same progress bar in a bordered card over its top-left corner.
@@ -301,13 +308,14 @@ The drop zone is a 1.5px dashed border with a 32px Action Blue upload glyph that
 - **Do** set part numbers, line IDs and evidence IDs in JetBrains Mono, and everything else in Public Sans.
 - **Do** separate content with 1px Register Rule hairlines and Panel Grey bands rather than shadows or heavy fills.
 - **Do** keep table text at 13px with 11px vertical cell padding, and keep column headers sticky under the 56px header.
-- **Do** open evidence beside the row in the 440px drawer at 1100px and wider, and as an overlay with a scrim below that.
+- **Do** open a line's detail as a centred popup dialog over the page at every width — scrim and card, no breakpoint — with the candidate comparison stacking on top of it.
 - **Do** give every animation an ease-out curve of 120 to 320ms, and honour `prefers-reduced-motion` by collapsing durations.
 - **Do** raise touch targets to 44px under 760px.
+- **Do** shorten a fact or finding to the pill anatomy — lead words, ride-along, ×N — and keep the full text verbatim in the fold, never rewritten.
 
 ### Don't:
 - **Don't** use colour alone, or a bare dot or icon, to carry a state.
-- **Don't** replace the table with KPI tiles, donut charts or coloured pills over a list; the findings live in the parametric table.
+- **Don't** replace the table with KPI tiles or donut charts, and don't restate findings as long prose where a pill with a verbatim receipt reads better.
 - **Don't** use Action Blue to signal a finding, or a state colour to signal an action.
 - **Don't** style an unknown, failed or unsupported result quieter than a good one; they are results.
 - **Don't** add shadows to surfaces at rest; depth on the page comes from borders and tone.

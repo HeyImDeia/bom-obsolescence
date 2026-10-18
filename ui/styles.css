@@ -355,8 +355,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .sort-select select { height: 32px; width: auto; padding-right: 8px; }
 .count { margin: 14px 0 8px; color: var(--muted); font-size: var(--t-sm); min-height: 1.5em; }
 
-.results-grid { display: grid; grid-template-columns: minmax(0, 1fr) 0; align-items: start; }
-.results-grid.is-open { grid-template-columns: minmax(0, 1fr) 440px; }
 .table-wrap { min-width: 0; border: 1px solid var(--rule); border-radius: 8px; }
 .results th { position: sticky; top: var(--header-h); z-index: 2; }
 .results thead th:first-child { border-top-left-radius: 7px; }
@@ -386,18 +384,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .cbar-seg { flex: 0 1 0; min-width: 6px; height: 100%; padding: 0; border: 0; border-radius: 0; cursor: pointer; transition: flex-grow 500ms var(--ease), opacity 160ms var(--ease); }
 .cbar-seg:hover, .cbar-seg:focus-visible { opacity: 0.8; outline: none; }
 .cbar-seg.is-dim { opacity: 0.3; }
-.kpi-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
-.kpi-key, .kpi-stat { display: grid; justify-items: start; gap: 2px; padding: 4px 6px; margin: -4px -6px; border: 0; border-radius: var(--radius); background: none; color: var(--ink); font: inherit; text-align: left; }
-button.kpi-key, button.kpi-stat { cursor: pointer; transition: background-color 160ms var(--ease); }
-button.kpi-key:hover, button.kpi-stat:hover { background: var(--hover); }
-button.kpi-key:focus-visible, button.kpi-stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
-.kpi-key[aria-pressed="true"], .kpi-stat[aria-pressed="true"] { background: var(--accent-tint); }
-.kpi-pct { font-size: var(--t-md); font-weight: 700; font-variant-numeric: tabular-nums; }
-.kpi-word { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); }
+.kpi-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .sw { width: 10px; height: 10px; flex: none; border-radius: 2px; }
+/* Pills in the KPI cards: same grammar as everywhere else, sized to the card. */
+.kpi-legend li { display: flex; }
+.kpi-legend .pill, .kpi-stats .pill { font-size: var(--t-xs); }
+.kpi .pill .kpi-pct, .kpi .pill .kpi-num { font-size: var(--t-base); }
+.kpi-legend .kpi-pct { font-weight: 700; }
+.kpi .pills { min-width: 0; }
+.kpi .pill .n { font-weight: 400; }
 .fill-track { background: var(--rule-strong); }
 .kpi-ring-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
-.kpi-stats { display: grid; gap: 14px; min-width: 0; }
+.kpi-stats { min-width: 0; }
 .kpi-num { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .kpi-sub { color: var(--muted); font-size: var(--t-xs); }
 .kpi > .kpi-sub { margin-top: 12px; }
@@ -484,7 +482,7 @@ a.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px
   .dash-save { margin-left: 0; grid-column: 1 / -1; justify-self: start; }
 }
 
-/* ---------- evidence: short in the drawer, in full on its own page ---------- */
+/* ---------- evidence: short in the line popup, in full on its own page ---------- */
 .evid.evid-short .claim { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ev-more { margin-top: 14px; gap: 6px; }
 .set-level { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--muted); font-size: var(--t-xs); font-weight: 600; line-height: 1.4; }
@@ -497,16 +495,7 @@ a.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px
 #ev-body .evid li { padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
 #ev-body .evid li:last-child { padding-bottom: 0; border-bottom: 0; }
 
-/* ---------- evidence drawer ---------- */
-.drawer { position: sticky; z-index: 3; top: var(--header-h); height: calc(100vh - var(--header-h) - 16px); overflow: hidden; align-self: start; margin-left: 0; visibility: hidden; transition: visibility 0s linear 320ms; }
-.results-grid.is-open .drawer { visibility: visible; transition-delay: 0s; margin-left: 16px; }
-.drawer-inner { width: 424px; height: 100%; overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--ground); opacity: 0; transform: translateX(16px); transition: opacity 240ms var(--ease), transform 320ms var(--ease); scrollbar-gutter: stable; }
-.results-grid.is-open .drawer-inner { opacity: 1; transform: none; }
-@media (min-width: 1280px) {
-  .results-grid.is-open #parts th, .results-grid.is-open #parts td { padding-left: 8px; padding-right: 8px; }
-  .results-grid.is-open #parts .c-go { display: none; }
-  .results-grid.is-open #parts td.c-line { min-width: 6.5rem; }
-}
+/* ---------- line popup: one line's detail, centred over the page; the card reuses the d-head and d-body blocks ---------- */
 .d-head { position: sticky; top: 0; z-index: 3; background: var(--ground); border-bottom: 1px solid var(--rule); padding: 14px 14px 12px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: start; }
 .d-head h2 { font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: anywhere; }
 .d-head h2:focus { outline: none; }
@@ -518,42 +507,85 @@ a.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px
 .d-sec h3 { font-size: var(--t-sm); font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
 .d-sec p { color: var(--ink); margin-top: 8px; }
 .d-sec p.muted, .muted { color: var(--muted); }
-.kv { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: var(--t-sm); }
-.kv dt { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
-.kv dd { min-width: 0; overflow-wrap: anywhere; }
-.d-empty { display: grid; place-content: center; justify-items: start; gap: 6px; height: 100%; padding: 32px; color: var(--muted); }
-.d-empty strong { color: var(--ink); }
-.checks { display: grid; gap: 6px; margin-top: 8px; }
+.d-sec .pills { margin-top: 8px; }.checks { display: grid; gap: 6px; margin-top: 8px; }
 .checks li { display: flex; gap: 8px; align-items: flex-start; font-size: var(--t-sm); }
 .checks .i { margin-top: 2px; }
 .checks .ok .i { color: var(--ok); }
 .checks .bad .i { color: var(--risk); }
 .checks .unk .i { color: var(--neutral); }
-/* ---------- candidate comparison: the drawer keeps one row per candidate and the row opens a centred dialog ---------- */
-.cand { padding: 12px 0; }
-.cand + .cand { border-top: 1px solid var(--rule); }
-.cand-h { margin: 0; font-size: var(--t-base); font-weight: 400; }
-.cand-head { display: grid; grid-template-columns: 16px auto 1fr; align-items: baseline; gap: 4px 8px; width: 100%; margin: 0; padding: 7px 8px; border: 1px solid transparent; border-radius: var(--radius); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.cand-head:hover { background: var(--hover); }
-.cand-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.cand-head > .i { color: var(--faint); transform: translateY(2px); transition: transform 200ms var(--ease); }
-.cand-head .part { font-weight: 600; }
-.cand-head .st { white-space: nowrap; }
-.cand-head .reason { grid-column: 2 / -1; color: var(--muted); font-size: var(--t-sm); font-weight: 400; }
+/* Verdict-first issue groups: there is no severity field, so kind decides the group, and the counts are the verdict. */
+.iss-verdict { font-size: var(--t-md); font-weight: 600; }
+.iss-group { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--rule); border-left-width: 3px; border-radius: var(--radius); }
+.iss-group h4 { display: flex; align-items: center; gap: 6px; font-size: var(--t-sm); margin-bottom: 8px; }
+.iss-group h4 .n { color: var(--muted); font-weight: 400; }
+.iss-group .i { flex: none; margin-top: 2px; }
+.iss-act details.pill[open] { background: var(--panel); border-color: var(--rule); }
+.iss-act details.pill[open] .q, .iss-act details.pill[open] .i { color: var(--muted); }
+
+/* ---------- pills: facts and findings, not sentences ---------- */
+/* One anatomy everywhere: label words · ride-along · ×N, then an affordance — a "+"/"–"
+   fold on a details pill, a trailing arrow on a nav button. Verdict words stay out of
+   pills; they keep using the st chips. */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; align-content: start; justify-items: start; }
+.pill { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; width: fit-content; max-width: 100%; padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); font-size: var(--t-sm); color: var(--ink); box-sizing: border-box; overflow-wrap: anywhere; }
+details.pill { cursor: pointer; }
+.pill-warn { border-color: var(--warn-rule); background: var(--warn-tint); }
+.pill-warn .q, .pill-warn .i { color: var(--warn); }
+.pill-neutral { border-color: var(--neutral); }
+.pill .q, .pill .n, .pill .k { color: var(--muted); }
+.pill .k { font-weight: 400; }
+.pill .n { font-weight: 400; }
+details.pill { cursor: pointer; }
+details.pill summary { list-style: none; }
+details.pill summary::-webkit-details-marker { display: none; }
+details.pill summary::after { content: " +"; color: var(--muted); }
+details.pill[open] summary::after { content: " \2013"; }
+details.pill[open] { flex: 1 1 100%; border-radius: var(--radius); cursor: default; }
+details.pill p { margin: 6px 2px 2px; color: var(--muted); font-size: var(--t-sm); flex: 1 1 100%; }
+/* Nav pills are the button look (ground, strong rule) so they read as controls, not facts. */
+.pill.is-nav { display: inline-flex; align-items: center; gap: 6px; background: var(--ground); border-color: var(--rule-strong); text-align: left; cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease); }
+.pill.is-nav .i { width: 12px; height: 12px; color: var(--faint); transition: transform 200ms var(--ease), color 200ms var(--ease); }
+.pill.is-nav:hover { background: var(--hover); border-color: var(--faint); }
+.pill.is-nav:hover .i { color: var(--accent); transform: translateX(2px); }
+.pill.is-led { cursor: pointer; transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
+.pill.is-led:hover { background: var(--hover); }
+.pill.is-led[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
+/* Pills inside dense surfaces step down to the table's small text. */
+.c-cand .pill.is-nav { padding: 2px 9px; font-size: var(--t-xs); }
+.iss-act { border-left-color: var(--warn); }
+.iss-act .i { color: var(--warn); }
+.iss-chk { border-left-color: var(--neutral); }
+.iss-chk .i { color: var(--neutral); }
+.iss-note { border-left-color: var(--rule-strong); }
+.iss-note .i { color: var(--faint); }
+/* ---------- candidate comparison popup: one candidate, centred over the page ---------- 
+   (.cand is the card's tone prefix; the row used for the candidates line is gone.) */
+.pop { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: 24px; }
+.pop-scrim { position: absolute; inset: 0; background: rgba(20, 32, 43, 0.32); animation: fade 200ms var(--ease) both; }
+/* The card scrolls itself and reuses the header and body blocks, which set their own padding. */
+.pop-card { position: relative; width: min(760px, 100%); max-height: min(80vh, 720px); overflow: auto; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--ground); scrollbar-gutter: stable; animation: vt-in 160ms var(--ease) both; }
+.pop-card.cand { padding: 0; }
 .cand .row2 { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 4px; font-size: var(--t-sm); }
 .cand .lbl { display: block; color: var(--muted); font-size: var(--t-xs); font-weight: 500; }
 .cand .subhead { margin-top: 12px; font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
 .cand ul.plain { margin-top: 4px; padding-left: 16px; list-style: disc; font-size: var(--t-sm); color: var(--muted); }
-
-/* ---------- candidate comparison popup: one candidate, centred over the page ---------- */
-.pop { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: 24px; }
-.pop-scrim { position: absolute; inset: 0; background: rgba(20, 32, 43, 0.32); animation: fade 200ms var(--ease) both; }
-/* The card scrolls itself and reuses the drawer's head and body blocks, which set their own padding. */
-.pop-card { position: relative; width: min(760px, 100%); max-height: min(80vh, 720px); overflow: auto; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--ground); scrollbar-gutter: stable; animation: vt-in 160ms var(--ease) both; }
-.pop-card.cand { padding: 0; }
 .pop-tools { display: flex; gap: 2px; grid-row: 1; grid-column: 2; }
 @media (max-width: 759px) {
   .pop { padding: 12px; }
+}
+
+/* ---------- line detail popup: one line, centred over the page ---------- */
+/* Below #cmp-pop (35) so the candidate comparison stacks on top of an open line. */
+.pop.line-pop { z-index: 30; }
+/* #scrim is the visible fill behind the card; the layer's own scrim only catches clicks, so the page does not dim twice. */
+.line-pop > .pop-scrim { background: transparent; }
+.pop-card.line { width: min(920px, 100%); max-height: min(86vh, 860px); }
+/* Detail on the left, the short evidence list on the right; the side column stacks below under 900px. */
+.pop-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 20px; padding: 16px 20px; }
+@media (max-width: 899px) {
+  .pop-cols { grid-template-columns: minmax(0, 1fr); }
+  .pills-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Both sides beside each other, one row per check. The verdict is its word plus its glyph; the
@@ -595,7 +627,7 @@ a.bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px
 a.eref { font-family: var(--mono); font-size: var(--t-xs); text-decoration: none; padding: 0 3px; border-radius: 3px; background: var(--accent-tint-2); }
 a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
 
-/* ---------- risk level (#22): colour edge per row, reasons in the drawer ---------- */
+/* ---------- risk level (#22): colour edge per row, reasons in the line popup ---------- */
 #tbody tr.risk-high { --edge: var(--risk); }
 #tbody tr.risk-unknown { --edge: var(--warn); }
 #tbody tr.risk-medium { --edge: var(--medium); }
@@ -619,12 +651,6 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
 @keyframes fade { from { opacity: 0; } }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1279px) {
-  .results-grid, .results-grid.is-open { grid-template-columns: minmax(0, 1fr); }
-  .drawer { position: fixed; top: 0; right: 0; bottom: 0; height: auto; width: min(440px, 100vw); z-index: 30; transform: translateX(100%); transition: transform 320ms var(--ease), visibility 0s linear 320ms; margin: 0 !important; visibility: hidden; }
-  .results-grid.is-open .drawer { transform: none; visibility: visible; transition-delay: 0s; }
-  .drawer-inner { width: 100%; border-radius: 0; border-width: 0 0 0 1px; opacity: 1; transform: none; box-shadow: -16px 0 40px rgba(20, 32, 43, 0.16); }
-}
 @media (max-width: 1099px) {
   #parts th, #parts td { padding-left: 8px; padding-right: 8px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 48px; }
@@ -661,7 +687,6 @@ a.eref:hover { background: var(--accent-tint); text-decoration: underline; }
   #tbody td.c-line { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; }
   #tbody td.c-part { grid-column: 1 / -1; }
   #tbody td[data-label]::before { content: attr(data-label); display: block; font-size: var(--t-xs); color: var(--muted); margin-bottom: 2px; }
-  .kv { grid-template-columns: 84px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
