@@ -132,7 +132,7 @@ The single reporting step. Called once, after Student 1's `assemble_run` has pro
 render_report(
     run=RunResult(
         run_id="run-2026-09-17-001",
-        input_source="sami_bom.csv",
+        input_source="sample_bom_corpus.csv",
         ingestion=Outcome(status="complete", value=[BomLine(...), ...], issues=[], evidence=[]),
         parts=[
             PartResult(

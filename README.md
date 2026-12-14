@@ -1,5 +1,7 @@
 # BOM obsolescence
 
+> Built as an **AgentX Sharqia** hackathon submission in collaboration with **SAMI Advanced Electronics Company**.
+
 A local web application that reads an electronics bill of materials, checks each part's lifecycle risk, researches possible replacements, and reports the evidence.
 
 A bill of materials, or BOM, lists the parts used in a product. This tool helps the team find parts that may become hard to obtain and decide which alternatives need engineering review. **It does not approve replacements for use in a design.**

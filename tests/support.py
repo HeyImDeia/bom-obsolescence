@@ -24,7 +24,7 @@ from urllib.request import Request
 
 DATA = Path(__file__).with_name("data")
 RAW = DATA / "raw"
-CORPUS = DATA / "sami_bom.csv"
+CORPUS = DATA / "sample_bom_corpus.csv"
 
 
 def issue_codes(outcome):

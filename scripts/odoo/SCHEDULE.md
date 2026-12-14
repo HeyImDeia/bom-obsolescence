@@ -24,21 +24,21 @@ Run it on the machine that hosts the app, where `~/.bom-obsolescence.env` alread
 
 ## macOS (launchd)
 
-`com.lcs.bom-obsolescence.recheck.plist` runs it every Monday at 07:00.
+`com.example.bom-obsolescence.recheck.plist` runs it every Monday at 07:00.
 
 1. Copy it and replace the three `REPLACE_ME` paths: the virtual environment's `python`, this repository, and your home folder for the log.
 
    ```sh
-   cp scripts/odoo/com.lcs.bom-obsolescence.recheck.plist ~/Library/LaunchAgents/
-   open -e ~/Library/LaunchAgents/com.lcs.bom-obsolescence.recheck.plist
-   plutil -lint ~/Library/LaunchAgents/com.lcs.bom-obsolescence.recheck.plist
+   cp scripts/odoo/com.example.bom-obsolescence.recheck.plist ~/Library/LaunchAgents/
+   open -e ~/Library/LaunchAgents/com.example.bom-obsolescence.recheck.plist
+   plutil -lint ~/Library/LaunchAgents/com.example.bom-obsolescence.recheck.plist
    ```
 
 2. Turn it on, and run it once now to test:
 
    ```sh
-   launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.lcs.bom-obsolescence.recheck.plist
-   launchctl kickstart gui/$(id -u)/com.lcs.bom-obsolescence.recheck
+   launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.bom-obsolescence.recheck.plist
+   launchctl kickstart gui/$(id -u)/com.example.bom-obsolescence.recheck
    ```
 
 3. Read the log:
@@ -51,8 +51,8 @@ Run it on the machine that hosts the app, where `~/.bom-obsolescence.env` alread
 To turn it off:
 
 ```sh
-launchctl bootout gui/$(id -u)/com.lcs.bom-obsolescence.recheck
-rm ~/Library/LaunchAgents/com.lcs.bom-obsolescence.recheck.plist
+launchctl bootout gui/$(id -u)/com.example.bom-obsolescence.recheck
+rm ~/Library/LaunchAgents/com.example.bom-obsolescence.recheck.plist
 ```
 
 The Mac has to be awake at 07:00. If it was asleep, launchd runs the job when it wakes.

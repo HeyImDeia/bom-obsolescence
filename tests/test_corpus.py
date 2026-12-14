@@ -1,4 +1,4 @@
-"""Whole-corpus checks on sami_bom.csv (2,511 rows from 46 source BOMs)."""
+"""Whole-corpus checks on sample_bom_corpus.csv (2,511 rows from 46 source BOMs)."""
 import csv
 import unittest
 
@@ -35,10 +35,10 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(line["raw_cells"], row)
             self.assertEqual(line["headers"], self.csv_rows[0])
             self.assertEqual(line["line_id"], row[0])
-            self.assertTrue(line["source_location"].startswith(f"sami_bom.csv row {row_number}; aggregated row citing original file"))
+            self.assertTrue(line["source_location"].startswith(f"sample_bom_corpus.csv row {row_number}; aggregated row citing original file"))
         self.assertEqual(
             values[0]["source_location"],
-            'sami_bom.csv row 2; aggregated row citing original file "Bill of Materials-FMU3_REV_D(FMU3_REV_D).xlsx" '
+            'sample_bom_corpus.csv row 2; aggregated row citing original file "Bill of Materials-FMU3_REV_D(FMU3_REV_D).xlsx" '
             "(original sheet/row unknown)")
 
     def test_identity_columns_are_accepted(self):

@@ -1,6 +1,6 @@
 """Run Student 2's steps on one BOM file and save the outputs.
 
-    python scripts/run_student2.py tests/data/sami_bom.csv output
+    python scripts/run_student2.py tests/data/sample_bom_corpus.csv output
 
 Writes three files into the output folder, named after the BOM file:
   <name>_student2_output.json          Output 1 (ingest_bom) and Output 2 (prepare_identity

@@ -1,6 +1,0 @@
-Reference,Manufacturer,Manufacturer Part Number,Description,Qty
-U1,Texas Instruments,NE555P,Normal resolved part,1
-Q1,,2N7002,Missing manufacturer may produce multiple matches,4
-U3,Texas Instruments,,Missing manufacturer part number,1
-U4,Texas Instruments,LM358DR,Quantity deliberately nonnumeric,one
-U5,Texas Instruments,LM358DR,Extra column exercises row-width validation,1,EXTRA

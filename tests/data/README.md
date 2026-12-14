@@ -2,7 +2,7 @@
 
 | File | What it is |
 |---|---|
-| `sami_bom.csv` | The shared 2,511-row corpus, copied unchanged from the `more` folder. Used for whole-corpus checks. |
+| `sample_bom_corpus.csv` | The shared 2,511-row corpus of open-source hardware BOMs. Used for whole-corpus checks. |
 | `raw/semicolon_value_column.csv` | **Synthetic.** Olimex/KiCad-style export: quoted `;` delimiter, part names in the Value column, DNP, jumper, fiducial and `Val**` placeholder rows. |
 | `raw/title_sections_mouser.csv` | **Synthetic.** Mutable Instruments-style sheet: title row above the header, blank row, section rows ("SMT parts"), Mouser numbers only. |
 | `raw/multiline_headers_supplier.csv` | **Synthetic.** Ubertooth-style export: quoted headers with line breaks, Supplier vs Manufacturer columns, a quoted MPN containing a comma, and one unquoted comma that shifts a row. |

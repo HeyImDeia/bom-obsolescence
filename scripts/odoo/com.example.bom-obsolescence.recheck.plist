@@ -8,7 +8,7 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.lcs.bom-obsolescence.recheck</string>
+	<string>com.example.bom-obsolescence.recheck</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>REPLACE_ME/path/to/venv/bin/python</string>

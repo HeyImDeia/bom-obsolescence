@@ -91,7 +91,7 @@ SYNONYMS: dict[str, list[str]] = {
     "level": ["level", "lvl", "bom level", "indent", "depth"],
     "notes": ["notes", "note", "comments", "remark", "remarks", "ملاحظات"],
     "line_no": ["id", "no", "line", "line no", "item no", "item number", "seq"],
-    # Aggregated BOMs (such as the sami_bom.csv corpus) carry their own line
+    # Aggregated BOMs (such as the sample_bom_corpus.csv corpus) carry their own line
     # IDs, the file each row came from, and per-field provenance.
     "line_id": ["line id", "bom line id", "line identifier"],
     "source_file": ["source file", "original file", "origin file"],

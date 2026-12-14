@@ -49,8 +49,8 @@ python -m unittest discover -s tests -t .
 | [part_names.py](../bom_scaffold/bom/part_names.py) | Manufacturer name table, prefix rules and the known-manufacturer check, shared by the column mapper and the identity rules. |
 | [data/mpn_prefix_rules.json](../bom_scaffold/bom/data/mpn_prefix_rules.json) | Prefix → manufacturer hints (from the `more` folder). |
 | [tests/](../tests) | Unit, fixture, full-corpus and hand-off tests; data described in [tests/data/README.md](../tests/data/README.md). |
-| [scripts/run_student2.py](../scripts/run_student2.py) | Runs both steps on one BOM and writes the output files: `python scripts/run_student2.py tests/data/sami_bom.csv output`. |
-| [output/](../output) | Outputs for `sami_bom.csv` (CSV summary, full and compact JSON) and the contract PDF with its HTML source. |
+| [scripts/run_student2.py](../scripts/run_student2.py) | Runs both steps on one BOM and writes the output files: `python scripts/run_student2.py tests/data/sample_bom_corpus.csv output`. |
+| [output/](../output) | Outputs for `sample_bom_corpus.csv` (CSV summary, full and compact JSON) and the contract PDF with its HTML source. |
 | [.gitignore](../.gitignore) | Keeps Python caches and the local `.venv/` out of git. |
 
 The code ports parts of `more/bom_pipeline.py` and fixes bugs found there, e.g. Digi-Key numbers such as `445-7438-1-ND` being read as Mouser numbers.
@@ -115,7 +115,7 @@ It is **resolved** only if none of these apply; otherwise it is **ambiguous** wi
 
 **Lookup by part number alone.** If a line is ambiguous only because of `manufacturer_not_observed`, `identifier_from_description` and/or `identifier_from_url`, `lookup_subject` gives Student 3 the MPN with namespace `None`. `confirm_manufacturer` then reads the manufacturer from Student 3's lookup evidence (`subject.namespace`, exact same MPN only). One manufacturer resolves the line with issue `manufacturer_from_lookup`. Several resolve it the same way only when exactly one matches a hint: a manufacturer named in the line's manufacturer, description or value cell (when the line is passed), or the prefix rule for the MPN. Otherwise several give `manufacturer_conflict`; none gives `manufacturer_not_confirmed`. This needs Student 3's agreement, because their contract expects resolved subjects.
 
-## 7. Results on `sami_bom.csv`
+## 7. Results on `sample_bom_corpus.csv`
 
 All 2,511 rows are read exactly, and their line IDs are kept.
 

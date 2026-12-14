@@ -31,4 +31,3 @@ REPO_WALKTHROUGH.md
 
 # Agent worktrees and local tooling state
 .claude/
-*.env

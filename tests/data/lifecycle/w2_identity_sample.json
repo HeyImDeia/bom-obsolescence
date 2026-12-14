@@ -21,7 +21,7 @@
         "code": "distributor_pn_mismatch",
         "message": "The distributor number contains a different apparent part number; the manufacturer part number is kept.",
         "scope": "prepare_identity:line BOM00001",
-        "source_location": "sami_bom.csv row 2"
+        "source_location": "sample_bom_corpus.csv row 2"
       }
     ],
     "evidence": []
@@ -83,7 +83,7 @@
         "code": "identifier_whitespace_removed",
         "message": "Identity not selected because joining whitespace may change the identifier.",
         "scope": "prepare_identity:line BOM00047",
-        "source_location": "sami_bom.csv row 48"
+        "source_location": "sample_bom_corpus.csv row 48"
       }
     ],
     "evidence": []
@@ -107,7 +107,7 @@
         "code": "description_only",
         "message": "The value reads as a description rather than a part number.",
         "scope": "prepare_identity:line BOM00021",
-        "source_location": "sami_bom.csv row 22"
+        "source_location": "sample_bom_corpus.csv row 22"
       }
     ],
     "evidence": []
@@ -131,7 +131,7 @@
         "code": "document_row",
         "message": "The row is title-block text rather than a purchased part.",
         "scope": "prepare_identity:line BOM00128",
-        "source_location": "sami_bom.csv row 129"
+        "source_location": "sample_bom_corpus.csv row 129"
       }
     ],
     "evidence": []

@@ -1,6 +1,0 @@
-Reference,Manufacturer,Manufacturer Part Number,Description,Qty
-U1,Texas Instruments,LM3914N-1/NOPB,Obsolete dot bar display driver,1
-U2,onsemi,MC7805CT,Legacy 5V linear regulator,1
-U3,Texas Instruments,LM386N-1/NOPB,Legacy audio amplifier,1
-U4,Texas Instruments,NE555P,Timer IC control line,1
-U5,Texas Instruments,TL072CDR,Active control line,1

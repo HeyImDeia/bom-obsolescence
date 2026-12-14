@@ -80,7 +80,7 @@ The file needs one BOM line per row and a header row within the first 15 rows. A
 | `BomLine` field | Form | Example |
 |---|---|---|
 | `line_id` | The file's own ID column if unique, else `file#row` or `file#sheet!row` | `BOM01595`, `bom.csv#5`, `board.xlsx#BOM!4` |
-| `source_file` | Submitted file name | `sami_bom.csv` |
+| `source_file` | Submitted file name | `sample_bom_corpus.csv` |
 | `source_location` | 1-based row; aggregated files also name the original file | `board.xlsx sheet "BOM" row 4` |
 | `raw_cells` | Cells exactly as read (`None` = empty/padding) | `["R1", "1", "RES 1K 1% 0402", "667-ERJ-2RKF1001X"]` |
 | `headers` | Original headers, same length as `raw_cells` | `["Designator", "Qty", "Description", "Ref Mouser"]` |
