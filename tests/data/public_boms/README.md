@@ -1,20 +1,13 @@
-# Public BOM corpus
+# Public BOM Corpus
 
-Nineteen real BOMs from open-source hardware projects, plus the AMSAT CubeSatSim
-assembly BOM, copied unchanged and kept here so the flexible-ingestion measures
-(`.scratch/flexible-ingestion/spec.md`) run on realistic files.
-`scripts/corpus_measures.py` prints the measures and `tests/test_public_corpus.py`
-guards them. Each file was downloaded from the commit shown (2026-10-10, except
-the CubeSatSim assembly BOM on 2026-10-12); every licence allows redistribution,
-and the share-alike and attribution licences are met by this table and by keeping
-the files unchanged.
+Twenty unmodified BOM files from open-source hardware repositories, used to test flexible BOM ingestion (`scripts/corpus_measures.py` and `tests/test_public_corpus.py`). Spreadsheet tests require `openpyxl` and `python-calamine`.
 
 | File | Project | Source (repository @ commit, path) | Licence | What it shows |
 |---|---|---|---|---|
 | `buspirate5-flash-sop-bom.csv` | Bus Pirate 5 flash adapter | [DangerousPrototypes/BusPirate5-hardware](https://github.com/DangerousPrototypes/BusPirate5-hardware) @ `acb9cd667ce6`, `adapter-flash-sop-1REV3/flash-sop-rev3.csv` | MIT | KiCad export with values only, no part numbers |
 | `buspirate5-ir-toy-v3-bom.csv` | Bus Pirate 5 IR Toy adapter | same repository and commit, `adapter-ir-toy-3REV3/bp5-ir-toy-v3-rev3.csv` | MIT | KiCad export, values only |
 | `chipwhisperer-openadc-bom.xlsx` | ChipWhisperer OpenADC | [newaetech/chipwhisperer](https://github.com/newaetech/chipwhisperer) @ `02d13361f9b9`, `openadc/pcb/bom/bom-openadc-nov28.xlsx` | Apache-2.0 | Two sheets; `Part No.` / `Manuf.` headers; Digi-Key numbers in the part-number column |
-| `cubesatsim-main-v2.1.0-bom.xls` | AMSAT CubeSatSim Main v2.1.0 | [alanbjohnston/CubeSatSim](https://github.com/alanbjohnston/CubeSatSim) @ `483b5ddc4ba6`, `hardware/v2.1/CubeSatSim Main v2.1.0 BOM.xls` | GPL-3.0 | The only file with a real `Manufacturer` + `*Mfg Part #` pair; its 7 lines resolve with no lookup |
+| `cubesatsim-main-v2.1.0-bom.xls` | AMSAT CubeSatSim Main v2.1.0 | [alanbjohnston/CubeSatSim](https://github.com/alanbjohnston/CubeSatSim) @ `483b5ddc4ba6`, `hardware/v2.1/CubeSatSim Main v2.1.0 BOM.xls` | GPL-3.0 | Real `Manufacturer` + `*Mfg Part #` pair; its 7 lines resolve without lookup |
 | `glasgow-revc2-bom.csv` | Glasgow Interface Explorer revC2 | [GlasgowEmbedded/glasgow](https://github.com/GlasgowEmbedded/glasgow) @ `e3e4bc46b29a`, `hardware/boards/glasgow/revC2/output/bom.csv` | 0BSD | KiCad export with `MPN` / `Mfg` fields |
 | `hackrf-jellybean-bom.ods` | HackRF Jellybean | [greatscottgadgets/hackrf](https://github.com/greatscottgadgets/hackrf) @ `468c5d93b660`, `hardware/jellybean/jellybean_BOM.ods` | GPL-2.0 | Part numbers under an unnamed column; `DigiKey PN` |
 | `libresolar-bms-8s50-ic-bom.csv` | LibreSolar BMS 8S50 IC | [LibreSolar/bms-8s50-ic](https://github.com/LibreSolar/bms-8s50-ic) @ `390485867320`, `build/bms-8s50-ic_bom.csv` | CC-BY-SA-4.0 | KiCad export, `Manufacturer` / `PartNumber`, half-filled |
@@ -31,6 +24,3 @@ the files unchanged.
 | `thunderscope-rev5.3-usb4-bom.csv` | ThunderScope rev 5.3 USB4 | [EEVengers/ThunderScope](https://github.com/EEVengers/ThunderScope) @ `eb0c0b580fe2`, `Hardware/Thunderscope_Rev5.3/Outputs/TS-USB4 Assembly/Thunderscope_Rev5.3_TS-USB4_MP_BOM.csv` | CERN-OHL-P-2.0 | Substitution policy column |
 | `ubertooth-zero-bom.csv` | Ubertooth Zero | [greatscottgadgets/ubertooth](https://github.com/greatscottgadgets/ubertooth) @ `c9dfdbd76a95`, `hardware/ubertooth-zero/ubertooth-zero-bom.csv` | GPL-2.0 | Headers with line breaks; Supplier vs Manufacturer |
 | `vesc-bldc-4.12-bom.ods` | VESC 4.12 | [vedderb/bldc-hardware](https://github.com/vedderb/bldc-hardware) @ `f1c65014d0ca`, `design/BLDC4.12_BOM.ods` | CC-BY-SA-4.0 | Distributor order numbers only |
-
-Spreadsheet files need `openpyxl` and `python-calamine`; the corpus test is
-skipped without them.

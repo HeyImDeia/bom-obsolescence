@@ -1,20 +1,13 @@
-Recorded DigiKey Product Information V4 responses. Requests carry one product
-number or one keyword query; tokens and headers are never recorded here.
+# DigiKey Fixtures
 
-Recorded 2026-09-18 against **production** (`api.digikey.com`), so this is real
-catalogue data, not sandbox samples. The sandbox app refused every V4 path with
-HTTP 403 `"The supplied client credentials are not authorized to perform this
-request."`, and the same credentials on production before approval returned
-HTTP 401 `"clientId invalid for requested resource"`.
+Recorded production responses from DigiKey Product Information V4 (`api.digikey.com`, 2026-09-18). Auth headers and tokens are omitted, and `AccountIdUsed` / `CustomerIdUsed` in `product_details.json` are zeroed.
 
-| File | Call | What it pins |
+| File | Query | Covers |
 |---|---|---|
-| `product_details.json` | `CC2400-RTB1` | `ProductStatus = "Not For New Designs"`, 18 `Parameters`, and the category chain 37 *RF and Wireless* -> 879 *RF Transceiver ICs* |
-| `substitutions.json` | `CC2400-RTB1-ND` | The **empty** case: `ProductSubstitutes: []` and no `ProductSubstitutesCount` key at all |
-| `substitutions_populated.json` | `GRM1885C1H330GA01D` | 52 substitutes, `SubstituteType` of `Direct` / `Upgrade` / `Similar` / `Parametric Equivalent`, with the same MPN repeated per variation |
-| `keyword_search.json` | `CC2400-RTB1`, limit 5 | `KeywordResponse` with `ExactMatches`, and `FilterOptions` carrying only the keys the response actually uses |
-| `category_filter_options.json` | category 879, empty keywords | Parametric call 1: 21 filters over 5179 products, value lists up to 250 entries. Kept at full size because M5's pruning has to be tested at real scale |
-| `keyword_search_parametric.json` | category 879 + one filter | Parametric call 2: the filter cut 5179 products to 1, while `AppliedParametricFiltersDto` stayed empty |
-| `not_found.json` | `W4-NO-SUCH-PART-0000` | `DKProblemDetails` 404 body behind `DigiKeyNoRecord` |
-
-`AccountIdUsed` and `CustomerIdUsed` in `product_details.json` are zeroed: DigiKey echoes the caller's own account number back in the response, and that is not ours to publish. Nothing else is altered.
+| `product_details.json` | `CC2400-RTB1` | `Not For New Designs` status, 18 parameters, category 37 → 879 |
+| `substitutions.json` | `CC2400-RTB1-ND` | Empty `ProductSubstitutes: []` with no count key |
+| `substitutions_populated.json` | `GRM1885C1H330GA01D` | 52 substitutes across Direct/Upgrade/Similar/Parametric types with duplicate MPNs |
+| `keyword_search.json` | `CC2400-RTB1` (limit 5) | `ExactMatches` and sparse `FilterOptions` |
+| `category_filter_options.json` | Category 879 | Full-size filter response (21 filters, 5,179 products) for pruning tests |
+| `keyword_search_parametric.json` | Category 879 + filter | Narrowed to 1 result with empty `AppliedParametricFiltersDto` |
+| `not_found.json` | `W4-NO-SUCH-PART-0000` | 404 `DKProblemDetails` payload (`DigiKeyNoRecord`) |
